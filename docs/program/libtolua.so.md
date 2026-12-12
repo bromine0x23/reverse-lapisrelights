@@ -2,381 +2,389 @@
 
 ## 概要
 
-| 项     | 值                                                                                                                                                           |
-|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 功能   | tolua_runtime `1.0.8.584`（tolua 版本串 `1.0.7`）+ 修改版 LuaJIT 2.1.0-beta3（加密字节码、`table`/`exdata` 扩展）+ 内置 C 扩展库；加载时自解密 `.luaniceway` |
-| ABI    | `arm64-v8a`、`armeabi-v7a`                                                                                                                                   |
-| 工具链 | arm64：NDK r16b `Android clang 5.0.300080`；armv7：NDK r10 系列 `GCC 4.9 20140827`；LuaJIT 汇编由 `DynASM 1.4.0` 生成                                        |
-| 依赖   | `libc.so`、`libm.so`、`libstdc++.so`、`libdl.so`                                                                                                             |
-| 使用   | 托管 `LuaInterface.LuaDLL` 以 `[DllImport("tolua")]` 引用全部 Lua API，由 IL2CPP P/Invoke 在首次调用时加载                                                   |
+| 项     | 值                                                                                                                                                                     |
+|--------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 功能   | `tolua_runtime 1.0.8.584`（`tolua.version = "1.0.7"`）+ 定制版 OpenResty `luajit2` 2.1.0-beta3（私有字节码格式、XOR 流加解密、源码解析门控）+ 内置 C 扩展库；加载时自解密 `.luaniceway` |
+| ABI    | `arm64-v8a`、`armeabi-v7a`                                                                                                                                             |
+| 工具链 | arm64：`Android clang 5.0.300080` + CRT `GCC 4.9.x 20150123`（NDK `r16b`，BFD `ld`）；armv7：`GCC 4.9 20140827` + CRT `GCC 4.8`（`gold 1.11`，Thumb-2 + A32）；VM 汇编由 `DynASM 1.4.0` 生成；无 O-LLVM 混淆 |
+| 依赖   | `libc.so`、`libm.so`、`libstdc++.so`、`libdl.so`（arm64 导入 162 项，armv7 导入 160 项）                                                                               |
+| 使用   | 托管侧 `LuaInterface.LuaDLL`（`version = "1.0.7.386"`）以 `[DllImport("tolua")]` 绑定全部 C API，在 `LuaManager.Awake()` 创建 `LuaState` 时经 IL2CPP P/Invoke 首次按需加载 |
 
 ## 文件
 
-| 版本              | ABI           | 大小   | SHA-256                                                            |
-|-------------------|---------------|--------|--------------------------------------------------------------------|
-| `1.0.3`–`1.5.0`   | `arm64-v8a`   | 742416 | `782C99B9103C002D78898EEE9FACA0029E2C4AE76AC63AF604B85972A9C6835A` |
-| `1.0.3`–`1.5.0`   | `armeabi-v7a` | 525328 | `C762AEDA5C9190DE0707F49DC7DCB107DB9EE928C5A1E1908EBC65F52FC024FA` |
+| 版本            | ABI           | 大小   | SHA-256                                                            |
+|-----------------|---------------|--------|--------------------------------------------------------------------|
+| `1.0.3`–`1.5.0` | `arm64-v8a`   | 742416 | `782C99B9103C002D78898EEE9FACA0029E2C4AE76AC63AF604B85972A9C6835A` |
+| `1.0.3`–`1.5.0` | `armeabi-v7a` | 525328 | `C762AEDA5C9190DE0707F49DC7DCB107DB9EE928C5A1E1908EBC65F52FC024FA` |
 
-1.0.3 – 1.5.0 逐版本、逐 ABI 完全相同，没有随游戏版本重编译。
-
-下文地址均为 1.5.0 `arm64-v8a` 的 RVA。
+`1.0.3`–`1.5.0` 全 7 个版本、双 ABI 逐字节一致，未随游戏版本重编译。除特别注明外，下文地址均为 `arm64-v8a` 的 RVA。
 
 ### 文件结构
 
-以 1.5.0 `arm64-v8a` 为例：
+以 `arm64-v8a`（742416 字节 = `0xb5410`，GNU Build ID `b03cdceaadf32b313b20d65942bcff3b55a91508`）为例：
 
-| 节              | 地址      | 大小      | 说明                                                        |
-|-----------------|-----------|-----------|-------------------------------------------------------------|
-| `.hash`         | `0x1f0`   | `0x10e4`  | SysV 哈希表                                                 |
-| `.dynsym`       | `0x12d8`  | `0x3450`  | 558 项：385 个函数、1 个对象、163 个导入（含 1 个空名）     |
-| `.dynstr`       | `0x4728`  | `0x1b65`  | 动态字符串                                                  |
-| `.rela.dyn`     | `0x6750`  | `0x65b8`  | 相对重定位；填写 `.init_array` / `.fini_array`              |
-| `.rela.plt`     | `0xcd08`  | `0x21a8`  | 导入函数重定位                                              |
-| `.plt`          | `0xeeb0`  | `0x1690`  | 导入跳板（`kcgetLibAddr`/`kcDecodeFunc` 等内调用亦经 PLT）  |
-| `.text`         | `0x10540` | `0x7ecc8` | tolua 运行时、LuaJIT、扩展库；**明文**                      |
-| `.luaniceway`   | `0x8f208` | `0x28bc`  | tolua 扩展函数与字节码加载器；**加密**                      |
-| `.rodata`       | `0x91ad0` | `0x7718`  | 字符串、浮点常量、Lua 库定义字节码                          |
-| `.eh_frame_hdr` | `0x991e8` | `0x10b4`  | 异常帧索引                                                  |
-| `.eh_frame`     | `0x9a2a0` | `0x4e50`  | 异常帧                                                      |
-| `.init_array`   | `0xafcf0` | `0x10`    | 文件中为 0，重定位后 `[0] = init_func`                      |
-| `.fini_array`   | `0xafd00` | `0x10`    | 文件中为 0，重定位后 `[0] = 0x105e0`（`__cxa_finalize` 桩） |
-| `.data.rel.ro`  | `0xafd10` | `0x2540`  | `luaL_openlibs` 库表、tolua 注册表                          |
-| `.dynamic`      | `0xb2250` | `0x200`   | `SONAME = libtolua.so`，`FLAGS_1 = DF_1_NOW`                |
-| `.got`          | `0xb2450` | `0xba8`   | 全局偏移表                                                  |
-| `.data`         | `0xb3000` | `0xa38`   | `toluaflags`（`0xb3008`）等                                 |
-| `.bss`          | `0xb3a40` | `0x1248`  | 注册表索引、`string.dump` 加密偏移 `0xb4a28` 等             |
-| `.comment`      | `0xa3a38` | `0x71`    | `Android clang 5.0.300080`、`GCC 4.9.x`、`DynASM 1.4.0`     |
-| `.shstrtab`     | `0xa3aa9` | `0x11567` | 声明长度被加壳器放大到覆盖整个尾部；真实名字止于 `0xa3b86`  |
-| `.4b27a707e3`   | `0xb5010` | `0x3e8`   | 自解密描述符（`e_entry` 指向此处），其余为填充              |
+| 节                   | 虚拟地址  | 文件偏移  | 大小      | 说明                                                                 |
+|----------------------|-----------|-----------|-----------|----------------------------------------------------------------------|
+| `.note.gnu.build-id` | `0x1c8`   | `0x1c8`   | `0x24`    | GNU Build ID                                                         |
+| `.hash`              | `0x1f0`   | `0x1f0`   | `0x10e4`  | SysV 符号哈希表                                                      |
+| `.dynsym`            | `0x12d8`  | `0x12d8`  | `0x3450`  | 558 项动态符号                                                       |
+| `.dynstr`            | `0x4728`  | `0x4728`  | `0x1b65`  | 动态字符串表                                                         |
+| `.rela.dyn`          | `0x6750`  | `0x6750`  | `0x65b8`  | 数据重定位；填写 `.init_array[0]` 与 `.fini_array[0]`                |
+| `.rela.plt`          | `0xcd08`  | `0xcd08`  | `0x21a8`  | PLT 函数重定位                                                       |
+| `.plt`               | `0xeeb0`  | `0xeeb0`  | `0x1690`  | 导入与全局符号跳板（库内调 `kcgetLibAddr`/`kcDecodeFunc` 等亦经 PLT） |
+| `.text`              | `0x10540` | `0x10540` | `0x7ecc8` | **明文**：自解密桩、tolua 主体、LuaJIT VM/编译器/标准库、内置扩展库  |
+| `.luaniceway`        | `0x8f208` | `0x8f208` | `0x28bc`  | **加密**：tolua 索引/初始化子集、`lj_load.c` 读写与解析门控辅助函数  |
+| `.rodata`            | `0x91ad0` | `0x91ad0` | `0x7718`  | 字符串、常量、`lj_bc_mode`（`0x95010`）、内嵌库定义表（`lj_lib_init_*`） |
+| `.eh_frame_hdr`      | `0x991e8` | `0x991e8` | `0x10b4`  | 异常帧二分索引                                                       |
+| `.eh_frame`          | `0x9a2a0` | `0x9a2a0` | `0x4e50`  | 异常展开帧                                                           |
+| `.init_array`        | `0xafcf0` | `0x9fcf0` | `0x10`    | 文件中为 `0`，由 `R_AARCH64_ABS64` 填入 `[0] = 0x107b8`（`init_func`） |
+| `.fini_array`        | `0xafd00` | `0x9fd00` | `0x10`    | `R_AARCH64_RELATIVE` 填入 `[0] = 0x105e0`（`__cxa_finalize` 桩）     |
+| `.data.rel.ro`       | `0xafd10` | `0x9fd10` | `0x2540`  | `luaL_openlibs` 库表、`lj_lib_cf_*` 函数表、tolua 注册表             |
+| `.dynamic`           | `0xb2250` | `0xa2250` | `0x200`   | `SONAME = libtolua.so`，`FLAGS_1 = DF_1_NOW`                         |
+| `.got`               | `0xb2450` | `0xa2450` | `0xba8`   | 全局偏移表                                                           |
+| `.data`              | `0xb3000` | `0xa3000` | `0xa38`   | `toluaflags`（`0xb3008`）等                                          |
+| `.bss`               | `0xb3a40` | `0xa3a38` | `0x1248`  | tolua tag 地址（`0xb3a58`）、`string.dump` 累计偏移 `g_dump_off`（`0xb4a28`）等 |
+| `.comment`           | —         | `0xa3a38` | `0x71`    | 编译器与 `DynASM 1.4.0` 版本标识                                     |
+| `.shstrtab`          | —         | `0xa3aa9` | `0x11567` | 真实节名止于 `0xa3b86`；声明长度被加壳器拉长至 `0xb5010`             |
+| `.4b27a707e3`        | `0xb5010` | `0xb5010` | `0x3e8`   | 自解密描述符（前 12 字节有效，其余为 `0`），`e_entry` 指向此处       |
 
-第一个 `PT_LOAD` 覆盖 `0x0`–`0xb53f8`（R+X），所以描述符虽在节表中标记为不可执行，运行时仍被映射；
-第二个 `PT_LOAD` 把 `0xafcf0` 起的数据段重新映射为 RW。
+```text
+文件偏移:  0x00000          0x9fcf0..0xa3a38  0xa3b88..0xa41c8  0xa41c8..0xb5010     0xb5010..0xb53f8  0xb53f8..0xb5410
+          +----------------+-----------------+-----------------+--------------------+-----------------+----------------+
+          | ELF头/代码/只读 | RW数据段镜像     | 原始节头表(SHT)  | 全零填充 (~69 KB)  | .4b27a707e3     | 24B 尾部附加字 |
+          +----------------+-----------------+-----------------+--------------------+-----------------+----------------+
+PT_LOAD0: |<============================= R+X (vaddr 0x0..0xb53f8) =============================>|
+PT_LOAD1:                  |<== R+W (vaddr 0xafcf0..0xb4c88) =>|
+```
+
+* **段映射关系**：`PT_LOAD[0]` 以 `R+X` 覆盖 `0x0..0xb53f8`，故 `.4b27a707e3` 虽无 `SHF_EXECINSTR` 标志，运行时仍随代码段直接映射；`PT_LOAD[1]` 将 `0xafcf0` 起的数据区映射为 `R+W`（`PT_GNU_RELRO` 在重定位后将 `0xafcf0..0xb3000` 收紧为只读）。文件末尾 `0xb53f8..0xb5410` 另有 24 字节加壳器附加数据（3 组 `uint64(4)`，双 ABI 相同，不参与映射）。
+* **`armeabi-v7a` 对照**（525328 字节 = `0x80410`）：含 `.interp`（`"/system/bin/linker"`）与 `.note.gnu.gold-version`（`"gold 1.11"`），`DT_FLAGS = DF_SYMBOLIC | DF_BIND_NOW`；关键节布局为 `.plt` `0x8b90`（`0x6e0`）、`.text` `0x9270`（`0x69474`）、`.luaniceway` `0x726e8`（`0x1ef8`）、`.rodata` `0x75708`（`0x6248`，`lj_bc_mode` 位于 `0x7951c`）、`.init_array` `0x7d6c8`（`[0] = 0x9301`）、`.data` `0x7e000`（`0x618`，`toluaflags` 位于 `0x7e008`）、`.bss` `0x7e618`（`0xf78`，`g_dump_off` 位于 `0x7f58c`）、同名描述符节 `.4b27a707e3` `0x80010`（`0x3e8`）。
 
 ## 导出
 
-`.dynsym` 共 558 项：385 个已定义函数（`.text` 370、`.luaniceway` 15）、1 个对象
-（`toluaflags`）、163 个导入（含 1 个空名）、7 个链接器绝对符号，其余为空/节符号。
+* `arm64-v8a` 的 `.dynsym` 共 **558 项**：385 个已定义函数（`.text` 370、`.luaniceway` 15）、1 个已定义数据对象（`toluaflags`）、162 个外部导入（161 个函数 + 1 个数据对象）、7 个链接器边界绝对符号、2 个节符号、1 个索引 `0` 空符号。
+* `armeabi-v7a` 共 **679 项**：514 个已定义函数（`.text` 499，较 arm64 多出的符号为静态链入的 `libgcc` 软浮点/整除/展开例程 `__aeabi_*`、`_Unwind_*`；`.luaniceway` 15）、1 个数据对象（`toluaflags`）、160 个外部导入、3 个边界绝对符号、1 个空符号。
 
-| 地址      | 符号                | 签名                                                                                  | 功能                                                   |
-|-----------|---------------------|---------------------------------------------------------------------------------------|--------------------------------------------------------|
-| `0x107b8` | `init_func`         | `void init_func(void)`                                                                | `.init_array[0]`：调用 `kcDecodeFunc("libtolua.so")`   |
-| `0x106f8` | `kcDecodeFunc`      | `void kcDecodeFunc(const char *libName)`                                              | 解密自身的 `.luaniceway`                               |
-| `0x1061c` | `kcgetLibAddr`      | `uintptr_t kcgetLibAddr(const char *libName)`                                         | 从 `/proc/<pid>/maps` 取库基址                         |
-| `0x11060` | `tolua_loadbuffer`  | `int tolua_loadbuffer(lua_State *, const char *, int, const char *)`                  | 转调 `luaL_loadbuffer`（解密路径）                     |
-| `0x494b4` | `luaL_loadbuffer`   | `int luaL_loadbuffer(lua_State *, const char *, size_t, const char *)`                | 置 `mode = NULL` 后转调 `luaL_loadbufferx`             |
-| `0x49488` | `luaL_loadbufferx`  | `int luaL_loadbufferx(lua_State *, const char *, size_t, const char *, const char *)` | 使用解密 reader `0x917d0` 调用 `lua_loadx`             |
-| `0x494bc` | `luaL_loadstringx`  | `int luaL_loadstringx(lua_State *, const char *, size_t, const char *, const char *)` | 使用明文 reader `0x917b0` 调用 `lua_loadx_forstr`      |
-| `0x91a08` | `lua_loadx_forstr`  | `int (lua_State *, lua_Reader, void *, const char *, const char *)`                   | `.luaniceway` 中的 `lua_loadx` 副本                    |
-| `0x12df8` | `tolua_openlibs`    | `void tolua_openlibs(lua_State *)`                                                    | 打开 Lua 标准库并注册 int64/uint64/Mathf/tolua         |
-| `0x12d9c` | `tolua_openlualibs` | `int tolua_openlualibs(lua_State *)`                                                  | 注册 Vector2/3/4、Color、Quaternion、LayerMask、Update |
+与自解密、脚本加载及定制扩展直接相关的核心导出符号：
 
-按符号前缀统计：
+| arm64     | armv7     | 符号                 | 签名                                                                                  | 功能                                                     |
+|-----------|-----------|----------------------|---------------------------------------------------------------------------------------|----------------------------------------------------------|
+| `0x107b8` | `0x9301`  | `init_func`          | `void init_func(void)`                                                                | `.init_array[0]`：尾调用 `kcDecodeFunc("libtolua.so")`   |
+| `0x106f8` | `0x9435`  | `kcDecodeFunc`       | `void kcDecodeFunc(const char *libName)`                                              | 按 `e_entry` 描述符原地解密 `.luaniceway`                |
+| `0x1061c` | `0x9395`  | `kcgetLibAddr`       | `uintptr_t kcgetLibAddr(const char *libName)`                                         | 扫描 `/proc/<pid>/maps` 获取模块基址                     |
+| `0x11060` | `0x9af5`  | `tolua_loadbuffer`   | `int tolua_loadbuffer(lua_State *, const char *, int, const char *)`                  | 托管 `LuaDLL.luaL_loadbuffer` 入口，转调 `luaL_loadbuffer` |
+| `0x494b4` | `0x33590` | `luaL_loadbuffer`    | `int luaL_loadbuffer(lua_State *, const char *, size_t, const char *)`                | `mode = NULL` 转调 `luaL_loadbufferx`（**解密路径**）    |
+| `0x49488` | `0x3355c` | `luaL_loadbufferx`   | `int luaL_loadbufferx(lua_State *, const char *, size_t, const char *, const char *)` | 以解密 reader（`0x917d0` / `0x742a4`）调用 `lua_loadx`   |
+| `0x494e8` | `0x335e0` | `luaL_loadstring`    | `int luaL_loadstring(lua_State *, const char *)`                                      | 转调 `luaL_loadstringx`（**明文源码路径**）              |
+| `0x494bc` | `0x335ac` | `luaL_loadstringx`   | `int luaL_loadstringx(lua_State *, const char *, size_t, const char *, const char *)` | 以明文 reader（`0x917b0` / `0x74288`）调 `lua_loadx_forstr` |
+| `0x91a08` | `0x744b8` | `lua_loadx_forstr`   | `int lua_loadx_forstr(lua_State *, lua_Reader, void *, const char *, const char *)`   | 位于 `.luaniceway`：置源码解析放行位后调 `cpparser`      |
+| `0x12df8` | `0xad69`  | `tolua_openlibs`     | `void tolua_openlibs(lua_State *)`                                                    | 打开标准库并注册 tolua 注册表槽位、`int64`/`uint64`、`Mathf`、`tolua` |
+| `0x12d9c` | `0xad29`  | `tolua_openlualibs`  | `int tolua_openlualibs(lua_State *)`                                                  | 保护调用注册 Unity 值类型与 `Update` 回调辅助            |
+| `0x3fc40` | `0x2abac` | `lua_setexdata`      | `void lua_setexdata(lua_State *L, void *exdata)`                                      | OpenResty 扩展：写 `L->exdata`（arm64 `L+0x60` / armv7 `L+0x34`） |
+| `0x3fc48` | `0x2abb4` | `lua_getexdata`      | `void *lua_getexdata(lua_State *L)`                                                   | OpenResty 扩展：读 `L->exdata`                           |
+| `0x30a18` | `0x1e164` | `lj_str_indep_hash`  | `uint32_t lj_str_indep_hash(const GCstr *str)`                                        | 计算 `GCstr` 的确定性 lookup3 哈希                       |
 
-| 组          | 数量 | 内容                                                           |
-|-------------|------|----------------------------------------------------------------|
-| `tolua_*`   | 101  | tolua# 运行时（class/module/ref/值类型/协程回调等）            |
-| `lua_*`     | 90   | LuaJIT C API                                                   |
-| `luaL_*`    | 45   | 辅助库 API                                                     |
-| `luaopen_*` | 18   | 标准库与内置扩展库入口                                         |
-| `luaJIT_*`  | 5    | `luaJIT_setmode`、profile 三件套、`luaJIT_version_2_1_0_beta3` |
-| 其它        | 126  | luasocket/mime/strbuf/cjson/lpeg 内部函数、`kc*` 保护函数      |
+按 `arm64-v8a` 已定义函数前缀统计（共 385 个）：
 
-内置扩展库由符号与版本串确认：`luaopen_pb`（lua-protobuf）、`luaopen_lpeg`（LPeg `0.10`）、
-`luaopen_struct`、`luaopen_cjson`/`luaopen_cjson_safe`（lua-cjson `2.1.0`）、
-`luaopen_socket_core`/`luaopen_mime_core`（LuaSocket `3.0-rc1`、MIME `1.0.3`）。
+| 分组        | 数量 | 内容                                                                               |
+|-------------|------|------------------------------------------------------------------------------------|
+| `tolua_*`   | 101  | tolua# 运行时（类/模块/引用表/值类型拆装箱/生命周期回调等）                        |
+| `lua_*`     | 90   | Lua 5.1 / LuaJIT C API（含新增 `lua_loadx_forstr`、`lua_getexdata`、`lua_setexdata`） |
+| `luaL_*`    | 45   | 辅助库 API（含新增 `luaL_loadstringx`）                                            |
+| `luaopen_*` | 18   | 10 个内置标准库 + 8 个第三方 C 扩展库入口                                          |
+| `luaJIT_*`  | 5    | `luaJIT_setmode`、`luaJIT_profile_{start,stop,dumpstack}`、`luaJIT_version_2_1_0_beta3` |
+| 其它        | 126  | LuaSocket / MIME / cjson / LPeg 内部导出函数、`recff_thread_exdata`、`lj_str_indep_hash`、壳函数 `init_func`/`kc*` |
 
-这些扩展库与 `tolua.c` 的 C API 部分来自 tolua_runtime `1.0.8.584`；对照其源码后确认 tolua 函数体未被改写，
-游戏改动集中在 LuaJIT 与 `.luaniceway` 的布局上，见下文“上游对比”。
+静态编译进本库的第三方 C 扩展：
+
+| 入口符号                                 | 组件与版本                         | 托管侧注册方式（`LuaManager.OpenLibs`）       |
+|------------------------------------------|------------------------------------|-----------------------------------------------|
+| `luaopen_pb`                             | `lua-protobuf`（protoc-gen-lua）   | `luaState.OpenLibs(LuaDLL.luaopen_pb)`        |
+| `luaopen_struct`                         | `lua-struct`                       | `luaState.OpenLibs(LuaDLL.luaopen_struct)`    |
+| `luaopen_lpeg`                           | LPeg `0.10`                        | `luaState.OpenLibs(LuaDLL.luaopen_lpeg)`      |
+| `luaopen_cjson` / `luaopen_cjson_safe`   | Lua CJSON `2.1.0`                  | 打开后写入 `_LOADED["cjson"]` / `["cjson.safe"]` |
+| `luaopen_socket_core` / `luaopen_mime_core` | LuaSocket `3.0-rc1`、MIME `1.0.3` | 注册至 `package.preload["socket.core" / "mime.core"]` |
 
 ## 加固
 
-* **自解密**：`.init_array` 经 `R_AARCH64_ABS64` 重定位填入 `init_func`。它尾调用
-  `kcDecodeFunc("libtolua.so")`；后者用 `/proc/self/maps` 定位自身，读取 `e_entry` 处 12 字节描述符，
-  `mprotect(RWX)` 后按 `key % 9` 取反 `.luaniceway`，再改回 RX。
-* **加密范围**：整个 `.luaniceway`（约 50 个函数）全部取反，而 tolua/LuaJIT 主体仍在明文 `.text`，
-  因此 hook `luaL_loadbuffer`/`lua_loadx` 不需要先解密。
-* **描述符**：`e_entry = 0xb5010` 指向 `.4b27a707e3`，而不是代码入口；反汇编器会误认为 `start`。
-* **节表伪装**：`.shstrtab` 的 `offset/size` 被放大到 `0xa3aa9 + 0x11567 = 0xb5010`，把追加的描述符节
-  和节头表都包进“字符串表”；`.4b27a707e3` 的名字存放在该范围的末尾。
-* 普通 ELF 加固：Full RELRO（`DF_1_NOW` + `PT_GNU_RELRO`）、NX 栈、已 strip、无 RPATH/RUNPATH。
+### 自解密壳
 
-描述符参数：
+与 [libLapis.so](libLapis.so.md)、[libklabniceway.so](libklabniceway.so.md) 共用同一套 `e_entry` 描述符自解密方案（见 [README.md](README.md)）：
 
-| ABI           | `e_entry` | 被解密段      | offset    | length   | key          | `key % 9` | 取反步长      |
-|---------------|-----------|---------------|-----------|----------|--------------|-----------|---------------|
-| `arm64-v8a`   | `0xb5010` | `.luaniceway` | `0x8f208` | `0x28bc` | `0x1FBADBE6` | 0         | 全部          |
-| `armeabi-v7a` | `0x80010` | `.luaniceway` | `0x726e8` | `0x1ef8` | `0x49175688` | 3         | 每第 3 个字节 |
+| ABI           | `e_entry` | 加密段        | `offset`  | `length` | `key`        | `key % 9` | 取反字节数    | 静态脱壳后 SHA-256（保留原头）                                     |
+|---------------|-----------|---------------|-----------|----------|--------------|-----------|---------------|--------------------------------------------------------------------|
+| `arm64-v8a`   | `0xb5010` | `.luaniceway` | `0x8f208` | `0x28bc` | `0x1FBADBE6` | `0`       | 10428 / 10428 | `EAEFD3D384CF3AD8BB3FAEA79CA467821F131BC053BBEBA96BF289C9060A1785` |
+| `armeabi-v7a` | `0x80010` | `.luaniceway` | `0x726e8` | `0x1ef8` | `0x49175688` | `3`       | 2643 / 7928   | `441EEEEC7A7C65C914F44A9EA5A9904D33CA31B12523076BE087CC3BCB690EFE` |
+
+```c
+void init_func(void) {
+    kcDecodeFunc("libtolua.so");
+}
+
+void kcDecodeFunc(const char *libName) {
+    uintptr_t base = kcgetLibAddr(libName);           // 首条匹配 /proc/<pid>/maps 的起始地址
+    uint32_t *desc = (uint32_t *)(base + *(uint32_t *)(base + 0x18)); // 直接按 32 位读 e_entry 低字
+    uint8_t  *addr = (uint8_t *)(base + desc[0]);
+    uint32_t  len  = desc[1], step = desc[2] % 9;
+    uintptr_t page = (uintptr_t)addr & ~0xFFFUL;
+    size_t    size = (((len & 0xFFF) ? 0x2000 : 0x1000) + len) & ~0xFFFUL;
+
+    mprotect((void *)page, size, PROT_READ | PROT_WRITE | PROT_EXEC);
+    for (uint32_t i = 0; i < len; ++i) {
+        if (step == 0 || i % step == 0) addr[i] = ~addr[i];
+    }
+    mprotect((void *)page, size, PROT_READ | PROT_EXEC);
+}
+```
+
+* 与 `libLapis.so` 的 C++ O-LLVM 壳不同，本库的壳以纯 C 编译、**未套用 O-LLVM 平坦化**，也未链接 `liblog.so` 输出日志；库内对 `kcDecodeFunc` / `kcgetLibAddr` 的调用经由 `.plt` 跳板（arm64 `0x102b0` / `0x10260`）转发。
+
+### 受保护的 `.luaniceway` 段
+
+游戏并未迁移整份目标文件，而是将 `tolua.c` 的元方法/初始化子集与 `lj_load.c` 的核心静态加载辅助函数按符号归入 `.luaniceway`（约 50 个函数；`armeabi-v7a` 下前部 `tolua.c` 函数为 Thumb-2，`0x74288` 起 `lj_load.c` 函数切换为 A32）：
+
+| arm64 范围          | armv7 范围          | 内容                                                                                                                               |
+|---------------------|---------------------|------------------------------------------------------------------------------------------------------------------------------------|
+| `0x8f208`–`0x90278` | `0x726e8`–`0x73b14` | tolua 表/对象索引、`class_index_event`/`newindex`、错误格式化等 14 个静态函数                                                      |
+| `0x90278`–`0x90ea0` | `0x73b14`–`0x741f0` | 14 个 `tolua_open*` / `tolua_setluabaseridx` 导出函数 + 3 个内部元方法/traceback 实现（arm64 `0x9030c` / `0x9045c` / `0x9076c`）   |
+| `0x90ea0`–`0x91ac4` | `0x741f0`–`0x74570` | 值类型注册闭包（`0x90ea0`）、`Mathf` 辅助，以及 `lj_load.c` 的 5 个加载核心函数：`reader_string`（`0x917b0` / `0x74288`）、**`decrypt_reader`**（`0x917d0` / `0x742a4`）、**`cpparser`**（`0x91860` / `0x74338`）、`reader_file`（`0x9194c` / `0x74418`）、**`lua_loadx_forstr`**（`0x91a08` / `0x744b8`） |
+
+其设计意图是将“内存缓冲区 XOR 解密”与“禁止 `lua_loadx` 解析明文源码”两处关键逻辑同时藏入加密段，静态分析未脱壳镜像时只能看到明文 `.text` 中的外层包装 `luaL_loadbufferx`。
+
+### 结构伪装与常规防护
+
+* **节表伪装**：`e_entry` 指向尾部非代码节 `.4b27a707e3`；`.shstrtab` 声明大小被放大至 `e_entry`，吞并原始节头表与页对齐零填充区。
+* **常规 ELF 防护**：Full RELRO（`PT_GNU_RELRO` + `DF_1_NOW`，armv7 另带 `DF_SYMBOLIC | DF_BIND_NOW`）、NX 栈、栈保护（`__stack_chk_fail`）、已 strip `.symtab`、无 `RPATH`/`RUNPATH`。
+* **外部监控边界**：本库**不在** [libklabniceway.so](libklabniceway.so.md) 的 4 库可执行节校验和列表（`libil2cpp.so`、`libc.so`、`libart.so`、`libklbsqlite3.so`）内，亦不受 `libassistant1/2.so` 监控。
 
 ## 功能点
 
-### 启动与自解密
+### 脚本资源封装、校验与加载链路
+
+游戏将“外层签名校验 + 请求防篡改抽样”放在托管层 `LuaResLoader`（`libil2cpp.so` `0x1F83C70`–`0x1F84A50`），而将“字节码流解密 + 私有格式解析”下沉到原生层 `libtolua.so`，保证明文字节码不会出现在托管堆 `byte[]` 中：
+
+```mermaid
+flowchart TD
+    A["LuaManager.StartMain → GetCommonKey()<br/>加载 StreamingAssets/icon-show.png (600×600)<br/>Unity 底行优先每 36000 像素取 R 通道拼成 LuaDesKey = '4433227890'"] --> D
+    B["ToLua.Loader / LuaState.DoFile<br/>调用 LuaResLoader.ReadFile(fileName)"] --> C["ReadResourceFile (0x1F841FC)<br/>按 IntPtr.Size 选择 LuaJIT64/ 或 LuaJIT32/ 加载 TextAsset.bytes"]
+    C --> D["LuaResLoader.DecryptLuaFile (0x1F83D14)<br/>校验前 20B SHA1 与后 32B MD5 签名，剥离头尾返回密文主体"]
+    D --> E["登记 luaHashTable['LuaJIT64/' + path] = SHA1Hex(密文主体)<br/>供 SecurityUtil.GetLuaHash → GetRadLuaHash(3) 生成通信签名"]
+    D --> F["LuaDLL.luaL_loadbuffer → libtolua.so!tolua_loadbuffer<br/>→ luaL_loadbufferx → lua_loadx(..., decrypt_reader, ...)"]
+    F --> G["decrypt_reader (0x917d0) 原地异或解密<br/>→ cpparser (0x91860) → lj_bcread (0x4859c) 解析 'PO\\x82' 字节码"]
+```
+
+AssetBundle 中每份 Lua 资源（`assets/products/resources/luajit64/` 与 `luajit32/`）采用三段式封装，由 `LuaResLoader.DecryptLuaFile`（`libil2cpp.so` RVA `0x1F83D14`）校验并拆包：
+
+```text
++---------------------------+----------------------------------------+-----------------------------------------------+
+| sha1Header (20 B)         | encryptedBody (N - 52 B)               | md5Footer (32 B ASCII)                        |
+| SHA1(encryptedBody)       | 经 0xABCDEF 密钥流异或的 'PO\x82' 字节码 | UpperHex(MD5(UTF8(DecodeUTF8(sha1Header)      |
+|                           |                                        |              + "4433227890")))                |
++---------------------------+----------------------------------------+-----------------------------------------------+
+```
+
+* **32 字节尾部 MD5 的精确生成算法**：将前 20 字节原始二进制 `sha1Header` 直接送入 `Encoding.UTF8.GetString(sha1Header)`（非法 UTF-8 序列按 Unity 2019.4 / .NET Framework 4.x `UTF8Encoding` 规则替换为 `U+FFFD`），拼接 `icon-show.png` 隐写提取的 10 位十进制密钥 `"4433227890"` 后，调用 `CryptographyUtil.GetMd5(..., 0)` 计算 UTF-8 字节的大写十六进制 MD5（已对 `assets/lua/luajit64/` 全部 **1,104** 份脚本逐一核验，100% 吻合）。
+
+### 字节码流解密与源码解析门控
+
+#### 内存解密读取器（`decrypt_reader`）
+
+`luaL_loadbufferx`（arm64 `0x49488` / armv7 `0x3355c`）将输入缓冲区包装为 `{ptr, size}` 传给 `.luaniceway` 内的 `decrypt_reader`（arm64 `0x917d0` / armv7 `0x742a4`）：
 
 ```c
-void init_func(void) { kcDecodeFunc("libtolua.so"); }
+typedef struct { const char *str; size_t size; } StringReaderCtx;
 
-void kcDecodeFunc(const char *name) {
-    uintptr_t base = kcgetLibAddr(name);              // 首条含该名的 /proc/self/maps 映射
-    uint32_t *d = (uint32_t *)(base + ((Elf64_Ehdr *)base)->e_entry);
-    uint8_t *addr = (uint8_t *)(base + d[0]);
-    uint32_t len = d[1], key = d[2];
-    size_t page = (uintptr_t)addr & ~0xfffUL;
-    size_t size = (0x2000 + len) & ~0xfffUL;          // 长度非页对齐时多映射一页
-    mprotect(page, size, PROT_READ | PROT_WRITE | PROT_EXEC);
-    if (key % 9 == 0) {
-        for (uint32_t i = 0; i < len; i++) addr[i] = ~addr[i];
-    } else {
-        for (uint32_t i = 0; i < len; i++)
-            if (i % (key % 9) == 0) addr[i] = ~addr[i];
+static const char *decrypt_reader(lua_State *L, void *ud, size_t *size) {
+    StringReaderCtx *ctx = (StringReaderCtx *)ud;
+    if (ctx->size == 0) return NULL;
+    uint8_t *p = (uint8_t *)ctx->str;
+    for (size_t i = 0; i < ctx->size; ++i) {
+        p[i] ^= (uint8_t)(0xABCDEF >> ((i % 0x607) % 5)); // 原地异或解密
     }
-    mprotect(page, size, PROT_READ | PROT_EXEC);
+    *size = ctx->size;
+    ctx->size = 0;
+    return ctx->str;
 }
 ```
 
-`kcDecodeFunc`/`kcgetLibAddr` 只有一份实现；库内对它们的调用经由 `.plt` 跳板
-（`0x102b0`、`0x10260`）转发到导出地址，所以反汇编会看到同一函数出现两个入口。
+* **密钥流结构**：`0xABCDEF >> k`（`k = 0..4`）依次产生 5 个字节 `{0xEF, 0x77, 0xBB, 0xDD, 0xEE}`；外层先对素数 `0x607`（`1543`）取模再对 `5` 取模，使该 5 字节序列每 `1543` 字节发生一次截断重置（`1543 % 5 = 3`），总周期为 `1543 × 5 = 7715` 字节。
+* **原地修改**：`decrypt_reader` 强行写入 `const char *` 指向的调用方缓冲区，同一缓冲区不可重复传入 `luaL_loadbufferx`。
 
-### 加密 LuaJIT 字节码的加载
+#### 加密路径与明文路径分离（`lua_loadx` vs `lua_loadx_forstr`）
 
-`luaL_loadbufferx`（`0x49488`）没有使用标准的内存 reader，而是把 `{ptr, len}` 传给
-解密 reader（`0x917d0`）：
+本库将 C API 与 Lua 基础库加载入口拆分为两条互不干扰的通道，并在 `LexState` 末尾追加了一个源码解析门控标志 `allow_parse`（arm64 `ls+0xb0`、armv7 `ls+0x70`）：
 
 ```c
-typedef struct { const char *p; size_t n; } MemBuf;
-
-static const char *decrypt_reader(lua_State *L, MemBuf *mb, size_t *sz) {
-    size_t n = mb->n;
-    if (!n) return NULL;                              // 第二次调用即 EOF
-    uint8_t *p = (uint8_t *)mb->p;
-    for (size_t i = 0; i < n; i++)
-        p[i] ^= (uint8_t)(0xABCDEF >> ((i % 0x607) % 5));   // 原地解密
-    mb->n = 0;
-    *sz = n;
-    return mb->p;
-}
-
-int luaL_loadbufferx(lua_State *L, const char *buff, size_t sz,
-                     const char *name, const char *mode) {
-    MemBuf mb = { buff, sz };
-    return lua_loadx(L, decrypt_reader, &mb, name, mode);
+// .luaniceway: cpparser (arm64 0x91860 / armv7 0x74338)
+static TValue *cpparser(lua_State *L, lua_CFunction dummy, void *ud) {
+    LexState *ls = (LexState *)ud;
+    int bcread = lj_lex_setup(L, ls);                 // 首字节 0x1b 则走二进制字节码
+    if (ls->mode && !strchr(ls->mode, bcread ? 'b' : 't')) {
+        /* 抛出 LJ_ERR_XMODE ("attempt to load chunk with wrong mode") */
+    }
+    GCproto *pt;
+    if (bcread) {
+        pt = lj_bcread(ls);                           // 字节码路径：不检查 allow_parse
+    } else {
+        if (!ls->allow_parse) return NULL;            // 源码门控：为 0 时直接静默返回，不压栈闭包
+        pt = lj_parse(ls);
+    }
+    /* 创建 GCfuncL 闭包并压入 L->top++ */
+    return NULL;
 }
 ```
 
-* 密钥流周期为 `0x607 * 5`，逐字节对齐，因此可以原地、分块处理；本库的 reader 一次处理整个缓冲区。
-* `luaL_loadstringx`（`0x494bc`）仍使用明文 reader `0x917b0`，走 `.luaniceway` 中的
-  `lua_loadx_forstr`。Lua 层同样被拆分：`load`（`0x8035c`）走解密版 `luaL_loadbufferx`，
-  `loadstring`（`0x8022c`）被改成 `luaL_loadstringx` 的明文副本。
-* `luaL_loadfilex`（`0x492bc`）使用 `.luaniceway` 中的文件 reader `0x9194c`：每次 `fread` 1024 字节后
-  都从密钥流下标 0 开始解密。文件大于 1024 字节时第二个块起的密钥流会错位，因此该路径对实际脚本不可用，
-  游戏也只通过 `luaL_loadbuffer` 加载整块脚本。
-* 副作用（推断）：`LuaState.DoString` 最终调用 `luaL_loadbuffer`，其明文源码同样会被异或。
-  生产流程只用 `DoFile`；`DoString` 仅出现在 ZeroBraneStudio 调试与未使用的重载路径。
+| 通道     | C / Lua 入口                                                        | Reader                              | 底层加载函数       | `allow_parse`          | 用途与行为                                                   |
+|----------|---------------------------------------------------------------------|-------------------------------------|--------------------|------------------------|--------------------------------------------------------------|
+| **解密** | `tolua_loadbuffer`、`luaL_loadbuffer(x)`、Lua `load`                | `decrypt_reader`（`0x917d0`）       | `lua_loadx`        | **未初始化**（设计为 0） | 加载加密字节码资源；若传入明文源码会被异或破坏               |
+| **文件** | `luaL_loadfile(x)`、原生 `loadfile`/`dofile`（已被 ToLua 覆写停用） | `reader_file`（`0x9194c`）          | `lua_loadx`        | **未初始化**（设计为 0） | 残缺实现（见下），实际运行不经过此路径                       |
+| **明文** | `luaL_loadstring(x)`、`LuaDLL.luaL_dostring`、Lua `loadstring`      | `reader_string`（`0x917b0`，无解密） | `lua_loadx_forstr` | 显式置 `1`             | 编译明文源码，供 `SqlLiteTransfer.lua` 动态求值数据库表字面量 |
+
+* **保留明文 `loadstring` 的业务原因**：游戏脚本 `util/SqlLiteTransfer.lua` 在反序列化 MasterData 表字段时执行 `loadstring("return" .. v)()`，另有 `cjson/util.lua` 调用 `loadstring`；若不拆分明文通道，异或解密器会破坏运行时拼接的 Lua 表达式。
+* **两处实现缺陷**：
+  1. **栈变量漏初始化**：`lua_loadx_forstr`（arm64 `0x91a08` / armv7 `0x744b8`）显式写入 `ls.allow_parse = 1`（`[sp, #0xd8] = 1` / `[sp, #0x70] = 1`），但明文 `.text` 中的 `lua_loadx`（arm64 `0x49200` / armv7 `0x332cc`）及 `lj_lex_setup` 均**忘记将 `ls.allow_parse` 置 `0`**，导致非字节码输入经 `lua_loadx` 进入 `cpparser` 时读取栈上残留值（因 `decrypt_reader` 已先将明文异或成乱码，即便偶发进入 `lj_parse` 也会报语法错误）。
+  2. **`reader_file` 密钥流残缺且每块重置**：`luaL_loadfilex` 使用的 `reader_file`（arm64 `0x9194c` / armv7 `0x74418`）每次 `fread` 1024 字节后均从 `i = 0` 按 `buf[i] ^= (uint8_t)(0xABCDEF >> (i % 5))` 解密——既缺少 `% 0x607` 相移项，又未跨 1024 字节块累积偏移。运行时 `ToLua` 已将 `package.loaders[2]`、`dofile`、`loadfile` 全部替换为托管 `ReadFile` + `luaL_loadbuffer`，故该缺陷不会被触发。
+  3. **托管 `DoString` 误走解密通道**：`LuaState.DoString` 与 `LuaStatePtr.LuaDoString` 调用的是 `LuaDLL.luaL_loadbuffer`（解密路径），传入明文源码会被异或损坏；仅 `LuaDLL.luaL_dostring` 调用 `luaL_loadstring` 走明文路径（生产流程不使用 `DoString`，仅调试代码 `OpenZbsDebugger` 留有调用）。
 
 ### `string.dump` 的加密输出
 
-`lua_dump`（`0x49520`）本体是标准实现：受保护调用 `0x49030` 写字节码，由调用方提供 writer。
-基础库的 `string.dump`（`0x818b0`）把 writer 换成 `0x813c0`，用同一密钥流**加密**输出：
+`lua_dump`（arm64 `0x49520` / armv7 `0x3361c`）保持标准实现（由调用方传入 `lua_Writer`），但标准库 `string.dump`（arm64 `0x818b0` / armv7 `0x677d4`）将默认 `writer_buf` 替换为加密 writer（arm64 `0x813c0` / armv7 `0x672ec`）：
 
 ```c
-static size_t g_dump_off;                             // .bss:0xb4a28
+static size_t g_dump_off;                             // .bss: arm64 0xb4a28 / armv7 0x7f58c
 
-static int encrypt_writer(lua_State *L, const void *p, size_t sz, Buf *out) {
+static int encrypt_writer(lua_State *L, const void *p, size_t sz, SBuf *sb) {
     uint8_t *q = (uint8_t *)p;
-    for (size_t j = 0; j < sz; j++)                   // 密钥流下标跨写入块连续
+    for (size_t j = 0; j < sz; ++j) {
         q[j] ^= (uint8_t)(0xABCDEF >> (((g_dump_off + j) % 0x607) % 5));
+    }
     g_dump_off += sz;
-    buf_append(out, p, sz);
+    lj_buf_putmem(sb, p, (MSize)sz);
     return 0;
 }
 ```
 
-即：输出可用 Lua `load(str)`（走解密版 `luaL_loadbufferx`）或 `luaL_loadbuffer` 重新加载；
-Lua 的 `loadstring` 被改成明文路径，不能直接加载该输出。`g_dump_off` 在库内没有复位点，
-连续两次 `string.dump` 的第二次会从上次偏移继续（游戏未使用该 API）。
+* **单次可逆但无复位点**：`g_dump_off` 使单次 `string.dump` 内多次 `writer` 调用的密钥流下标连续，首次输出可由 Lua `load(s)` 或 `luaL_loadbuffer` 直接解密加载；但 `string.dump` 入口与全库其余位置均未将 `g_dump_off` 清零，第二次调用会从上次末尾偏移续接而导致密钥流错位（游戏业务脚本未调用 `string.dump`）。
 
-### 修改后的字节码格式
+### 私有 LuaJIT 字节码格式
 
-* 头部由字节码写出函数（`0x49030`）写出：`ESC 'P' 'O' 0x82`，随后是 flags 字节；
-  flags 低 4 位有效且必须包含 `0x08`（FR2，64 位），`0x02` 表示 strip，`0x04` 表示 FFI。
-  版本号 `0x82 = 0x80 | 2`，符合上游 `lj_bcdump.h` 对私有格式“使用 >= 0x80”的要求。
-* 二进制块读取器（`0x4859c`）校验 `'P'`、`'O'`、`0x82` 与 FR2 位；词法初始化（`0x403e8`）在
-  首个字节为 `0x1b` 时选择二进制解析，同时兼容 UTF-8 BOM 与 `#!` 行。
-* 指令编号被重排（`MOV`/`NOT`/`UNM`/`LEN` 移到 `ISEQV` 前），VM 与读写器按新编号生成；
-  `.rodata:0x95010` 的 97 项 `lj_bc_mode` 已与上游表逐项比对确认，详见 [Lua.md](../assets/Lua.md)。
+相比官方 LuaJIT 2.1.0-beta3，字节码写出器（`bcwrite_pt` / `bcwrite_proto`）与读取器（`lj_bcread` / `bcread_proto`）共有 **3 处结构性修改**（参见 [Lua.md](../assets/Lua.md)）：
 
-### 模块注册
+#### 1. 文件头魔数、版本号与双 ABI `FR2` 约束
 
-`luaL_openlibs`（`0x8b920`）打开 `base/package/table/io/os/string/math/debug/bit/jit`，
-并把 `ffi` 放进 `package.preload`（基础库函数表由库定义字节码注册）。`tolua_openlibs`（`0x12df8`）在其上：
+```text
+上游 dump 头:  1B  4C('L')  4A('J')  02    flagsU  [namelenU nameB*]
+本库 dump 头:  1B  50('P')  4F('O')  82    flagsU  [namelenU nameB*]
+```
 
-1. `tolua_setluabaseridx`：把 registry 1–64 预填为索引，写入 thread、全局表、`require`。
-2. `tolua_opentraceback`：注册 `debug.traceback` 与自定义 traceback（`0x9076c`）。
-3. 把 `package.preload`/`package.loaded` 缓存到 registry 25/26。
-4. `tolua_openint64`/`tolua_openuint64`、`Mathf` 表、`tolua` 表（`gettag`/`settag`/`version = 1.0.7`）。
-5. registry 21 为类表，安装受保护的 `__index`/`__newindex`（`0x9030c`/`0x9045c`）。
+* 版本号 `0x82 = 0x80 | 2`（遵循上游 `lj_bcdump.h` 对私有字节码格式使用 `>= 0x80` 的约定）。
+* `flags` 位定义不变（`0x01` BE、`0x02` strip、`0x04` FFI、`0x08` FR2 双槽帧），但按 ABI 严格绑定：
+  * **`arm64-v8a`（`LJ_FR2 = 1`）**：`bcwrite_pt`（`0x49030`）固定置 `0x08`；`lj_bcread`（`0x4859c`）校验 `(flags & ~0xf) == 0 && (flags & 0x08) != 0`，仅接受 `luajit64/` 脚本。
+  * **`armeabi-v7a`（`LJ_FR2 = 0`）**：`bcwrite_pt`（`0x33110`）不置 `0x08`；`lj_bcread`（`0x3267c`）校验 `(flags & ~0x7) == 0`（`0x08` 位必须为 `0`），仅接受 `luajit32/` 脚本。
 
-`tolua_openlualibs`（`0x12d9c`）在 `lua_pcall` 中执行 `0x90ea0`，依次注册
-`Vector3`、`Vector2`、`Vector4`、`Color`、`Quaternion`、`LayerMask` 的 `New`/`Get`，
-以及 `Update`/`LateUpdate`/`FixedUpdate` 回调。
+#### 2. Prototype 体中 `uvdata` 与 `bcins` 顺序对调
 
-其余 `pb`/`struct`/`lpeg`/`socket`/`mime`/`cjson` 不在此处注册，由托管的 `LuaManager.OpenLibs`
-调用各自的 `luaopen_*` 打开（`socket.core`/`mime.core` 通过 `package.preload` 注册）。
+`bcwrite_proto`（arm64 `0x48994` / armv7 `0x329fc`）与 `bcread_proto`（arm64 `0x47f4c` / armv7 `0x31fcc`）均将 upvalue 描述符数组移至字节码指令数组之前：
 
-### 受保护的 `.luaniceway`
+```text
+上游 pdata:  phead  bcinsW*   uvdataH*  kgc*  knum*  [debugB*]
+本库 pdata:  phead  uvdataH*  bcinsW*   kgc*  knum*  [debugB*]
+                    └─── 顺序对调 ───┘
+```
 
-这些函数来自 `tolua.c` 的 open/元方法/Mathf 子集与 `lj_load.c` 的静态加载辅助函数（`cpparser`、
-`reader_string`、`reader_file`、解密 reader），由游戏按符号放入该段，而不是整目标文件迁移。
+#### 3. 字节码指令（Opcode）编号重排
 
-该节约有 50 个函数，全部被自解密覆盖，分为三组：
+将单目拷贝/运算组 `MOV`、`NOT`、`UNM`、`LEN`（共 4 条）整体前移至比较指令 `ISGT`（`3`）之后、`ISEQV`（`8`）之前，总指令数仍为 97 条，其余指令相对顺序不变：
 
-| 地址范围            | 内容                                                                                                                                                                                                                                                              |
-|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `0x8f208`–`0x90278` | tolua 表/对象索引、`__index`/`__newindex`、错误格式化（14 个）                                                                                                                                                                                                    |
-| `0x90278`–`0x90ea0` | 14 个导出（`tolua_openvptr`、`tolua_setluabaseridx`、`tolua_openpreload`、`tolua_opentraceback`、`tolua_openubox`、`tolua_openfixedmap`、`tolua_openvaluetype`、6 个 `tolua_openlua*` 值类型、`tolua_openupdate`）+ 3 个内部实现（`0x9030c`/`0x9045c`/`0x9076c`） |
-| `0x90ea0`–`0x91ac4` | 值类型装箱、`Mathf` 辅助、traceback、明文 reader `0x917b0`、文件 reader `0x9194c`、解密 reader `0x917d0`、解析入口 `0x91860`、`lua_loadx_forstr`（`0x91a08`）                                                                                                     |
+| 新编号  | 指令                          | 上游编号 | 说明                         |
+|---------|-------------------------------|----------|------------------------------|
+| `0`–`3` | `ISLT`、`ISGE`、`ISLE`、`ISGT` | `0`–`3`  | 不变                         |
+| `4`–`7` | **`MOV`、`NOT`、`UNM`、`LEN`** | `16`–`19` | **前移 12 位**               |
+| `8`–`19`| `ISEQV`..`ISNEP`、`ISTC`..`ISF`| `4`–`15` | 顺延 +4                      |
+| `20`–`96`| `ISTYPE`、`ISNUM`、`ADDVN`..`FUNCCW` | `20`–`96` | 不变（含 `FORL`/`LOOP` 运行时补丁偏移同步适配） |
 
-加固意图是隐藏“加密字节码如何被解析”这一环：`0x917d0` 与解析入口同在加密段内，单独替换
-`.luaniceway` 或直接 hook `luaL_loadbufferx` 都需要先处理自解密。
+双 ABI `.rodata` 中的 97 项 `uint16_t lj_bc_mode`（arm64 `0x95010` / armv7 `0x7951c`）按上述顺序重算后与上游逐字节一致。
+
+### 模块与运行时初始化层次
+
+1. **`luaL_openlibs`（arm64 `0x8b920` / armv7 `0x70070`）**：打开 `base`（同时预注册 `package.preload["thread.exdata"]`）、`package`、`table`（同时预注册 `table.new/clear/clone/isarray/nkeys/isempty`）、`io`、`os`、`string`、`math`、`debug`、`bit`、`jit`（含 `jit.prngstate`），并将 `ffi` 放入 `package.preload`。
+2. **`tolua_openlibs`（arm64 `0x12df8` / armv7 `0xad69`）**：调用 `luaL_openlibs` 后，初始化 registry `1..64` 固定槽位（`tolua_setluabaseridx`：缓存主线程、`_G`、`require`、`package.preload`[25]、`package.loaded`[26]、弱值表[4]等）、注册自定义 `traceback`（`0x9076c`）、`int64`/`uint64` userdata、类元表保护 `__index`/`__newindex`（registry[21] → `0x9030c`/`0x9045c`）、全局 `Mathf` 与 `tolua` 表（`gettag`/`settag`/`version = "1.0.7"`）。
+3. **`tolua_openlualibs`（arm64 `0x12d9c` / armv7 `0xad29`）**：在 `DoFile("tolua.lua")` 定义完 Lua 层值类型表后，以 `lua_pcall` 执行 `0x90ea0`，缓存 `GetLuaValueType` 至 registry[6]，并注册 `Vector3`、`Vector2`、`Vector4`、`Color`、`Quaternion`、`LayerMask` 的原生 `New`/`Get` 槽位及 `Update`/`LateUpdate`/`FixedUpdate` 分发器。
+4. **`LuaManager.OpenLibs`（托管层）**：按需打开 `pb`、`struct`、`lpeg`、`socket.core`、`mime.core`、`cjson`、`cjson.safe`。
 
 ## 上游对比
 
-对照 `tolua_runtime 1.0.8.584`（`tolua.c` 版本串 `1.0.7`，内置 LuaJIT 2.1.0-beta3）与
-LuaJIT 2.1.0-beta3 原始源码，确认基线一致，游戏改动集中在 LuaJIT。
-方法：按源码 `BCDEF` 重算 `lj_bc_mode` 后在 `.rodata` 搜索；其余函数用 Kuna 伪代码与上游 C 源码逐条比对。
+### 基线识别：OpenResty `luajit2`
 
-### 基线
+将本库符号表、内嵌库定义字节码（`lj_lib_init_*`）及反编译伪代码与上游源码逐项比对后确认：本库的 `tolua.c` 与 C 扩展库直接取自 **`tolua_runtime 1.0.8.584`**（函数体未改写，仅将部分函数编入 `.luaniceway`），但其底层 `luajit-2.1` 目录已被整体替换为 **OpenResty `openresty/luajit2`（2019 年初版本，基于 LuaJIT 2.1.0-beta3）**：
 
-| 组件   | 上游                                                                | 结论                                                                                                                      |
-|--------|---------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| tolua  | tolua_runtime 1.0.8.584 `tolua.c`                                   | 函数体一致（`tolua_openlibs`、`tolua_openlualibs`、各 `tolua_open*`、`traceback`、`Mathf`）；部分函数被放入 `.luaniceway` |
-| LuaJIT | 2.1.0-beta3（tolua_runtime 内置同一份）                             | 有下述定制，并含 OpenResty 风格的 `table` 扩展；仍导出 `luaJIT_version_2_1_0_beta3`                                       |
-| 扩展库 | lua-protobuf、LPeg 0.10、lua-cjson 2.1.0、LuaSocket 3.0-rc1、struct | 直接编译进同一个 `.so`                                                                                                    |
+| 组件               | 上游来源                                            | 判定依据与包含特性                                                                                   |
+|--------------------|-----------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `tolua.c` + 扩展库 | `tolua_runtime 1.0.8.584`                           | `tolua.version = "1.0.7"`、扩展库版本串及全部 `tolua_*` 函数体与上游一致                             |
+| LuaJIT 内核        | OpenResty `luajit2`（2019 年初，早于 `2.1-20200102`） | 包含下文全部 OpenResty 专有 API（含 2019-03 合入的 `jit.prngstate`），不含 2020-01 合入的 `exdata2` 与 `lua_resetthread` |
 
-### 字节码格式
+以下特性均属 **OpenResty `luajit2` 上游自带功能**（非本项目自研，还原的 C# 与业务 Lua 脚本中均未调用）：
 
-| 项       | 上游                                            | 本库                                   | 依据                                          |
-|----------|-------------------------------------------------|----------------------------------------|-----------------------------------------------|
-| 魔数     | `ESC 'L' 'J'`                                   | `ESC 'P' 'O'`                          | 写出 `0x1b 0x50 0x4f`；读取校验 `0x50`/`0x4f` |
-| 版本     | `2`                                             | `0x82`                                 | `lj_bcdump.h` 注释要求私有格式使用 `>= 0x80`  |
-| flags    | `0x01` BE、`0x02` strip、`0x04` FFI、`0x08` FR2 | 相同                                   | 读取时强制 FR2                                |
-| 指令编号 | ISLT…ISGT、ISEQV…、ISTC…、MOV…                  | ISLT…ISGT、**MOV/NOT/UNM/LEN**、ISEQV… | 见下                                          |
+* **`table` 扩展（`luaopen_table` `0x83908`）**：在官方 `table.new`（FF `0x63`）与 `table.clear`（FF `0x64`）之外，向 `package.preload` 追加 4 个模块：
+  * `table.clone`（FF `0x5e`，`0x83090` → `lj_tab_dup` `0x310d4`）：按原表容量新建并浅拷贝数组与哈希槽。
+  * `table.isarray`（FF `0x5f`，`0x83044` → `0x323dc`）：判定表是否仅含整数数组键。
+  * `table.nkeys`（FF `0x60`，`0x82ff8` → `0x32448`）：统计数组部与哈希部的非 `nil` 键总数。
+  * `table.isempty`（FF `0x61`，`0x82fac` → `0x324b8`）：判定数组部与哈希部是否均为空。
+* **`thread.exdata` 扩展**：在 `lua_State` 末尾追加 `void *exdata`（arm64 `L+0x60` / armv7 `L+0x34`），导出 `lua_setexdata` / `lua_getexdata` 与 JIT 录制器 `recff_thread_exdata`（上游未标 `LJ_INTERNAL` 故默认导出），并在 `luaopen_base` 中预注册 `package.preload["thread.exdata"]`（FF `38`，arm64 `0x7fe78`，读写当前协程的 `exdata`，无参时返回 `cdata<void *>`）。
+* **`jit.prngstate` 与 `lj_str_indep_hash`**：`jit` 库定义字节码（arm64 `0x98cff` / armv7 `0x7b7bb`）包含 `jit.prngstate`；导出 `lj_str_indep_hash`（arm64 `0x30a18` / armv7 `0x1e164`）对 `GCstr` 计算不依赖 VM 随机种子的 lookup3 哈希（`0x306c0`）。
 
-`.rodata:0x95010` 处是 97 项 `uint16_t lj_bc_mode`。按上游 `lj_bc.h` 的 `BCDEF` 重新计算，
-“仅把 MOV/NOT/UNM/LEN 移到 ISGT 之后”得到的数组与二进制逐字节一致，即：
+### 游戏专有定制汇总
 
-```text
-0 ISLT   1 ISGE   2 ISLE   3 ISGT
-4 MOV    5 NOT    6 UNM    7 LEN
-8 ISEQV  9 ISNEV  10 ISEQS 11 ISNES 12 ISEQN 13 ISNEN 14 ISEQP 15 ISNEP
-16 ISTC  17 ISFC  18 IST   19 ISF   20 ISTYPE 21 ISNUM 22 ADDVN …
-```
+剔除 OpenResty 基线后，游戏针对本项目的实际源码改动全部收敛在以下 9 处：
 
-其余 opcode 的相对顺序不变（共 97 个）。这同时验证了 [Lua.md](../assets/Lua.md) 中“MOV/NOT/UNM/LEN
-编号移到 ISEQV 前”的结论。
+| 上游文件与函数                  | 上游行为                        | 本库改动                                                                       |
+|---------------------------------|---------------------------------|--------------------------------------------------------------------------------|
+| `lj_bc.h: BCDEF`                | `ISEQV..ISF` 在 `MOV..LEN` 前   | `MOV`/`NOT`/`UNM`/`LEN` 前移至编号 `4..7`                                      |
+| `lj_bcdump.h` / `lj_bcwrite.c` / `lj_bcread.c` | 头 `ESC 'L' 'J' 2`；先写 `bcins` 后写 `uvdata` | 头改为 `ESC 'P' 'O' 0x82`；`bcwrite_proto` 与 `bcread_proto` 对调为先 `uvdata` 后 `bcins` |
+| `lj_lex.h: struct LexState`     | 末尾字段为 `endmark`            | 追加 `int allow_parse`（arm64 `+0xb0` / armv7 `+0x70`）                        |
+| `lj_load.c: cpparser`           | `bcread ? lj_bcread : lj_parse` | 编入 `.luaniceway`；源码分支增加 `if (!ls->allow_parse) return NULL;` 门控     |
+| `lj_load.c: lua_loadx`          | 初始化 `LexState` 并调 `cpparser` | 未清零 `ls.allow_parse`（漏初始化）；另在 `.luaniceway` 复制 `lua_loadx_forstr` 置 `allow_parse = 1` |
+| `lj_load.c: luaL_loadbufferx`   | 使用 `reader_string`            | 改用 `.luaniceway` 中的原地异或解密器 `decrypt_reader`                         |
+| `lj_load.c: reader_file`        | `fread` 直接返回                | 编入 `.luaniceway` 并追加 `0xABCDEF >> (i % 5)` 异或（无 `% 0x607` 且每 1024B 重置） |
+| `lj_load.c: luaL_loadstring` + `lib_base.c: lj_cf_loadstring` | 复用 `luaL_loadbuffer` / `lj_cf_load` | 新增 `luaL_loadstringx` 并独立 `lj_cf_loadstring`，走明文 `reader_string` + `lua_loadx_forstr` |
+| `lib_string.c: string_dump`     | 使用 `writer_buf`               | 改用 `encrypt_writer`（全局累计偏移 `g_dump_off` 未复位）                      |
 
-### 加载与写出路径
+### 关键函数双 ABI 地址对照
 
-| 上游位置                       | 上游实现                        | 本库                                                                                       |
-|--------------------------------|---------------------------------|--------------------------------------------------------------------------------------------|
-| `lj_load.c: luaL_loadbufferx`  | `reader_string`                 | 换成解密 reader `0x917d0`                                                                  |
-| `lj_load.c: reader_file`       | 直接 `fread`                    | 增加 XOR 解密，但每次 1024 字节都从密钥流下标 0 开始，多块文件会错位                       |
-| `lj_load.c: luaL_loadstring`   | 转调 `luaL_loadbuffer`          | 改调新增的 `luaL_loadstringx` → `lua_loadx_forstr`（明文路径，绕开解密）                   |
-| `lj_load.c`                    | 无                              | 新增 `luaL_loadstringx`（`0x494bc`）与 `lua_loadx_forstr`（`0x91a08`，`lua_loadx` 的副本） |
-| `lib_base.c: lj_cf_load`       | 字符串分支用 `luaL_loadbufferx` | 相同（因此 Lua `load` 会解密）                                                             |
-| `lib_base.c: lj_cf_loadstring` | `return lj_cf_load(L)`          | 复制 `lj_cf_load` 函数体，字符串分支改调 `luaL_loadstringx`（明文）                        |
-| `lib_string.c: string_dump`    | `writer_buf`                    | 换成加密 writer `0x813c0`（全局偏移 `0xb4a28`）                                            |
-| `lj_bcwrite.c: bcwrite_pt`     | 写 `'L','J',2`                  | 写 `'P','O',0x82`                                                                          |
-| `lj_bcread.c: lj_bcread`       | 校验 `'L','J',2`                | 校验 `'P','O',0x82`                                                                        |
-
-这一分组是有意为之：`loadstring`/`luaL_loadstring` 继续接受明文源码，而
-`load`/`luaL_loadbuffer`/`luaL_loadfile` 处理加密资源。
-
-### table 扩展
-
-`luaopen_table`（`0x83908`）在标准 `table` 注册后追加 4 个 preload（beta3 只有 `table.new`/`table.clear`）：
-
-| preload         | 实现                  | FF id  | 功能                                 |
-|-----------------|-----------------------|--------|--------------------------------------|
-| `table.clone`   | `0x83090` → `0x310d4` | `0x5e` | 按原布局新建表，浅拷贝数组与哈希节点 |
-| `table.isarray` | `0x83044` → `0x323dc` | `0x5f` | 哈希键是否全为整数                   |
-| `table.nkeys`   | `0x82ff8` → `0x32448` | `0x60` | 统计数组/哈希部分的非 nil 键         |
-| `table.isempty` | `0x82fac` → `0x324b8` | `0x61` | 数组与哈希部分均为空                 |
-
-`table.new`（FF `0x63`）与 `table.clear`（FF `0x64`，最终调用 `lj_tab_clear` `0x311c0`）为 beta3 已有。
-上述 4 个函数不在 beta3 与 tolua_runtime 的 `lib_table.c` 中，行为与 OpenResty LuaJIT 的同名扩展一致
-（推断其来源）。
-
-### exdata 扩展
-
-| 上游                                                               | 本库                                                                                                                                                                         |
-|--------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 上游 `lua_State` 最后字段为 `stacksize`（`0x58`），结构大小 `0x60` | 末尾追加 `void *exdata`（`L+0x60`）                                                                                                                                          |
-| 无                                                                 | 导出 `lua_setexdata`（`0x3fc40`）/ `lua_getexdata`（`0x3fc48`）                                                                                                              |
-| 无                                                                 | `exdata` 函数（FF id `38`，实现 `0x7fe78`）：`luaopen_base` 先注册 `package.preload["thread.exdata"]`，该 preload 运行时再通过 `lj_lib_postreg` 写入全局表 `exdata` 并返回它 |
-| 无                                                                 | JIT recorder `recff_thread_exdata`（`0x62770`）                                                                                                                              |
-
-`require "thread.exdata"` 返回 `exdata(ud)`：写入当前线程的 `L->exdata`（参数须为 light userdata）；
-无参时创建一个 `cdata<void *>`（ctypeid `17`、TValue 标签 `0xfffa8…`，payload 存 `L->exdata`）返回。
-`lua_setexdata`/`lua_getexdata` 直接读写 `L+0x60`。还原的 C# 与 Lua 脚本中均未找到调用方。
-
-### 其它新增导出
-
-* `lj_str_indep_hash`（`0x30a18`）：对 `GCstr` 调用与 `lj_str_new` 相同的 lookup3 哈希（`0x306c0`）；
-  库内无调用方，仅作为导出工具函数。
-* `lua_getexdata`/`lua_setexdata`、`luaL_loadstringx`、`lua_loadx_forstr`、`recff_thread_exdata`
-  均不在上游符号表中。
-
-### 函数对照
-
-| 二进制                      | 上游                                                |
-|-----------------------------|-----------------------------------------------------|
-| `0x49200 lua_loadx`         | `lj_load.c: lua_loadx`                              |
-| `0x492bc luaL_loadfilex`    | `lj_load.c: luaL_loadfilex`（reader 改）            |
-| `0x49488 luaL_loadbufferx`  | `lj_load.c: luaL_loadbufferx`（reader 改）          |
-| `0x494e8 luaL_loadstring`   | `lj_load.c: luaL_loadstring`（改走新增函数）        |
-| `0x49520 lua_dump`          | `lj_load.c: lua_dump`                               |
-| `0x91860 cpparser`          | `lj_load.c: cpparser`                               |
-| `0x917b0 reader_string`     | `lj_load.c: reader_string`                          |
-| `0x9194c reader_file`       | `lj_load.c: reader_file`（改）                      |
-| `0x49030 bcwrite_pt`        | `lj_bcwrite.c: bcwrite_pt`（写头 + 常量内联）       |
-| `0x4859c lj_bcread`         | `lj_bcread.c: lj_bcread`（校头 + 常量内联）         |
-| `0x403e8 lj_lex_setup`      | `lj_lex.c: lj_lex_setup`                            |
-| `0x818b0 string_dump`       | `lib_string.c: string_dump`（writer 改）            |
-| `0x8035c load`              | `lib_base.c: lj_cf_load`（`luaL_loadbufferx` 解密） |
-| `0x8022c loadstring`        | `lib_base.c: lj_cf_loadstring`（改为明文副本）      |
-| `0x83908 luaopen_table`     | `lib_table.c: luaopen_table`（增加 4 个 preload）   |
-| `0x808ac luaopen_base`      | `lib_base.c: luaopen_base`（增加 exdata 预注册）    |
-| `0x12df8 tolua_openlibs`    | `tolua.c: tolua_openlibs`                           |
-| `0x12d9c tolua_openlualibs` | `tolua.c: tolua_openlualibs`                        |
-
-`0x403e8`、`0x4859c` 等地址落在工具自动合并的 `sub_40320`、`sub_47d68` 内部，是函数边界未单独切分，
-不是额外的包装函数。
+| arm64     | armv7     | 符号 / 内部函数    | 上游对应位置                                           |
+|-----------|-----------|--------------------|--------------------------------------------------------|
+| `0x49200` | `0x332cc` | `lua_loadx`        | `lj_load.c: lua_loadx`                                 |
+| `0x91a08` | `0x744b8` | `lua_loadx_forstr` | 新增（`.luaniceway` 内 `lua_loadx` 放行源码副本）      |
+| `0x492bc` | `0x33398` | `luaL_loadfilex`   | `lj_load.c: luaL_loadfilex`                            |
+| `0x49488` | `0x3355c` | `luaL_loadbufferx` | `lj_load.c: luaL_loadbufferx`（改绑 `decrypt_reader`） |
+| `0x494bc` | `0x335ac` | `luaL_loadstringx` | 新增（绑明文 `reader_string` + `lua_loadx_forstr`）    |
+| `0x49520` | `0x3361c` | `lua_dump`         | `lj_load.c: lua_dump`                                  |
+| `0x917b0` | `0x74288` | `reader_string`    | `lj_load.c: reader_string`（`.luaniceway`，明文）      |
+| `0x917d0` | `0x742a4` | `decrypt_reader`   | 新增（`.luaniceway`，内存整块 XOR 解密）               |
+| `0x91860` | `0x74338` | `cpparser`         | `lj_load.c: cpparser`（`.luaniceway`，含源码门控）     |
+| `0x9194c` | `0x74418` | `reader_file`      | `lj_load.c: reader_file`（`.luaniceway`，残缺解密）    |
+| `0x403e8` | `0x2b280` | `lj_lex_setup`     | `lj_lex.c: lj_lex_setup`                               |
+| `0x4859c` | `0x3267c` | `lj_bcread`        | `lj_bcread.c: lj_bcread`（校验 `'P','O',0x82` 与 FR2） |
+| `0x47f4c` | `0x31fcc` | `bcread_proto`     | `lj_bcread.c: bcread_proto`（先读 `uvdata` 后读 `bcins`） |
+| `0x49030` | `0x33110` | `bcwrite_pt`       | `lj_bcwrite.c: bcwrite_pt`（写出 `'P','O',0x82` 头）   |
+| `0x48994` | `0x329fc` | `bcwrite_proto`    | `lj_bcwrite.c: bcwrite_proto`（先写 `uvdata` 后写 `bcins`） |
+| `0x8035c` | `0x66088` | `lj_cf_load`       | `lib_base.c: lj_cf_load`（字符串分支走 `luaL_loadbufferx`） |
+| `0x8022c` | `0x65f70` | `lj_cf_loadstring` | `lib_base.c: lj_cf_loadstring`（字符串分支走 `luaL_loadstringx`） |
+| `0x818b0` | `0x677d4` | `lj_cf_string_dump`| `lib_string.c: lj_cf_string_dump`（改绑 `encrypt_writer`） |
+| `0x813c0` | `0x672ec` | `encrypt_writer`   | 新增（`string.dump` 连续偏移 XOR 写出）                |
+| `0x808ac` | `0x66564` | `luaopen_base`     | `lib_base.c: luaopen_base`                             |
+| `0x83908` | `0x693d0` | `luaopen_table`    | `lib_table.c: luaopen_table`                           |
 
 ## 引用
 
-* `Scripts/Assembly-CSharp/LuaInterface/LuaDLL.cs`：`LUADLL = "tolua"` 与全部 `[DllImport]` 声明；
-  `luaL_loadbuffer` 转发到 `tolua_loadbuffer`（`0x11060`）。
-* `Scripts/Assembly-CSharp/LuaInterface/LuaState.cs`、`LuaStatePtr.cs`：创建 state、`LuaOpenLibs`、
-  `DoFile`/`DoString` 与 `LuaLoadBuffer`。
-* `Scripts/Assembly-CSharp/LuaInterface/LuaUnityLibs.cs`：调用 `tolua_openlualibs` 注册 Unity 值类型。
-* `Scripts/Assembly-CSharp/Oz/Framework/LuaModule/LuaManager.cs`：打开 `pb`/`struct`/`lpeg`/`socket`/`mime`/`cjson`。
-* `com.klab.lapis-1.5.0/output/Il2CppDumper-v6.7.46/dump.cs`：`LuaResLoader.DecryptLuaFile`（RVA `0x1F83D14`）
-  处理 Lua 资源的封装，`LuaResLoader.SHA1_KEY_LEN = 20`；实测封装为
-  “20 字节 SHA1（内容为**加密后**的脚本体）+ 脚本体 + 32 字节大写 HEX MD5”，MD5 的输入未知。
-* [Lua.md](../assets/Lua.md)：脚本封装、加密算法、指令编号与字节码布局。
-* [README.md](README.md)：二进制库通用的“`e_entry` 描述符 + 按 `key % 9` 取反”加壳格式。
-* 对照源码：tolua_runtime `1.0.8.584`（`tolua.c`、内置 `luajit-2.1`）与 LuaJIT 2.1.0-beta3；
-  差异见 [上游对比](#上游对比)。
+* [LuaDLL.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/LuaInterface/LuaDLL.cs)、[LuaState.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/LuaInterface/LuaState.cs)、[LuaStatePtr.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/LuaInterface/LuaStatePtr.cs)、[ToLua.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/LuaInterface/ToLua.cs)、[LuaUnityLibs.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/LuaInterface/LuaUnityLibs.cs)：`[DllImport("tolua")]` P/Invoke 声明、`LuaState` 初始化、`ToLua.Loader`/`DoFile`/`LoadFile` 对 `tolua_loadbuffer` 的接管。
+* [LuaManager.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/Oz/Framework/LuaModule/LuaManager.cs)、[SecurityUtil.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/Oz/Framework/Utility/SecurityUtil.cs)、[CryptographyUtil.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/Kc/Utility/CryptographyUtil.cs)：`icon-show.png` 隐写密钥提取（`LuaDesKey`）、内置 C 扩展库打开及 `GetRadLuaHash(3)` 请求校验签名。
+* `com.klab.lapis-1.5.0/data/lib/arm64-v8a/libil2cpp.so`（`LuaResLoader`，RVA `0x1F83C70`–`0x1F84A50`）：Lua 资源加载、20B SHA-1 + 32B MD5 头尾校验拆包与 `luaHashTable` 登记。
+* [DecryptLua.java](../../toolkit-java/src/main/java/xyz/bromine0x23/lapisrelights/DecryptLua.java)、[LapisLibs.java](../../toolkit-java/src/main/java/xyz/bromine0x23/lapisrelights/support/LapisLibs.java)、[prototype.cpp](../../luajit-decompiler-v2-lapis-relight/bytecode/prototype.cpp)：项目内离线剥离解密 Lua 字节码、静态脱除 `.luaniceway` 壳与适配私有字节码反编译的工具实现。
+* [Lua.md](../assets/Lua.md)：Lua 脚本资源目录、封装结构与字节码指令/布局变更说明。
+* [README.md](README.md)、[libLapis.so.md](libLapis.so.md)、[libklabniceway.so.md](libklabniceway.so.md)：同源 `e_entry` 描述符自解密壳对比。
 
 ## 待探究
 
-* [ ] 已对照 `tolua_runtime 1.0.8.584` 抽查主要函数，未做全量逐字节 diff。
-* [ ] armv7 仅核对节结构、描述符与导出；已确认它同样导出 `lua_loadx_forstr`/`luaL_loadstringx`/`lua_*exdata`/
-  `lj_str_indep_hash`，`lj_bc_mode` 表（`0x7951c`）与 arm64 相同，且存在 `table.clone` 等 preload，但未逐函数分析；
-  `.luaniceway` 解密已用 `key % 9 = 3` 验证首部为合法 Thumb 指令。
-* [ ] `string.dump` 加密偏移 `0xb4a28` 无复位点，连续 dump 的行为与实际用途未验证。
-* [ ] `lua_loadx_forstr` 与 `lua_loadx` 仅有 `0xd8` 字段差异，复制到受保护段的原因不明。
-* [ ] `luaL_loadfilex` 的文件 reader `0x9194c` 每块都重置密钥流下标，是否为已知缺陷/从未被使用未验证。
-* [ ] `exdata`（`require "thread.exdata"`）、`lua_getexdata`/`lua_setexdata` 在还原的 C# 与 Lua 脚本中均无调用方，实际用途未确认。
-* [ ] `lj_str_indep_hash`（`0x30a18`）在库内无调用方，是否供外部工具使用未确认。
-* [ ] `table.clone/isarray/nkeys/isempty` 的来源（OpenResty 补丁或自研）未最终确认；还原的 Lua 脚本中未发现调用。
-* [ ] 32 字节 MD5 后缀的输入未还原（不等于密文或明文的 MD5），`LuaResLoader.DecryptLuaFile` 未在 `Scripts/` 中还原。
+* [ ] 已对照 `tolua_runtime 1.0.8.584` 与 OpenResty `luajit2` 核实导出接口、字节码读写器、词法/加载路径与扩展库，尚未对 VM 解释器与 JIT 编译器全部内部函数做全量逐指令比对。
+* [ ] 托管类 `LuaResLoader`（RVA `0x1F83C70`–`0x1F84A50`）已在汇编层完整核实拆包与校验逻辑，尚未回填至 `com.klab.lapis-1.5.0/Scripts/` 还原源码树。
