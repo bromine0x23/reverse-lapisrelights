@@ -166,10 +166,10 @@ Lua 登录请求 `NetManager:StartLogin`（构造 `P1001_Request`）生成 32 �
 
 ```mermaid
 flowchart TD
-    L["Lua: NetManager:StartLogin<br/>randomKey = CryptographyUtil.RandomBytes(32)"] -->|"GetMakData(randomKey)"| M["P1001_Request.mask<br/>Base64(RSA-OAEP(randomKey))"]
-    L -->|"OzBillingJackPot.GenerateAssetStateLog(randomKey)"| W["OzBillingJackPotWrap (0x207D1F0)<br/>→ OzBillingJackPot.GenerateAssetStateLog (0x13EBCB0)"]
-    W -->|"seed = Convert.ToBase64String(randomKey) (44 chars)"| P["Jackpot.Platform.GenerateAssetStateLog (0x1E9EE7C)<br/>→ AndroidPlatform.GenerateAssetStateLog (0x17669B0)"]
-    P -->|"P/Invoke &quot;jackpot-core&quot; (0x1764B7C)<br/>StringBuilder(1024)"| N["libjackpot-core.so!_KJACore_AssetStateLogGenerateV2<br/>(0x22364 → 0x1e68c)"]
+    L["Lua: NetManager:StartLogin (randomKey = RandomBytes(32))"] -->|"GetMakData(randomKey)"| M["P1001_Request.mask (Base64 RSA-OAEP)"]
+    L -->|"OzBillingJackPot.GenerateAssetStateLog(randomKey)"| W["OzBillingJackPotWrap (0x207D1F0) → OzBillingJackPot (0x13EBCB0)"]
+    W -->|"seed = Convert.ToBase64String(randomKey) (44 chars)"| P["Jackpot.Platform (0x1E9EE7C) → AndroidPlatform (0x17669B0)"]
+    P -->|"P/Invoke 'jackpot-core' (0x1764B7C, StringBuilder(1024))"| N["libjackpot-core.so!_KJACore_AssetStateLogGenerateV2 (0x22364 → 0x1e68c)"]
     N --> H["P1001_Request.binary_hash"]
 ```
 
