@@ -1,3 +1,6 @@
 asset-*/
 
-luajit64-decrypted/
+lua/luajit64/
+lua/luajit64-decrypted/
+
+SoundBanks/**/*.bnk

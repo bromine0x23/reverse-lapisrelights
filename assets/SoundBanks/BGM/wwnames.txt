@@ -1,0 +1,272 @@
+
+### BANK NAMES
+BGM_0001
+BGM_0002
+BGM_0003
+BGM_0004
+BGM_0005
+BGM_0006
+BGM_0007
+BGM_0008
+BGM_0009
+BGM_0010
+BGM_0011
+BGM_0012
+BGM_0013
+BGM_0014
+BGM_0015
+BGM_0016
+BGM_0017
+BGM_0018
+BGM_0019
+BGM_0020
+BGM_0021
+BGM_0022
+BGM_0023
+BGM_0024
+BGM_0025
+BGM_0026
+BGM_0027
+BGM_0028
+BGM_0029
+BGM_0030
+BGM_0031
+BGM_0032
+BGM_0033
+BGM_0034
+BGM_0035
+BGM_0036
+BGM_0037
+BGM_0038
+BGM_0039
+BGM_0040
+BGM_0041
+BGM_0042
+BGM_0043
+BGM_0044
+BGM_0045
+BGM_0049
+BGM_0050
+BGM_0099
+Init
+
+### LANGUAGE NAMES
+SFX
+
+### BUS NAMES
+BGM
+Master Audio Bus = 0
+music
+# 899344689
+# 239156776
+# 913856764
+# 1675744202
+# 2161421785
+# 3799707610
+# 2953564307
+# 2194287968
+# 2386992587
+# 2484278094
+# 2728432520
+# 3578860899
+# 3616511759
+# 3676874804
+# 3827873527
+# 3925439749
+# 3971798794
+# 4201966069
+
+### SFX NAMES (Init.bnk)
+No_Output
+system
+# 1675424737
+# 1703677032
+# 2513915904
+
+### BASE RTPC/GAME-VARIABLE NAMES (Init.bnk)
+bgm_pause
+hp
+Reverb
+test
+VOL_BGM_MASTER
+VOL_SE_MASTER
+VOL_VOX_MASTER
+# 301039304
+# 551420105
+# 760992004
+# 1293274452
+# 2069771137
+# 2305565029
+# 2519192747
+# 3202361783
+# 3283064653
+
+### RTPC/GAME-VARIABLE NAMES (Init.bnk)
+VOL_SE_MASTER
+VOL_VOX_MASTER
+# 2305565029
+# 1293274452
+# 2069771137
+# 760992004
+
+### VARIABLE NAMES (Init.bnk)
+homebgm
+# 2113257272
+# 2651321384
+# 74289166
+
+### EVENT NAMES (BGM_0001.bnk)
+play_bgm_0001
+
+### EVENT NAMES (BGM_0002.bnk)
+play_bgm_0002
+
+### EVENT NAMES (BGM_0003.bnk)
+play_bgm_0003
+
+### EVENT NAMES (BGM_0004.bnk)
+play_bgm_0004
+
+### EVENT NAMES (BGM_0005.bnk)
+play_bgm_0005
+
+### EVENT NAMES (BGM_0006.bnk)
+play_bgm_0006
+
+### EVENT NAMES (BGM_0007.bnk)
+play_bgm_0007
+
+### EVENT NAMES (BGM_0008.bnk)
+play_bgm_0008
+
+### EVENT NAMES (BGM_0009.bnk)
+play_bgm_0009
+
+### EVENT NAMES (BGM_0010.bnk)
+play_bgm_0010
+
+### EVENT NAMES (BGM_0011.bnk)
+play_bgm_0011
+
+### EVENT NAMES (BGM_0012.bnk)
+play_bgm_0012
+
+### EVENT NAMES (BGM_0013.bnk)
+play_bgm_0013
+
+### EVENT NAMES (BGM_0014.bnk)
+play_bgm_0014
+
+### EVENT NAMES (BGM_0015.bnk)
+play_bgm_0015
+
+### EVENT NAMES (BGM_0016.bnk)
+play_bgm_0016
+
+### EVENT NAMES (BGM_0017.bnk)
+play_bgm_0017
+
+### EVENT NAMES (BGM_0018.bnk)
+play_bgm_0018
+
+### EVENT NAMES (BGM_0019.bnk)
+play_bgm_0019
+
+### EVENT NAMES (BGM_0020.bnk)
+play_bgm_0020
+
+### EVENT NAMES (BGM_0021.bnk)
+play_bgm_0021
+
+### EVENT NAMES (BGM_0022.bnk)
+play_bgm_0022
+
+### EVENT NAMES (BGM_0023.bnk)
+play_bgm_0023
+
+### EVENT NAMES (BGM_0024.bnk)
+play_bgm_0024
+
+### EVENT NAMES (BGM_0025.bnk)
+play_bgm_0025
+
+### EVENT NAMES (BGM_0026.bnk)
+play_bgm_0026
+
+### EVENT NAMES (BGM_0027.bnk)
+play_bgm_0027
+
+### EVENT NAMES (BGM_0028.bnk)
+play_bgm_0028
+
+### EVENT NAMES (BGM_0029.bnk)
+play_bgm_0029
+
+### EVENT NAMES (BGM_0030.bnk)
+play_bgm_0030
+
+### EVENT NAMES (BGM_0031.bnk)
+play_bgm_0031
+
+### EVENT NAMES (BGM_0032.bnk)
+play_bgm_0032
+
+### EVENT NAMES (BGM_0033.bnk)
+play_bgm_0033
+
+### EVENT NAMES (BGM_0034.bnk)
+play_bgm_0034
+
+### EVENT NAMES (BGM_0035.bnk)
+play_bgm_0035
+
+### EVENT NAMES (BGM_0036.bnk)
+play_bgm_0036
+Set_Home
+Set_Upgrade
+
+### VARIABLE NAMES (BGM_0036.bnk)
+homebgm
+
+### VALUE NAMES (BGM_0036.bnk)
+home
+none
+upgrade
+
+### EVENT NAMES (BGM_0037.bnk)
+play_bgm_0037
+
+### EVENT NAMES (BGM_0038.bnk)
+play_bgm_0038
+
+### EVENT NAMES (BGM_0039.bnk)
+play_bgm_0039
+
+### EVENT NAMES (BGM_0040.bnk)
+play_bgm_0040
+
+### EVENT NAMES (BGM_0041.bnk)
+play_bgm_0041
+
+### EVENT NAMES (BGM_0042.bnk)
+play_bgm_0042
+play_bgm_0046
+play_bgm_0047
+
+### EVENT NAMES (BGM_0043.bnk)
+play_bgm_0043
+
+### EVENT NAMES (BGM_0044.bnk)
+play_bgm_0044
+
+### EVENT NAMES (BGM_0045.bnk)
+play_bgm_0045
+
+### EVENT NAMES (BGM_0049.bnk)
+play_bgm_0049
+
+### EVENT NAMES (BGM_0050.bnk)
+play_bgm_0050
+
+### EVENT NAMES (BGM_0099.bnk)
+play_bgm_0099
