@@ -1,7 +1,7 @@
 # AGENTS.md - lapisrelights
 
 ## 概览
-本项目用于对已停运的安卓游戏《ラピスリライツ》（《宝石幻想光芒重现》、《Lapis Re:Lights》）的逆向工程，
+本项目用于对已停运的安卓游戏《ラピスリライツ》（《宝石幻想光芒重现》、《Lapis Re:Lights》）的研究分析，
 游戏 Google Play ID 为 `com.klab.lapis`。
 
 ## 游戏信息
@@ -13,7 +13,7 @@
   + SoundBanks: Wwise SoundBanks 格式音频
 * 动态脚本：使用 [tolua](https://github.com/topameng/tolua) 框架加载的加密 LuaJIT 字节码
 
-更多逆向结论见 [docs/](docs/README.md)
+更多分析结论见 [docs/](docs/README.md)
 
 ## 项目结构
 ```
@@ -50,4 +50,4 @@ lapisrelights/
 ## 约束
 - 在未明确要求的情况下，使用全局或子模块的 `.agents/workspaces` 目录作为智能体工作区。
 - 如果 AGENTS.md 文件的内容与实际情况矛盾，以实际为准，并更正 AGENTS.md 文件。
-- 整理逆向结论时，要语言精炼、逻辑严密、避免赘述；多考虑使用示意图、表格、代码片段等方式，避免长篇大论。
+- 整理分析结论时，要语言精炼、逻辑严密、避免赘述；多考虑使用示意图、表格、代码片段等方式，避免长篇大论。
