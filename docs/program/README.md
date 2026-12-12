@@ -20,7 +20,8 @@ lib\
     libklabniceway.so   # DEX 脱壳、ClassLoader 替换与反调试
     libassistant1.so    # 完整性看门狗
     libassistant2.so    # 完整性看门狗
-    libAkSoundEngine.so # Wwise 2019.2.5 音频引擎
+    libunity.so         # 游戏引擎 Unity 2019.4.26f1c1 运行时
+    libAkSoundEngine.so # 音频引擎 Wwise 2019.2.5 
   armeabi-v7a\          # 用于32位ARM架构
 ```
 
@@ -34,6 +35,7 @@ lib\
 * [libklabniceway.so](libklabniceway.so.md)
 * [libassistant1.so](libassistant1.so.md)
 * [libassistant2.so](libassistant2.so.md)
+* [libunity.so](libunity.so.md)
 * [libAkSoundEngine.so](libAkSoundEngine.so.md)
 
 ## 二进制库加密
