@@ -26,7 +26,7 @@ namespace Jackpot
 
 
         // RVA: 0x16BC624
-        public void .ctor(string tag, string path)
+        public TaggedPathSet(string tag, string path)
         {
             Tag = tag;
             Path = path;

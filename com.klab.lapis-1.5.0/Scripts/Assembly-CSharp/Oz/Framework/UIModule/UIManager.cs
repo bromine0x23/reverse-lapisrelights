@@ -367,7 +367,7 @@ namespace Oz.Framework.UIModule
         }
 
         // RVA: 0x2EEBD78
-        public void .ctor()
+        public UIManager()
         {
             screenOrientationType = ScreenOrientation.LandscapeLeft;
         }

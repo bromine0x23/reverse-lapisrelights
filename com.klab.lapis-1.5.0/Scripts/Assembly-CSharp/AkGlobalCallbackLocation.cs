@@ -1,0 +1,21 @@
+// =============================================================================
+//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
+//  AkGlobalCallbackLocation（Wwise 枚举，全局命名空间）
+//  来源：Il2CppDumper 元数据（常量值）
+// =============================================================================
+
+public enum AkGlobalCallbackLocation
+{
+    AkGlobalCallbackLocation_Register = 1,
+    AkGlobalCallbackLocation_Begin = 2,
+    AkGlobalCallbackLocation_PreProcessMessageQueueForRender = 4,
+    AkGlobalCallbackLocation_PostMessagesProcessed = 8,
+    AkGlobalCallbackLocation_BeginRender = 16,
+    AkGlobalCallbackLocation_EndRender = 32,
+    AkGlobalCallbackLocation_End = 64,
+    AkGlobalCallbackLocation_Term = 128,
+    AkGlobalCallbackLocation_Monitor = 256,
+    AkGlobalCallbackLocation_MonitorRecap = 512,
+    AkGlobalCallbackLocation_Init = 1024,
+    AkGlobalCallbackLocation_Num = 11,
+}

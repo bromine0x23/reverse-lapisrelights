@@ -44,7 +44,7 @@ namespace Jackpot.Social.KlabId
         }
 
         // RVA: 0x16B8638
-        public void .ctor()
+        public PlatformMessageReceiver()
         {
 
         }

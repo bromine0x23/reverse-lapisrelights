@@ -26,7 +26,7 @@ namespace Jackpot.Social.GameService
 
 
         // RVA: 0x16B40B4
-        public void .ctor(long score, string boardId)
+        public ReportingLeaderboard(long score, string boardId)
         {
             Score = score;
             BoardId = boardId;

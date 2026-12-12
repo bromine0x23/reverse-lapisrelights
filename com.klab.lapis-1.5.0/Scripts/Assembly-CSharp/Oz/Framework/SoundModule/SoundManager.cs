@@ -366,7 +366,7 @@ namespace Oz.Framework.SoundModule
         }
 
         // RVA: 0x2EE759C
-        public void .ctor()
+        public SoundManager()
         {
         }
     }

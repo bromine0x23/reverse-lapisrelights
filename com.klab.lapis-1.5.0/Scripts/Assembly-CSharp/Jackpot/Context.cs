@@ -30,7 +30,7 @@ namespace Jackpot
         }
 
         // RVA: 0x17807C4
-        protected void .ctor()
+        protected Context()
         {
             id = ++serial;
         }

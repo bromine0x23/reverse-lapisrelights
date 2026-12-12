@@ -569,7 +569,7 @@ namespace Oz.Framework.EffectModule
         }
 
         // RVA: 0x13FCA24
-        public void .ctor()
+        public EffectManager()
         {
         }
     }

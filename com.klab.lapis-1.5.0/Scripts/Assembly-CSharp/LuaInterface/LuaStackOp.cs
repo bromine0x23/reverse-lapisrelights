@@ -1188,7 +1188,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x18F8DAC
-        public void .ctor()
+        public LuaStackOp()
         {
 
         }

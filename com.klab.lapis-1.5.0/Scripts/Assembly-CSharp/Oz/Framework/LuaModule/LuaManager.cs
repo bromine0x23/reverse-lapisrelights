@@ -316,7 +316,7 @@ namespace Oz.Framework.LuaModule
         }
 
         // RVA: 0x14028FC
-        public void .ctor()
+        public LuaManager()
         {
         }
     }

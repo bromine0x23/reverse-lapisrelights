@@ -39,7 +39,7 @@ namespace Jackpot
 
 
         // RVA: 0x1EA4EC0
-        public void .ctor(string key, string value, bool valid)
+        public SimpleAnalysisEntry(string key, string value, bool valid)
         {
             this.key = key;
             this.value = value;

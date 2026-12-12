@@ -42,7 +42,7 @@ namespace Oz.Framework.SceneModule
         }
 
         // RVA: 0x2EE5D18
-        public void .ctor()
+        public SceneManager()
         {
         }
     }

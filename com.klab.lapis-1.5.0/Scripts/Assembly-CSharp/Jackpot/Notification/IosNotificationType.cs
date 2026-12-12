@@ -43,7 +43,7 @@ namespace Jackpot.Notification
         }
 
         // RVA: 0x1E9C358
-        private static void .cctor()
+        static IosNotificationType()
         {
             None = new IosNotificationType(0, "None");
             Badge = new IosNotificationType(1, "Badge");

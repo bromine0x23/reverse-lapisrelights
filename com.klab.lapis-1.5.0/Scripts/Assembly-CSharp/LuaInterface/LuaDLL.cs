@@ -1084,7 +1084,7 @@ namespace LuaInterface
         public static extern int tolua_getclassref(IntPtr L, int pos);
 
         // RVA: 0x2292620
-        public void .ctor()
+        public LuaDLL()
         {
 
         }

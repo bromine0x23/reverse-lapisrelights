@@ -30,7 +30,7 @@ namespace Jackpot.Social.KlabId
         }
 
         // RVA: 0x16B86A8
-        private static void .cctor()
+        static ScopeType()
         {
             TransferUserData = new ScopeType("TransferUserData", "transfer_user_data");
             ReferenceUserId = new ScopeType("ReferenceUserId", "reference_user_id");

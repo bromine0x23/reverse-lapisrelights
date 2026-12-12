@@ -519,7 +519,7 @@ namespace Oz.Framework.EventListenerModule
         }
 
         // RVA: 0x13FF468
-        public void .ctor()
+        public EventListenerManager()
         {
         }
     }

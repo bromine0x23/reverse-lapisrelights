@@ -132,7 +132,8 @@ namespace Jackpot
         }
 
         // RVA: 0x1EA0EA8
-        private void <HandleRequestPermissionDenied>b__10_0()
+        // dump: <HandleRequestPermissionDenied>b__10_0
+        private void HandleRequestPermissionDenied_b__10_0()
         {
                         defaultNeedExplainPermission?.Invoke(2, NeedExplainAppFinishOkAction, NeedExplainCancelAction);
         }

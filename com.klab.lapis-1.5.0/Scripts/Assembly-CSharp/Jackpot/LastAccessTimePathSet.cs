@@ -26,7 +26,7 @@ namespace Jackpot
 
 
         // RVA: 0x19EDB74
-        public void .ctor(string path, DateTime dateTime)
+        public LastAccessTimePathSet(string path, DateTime dateTime)
         {
             Path = path;
             LastAccessTime = dateTime;

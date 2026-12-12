@@ -741,7 +741,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x18F93D8
-        public void .ctor()
+        public LuaStatePtr()
         {
             jit = @"            
 

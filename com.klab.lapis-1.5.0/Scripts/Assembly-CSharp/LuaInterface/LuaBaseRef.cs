@@ -28,7 +28,7 @@ namespace LuaInterface
         public bool IsAlive;
 
         // RVA: 0x2288848
-        public void .ctor()
+        public LuaBaseRef()
         {
             reference = -1;
             IsAlive = true;

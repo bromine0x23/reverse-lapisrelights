@@ -432,31 +432,36 @@ namespace Jackpot.Billing
         }
 
         // RVA: 0x176F0D4
-        private void <Execute>b__39_0(QueryError message)
+        // dump: <Execute>b__39_0
+        private void Execute_b__39_0(QueryError message)
         {
                         HandleFailureQuery(message);
         }
 
         // RVA: 0x176F0D8
-        private void <Execute>b__39_1(QueryError message)
+        // dump: <Execute>b__39_1
+        private void Execute_b__39_1(QueryError message)
         {
                         HandleFailureQuery(message);
         }
 
         // RVA: 0x176F0DC
-        private void <Execute>b__42_0(PurchaseError purchaseError)
+        // dump: <Execute>b__42_0
+        private void Execute_b__42_0(PurchaseError purchaseError)
         {
                         HandleFailurePurchase(purchaseError);
         }
 
         // RVA: 0x176F0E0
-        private void <Execute>b__42_1(PurchaseError purchaseError)
+        // dump: <Execute>b__42_1
+        private void Execute_b__42_1(PurchaseError purchaseError)
         {
                         HandleFailurePurchase(purchaseError);
         }
 
         // RVA: 0x176F0E4
-        private void <HandleSuccessRestore>b__64_0(List<PurchasedProduct> restoredProducts)
+        // dump: <HandleSuccessRestore>b__64_0
+        private void HandleSuccessRestore_b__64_0(List<PurchasedProduct> restoredProducts)
         {
                         FinishRestoredProducts(restoredProducts);
         }

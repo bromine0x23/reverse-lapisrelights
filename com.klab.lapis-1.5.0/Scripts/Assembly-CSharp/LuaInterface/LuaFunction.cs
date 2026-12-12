@@ -25,7 +25,7 @@ namespace LuaInterface
         private Stack<LuaFunction.FuncData> stack;
 
         // RVA: 0x2295480
-        public void .ctor(int reference, LuaState state)
+        public LuaFunction(int reference, LuaState state)
         {
             oldTop = -1;
             stackPos = -1;

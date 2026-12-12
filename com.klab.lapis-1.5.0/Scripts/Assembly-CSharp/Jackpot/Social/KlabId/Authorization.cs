@@ -134,7 +134,7 @@ namespace Jackpot.Social.KlabId
         }
 
         // RVA: 0x16B7D10
-        private static void .cctor()
+        static Authorization()
         {
             logger = Logger.Get<Authorization>();
         }

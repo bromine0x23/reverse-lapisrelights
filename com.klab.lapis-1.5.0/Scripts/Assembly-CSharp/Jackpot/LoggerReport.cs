@@ -32,7 +32,7 @@ namespace Jackpot
 
 
         // RVA: 0x19F50B4
-        public void .ctor(LogLevel level, string callerName, string message)
+        public LoggerReport(LogLevel level, string callerName, string message)
         {
             Date = DateTime.Now;
             LogLevel = level;

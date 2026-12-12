@@ -93,7 +93,7 @@ namespace Jackpot.PlatformMessage
         }
 
         // RVA: 0x1E9F674
-        private static void .cctor()
+        static PlatformMessageSetting()
         {
             bridgeClass = new AndroidJavaClass("com.klab.jackpot.platformmessage.UnityBridge");
         }
