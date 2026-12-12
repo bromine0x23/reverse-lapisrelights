@@ -4,7 +4,7 @@
 
 | 项     | 值                                                                                                                                                                     |
 |--------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 功能   | `tolua_runtime 1.0.8.584`（`tolua.version = "1.0.7"`）+ 定制版 OpenResty `luajit2` 2.1.0-beta3（私有字节码格式、XOR 流加解密、源码解析门控）+ 内置 C 扩展库；加载时自解密 `.luaniceway` |
+| 功能   | `tolua_runtime 1.0.8.584`（`tolua.version = "1.0.7"`）+ 定制版 OpenResty `luajit2`（基线提交 `0fe9339b`，私有字节码格式、XOR 流加解密、源码解析门控）+ 内置 C 扩展库；加载时自解密 `.luaniceway` |
 | ABI    | `arm64-v8a`、`armeabi-v7a`                                                                                                                                             |
 | 工具链 | arm64：`Android clang 5.0.300080` + CRT `GCC 4.9.x 20150123`（NDK `r16b`，BFD `ld`）；armv7：`GCC 4.9 20140827` + CRT `GCC 4.8`（`gold 1.11`，Thumb-2 + A32）；VM 汇编由 `DynASM 1.4.0` 生成；无 O-LLVM 混淆 |
 | 依赖   | `libc.so`、`libm.so`、`libstdc++.so`、`libdl.so`（arm64 导入 162 项，armv7 导入 160 项）                                                                               |
@@ -314,24 +314,35 @@ static int encrypt_writer(lua_State *L, const void *p, size_t sz, SBuf *sb) {
 
 ## 上游对比
 
-### 基线识别：OpenResty `luajit2`
+### 基线识别：OpenResty `luajit2`（提交 `0fe9339b`）
 
-将本库符号表、内嵌库定义字节码（`lj_lib_init_*`）及反编译伪代码与上游源码逐项比对后确认：本库的 `tolua.c` 与 C 扩展库直接取自 **`tolua_runtime 1.0.8.584`**（函数体未改写，仅将部分函数编入 `.luaniceway`），但其底层 `luajit-2.1` 目录已被整体替换为 **OpenResty `openresty/luajit2`（2019 年初版本，基于 LuaJIT 2.1.0-beta3）**：
+对照上游 [`openresty/luajit2`](https://github.com/openresty/luajit2) 的提交历史与二进制反编译结果，可将本库的 LuaJIT 内核基线精确锁定至 `v2.1-agentzh` 分支 **2019-08-01 的源码树提交 [`0fe9339bd731`](https://github.com/openresty/luajit2/tree/0fe9339bd731d6d824edd90fb5c7550ae594f436)**（与同日仅修改测试脚本的分支 `HEAD` `d60ad85e8e77` 源码一致，位于标签 `v2.1-20190626` 与 `v2.1-20190912` 之间）：
 
-| 组件               | 上游来源                                            | 判定依据与包含特性                                                                                   |
-|--------------------|-----------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| `tolua.c` + 扩展库 | `tolua_runtime 1.0.8.584`                           | `tolua.version = "1.0.7"`、扩展库版本串及全部 `tolua_*` 函数体与上游一致                             |
-| LuaJIT 内核        | OpenResty `luajit2`（2019 年初，早于 `2.1-20200102`） | 包含下文全部 OpenResty 专有 API（含 2019-03 合入的 `jit.prngstate`），不含 2020-01 合入的 `exdata2` 与 `lua_resetthread` |
+| 组件               | 上游来源                                                       | 精确锁定依据                                                                                         |
+|--------------------|----------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `tolua.c` + 扩展库 | `tolua_runtime 1.0.8.584`                                      | `tolua.version = "1.0.7"`、扩展库版本串及全部 `tolua_*` 函数体一致（仅部分函数移入 `.luaniceway`）   |
+| LuaJIT 内核        | `openresty/luajit2` @ `0fe9339bd731`（`2019-08-01`，`v2.1-agentzh`） | 下界：`os.date`（`0x855ec`）含 `tzset()`（`5c4d6a99`），`asm_href`（`0x686c0`）仅将 `tisnum` 分配外提至循环前（`0fe9339b`）；上界：`lj_tab_newkey`（`0x31c04`）仍保留 `a89b37a5` 全类型重链补丁（在下一源码提交 `6d9c340c` 即被回滚），`asm_href` 未外提其余寄存器（`< d0cda5cc`），`lua_getinfo`（`0x35484`）与 `bcwrite_proto`（`0x48994`）亦早于 `0cd643d7` / `20ac817a` |
 
-以下特性均属 **OpenResty `luajit2` 上游自带功能**（非本项目自研，还原的 C# 与业务 Lua 脚本中均未调用）：
+以 `openresty/luajit2` 提交 `0fe9339b` 为基准对双 ABI `.rodata` 核心常量表做逐字节核验：
 
-* **`table` 扩展（`luaopen_table` `0x83908`）**：在官方 `table.new`（FF `0x63`）与 `table.clear`（FF `0x64`）之外，向 `package.preload` 追加 4 个模块：
-  * `table.clone`（FF `0x5e`，`0x83090` → `lj_tab_dup` `0x310d4`）：按原表容量新建并浅拷贝数组与哈希槽。
-  * `table.isarray`（FF `0x5f`，`0x83044` → `0x323dc`）：判定表是否仅含整数数组键。
-  * `table.nkeys`（FF `0x60`，`0x82ff8` → `0x32448`）：统计数组部与哈希部的非 `nil` 键总数。
-  * `table.isempty`（FF `0x61`，`0x82fac` → `0x324b8`）：判定数组部与哈希部是否均为空。
-* **`thread.exdata` 扩展**：在 `lua_State` 末尾追加 `void *exdata`（arm64 `L+0x60` / armv7 `L+0x34`），导出 `lua_setexdata` / `lua_getexdata` 与 JIT 录制器 `recff_thread_exdata`（上游未标 `LJ_INTERNAL` 故默认导出），并在 `luaopen_base` 中预注册 `package.preload["thread.exdata"]`（FF `38`，arm64 `0x7fe78`，读写当前协程的 `exdata`，无参时返回 `cdata<void *>`）。
-* **`jit.prngstate` 与 `lj_str_indep_hash`**：`jit` 库定义字节码（arm64 `0x98cff` / armv7 `0x7b7bb`）包含 `jit.prngstate`；导出 `lj_str_indep_hash`（arm64 `0x30a18` / armv7 `0x1e164`）对 `GCstr` 计算不依赖 VM 随机种子的 lookup3 哈希（`0x306c0`）。
+| `.rodata` 表        | arm64     | armv7     | 大小     | 与 `0fe9339b` 比对结果                                                       |
+|---------------------|-----------|-----------|----------|------------------------------------------------------------------------------|
+| `lj_bc_mode`        | `0x95010` | `0x7951c` | `194 B`  | 仅将 `MOV`/`NOT`/`UNM`/`LEN` 前移至 `4..7` 后 **100% 逐字节一致**            |
+| `lj_ir_mode`        | `0x95ec0` | `0x79ac4` | `101 B`  | **零差异**（未增删或重排任何 JIT IR 指令）                                   |
+| `lj_err_allmsg`     | `0x94038` | `0x78570` | `3750 B` | **零差异**（全部 138 条错误消息原样保留）                                    |
+| `jit_param_default` | `0x98ca0` | `0x7b75c` | `60 B`   | **零差异**（继承 OpenResty 调优默认值，见下）                                |
+
+以下差异全部来自 **OpenResty `0fe9339b` 上游基线**（非本项目定制，业务 C# 与 Lua 脚本均未调用这些扩展 API）：
+
+* **`table` 扩展（`luaopen_table` `0x83908`）**：在 `table.new`（FF `0x63`）与 `table.clear`（FF `0x64`）之外，向 `package.preload` 追加 4 个模块：
+  * `table.clone`（`617f1183`，FF `0x5e`，`0x83090` → `lj_tab_dup` `0x310d4`）：按原表容量新建并浅拷贝数组与哈希槽。
+  * `table.isarray`（`5e4cf2be`，FF `0x5f`，`0x83044` → `0x323dc`）：判定表是否仅含整数数组键。
+  * `table.nkeys`（`0e646b54`，FF `0x60`，`0x82ff8` → `0x32448`）：统计数组部与哈希部的非 `nil` 键总数。
+  * `table.isempty`（`b655c39a`，FF `0x61`，`0x82fac` → `0x324b8`）：判定数组部与哈希部是否均为空。
+* **`thread.exdata` 扩展（`c844a613` / `5c78ddfd`）**：在 `lua_State` 末尾追加 `void *exdata`（arm64 `L+0x60` / armv7 `L+0x34`），导出 `lua_setexdata` / `lua_getexdata` 与 JIT 录制器 `recff_thread_exdata`（上游声明漏写 `LJ_INTERNAL` 故默认全局导出），并在 `luaopen_base` 中预注册 `package.preload["thread.exdata"]`（FF `38`，arm64 `0x7fe78`，读写当前协程的 `exdata`，无参时返回 `cdata<void *>`）。
+* **`jit.prngstate`（`8b510167` / `cf42ccb8` / `a949c21a`）**：在 `lib_jit.c`（`.rodata` `0x98cff` / `0x7b7bb`）新增读写 `J->prngstate` 的 API。
+* **`lj_str_indep_hash`（`2d339277`）**：在 `lj_str.c` / `lj_str.h` 新增未加 `LJ_INTERNAL` 隐藏修饰的 `MSize lj_str_indep_hash(GCstr *str)`（arm64 `0x30a18` / armv7 `0x1e164`），供 `ffi.abi` 与 `lj_cparse.c` 计算独立于 x64 随机化种子的确定性 lookup3 哈希（`0x306c0`；该补丁后在 `v2.1-20201001` 的 `07e8c40c` 被 OpenResty 回滚）。
+* **编译器上限与 JIT 默认参数调优**：`LJ_MAX_UPVAL` 由 `60` 提升至 `120`（`b6f2c457`，`uv_new` `0x42410` 传入上限 `0x78`）；`jit_param_default` 采用 OpenResty 激进参数（`99304a93` / `1f3fe162`：`maxtrace=8000`、`maxrecord=16000`、`minstitch=3`、`maxmcode=40960`）；`jit.util.funcbc` 支持第 3 参数返回源码行号（`608553a7`）。此外，游戏资源包中的 `jit/bc.lua` 已同步为含 `9f6ec7f4`（导出 `KGC`/`KN` 常量表）的 OpenResty 版本，但 `jit/vmdef.lua` 仍遗留了 `tolua` 仓库自带的原版静态 `bcnames`/`ffnames`（未用定制版 `buildvm -m vmdef` 重新生成）。
 
 ### 游戏专有定制汇总
 
@@ -381,10 +392,11 @@ static int encrypt_writer(lua_State *L, const void *p, size_t sz, SBuf *sb) {
 * [LuaManager.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/Oz/Framework/LuaModule/LuaManager.cs)、[SecurityUtil.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/Oz/Framework/Utility/SecurityUtil.cs)、[CryptographyUtil.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/Kc/Utility/CryptographyUtil.cs)：`icon-show.png` 隐写密钥提取（`LuaDesKey`）、内置 C 扩展库打开及 `GetRadLuaHash(3)` 请求校验签名。
 * `com.klab.lapis-1.5.0/data/lib/arm64-v8a/libil2cpp.so`（`LuaResLoader`，RVA `0x1F83C70`–`0x1F84A50`）：Lua 资源加载、20B SHA-1 + 32B MD5 头尾校验拆包与 `luaHashTable` 登记。
 * [DecryptLua.java](../../toolkit-java/src/main/java/xyz/bromine0x23/lapisrelights/DecryptLua.java)、[LapisLibs.java](../../toolkit-java/src/main/java/xyz/bromine0x23/lapisrelights/support/LapisLibs.java)、[prototype.cpp](../../luajit-decompiler-v2-lapis-relight/bytecode/prototype.cpp)：项目内离线剥离解密 Lua 字节码、静态脱除 `.luaniceway` 壳与适配私有字节码反编译的工具实现。
+* [topameng/tolua_runtime](https://github.com/topameng/tolua_runtime)（`1.0.8.584`）、[openresty/luajit2 @ `0fe9339b`](https://github.com/openresty/luajit2/tree/0fe9339bd731d6d824edd90fb5c7550ae594f436)：本库 `tolua.c` / C 扩展库与 LuaJIT 内核的上游源码基线。
 * [Lua.md](../assets/Lua.md)：Lua 脚本资源目录、封装结构与字节码指令/布局变更说明。
 * [README.md](README.md)、[libLapis.so.md](libLapis.so.md)、[libklabniceway.so.md](libklabniceway.so.md)：同源 `e_entry` 描述符自解密壳对比。
 
 ## 待探究
 
-* [ ] 已对照 `tolua_runtime 1.0.8.584` 与 OpenResty `luajit2` 核实导出接口、字节码读写器、词法/加载路径与扩展库，尚未对 VM 解释器与 JIT 编译器全部内部函数做全量逐指令比对。
+* [ ] 已对照 `tolua_runtime 1.0.8.584` 与 `openresty/luajit2`（`0fe9339b`）核实导出接口、4 张核心 `.rodata` 表、字节码读写器、词法/加载路径与扩展库，尚未对 DynASM 生成的 VM 汇编指令序列做逐字节重编译比对。
 * [ ] 托管类 `LuaResLoader`（RVA `0x1F83C70`–`0x1F84A50`）已在汇编层完整核实拆包与校验逻辑，尚未回填至 `com.klab.lapis-1.5.0/Scripts/` 还原源码树。

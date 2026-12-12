@@ -38,6 +38,7 @@ lapisrelights/
     Il2CppDumper/                                # Il2CppDumper: https://github.com/Perfare/Il2CppDumper
       Il2CppDumper-win-v6.7.46/                  # Il2CppDumper v6.7.46: https://github.com/Perfare/Il2CppDumper/tree/v6.7.46
     wwiser-utils/                                # wwiser-utils: https://github.com/bnnm/wwiser-utils
+    luajit2/                                     # luajit2: https://github.com/openresty/luajit2/tree/0fe9339bd731d6d824edd90fb5c7550ae594f436
 ```
 
 ## 环境配置
