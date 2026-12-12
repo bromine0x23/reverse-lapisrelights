@@ -2,284 +2,171 @@
 
 ## 概要
 
-| 项     | 值                                                                                                                                       |
-|--------|------------------------------------------------------------------------------------------------------------------------------------------|
-| 功能   | Audiokinetic **Wwise 2019.2.5** 音频引擎（SoundEngine）Android 运行时，含 SWIG 生成的 C# 绑定层（`CSharp_*`）；**Profile** 配置 |
-| ABI    | `arm64-v8a`、`armeabi-v7a`                                                                                                               |
-| 工具链 | NDK `r17c`，`GCC: (GNU) 4.9.x 20150123 (prerelease)`（`.comment`），armv7 使用 `gold 1.12`；未混淆、已 strip、未加壳                       |
-| 依赖   | `libOpenSLES.so`、`libandroid.so`、`liblog.so`、`libdl.so`、`libz.so`、`libstdc++.so`、`libm.so`、`libc.so`                              |
-| 使用   | `SoundManager.Initialize()` 实例化 `WwiseInitializer/WwiseGlobal`（内含 `AkInitializer`）；`AkBankManager` 加载 `SoundBanks/*.bnk`        |
-
-数据来源：游戏 1.0.3–1.5.0 的 APK 原生库。库已 strip，下文函数名中形如
-`CAkBankMgr::ProcessBankHeader` 的名称是**按 Wwise 2019.2.5 调试符号推断的名称**，其余为地址。
+| 项     | 值                                                                                                                                             |
+|--------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| 功能   | Audiokinetic **Wwise 2019.2.5**（build `7349`，Unity 集成 `2019.2.5.1831`）官方未修改的 Android **Profile** 运行时库，含 SWIG C# 绑定层（`CSharp_*`） |
+| ABI    | `arm64-v8a`、`armeabi-v7a`                                                                                                                     |
+| 工具链 | NDK `r17c`（build `4988734`，arm64 API 21 / armv7 API 14）、`GCC: (GNU) 4.9.x 20150123 (prerelease)`；arm64 为 BFD `ld`，armv7 为 `GNU gold 1.12`；未混淆、已 strip、未加壳 |
+| 依赖   | `libOpenSLES.so`、`libandroid.so`、`liblog.so`、`libdl.so`、`libz.so`、`libstdc++.so`、`libm.so`、`libc.so`                                    |
+| 使用   | `SoundManager.Initialize()` 加载 `WwiseInitializer/WwiseGlobal`（`AkInitializer`）初始化引擎与 `AK::Comm`；`AkBankManager` 经 P/Invoke 加载 `SoundBanks/*.bnk` |
 
 ## 文件
 
-| 版本            | ABI           | 大小   | SHA-256                                                            |
-|-----------------|---------------|--------|--------------------------------------------------------------------|
-| `1.0.3`–`1.5.0` | `arm64-v8a`   | 4239504 | `EF617CC487D79E68E5B70190C01236B96E3058B6EAA21CD2904F9ED6EDA4773F` |
-| `1.0.3`–`1.5.0` | `armeabi-v7a` | 2917184 | `C77BF44857663AAF9B04ABA5A836A1A95F76803192F5ABF57A3034F6695B9006` |
+| 版本            | ABI           | 大小（字节） | SHA-256                                                            |
+|-----------------|---------------|-------------:|--------------------------------------------------------------------|
+| `1.0.3`–`1.5.0` | `arm64-v8a`   | 4,239,504    | `EF617CC487D79E68E5B70190C01236B96E3058B6EAA21CD2904F9ED6EDA4773F` |
+| `1.0.3`–`1.5.0` | `armeabi-v7a` | 2,917,184    | `C77BF44857663AAF9B04ABA5A836A1A95F76803192F5ABF57A3034F6695B9006` |
 
-7 个版本、两个 ABI 完全一致，没有任何版本升级；库也未被游戏自研壳处理
-（无 `.kcniceway`、无自解密，见“加固”）。
-
-构建配置与版本（arm64/armv7 相同）：
-
-| 项         | 值                                                                                     |
-|------------|----------------------------------------------------------------------------------------|
-| Wwise 版本 | `2019.2.5`（`CSharp_GetMajorMinorVersion` = `0x07E30002`）                             |
-| SDK build  | `7349`（`CSharp_GetSubminorBuildVersion` = `0x00051CB5`，subminor 5 / build 7349）      |
-| Bank 版本  | `135`（`CSharp_AK_SOUNDBANK_VERSION_get`）                                              |
-| 配置       | **Profile**（非 `AK_OPTIMIZED`）：保留 353 条告警串、`AKDEBUG` 日志、断言钩子与 Profiler 通信 |
-
-Profile 与 Release 是 Wwise 的两种预编译配置：Release 会移除日志/断言字符串，并把整个 `AK::Comm`
-通信模块编译掉（`InitCommunication` 退化为直接返回 `AK_NotImplemented`）。本库保留它们，
-这是后文“通信/Profiler”一节成立的前提。
-
-下文地址均为 1.5.0 `arm64-v8a` 的 RVA。
+* **与官方基线一致**：全 7 个游戏版本、双 ABI 均逐字节相同，且与官方 `WwiseUnityIntegration 2019.2.5.1831` 的 Android `Profile` 预编译库 SHA-256 完全一致，**无任何游戏侧定制修改**。
+* **构建配置**：Wwise `2019.2.5`（`CSharp_GetMajorMinorVersion` = `0x07E30002`，`CSharp_GetSubminorBuildVersion` = `0x00051CB5`，SoundBank 版本 `135`），采用 **Profile** 配置（非 `AK_OPTIMIZED`）。与 Release 相比，Profile 保留了 353 条告警串、`AKDEBUG` 日志、断言钩子及完整 `AK::Comm` Profiler 通信模块。
+* 除特别注明外，下文地址均为 `arm64-v8a` 的 ELF 虚拟地址；内部符号名已结合同版本官方 `Debug` 库的 `.symtab` 核对确认。
 
 ### 文件结构
 
-以 1.5.0 `arm64-v8a` 为例（文件偏移与虚拟地址相同，`.data.rel.ro` 起偏移 `-0x10000`）：
+以 `1.5.0 arm64-v8a`（4,239,504 字节 = `0x40b090`，Build ID `9fe59fd840daba990fee072b38e28ee727e90d8e`）为例：
 
-| 节               | 地址      | 大小      | 说明                                                         |
-|------------------|-----------|-----------|--------------------------------------------------------------|
-| `.dynsym`        | `0x29a8`  | `0x8c28`  | 1495 个动态符号（1333 定义 / 162 导入）                      |
-| `.text`          | `0x4cf60` | `0x26274c` | 引擎、SWIG 绑定、内置 Opus/Vorbis、rpmalloc、libzip           |
-| `.rodata`        | `0x2af6b0`| `0xbc11a` | 353 条带完整 C++ 签名的告警串、Monitor 错误表、Bank 错误消息  |
-| `.eh_frame`      | `0x37ee48`| `0x6fe68` | 异常展开表                                                   |
-| `.init_array`    | `0x3ff250`| `0x718`   | 227 个构造函数（GCC 按编译单元生成）                          |
-| `.fini_array`    | `0x3ff968`| `8`       | `0x4d220`                                                    |
-| `.data.rel.ro`   | `0x3ff970`| `0x120f0` | vtable、插件注册节点、字符串指针表                            |
-| `.data`          | `0x413000`| `0x7930`  | 全局状态（`g_pAKPluginList`=`0x4311b8` 等）                  |
-| `.bss`           | `0x41a940`| `0x17c70` | 引擎状态、Bank 头异或密钥（`0x4310e0`）                       |
+| 节             | 虚拟地址   | 文件偏移   | 大小       | 说明                                                               |
+|----------------|------------|------------|------------|--------------------------------------------------------------------|
+| `.dynsym`      | `0x29a8`   | `0x29a8`   | `0x8c28`   | 1495 项动态符号（1331 定义 / 161 导入 / 3 空与节符号）             |
+| `.plt`         | `0x4bd40`  | `0x4bd40`  | `0x1220`   | 外部导入函数跳板                                                   |
+| `.text`        | `0x4cf60`  | `0x4cf60`  | `0x26274c` | Wwise 引擎、SWIG 绑定、Vorbis/Opus 解码器、`rpmalloc`、`libzip`    |
+| `.rodata`      | `0x2af6b0` | `0x2af6b0` | `0xbc11a`  | 353 条带 C++ 签名的告警串、Monitor 错误表、Bank 错误消息           |
+| `.eh_frame`    | `0x37ee48` | `0x37ee48` | `0x6fe68`  | 异常展开表                                                         |
+| `.init_array`  | `0x3ff250` | `0x3ef250` | `0x718`    | 227 个常规静态构造函数（含 19 个内建插件注册构造）                 |
+| `.fini_array`  | `0x3ff968` | `0x3ef968` | `0x8`      | 析构入口 `0x4d220`                                                 |
+| `.data.rel.ro` | `0x3ff970` | `0x3ef970` | `0x120f0`  | 虚表、字符串指针表与只读重定位数据                                 |
+| `.data`        | `0x413000` | `0x403000` | `0x7930`   | 已初始化全局状态与日志回调指针（`0x413070`）                       |
+| `.bss`         | `0x41a940` | `0x40a930` | `0x17c70`  | `JavaVM*`（`0x41b3f0`）、`g_bSoundEngineInitialized`（`0x430fd8`）、`AK::g_uAltValues`（`0x4310e0`）、`g_pAKPluginList`（`0x4311b8`） |
 
-`e_entry = 0x4cf60`，即 `.text` 首地址（普通函数，不是加壳描述符）；`.init_array` 全部是常规静态构造，
-未发现自解密或反调试。armv7 结构类似（`e_entry = 0`，保留 `.interp`、`.ARM.exidx`，`.init_array` 同为 227 项）。
+* **`e_entry` 说明**：`arm64-v8a` 的 `e_entry = 0x4cf60` 指向 `.text` 首地址，属 GNU BFD `ld` 在 `-shared` 且无 `_start` 时的默认回退值，并非加壳入口。
+* **`armeabi-v7a` 对照**（2,917,184 字节 = `0x2c8340`，Build ID `d65ee28457794b4dda37048dbf3642407675f688`）：`e_entry = 0x0`，含 `.interp`（`"/system/bin/linker"`）与 `.ARM.exidx`（`0x1ec470`）；关键节为 `.text` `0x274f8`（`0x1c2e18`）、`.rodata` `0x1fb5e0`（`0xbaba4`）、`.init_array` `0x2c1118`（`0x38c`，同为 227 项）、`.data` `0x2c2000`（`0x6d08`）、`.bss` `0x2c8d40`（`0x9d14`，`g_pAKPluginList` = `0x2d1e78`）。
 
 ## 导出
 
-共 1495 个动态符号：1333 个定义（含 1072 个 `CSharp_*`、82 个 C++ mangled、47 个 zlib/libzip、
-44 个 `opus_*_AK`、22 个 rpmalloc 系列），162 个导入（Bionic、OpenSL ES、zlib、Android Asset）。
-下表只列与集成/安全相关的符号：
+双 ABI 的 `.dynsym` 均为 1495 项（arm64：1331 定义 / 161 导入；armv7：1330 定义 / 164 导入），已定义符号主体为 1072 个 SWIG `CSharp_*` 绑定、82 个 C++ mangled 符号（含 `_ZN2AK4Comm*`）、47 个 `libzip`、44 个 `opus_*_AK` 与 22 个 `rpmalloc` 符号。下表仅列与集成及安全评估直接相关的关键符号（armv7 地址保留 Thumb 最低位标志）：
 
-| 地址      | 符号                                   | 签名                                                     | 功能                                                         |
-|-----------|----------------------------------------|----------------------------------------------------------|--------------------------------------------------------------|
-| `0x5b0ec` | `JNI_OnLoad`                           | `jint JNI_OnLoad(JavaVM *, void *)`                      | 缓存 `JavaVM*`，返回 `JNI_VERSION_1_6`                        |
-| `0x5d678` | `CSharp_AK_SOUNDBANK_VERSION_get`      | `AkUInt32(void)`                                         | 返回 `135`                                                   |
-| `0x6b098` | `CSharp_GetMajorMinorVersion`          | `AkUInt32(void)`                                         | 返回 `0x07E30002`（2019.2）                                  |
-| `0x6b09c` | `CSharp_GetSubminorBuildVersion`       | `AkUInt32(void)`                                         | 返回 `0x00051CB5`（subminor 5 / build 7349）                 |
-| `0x62ef4` | `CSharp_LoadBank__SWIG_0`              | `int(const char *, AkBankID *)`                          | 带初始化保护的 Bank 加载入口                                 |
-| `0x6ac1c` | `CSharp_Init`                          | `AkUInt32(AkInitializationSettings *)`                   | 引擎初始化（thunk 到 `0x5b650`）                             |
-| `0x6ac24` | `CSharp_InitCommunication`             | `AkUInt32(AkCommunicationSettings *)`                    | 通信模块初始化（thunk 到 `0x5b894`）                         |
-| `0x6ac28` | `CSharp_Term`                          | `void(void)`                                             | 引擎终止                                                     |
-| `0x610a0` | `CSharp_RegisterPluginDLL__SWIG_0`     | `int(const char *, const char *)`                        | `dlopen` 动态插件                                             |
-| `0x6ac40` | `CSharp_LoadFilePackage`               | `AkUInt32(const char *, AkUInt32 *)`                     | 加载 `.akpk` 文件包（游戏未使用）                            |
-| `0x6ac50` | `CSharp_LoadAndDecodeBank`             | `int(const char *, ...)`                                 | 解码 Bank 到磁盘（“decoded bank”模式）                       |
-| `0x65fa8` | `CSharp_StartProfilerCapture`          | `int(const AkOSChar *)`                                  | 开启 Profiler 采集（写文件）                                 |
-| `0xe7eb0` | `ak_rpmalloc_thread_verify_integrity`  | `int(void)`                                              | 分配器空闲链表完整性校验                                     |
-| `0x4311b8`| `g_pAKPluginList`                      | `AK::PluginRegistration *`                               | 静态插件注册链表头                                           |
-| `0x264124`| `opus_get_version_string_AK`           | `const char *(void)`                                     | 内置 Opus 解码器版本                                         |
-| `0x2a9890`| `zip_fopen_index_encrypted`             | `libzip` 内部                                           | 内置 libzip（支持 ZipCrypto）                                |
+| arm64      | armv7      | 符号                                  | 签名                                              | 功能                                              |
+|------------|------------|---------------------------------------|---------------------------------------------------|---------------------------------------------------|
+| `0x5b0ec`  | `0x3246d`  | `JNI_OnLoad`                          | `jint JNI_OnLoad(JavaVM *, void *)`               | 缓存 `JavaVM*`，返回 `JNI_VERSION_1_6`            |
+| `0x5d678`  | `0x33dd9`  | `CSharp_AK_SOUNDBANK_VERSION_get`     | `AkUInt32(void)`                                  | 返回 `135`                                        |
+| `0x6b098`  | `0x3c819`  | `CSharp_GetMajorMinorVersion`         | `AkUInt32(void)`                                  | 返回 `0x07E30002`（`2019.2`）                     |
+| `0x6b09c`  | `0x3c81d`  | `CSharp_GetSubminorBuildVersion`      | `AkUInt32(void)`                                  | 返回 `0x00051CB5`（subminor `5` / build `7349`）  |
+| `0x6ac1c`  | `0x3c4b5`  | `CSharp_Init`                         | `AkUInt32(AkInitializationSettings *)`            | 引擎初始化入口（转调 `0x5b650`）                  |
+| `0x6ac24`  | `0x3c4bd`  | `CSharp_InitCommunication`            | `AkUInt32(AkCommunicationSettings *)`             | `AK::Comm` 通信模块初始化（转调 `0x5b894`）       |
+| `0x6ac28`  | `0x3c4c1`  | `CSharp_Term`                         | `void(void)`                                      | 引擎终止                                          |
+| `0x62ef4`  | `0x37419`  | `CSharp_LoadBank__SWIG_0`             | `int(const char *, AkBankID *)`                   | 带初始化保护的 SoundBank 加载入口                 |
+| `0x6ac40`  | `0x3c4d9`  | `CSharp_LoadFilePackage`              | `AkUInt32(const char *, AkUInt32 *)`              | 加载 `.akpk` 文件包（本作未使用）                 |
+| `0x6ac50`  | `0x3c4e9`  | `CSharp_LoadAndDecodeBank`            | `int(const char *, ...)`                          | 解码 Bank 并落盘（Decoded Bank 模式）             |
+| `0x610a0`  | `0x36001`  | `CSharp_RegisterPluginDLL__SWIG_0`    | `int(const char *, const char *)`                 | 动态 `dlopen` 加载外部 Wwise 插件库               |
+| `0x65fa8`  | `0x394ed`  | `CSharp_StartProfilerCapture`         | `int(const AkOSChar *)`                           | 启动本地 Profiler 采集并写盘                      |
+| `0xe7eb0`  | `0x95419`  | `ak_rpmalloc_thread_verify_integrity` | `int(void)`                                       | `rpmalloc` 线程缓存/空闲链表完整性校验            |
+| `0x4311b8` | `0x2d1e78` | `g_pAKPluginList`                     | `AK::PluginRegistration *`                        | 静态插件注册链表头                                |
+| `0x264124` | `0x1a406d` | `opus_get_version_string_AK`          | `const char *(void)`                              | 内置 Opus 解码器版本                              |
+| `0x2a9890` | `0x1e4bd9` | `zip_fopen_index_encrypted`           | `struct zip_file *(struct zip *, zip_uint64_t, zip_flags_t, const char *)` | 内置 `libzip` 接口（用于 APK/OBB 读取） |
 
-`.dynsym` 未删除，1072 个接口名全部可读，等于提供了完整的引擎 API 清单（见“加固”）。
+### JNI
 
-### C# 绑定（CSharp_*）
+`JNI_OnLoad` 不调用 `RegisterNatives`，库内亦无 `Java_*` 导出方法，仅缓存 `JavaVM*` 供原生侧反向反射调用 Android/Unity API：
 
-Wwise 2019.2 的 Unity 集成改用 SWIG 生成绑定：C# 侧 `AkSoundEnginePINVOKE` 逐个 P/Invoke 到
-`CSharp_<API>__SWIG_n`。本库中 1072 个 `CSharp_*` 即这套绑定，覆盖 `AkSoundEngine`、`AkBankManager`、
-`AkCallbackManager`、`AkCommunicationSettings`、`AkInitSettings` 等全部托管接口。
+| arm64     | armv7     | 方法                          | 说明                                                               |
+|-----------|-----------|-------------------------------|--------------------------------------------------------------------|
+| `0x5b0ec` | `0x3246d` | `JNI_OnLoad(JavaVM *, void *)` | 将 `JavaVM*` 写入 `.bss:0x41b3f0` 并返回 `0x10006`（`JNI_VERSION_1_6`） |
 
-每个包装函数都有同一个“初始化顺序保护”：
+原生侧反向 JNI 调用路径：
+* **Android 资产 I/O 初始化**（`0x5aff4` → `0x58a64`）：通过 `JavaVM*` 获取 `com/unity3d/player/UnityPlayer.currentActivity`，调用 `Activity.getAssets()` 并经 `AAssetManager_fromJava` 初始化 APK/OBB 音频文件流。
+* **动态插件路径解析**（`0x1ec7cc`）：当调用方未指定插件目录时，反射读取 `Activity.getApplicationInfo().nativeLibraryDir` 拼接 `lib<name>.so`。
+
+## 加固
+
+无自研加固或反分析机制，仅具备常规 ELF 编译防护：
+
+* **无壳与无反调试**：无 `.kcniceway` 段、无 `.init_array` 自解密、无字符串加密与控制流混淆；未发现 `ptrace`/`TracerPid`/Frida/Root 检测（库内唯一 `/proc` 访问是 `ak_rpmalloc` 读取 `/proc/meminfo`）。本库亦不在 [libklabniceway.so](libklabniceway.so.md) 的 4 库 ELF 校验名单内。
+* **常规 ELF 防护**：Full RELRO（`PT_GNU_RELRO` + `DF_1_NOW`，armv7 另含 `DF_BIND_NOW`）、NX 栈、栈保护（`__stack_chk_fail`）、arm64 含 `__FD_SET_chk`（FORTIFY）、无 `DT_RPATH`/`DT_RUNPATH`、无 AArch64 BTI/PAC；已 strip `.symtab`，保留 `.dynsym`。
+* **Profile 构建信息暴露**：完整保留 1072 个 `CSharp_*` 导出符号、353 条带 C++ 参数签名的告警串及 `AKASSERT: %s. File: %s, line: %d` 日志（Release 构建均已移除）。
+
+## 功能点
+
+### C# 绑定与初始化保护
+
+托管侧 `AkSoundEnginePINVOKE` 经 P/Invoke 调用 1072 个 SWIG 生成的 `CSharp_<API>__SWIG_n` 包装函数。每个业务入口均检查初始化标志 `g_bSoundEngineInitialized`（`.bss:0x430fd8`）：
 
 ```c
-if (g_bSoundEngineInitialized /* byte_430FD8 */) {
+if (g_bSoundEngineInitialized /* 0x430fd8 */) {
     return real_api(...);
 }
 __android_log_print(4, "AKDEBUG",
     "Wwise warning in AK::SoundEngine::LoadBank(...): "
-    "AkInitializer.cs Awake() was not executed yet. "
-    "Set the Script Execution Order properly so the current call is executed after.");
-return 2;            /* AK_Fail */
+    "AkInitializer.cs Awake() was not executed yet. ...");
+return 2; // AK_Fail
 ```
 
-`byte_430FD8` 由引擎初始化函数 `AK::SoundEngine::Init`（`0x112504`，`0x112774`）成功后置 1，
-由 `0x10c1a8`（`Term`/初始化失败清理路径）清零。因此“Awake 未执行”实际等价于“引擎未成功初始化”：
-未初始化时调用返回 `AK_Fail`（`2`）而不是崩溃。353 条这样的字符串（每个被包装的 API 重载一条），
-Release 配置中全部被编译掉。
+* `0x430fd8` 在 `AK::SoundEngine::Init`（`0x112504`）成功后置 1，在 `Term`/初始化失败清理路径（`0x10c1a8`）清零。
+* `CSharp_Init_0`（`0x5b650`）依次初始化内存管理器、Stream Manager、Android I/O（`0x5aff4` → `0x574b0`）、SoundEngine（`0x112504`）与 Music Engine（`0x7e6fc`）。
+* 初始化时将 `AkInitSettings.pfnAssertHook`（偏移 `+0x50`）绑定到 `0x5aa04`，仅将断言格式化后经 `AKDEBUG`/Monitor 回调输出，**不会中止进程**。
 
-### JNI
+### SoundBank 加载、版本兼容与头异或（`AK::g_uAltValues`）
 
-| 地址      | 方法                            | 说明                                                                 |
-|-----------|---------------------------------|----------------------------------------------------------------------|
-| `0x5b0ec` | `JNI_OnLoad`                    | 仅把 `JavaVM*` 存入全局 `0x41b3f0` 并返回 `0x10006`，不注册 native 方法 |
-| —         | `AAssetManager_fromJava`（导入） | 由 `RegisterPluginDLL` 经 JNI 查询 `Activity.getApplicationInfo()` 使用 |
+`LoadBank` 系列最终进入 `CAkBankMgr::LoadBankPre`（`0x1246fc`）→ `CAkBankMgr::ProcessBankHeader`（`0x11f060`）：
 
-## 加固
+1. 读取 8 字节块头，校验前 4 字节为 `'BKHD'`（`0x44484B42`），否则返回 `7`（`AK_InvalidFile`）。
+2. 读取 20 字节 `AkBankHeader`；若 `AK::g_uAltValues`（`.bss:0x4310e0`，16 字节）首字非零，则对前 16 字节（版本、BankID、语言 ID、反馈标志，不含末尾 `dwProjectID`）执行逐字段异或。该变量为 Wwise 内建的 Bank 头混淆预留机制，在官方预编译库中恒为 0 且无写入点，永不触发。
+3. 校验 Bank 版本号：
 
-没有自研壳、自解密、反调试或完整性校验；仅为常规 ELF 加固，且**未**被游戏的 `.kcniceway` 壳覆盖：
+   | 版本号范围    | 判定与行为                                                                                     |
+   |---------------|------------------------------------------------------------------------------------------------|
+   | `== 135`      | 正常接受，按块解析 `BKHD`/`STMG`/`HIRC`/`STID`/`DATA`/`PLAT`/`ENVS`/`INIT`/`DIDX`，未知块按声明长度跳过 |
+   | `118`–`134`   | 置 `bIsOldVersion = 1`，进入 **Media-Only 兼容模式**：仅允许 `DIDX` 与 `DATA` 块，遇到 `HIRC` 等任意其余块立即返回 `64`（`AK_WrongBankVersion`） |
+   | `< 118` 或 `> 135` | 返回 `64`（`AK_WrongBankVersion`）并上报版本不兼容错误                                        |
 
-* `PT_GNU_RELRO` + `DF_1_NOW` → Full RELRO；`PT_GNU_STACK` 无 `PF_X` → NX；导入 `__stack_chk_fail`（栈保护）、
-  `__FD_SET_chk`（FORTIFY）；无 `DT_RPATH`/`DT_RUNPATH`；无 AArch64 BTI/PAC 属性。
-* 已 strip（无 `.symtab`），但 `.dynsym` 完整保留 1072 个 `CSharp_*` 接口名。
-* 与 `libtolua.so`、`libLapis.so`、`libklabniceway.so` 不同：本库没有 `.kcniceway` 段，
-  `e_entry` 指向 `.text` 首地址而非解密描述符，`.init_array` 中无解密代码。
-* 本次分析未发现 `ptrace`、`/proc/self/status`、`frida`、`magisk`、`xposed`、`procinfo` 等反分析痕迹；
-  库内唯一的 `/proc` 引用是 `/proc/meminfo`，由 `ak_rpmalloc_initialize_config` 读取用于分配器初始化。
-* **弱点（信息暴露）**：Profile 构建保留 353 条带完整参数列表的 C++ 签名告警串与 1072 个接口符号名；
-  断言钩子的格式串 `AKASSERT: %s. File: %s, line: %d` 还会输出源文件名与行号。引擎内部结构因此
-  几乎无需逆向即可还原（Release 配置会把这些日志串与大部分断言调用点编译掉）。
+解析过程仅做结构与截断校验，无签名或摘要认证。实测游戏全量 1,040 个 `.bnk` 均为明文、版本 `135`（无 `.akpk`），详见 [Wwise-SoundBank.md](../assets/Wwise-SoundBank.md)。
 
-## 功能点
+### 通信与 Profiler 模块（`AK::Comm`）
 
-### SoundBank 加载与校验
+由于打包了 Profile 配置，引擎完整包含并实际启用了 Wwise Authoring 局域网调试通道（Release 配置下 `CSharp_InitCommunication` 直接返回 `AK_NotImplemented`）：
 
-`LoadBank` 系列（文件名、BankID、MemoryView、MemoryCopy）最终进入 Bank 解析器。以 1.5.0 arm64 为例，
-`0x1246fc` 是 Bank 文件读取主循环，`0x11f060`（调试符号对应 `CAkBankMgr::ProcessBankHeader`）解析 BKHD：
-
-1. 读 8 字节块头，要求前 4 字节等于 `'BKHD'`（小端 `0x44484B42`），否则返回 `7`（`AK_InvalidFile`）。
-2. 读 20 字节 Bank 头并做版本判定：
-
-   ```text
-   version == 135 (0x87)      → 接受
-   118 <= version <= 134      → 接受，并置“旧版本”标志（后续按旧布局处理）
-   其他（<118 或 >135）        → 返回 64（AK_WrongBankVersion），
-                                上报 “Load bank failed : incompatible bank version ...”
-   ```
-
-3. 之后按块循环处理 `BKHD`/`STMG`/`HIRC`/`STID`/`DATA`/`PLAT`/`ENVS`/`INIT`/`DIDX`；
-   未知块按声明长度整块跳过，若实际读取长度与声明不符则返回 `7`（截断检测）。
-
-只做**结构合法性**校验，没有签名、摘要或来源认证：任何满足上述条件的 `.bnk` 都能加载。
-游戏资源侧 1040 个 `.bnk` 全部是明文 `BKHD`+`DIDX`+`DATA`+`HIRC`、版本 135，`DATA` 内 WEM 为明文 RIFF，
-不含 `.akpk`，因此 Bank 加密特性未被使用（也解释了资源可直接提取）。
-
-### Bank 头异或（内建“加密”，未启用）
-
-`0x11f060` 在版本判定前有一段可选的头异或：
-
-```c
-/* dword_4310E0..4310EC 为 16 字节密钥，位于 .bss */
-if (key_present /* dword_4310E0 != 0 */) {
-    hdr[0..3]   ^= key[0..3];
-    hdr[4..7]   ^= key[4..7];
-    hdr[8..11]  ^= key[8..11];
-    hdr[12..13] ^= key[12..13];
-    hdr[14..15] ^= key[14..15];
-}
+```mermaid
+flowchart LR
+    A["AkWwiseInitializationSettings<br/>.InitializeSoundEngine() (IL2CPP 0x1cbe500)"] -->|"无条件调用 (0x1cbe708)"| B["CSharp_InitCommunication (0x6ac24 → 0x5b894)<br/>→ AK::Comm::Init (0xf7da4)"]
+    B --> C["CommunicationCentral::Start (0xf82b8)"]
+    C --> D["DiscoveryChannel::Init (0xf86dc)<br/>UDP bind :24024"]
+    C --> E["CommandChannel / NotificationChannel<br/>BaseChannel::StartListening (0xfa5d8)<br/>TCP bind :0 + listen (内核分配临时端口)"]
+    D -.->|"收到 UDP 24024 发现广播<br/>DiscoveryChannel::Process (0xf885c)"| F["BaseChannel::GetPort (0xfa72c)<br/>→ AkSocket::GetPort (0xf9544, getsockname)<br/>回填实际临时 TCP 端口并应答"]
 ```
 
-只覆盖 BKHD 前 16 字节（版本、BankID、语言 ID、反馈标志），最后 4 字节（`dwProjectID`）不参与。
-该密钥全局在 `.bss`，**游戏库中没有任何写入点**，
-因此恒为 0，异或分支永不执行——这是一条**未被使用**的引擎能力，不是本作的保护手段。
+* **游戏侧配置**：`wwiseinitializer.bdl` 中 Android 平台的 `AkWwiseInitializationSettings` 配置为 `BasePath=SoundBanks`、`StartupLanguage=Japanese (JP)`、`SampleRate=48000`、`SamplesPerFrame=1024`、`MonitorQueuePoolSize=65536`；`CommsSettings` 为 `DiscoveryBroadcastPort=24024`、`CommandPort=0`、`NotificationPort=0`、`InitializeSystemComms=1`、`PoolSize=262144`。
+* **动态端口暴露**：`AK::Comm::Init`（`0xf7da4`）允许命令/通知端口为 `0`；`BaseChannel::StartListening`（`0xfa5d8`）直接对其执行 `bind(0)` + `listen()` 获取内核分配的临时 TCP 端口。当收到局域网 UDP `24024` 发现请求时，`DiscoveryChannel::Process`（`0xf885c`）经 `BaseChannel::GetPort`（`0xfa72c`）检测到配置端口为 `0` 后，调用 `AkSocket::GetPort`（`0xf9544` → `getsockname()`）读取实际绑定的临时端口并写入应答包。因此局域网内的 Wwise Authoring 可直接发现并连接运行中的游戏客户端，属随包发布的调试暴露面。
+* 此外，`_ZN2AK4Comm*` 系列符号以 default 可见性导出，进程内代码可直接通过 `dlsym` 启停通信模块。
 
-### 初始化顺序保护与断言
+### 插件注册表与动态插件加载
 
-* `CSharp_Init_0`（`0x5b650`）依次创建内存管理器、Stream Manager、Android 输出、SoundEngine、
-  Music Engine；失败时输出 `Cannot create the memory manager.` / `Cannot initialize sound engine.` 等。
-* 初始化时把 `AkInitSettings` 内的一个函数指针（偏移 `+0x50`，按 Wwise 布局为断言钩子 `pfnAssertHook`）
-  指向 `0x5aa04`：只格式化
-  `AKASSERT: <expr>. File: <file>, line: <n>` 并交给 Monitor/回调序列化器输出（logcat tag `AKDEBUG`），
-  **不会 abort**。即畸形数据触发断言时表现为错误日志，不会直接杀进程。
-* `CSharp_Term_0` 在未初始化时只输出 `Term() called before successful initialization.`。
+`.init_array` 中 19 个构造函数向 `g_pAKPluginList`（`0x4311b8`）注册 **21 个**内建静态插件（`company = 0`，Audiokinetic；节点大小 `0x70`，含 `next`/`type`/`company`/`pluginID`/`create`/`createParam`），符号名均经官方 `Debug` 库核实：
 
-### 通信 / Profiler 模块（AK::Comm）
+| 类型         | 已注册插件 ID → 符号 / 名称                                                                                                                               |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Codec (`1`)  | `4` = Vorbis（`AkVorbisDecoderRegistration`）；`19` = Ogg Opus（`AkOggOpusDecoderRegistration`）；`20` = WEM Opus（`AkWemOpusDecoderRegistration`）        |
+| Source (`2`) | `100` = Sine；`101` = Silence；`102` = Tone Generator；`200` = Audio Input                                                                                |
+| Effect (`3`) | `105` = Parametric EQ、`106` = Delay、`108` = Compressor、`109` = Expander、`110` = Peak Limiter、`115` = Matrix Reverb、`118` = RoomVerb、`125` = Flanger、`129` = Meter、`138` = Harmonizer、`139` = Gain、`171` = Reflect |
+| Sink (`7`)   | `174` = Default Sink（`DefaultSinkRegistration`）；`181` = Dummy / No Output Sink（`DummySinkRegistration`）                                              |
 
-这是本库最值得注意的**攻击面**，且只有 Profile/Debug 配置才包含（Release 配置下整个模块被编译掉）：
+* **游戏资源实测**：扫描全量 1,040 个 `.bnk` 的 `HIRC` 块，全部 41,187 个 Sound 对象均使用内建 Codec `4`（Vorbis）；效果器仅引用 5 种内建 Effect（`105` ×1、`108` ×1、`110` ×1、`118` ×3、`139` ×1），**未引用任何外部动态插件**。
+* **动态插件接口**：`CSharp_RegisterPluginDLL`（`0x610a0` → `0x1ec7cc`）支持在未传路径时通过 JNI 取 `nativeLibraryDir` 拼接 `lib<name>.so`，再 `dlopen(..., RTLD_NOW)` 并查找 `g_pAKPluginList` 完成注册（找不到符号返回 `7`，`dlopen` 失败返回 `66`）。本作 APK 未打包任何独立 Wwise DSP 插件库。
 
-* 导入 `socket`/`bind`/`listen`/`accept`/`select`/`sendto`/`recvfrom`/`gethostname`/`inet_addr` 等；
-  Release 配置下没有这些导入。
-* `AK::Comm::GetDefaultInitSettings`（`0xf7cac`）默认值：发现广播端口 **24024**、命令端口 **0**、
-  通知端口 **0**、`bInitSystemLib = 1`、`szAppNetworkName = "Unspecified"`。
-* `AK::Comm::Init`（`0xf7da4`）校验：发现端口为 0 或三个端口互相重复时返回 `31`
-  （`AK_InvalidParameter`）；命令/通知端口为 0 **不算错误**。
-* `AK::Comm::Start`（`0xf82b8`）无条件依次启动：`Network::Init` → 发现通道
-  （UDP，`0xf86dc`，失败时打印 `DiscoveryChannel::Init() -> m_socket.Bind() failed...`）→
-  命令通道与通知通道（`0xfa5d8`，直接 `bind()` 后 `listen()`；没有“端口为 0 即跳过”的分支，
-  因此按 POSIX 语义会绑定到内核分配的临时端口——推断，待真机确认）。
-* `CSharp_InitCommunication_0`（`0x5b894`）把托管 `AkCommunicationSettings` 逐字段拷入 C 结构后调用
-  `AK::Comm::Init`，失败输出 `Cannot initialize Wwise communication.`。
-* `AK::Comm::Init/Term/GetCurrentSettings` 等以 **default 可见性动态符号**导出（`_ZN2AK4Comm*`），
-  进程内任意代码都可用 `dlsym` 直接启停通信模块；Release 配置中这些符号不存在。
+### 运行时基础组件（内存、I/O 与日志）
 
-游戏侧确实启用了它：
-
-* AssetBundle `assets/.../resources/wwiseinitializer.bdl` 内的 `AkWwiseInitializationSettings`（Android 平台）：
-  `BasePath=SoundBanks`、`StartupLanguage=Japanese (JP)`、`SampleRate=48000`、`SamplesPerFrame=1024`、
-  `MonitorQueuePoolSize=65536`、`DebugOutOfRangeCheckEnabled=0`；
-  `CommsSettings`：`PoolSize=262144`、`DiscoveryBroadcastPort=24024`、`CommandPort=0`、
-  `NotificationPort=0`、`InitializeSystemComms=1`、`NetworkName=""`。
-* `AkWwiseInitializationSettings.InitializeSoundEngine()`（IL2CPP `0x1cbe500`）在 `AkSoundEngine.Init`
-  成功后**无条件**调用 `AkSoundEngine.InitCommunication`（`0x1cbe708`，目标 `0x15ae654`）。
-
-结论：运行时至少会绑定 UDP/24024 的 Wwise 发现广播套接字，并按配置为命令/通知通道调用 `bind(0)`
-（系统分配临时 TCP 端口，推断）。配置值为 0，Wwise Authoring 无法从配置得知端口，实际可利用性低；
-但这是随包发布的调试/Profiler 通道，属于不必要的局域网暴露面（Release 配置下该路径为空实现，
-`CSharp_InitCommunication` 直接返回 `AK_NotImplemented`）。
-
-### 动态插件加载
-
-`CSharp_RegisterPluginDLL`（`0x610a0` → `0x1ec7cc`）按以下顺序解析路径并加载：
-
-```text
-路径为空时：JNI 取 Activity.getApplicationInfo().nativeLibraryDir
-           → 拼接 nativeLibraryDir + "/lib" + <name> + ".so"
-然后：dlopen(path, RTLD_NOW) → dlsym(handle, "g_pAKPluginList") → 注册插件
-      dlsym 失败：log "Plugin DLL does not have g_pAKPluginList symbol exported..."，返回 7
-      dlopen 失败：log dlerror()，返回 66
-```
-
-即引擎允许在运行时 `dlopen` 任意 `.so` 并注册其中的插件表；本作 APK 未打包任何 Wwise 插件库，
-因此该接口即便被调用也没有可加载的插件。
-
-### 内建插件静态注册表
-
-`.init_array` 中 19 个构造函数把 `AK::PluginRegistration` 节点压入 `g_pAKPluginList`
-（节点 `0x70` 字节，关键字段：`+0 next`、`+8 type`、`+0xC company`、`+0x10 pluginID`、
-`+0x18 create`、`+0x20 createParam`）。游戏库注册内容：
-
-| 类型         | 插件 ID → 名称（名称按 Wwise 2019.2.5 调试符号推断）                                                     |
-|--------------|-----------------------------------------------------------------------------------------------------------|
-| Codec (`1`)  | 4 = Vorbis；19/20 = Opus（WEM / Ogg 两个变体）                                                            |
-| Source (`2`) | 100 = Sine；101 = Silence；102 = Tone Generator；200 = Audio Input                                        |
-| Effect (`3`) | 105 = Parametric EQ、106 = Delay、108 = Compressor、109 = Expander、110 = Peak Limiter、115 = Matrix Reverb、118 = RoomVerb、125 = Flanger、129 = Meter、138 = Harmonizer、139 = Gain、171 = Reflect |
-| Sink (`7`)   | 174、181（名称未确认）                                                                                     |
-
-`company` 均为 0（Audiokinetic）。Wwise 2019.2.5 还把一批效果/源作为**可选动态插件**单独发布
-（Guitar Distortion、Pitch Shifter、Recorder、Stereo Delay、Time Stretch、Tremolo、Synth One、
-Convolution Reverb、SoundSeed、Auro、iZotope、McDSP 等），这些 ID 不在静态表中；
-本作 APK 未打包任何插件库，因此相应效果在运行时不注册。
-
-### 内存分配与日志
-
-* 内置 **rpmalloc** 作为 SoundEngine 的内存分配器，导出 `ak_rpmalloc*`/`ak_rpaligned_*` 系列；
-  `ak_rpmalloc_thread_verify_integrity`（`0xe7eb0`）校验线程缓存/空闲链表完整性，可发现堆破坏。
-* 所有调试点输出走 `__android_log_print(4, "AKDEBUG", ...)`（INFO 级），tag 固定为 `AKDEBUG`；
-  Release 配置中该 tag 与 353 条告警串全部不存在。
-* Monitor 错误通过 `AkCallbackManager.SetMonitoringCallback` 回到 C#（`SoundManager` 注册了
-  `ErrorLevel_All`）。
+* **内存分配**：内置 `rpmalloc`（导出 `ak_rpmalloc*` / `ak_rpaligned_*`），含空闲链表完整性校验函数 `ak_rpmalloc_thread_verify_integrity`（`0xe7eb0`）。
+* **音频流 I/O**：结合 `AAssetManager` 与内置 `libzip` 读取 APK/OBB 内嵌音频资源，并支持通过标准 POSIX I/O 加载持久化目录下载的 `.bnk`。
+* **日志与监控**：原生调试日志固定通过 `__android_log_print(4, "AKDEBUG", ...)` 输出；托管侧 `SoundManager.Initialize()` 虽以 `ErrorLevel_All` 注册了 `AkCallbackManager.SetMonitoringCallback`，但回调 `SoundManager.MonitoringCallback`（RVA `0x2EE60A8`）为空实现。
 
 ## 引用
 
-* `Scripts/Assembly-CSharp/Oz/Framework/SoundModule/SoundManager.cs`：`Initialize()` 加载
-  `WwiseInitializer/WwiseGlobal`、注册 `AkCallbackManager.SetMonitoringCallback(ErrorLevel_All, ...)`；
-  `LoadBank()`/`LoadBankAsync()`/`UnloadBank()` 转调 `AkBankManager`。
-* `Scripts/Assembly-CSharp/Oz/Framework/Launcher.cs`：退出时 `AkSoundEngine.Term()`。
-* `Scripts/Assembly-CSharp/EditorEnviroment.cs`：编辑器环境下给对象补 `AkInitializer`。
-* `Scripts/Stubs/WwiseStubs.cs`、`Scripts/Assembly-CSharp/AssemblyCSharpStubs.cs`：`AkInitializer`、
-  `AkSoundEngine`、`AkCallbackManager` 等桩声明（Wwise 托管层本身未还原，见 `UNRESTORED-global.txt`）。
-* AssetBundle `assets/asset-latest/AssetBundles/assets/products/resources/wwiseinitializer.bdl`：
-  `AkInitializer` 预制体与 `AkWwiseInitializationSettings` 多平台配置。
-* `assets/asset-latest/SoundBanks/`：1040 个 `.bnk`（`Japanese (JP)` 语言目录），版本 135、明文。
-* [APK.md](APK.md)：原生库清单与加固总览；[libexample.so.md](libexample.so.md)：本文档模板。
+* [SoundManager.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/Oz/Framework/SoundModule/SoundManager.cs)：`Initialize()` 加载 `WwiseInitializer/WwiseGlobal` 并注册空的 `MonitoringCallback`；`LoadBank()`/`LoadBankAsync()`/`UnloadBank()` 转调 `AkBankManager`。
+* [Launcher.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/Oz/Framework/Launcher.cs)：退出时调用 `AkSoundEngine.Term()`。
+* [EditorEnviroment.cs](../../com.klab.lapis-1.5.0/Scripts/Assembly-CSharp/EditorEnviroment.cs)：编辑器环境下为对象补充 `AkInitializer`。
+* [WwiseStubs.cs](../../com.klab.lapis-1.5.0/Scripts/Stubs/WwiseStubs.cs)：`AkInitializer`、`AkSoundEngine`、`AkCallbackManager` 等托管层桩声明。
+* `assets/asset-latest/AssetBundles/assets/products/resources/wwiseinitializer.bdl`：`AkInitializer` 预制体与 `AkWwiseInitializationSettings` 多平台配置。
+* [Wwise-SoundBank.md](../assets/Wwise-SoundBank.md)：`SoundBanks/` 目录 1,040 个 `.bnk` 的来源、事件名哈希与结构说明。
+* [APK.md](APK.md)、[libklabniceway.so.md](libklabniceway.so.md)：原生库总览与外壳校验范围。
 
 ## 待探究
 
-* [ ] Sink 类型插件 ID 174/181 的具体名称与用途。
-* [ ] 游戏 Bank 是否引用了仅以动态插件形式提供的效果（若引用，该效果在真机上会静默失效）。
-* [ ] 命令/通知端口配置为 0 时，运行时实际绑定的临时 TCP 端口是否会被 Wwise 发现应答暴露；
-      需真机抓包确认（关系到局域网内是否可被 Wwise Authoring 连接）。
-* [ ] `AkWwiseInitializationSettings.AdvancedSettings.m_EngineLogging` 的具体映射（是否等价于
-      `pfnAssertHook`/Monitor 级别）。
-* [ ] Bank 版本 118–134 的兼容读取路径（“旧版本”标志）未逐分支验证，未确认是否会绕过后续校验。
-* [ ] armv7 仅静态核对了导出、版本常量、`.comment` 与初始化表，未逐函数分析。
+* [ ] 真机环境下确认 `AK::Comm` 监听的 UDP `24024` 与临时 TCP 端口在局域网内的实际连通性（是否受设备侧网络权限或防火墙策略限制）。
