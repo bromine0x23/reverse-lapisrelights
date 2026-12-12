@@ -272,7 +272,7 @@ namespace Jigbox.TextView.ParserV2
         public sealed class Enumerator : IEnumerator<Token>, IEnumerable
         {
             private List<Token> tokens;
-            private int currentIndex;
+            internal int currentIndex;   // 外层 TextTokenizer.GetTokens 需要直接赋值
             private Token current;
 
             public Token Current

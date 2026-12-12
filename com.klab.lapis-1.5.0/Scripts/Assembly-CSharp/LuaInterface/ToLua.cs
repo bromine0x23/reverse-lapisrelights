@@ -1,4 +1,4 @@
-// =============================================================================
+﻿// =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  LuaInterface.ToLua
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
@@ -19,7 +19,7 @@ using UnityEngine.UI;
 
 namespace LuaInterface
 {
-    public static class ToLua
+    public static partial class ToLua
     {
         private static Type monoType;
         public static ToLua.LuaTableToVar[] ToVarMap;

@@ -1,4 +1,4 @@
-// =============================================================================
+﻿// =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Switch
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
@@ -13,7 +13,7 @@ using UnityEngine;
 using UnityEngine.Playables;
 
 [Serializable]
-public class Switch : ScenarioClip
+public partial class Switch : ScenarioClip
 {
     public string NameKey;
     public List<Switch.Case> Cases;

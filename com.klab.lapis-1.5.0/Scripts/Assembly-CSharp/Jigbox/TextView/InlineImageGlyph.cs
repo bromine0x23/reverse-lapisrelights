@@ -1,10 +1,10 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Jigbox.TextView.InlineImageGlyph
-//  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
-//  说明：行内图片的 IGlyph 实现。xMin/yMin 恒为 0，xMax/yMax 取 Width/Height；
-//        IsWhiteSpaceOrControl 恒为 false；GetVisibleCharacter 恒为 '□'(0x25A1)。
-//        未还原：GetVertices (0x1817A30)。
+//  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（逐指令还原）
+//  说明：内联图片的 IGlyph 实现。xMin/yMin 恒为 0，xMax/yMax 取 Width/Height，
+//        IsWhiteSpaceOrControl 恒为 false，GetVisibleCharacter 恒为 '□'(0x25A1)；
+//        GetVertices (0x1817A30) 已还原。
 // =============================================================================
 
 using System;
@@ -70,7 +70,22 @@ namespace Jigbox.TextView
         // RVA: 0x1817A30
         public void GetVertices(ref UIVertex[] vertices, float offsetX, float offsetY, Color color)
         {
-            throw new NotImplementedException("InlineImageGlyph.GetVertices 尚未还原");
+            vertices[0].position = new Vector3(0f, 0f, 0f);          // 0x1817A60–0x1817A78
+            vertices[1].position = new Vector3(Width, 0f, 0f);       // 0x1817A90–0x1817AAC
+            vertices[2].position = new Vector3(Width, Height, 0f);   // 0x1817AC4–0x1817AE4
+            vertices[3].position = new Vector3(0f, Height, 0f);      // 0x1817AFC–0x1817B38
+
+            Color32 vertexColor = color;                              // 0x1817BA4（Color32.op_Implicit）
+
+            for (int i = 0; i < 4; i++)                               // 0x1817B3C–0x1817BC8
+            {
+                vertices[i].position = new Vector3(
+                    vertices[i].position.x + offsetX,                 // 0x1817B58–0x1817B60
+                    vertices[i].position.y + offsetY,                 // 0x1817B7C–0x1817B84
+                    vertices[i].position.z);
+
+                vertices[i].color = vertexColor;                      // 0x1817BC4 (0x48)
+            }
         }
     }
 }

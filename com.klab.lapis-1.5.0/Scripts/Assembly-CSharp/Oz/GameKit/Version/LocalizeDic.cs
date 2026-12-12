@@ -1,4 +1,4 @@
-// =============================================================================
+﻿// =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Oz.GameKit.Version.LocalizeDic
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
@@ -11,7 +11,7 @@ using Oz.GameFramework.Runtime;
 
 namespace Oz.GameKit.Version
 {
-    public class LocalizeDic
+    public partial class LocalizeDic
     {
         private static Dictionary<string, Dictionary<string, string>> m_Dictionary;
 

@@ -1,16 +1,23 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Jigbox.Delegatable.DelegatableObject
-//  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
-//  说明：本轮还原 Callback 委托、静态 BindingFlags、Target/MethodName、Clear 与构造；
-//        Parameters/ParametersInfo/IsValid、Execute*/SetEvent*/Executes*、
-//        ToString*/Equals/GetHashCode/FindCallback 仍待还原。
+//  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编 / IsilDump
+//  已还原：Callback、BindingFlags、Target/MethodName、Clear、ctor、
+//          Parameters(0x1CAB9E4)、ParametersInfo(0x1CAC0D8)、IsValid(0x1CAB114)、
+//          Execute()(0x1CAC110)、Execute(object[])(0x1CACCD4)、Execute<T>、
+//          SetEvent×3、Executes×3、ToString(0x1CADE04)、ToStringTrimNameSpace(0x1CAA6E8)、
+//          AddMethodParameter(0x1CAD5A4)、Equals(0x1CAD720)、GetHashCode(0x1CADD18)、
+//          FindCallback(0x1CABA1C)。
+//  验证：Execute/IsValid/Equals/ToString 已有运行时用例；FindCallback 的 target/methodInfo
+//        分支受 Cpp2IL UnityEngine.Object 运算符桩（op_Equality 恒真）限制，未做运行时断言。
 // =============================================================================
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Text;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Jigbox.Delegatable
 {
@@ -70,6 +77,36 @@ namespace Jigbox.Delegatable
                     methodInfo = null;
                     callback = null;
                 }
+            }
+        }
+
+        public ArgumentParameter[] Parameters
+        {
+            // RVA: 0x1CAB9E4
+            get
+            {
+                if (!isCached)          // 0x1CAB9F0
+                {
+                    isCached = true;     // 0x1CABA04
+                    FindCallback();      // 0x1CABA08
+                }
+
+                return parameters;       // 0x1CABA0C
+            }
+        }
+
+        public ParameterInfo[] ParametersInfo
+        {
+            // RVA: 0x1CAC0D8
+            get
+            {
+                if (!isCached)          // 0x1CAC0E4
+                {
+                    isCached = true;     // 0x1CAC0F8
+                    FindCallback();      // 0x1CAC0FC
+                }
+
+                return parametersInfo;   // 0x1CAC100
             }
         }
 
@@ -563,6 +600,86 @@ namespace Jigbox.Delegatable
                 parameters[i] = new ArgumentParameter();
                 parameters[i].Type = parametersInfo[i].ParameterType;
             }
+        }
+
+        // RVA: 0x1CADE04
+        public override string ToString()
+        {
+            if (target != null)                                  // 0x1CADE6C
+            {
+                StringBuilder builder = new StringBuilder();     // 0x1CADE8C
+                ToStringTrimNameSpace(builder, target.GetType());   // 0x1CADED0
+
+                if (string.IsNullOrEmpty(methodName))            // 0x1CADEE0
+                {
+                    builder.Append("/[delegate]");               // 0x1CADEFC
+                }
+                else
+                {
+                    builder.AppendFormat("/{0}", methodName);    // 0x1CADF40
+                }
+
+                if (!isCached)                                   // 0x1CADF44
+                {
+                    isCached = true;
+                    FindCallback();                              // 0x1CADF58
+                }
+
+                AddMethodParameter(builder, parametersInfo);     // 0x1CADF80
+                return builder.ToString();                       // 0x1CADF9C
+            }
+
+            if (callback != null)                                // 0x1CADF0C
+            {
+                return "Lambda -> " + callback.Method.DeclaringType;   // 0x1CADF18 / 0x1CAE064
+            }
+
+            if (eventDelegate != null)                           // 0x1CADFA0
+            {
+                return "Lambda -> " + eventDelegate.Method.DeclaringType;   // 0x1CAE02C / 0x1CAE064
+            }
+
+            return "[delegate]";                                 // 0x1CAE000
+        }
+
+        // RVA: 0x1CAA6E8
+        public static void ToStringTrimNameSpace(StringBuilder builder, Type type)
+        {
+            string fullName = type.ToString();      // 0x1CAA734（slot 3 = Object.ToString）
+            builder.Length = 0;                     // 0x1CAA74C
+            builder.Append(fullName);               // 0x1CAA75C
+
+            int index = fullName.LastIndexOf(".");  // 0x1CAA778
+            if (index != -1)                        // 0x1CAA77C
+            {
+                builder.Remove(0, index + 1);       // 0x1CAA7A0
+            }
+        }
+
+        // RVA: 0x1CAD5A4
+        public static void AddMethodParameter(StringBuilder builder, ParameterInfo[] parameters)
+        {
+            if (parameters == null || parameters.Length == 0)   // 0x1CAD5E8/0x1CAD5F0
+            {
+                return;
+            }
+
+            builder.Append('(');                                // 0x1CAD604
+
+            StringBuilder typeName = new StringBuilder();       // 0x1CAD620
+
+            for (int i = 0; i < parameters.Length; i++)         // 0x1CAD628–0x1CAD6D0
+            {
+                if (i != 0)                                     // 0x1CAD640
+                {
+                    builder.Append(',');
+                }
+
+                ToStringTrimNameSpace(typeName, parameters[i].ParameterType);   // 0x1CAD66C/0x1CAD69C
+                builder.Append(typeName.ToString());            // 0x1CAD6C0
+            }
+
+            builder.Append(')');                                // 0x1CAD6F4
         }
 
         // RVA: 0x1CAB97C

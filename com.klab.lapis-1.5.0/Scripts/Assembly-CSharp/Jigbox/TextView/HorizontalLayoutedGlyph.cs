@@ -1,11 +1,10 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Jigbox.TextView.HorizontalLayoutedGlyph
-//  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
-//  已还原：字段、自动属性、OffsetX/OffsetY、构造。
-//  未还原（当前抛 NotImplementedException）：xMin(0x1816358)/xMax(0x1816428)/
-//  yMin(0x18164F8)/yMax(0x18165C0)/yMinOffsetSpecialAdjusted(0x1816688)/
-//  yMaxOffsetSpecialAdjusted(0x181668C)/GetVertices(0x18166BC)/GetMirrorVertices(0x18167AC)。
+//  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（逐指令还原）
+//  已还原：字段、自动属性、OffsetX/OffsetY、xMin/xMax/yMin/yMax、
+//          yMinOffsetSpecialAdjusted/yMaxOffsetSpecialAdjusted、构造、
+//          GetVertices(0x18166BC)、GetMirrorVertices(0x18167AC)。
 // =============================================================================
 
 using System;
@@ -78,13 +77,26 @@ namespace Jigbox.TextView
         // RVA: 0x18166BC
         public void GetVertices(ref UIVertex[] vertices, float offsetY, Color color)
         {
-            throw new NotImplementedException("HorizontalLayoutedGlyph.GetVertices 尚未还原");
+            Glyph glyph = (Glyph)GlyphPlacement.Glyph;     // 0x1816718–0x1816758
+
+            glyph.GetVertices(
+                ref vertices,
+                TextLineOffsetX + JustifyShiftOffsetX + GlyphPlacement.X,   // 0x181675C–0x1816778
+                TextLineOffsetY + offsetY - GlyphPlacement.Y,               // 0x181675C–0x181677C
+                color);                                                     // 0x18167A4（尾调用）
         }
 
         // RVA: 0x18167AC
         public void GetMirrorVertices(ref UIVertex[] vertices, float offsetY, Color color, float mirrorOffsetX)
         {
-            throw new NotImplementedException("HorizontalLayoutedGlyph.GetMirrorVertices 尚未还原");
+            Glyph glyph = (Glyph)GlyphPlacement.Glyph;     // 0x181680C–0x181684C
+
+            glyph.GetMirrorVertices(
+                ref vertices,
+                TextLineOffsetX + JustifyShiftOffsetX + GlyphPlacement.X,   // 0x1816850–0x181686C
+                TextLineOffsetY + offsetY - GlyphPlacement.Y,               // 0x1816850–0x1816870
+                color,
+                mirrorOffsetX);                                             // 0x181689C（尾调用）
         }
     }
 }

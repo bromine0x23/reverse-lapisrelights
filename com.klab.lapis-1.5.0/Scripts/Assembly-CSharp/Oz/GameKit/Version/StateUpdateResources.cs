@@ -1,4 +1,4 @@
-// =============================================================================
+﻿// =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Oz.GameKit.Version.StateUpdateResources
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
@@ -18,7 +18,7 @@ using UnityEngine;
 
 namespace Oz.GameKit.Version
 {
-    public class StateUpdateResources : State<eProcedure>
+    public partial class StateUpdateResources : State<eProcedure>
     {
         protected VersionControl m_VersionControl;
         protected string m_CdnUri;

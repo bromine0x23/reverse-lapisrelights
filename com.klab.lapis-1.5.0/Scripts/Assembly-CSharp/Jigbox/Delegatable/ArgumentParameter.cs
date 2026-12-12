@@ -7,6 +7,7 @@
 using System;
 using System.Reflection;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Jigbox.Delegatable
 {
@@ -102,7 +103,7 @@ namespace Jigbox.Delegatable
                 return null;
             }
             // RVA: 0x1CAA334
-            set { value = value; }
+            set { this.value = value; }
         }
 
         public System.Type Type

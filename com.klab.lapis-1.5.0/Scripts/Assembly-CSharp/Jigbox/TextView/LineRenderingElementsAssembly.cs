@@ -227,7 +227,7 @@ namespace Jigbox.TextView
 
                 if (glyphSpec is FontGlyphSpec)
                 {
-                    height = catalog.Get(glyphSpec).Height;              // 0x181BE38
+                    height = catalog.Get((FontGlyphSpec)glyphSpec).Height;              // 0x181BE38
                 }
                 else if (glyphSpec is ImageGlyphSpec imageGlyphSpec)
                 {
@@ -353,7 +353,7 @@ namespace Jigbox.TextView
         }
         public class AssembleOption : MainRenderingElementOption
         {
-            protected TextView textView; // 0x10
+            protected Jigbox.Components.TextView textView; // 0x10
 
             public virtual SpacingUnit SpacingUnit
             {
@@ -380,7 +380,7 @@ namespace Jigbox.TextView
             }
 
             // RVA: 0x181D498
-            public AssembleOption(TextView textView)
+            public AssembleOption(Jigbox.Components.TextView textView)
             {
                 this.textView = textView;
             }

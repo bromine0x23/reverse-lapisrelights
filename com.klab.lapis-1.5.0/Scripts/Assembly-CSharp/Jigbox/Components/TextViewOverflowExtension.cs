@@ -198,6 +198,225 @@ namespace Jigbox.Components
             return shrinkEnabled && !cachedShrinkedSize.HasValue;
         }
 
+        // RVA: 0x1918F18
+        public void UnnecessarySqueeze(float glyphScaleX)
+        {
+            cachedSqueezedSize = glyphScaleX;    // 0x30
+        }
+
+        // RVA: 0x1919394
+        public void UnnecessaryShrink(int fontSize)
+        {
+            cachedShrinkedSize = fontSize;       // 0x38
+        }
+
+        // RVA: 0x191F898
+        public virtual void RequireCalculate()
+        {
+            cachedSqueezedSize = null;   // 0x191F898 (0x30)
+            cachedShrinkedSize = null;   // 0x191F898 (0x38)
+        }
+
+        // RVA: 0x191F0F0
+        public virtual float CalculateSqueezedSize(ISqueezeParameter parameter)
+        {
+            switch (CriterionSize)                       // 0x191F12C（vtable slot 4）
+            {
+                case SqueezeAndShrinkCriterionSize.FirstLineWidth:
+                    return CalculateAtFirstLineWidth(parameter as SqueezeFirstLineWidthParameter);  // 0x191F1D8
+
+                case SqueezeAndShrinkCriterionSize.AllLineHeight:
+                    return CalculateAtAllLineHeight(parameter as SqueezeAllLineHeightParameter);    // 0x191F200
+
+                default:
+                    return 1f;                           // 0x191F1A8
+            }
+        }
+
+        // RVA: 0x191F48C
+        public virtual int CalculateShrinkedFontSize(IShrinkParameter parameter)
+        {
+            switch (CriterionSize)                       // 0x191F4C8
+            {
+                case SqueezeAndShrinkCriterionSize.FirstLineWidth:
+                    return CalculateAtFirstLineWidth(parameter as ShrinkFirstLineWidthParameter);   // 0x191F564
+
+                case SqueezeAndShrinkCriterionSize.AllLineHeight:
+                    return CalculateAtAllLineHeight(parameter as ShrinkAllLineHeightParameter);     // 0x191F58C
+
+                default:
+                    return 1;
+            }
+        }
+
+        // RVA: 0x191F204
+        protected float CalculateAtFirstLineWidth(SqueezeFirstLineWidthParameter parameter)
+        {
+            if (!cachedSqueezedSize.HasValue)            // 0x191F24C
+            {
+                cachedSqueezedSize = 1f;                 // 0x191F270
+            }
+
+            float result;
+            if (RectTransform.rect.width < parameter.NecessaryWidth)   // 0x191F2B0
+            {
+                // 0x191F2D0 常量 -100f：scale 递减、下限 1 - max/100
+                result = Mathf.Max(
+                    parameter.GlyphScaleX - squeezeStepSize / 100f,
+                    1f - squeezeMaxSize / 100f);         // 0x191F30C
+            }
+            else
+            {
+                result = parameter.GlyphScaleX;          // 0x191F2AC
+            }
+
+            cachedSqueezedSize = result;                 // 0x191F330
+            return cachedSqueezedSize.Value;             // 0x191F340
+        }
+
+        // RVA: 0x191F360
+        protected float CalculateAtAllLineHeight(SqueezeAllLineHeightParameter parameter)
+        {
+            float result;
+            if (parameter.NecessaryHeight > RectTransform.rect.height)   // 0x191F3DC
+            {
+                result = Mathf.Max(
+                    parameter.GlyphScaleX - squeezeStepSize / 100f,
+                    1f - squeezeMaxSize / 100f);         // 0x191F438
+            }
+            else
+            {
+                result = parameter.GlyphScaleX;          // 0x191F3D8
+            }
+
+            cachedSqueezedSize = result;                 // 0x191F458
+            return cachedSqueezedSize.Value;             // 0x191F46C
+        }
+
+        // RVA: 0x191F5A0
+        protected int CalculateAtFirstLineWidth(ShrinkFirstLineWidthParameter parameter)
+        {
+            float width = RectTransform.rect.width;      // 0x191F60C
+            int fontSize = parameter.FontSize;           // 0x191F618
+
+            int result;
+            if (width < parameter.NecessaryWidth)        // 0x191F620
+            {
+                int scaled = Mathf.FloorToInt(width / parameter.NecessaryWidth * fontSize);   // 0x191F658
+                if (scaled == fontSize)                  // 0x191F670–0x191F678
+                {
+                    scaled -= 1;
+                }
+
+                result = Mathf.Max(scaled, shrinkMinFontSize);   // 0x191F698
+            }
+            else
+            {
+                result = fontSize;                       // 0x191F808
+            }
+
+            cachedShrinkedSize = result;                 // 0x191F6D4
+            return cachedShrinkedSize.Value;             // 0x191F6E8
+        }
+
+        // RVA: 0x191F708
+        protected int CalculateAtAllLineHeight(ShrinkAllLineHeightParameter parameter)
+        {
+            float height = RectTransform.rect.height;    // 0x191F774
+            int fontSize = parameter.FontSize;           // 0x191F790
+
+            int result;
+            if (parameter.NecessaryHeight > height)      // 0x191F784
+            {
+                if (parameter.LogicalLineHeight > height)    // 0x191F794
+                {
+                    int scaled = Mathf.FloorToInt(height / parameter.LogicalLineHeight * fontSize);   // 0x191F7CC
+                    if (scaled == fontSize)              // 0x191F7E4–0x191F7EC
+                    {
+                        scaled -= 1;
+                    }
+
+                    result = Mathf.Max(scaled, shrinkMinFontSize);   // 0x191F840
+                }
+                else
+                {
+                    result = Mathf.Max(fontSize - 1, shrinkMinFontSize);   // 0x191F834/0x191F840
+                }
+            }
+            else
+            {
+                result = fontSize;                       // 0x191F808
+            }
+
+            cachedShrinkedSize = result;                 // 0x191F864
+            return cachedShrinkedSize.Value;             // 0x191F878
+        }
+
+        // ---------------------------------------------------------------------
+        //  嵌套参数类型（标记接口 + 4 个参数类）
+        // ---------------------------------------------------------------------
+        public interface ISqueezeParameter
+        {
+        }
+
+        public interface IShrinkParameter
+        {
+        }
+
+        public class SqueezeFirstLineWidthParameter : ISqueezeParameter
+        {
+            public float GlyphScaleX { get; set; }      // 0x10
+            public float NecessaryWidth { get; set; }   // 0x14
+
+            // RVA: 0x1918F88
+            public SqueezeFirstLineWidthParameter(float glyphScaleX, float necessaryWidth)
+            {
+                GlyphScaleX = glyphScaleX;
+                NecessaryWidth = necessaryWidth;
+            }
+        }
+
+        public class SqueezeAllLineHeightParameter : ISqueezeParameter
+        {
+            public float GlyphScaleX { get; set; }      // 0x10
+            public float NecessaryHeight { get; set; }  // 0x14
+
+            // RVA: 0x19190B4
+            public SqueezeAllLineHeightParameter(float glyphScaleX, float necessaryHeight)
+            {
+                GlyphScaleX = glyphScaleX;
+                NecessaryHeight = necessaryHeight;
+            }
+        }
+
+        public class ShrinkFirstLineWidthParameter : IShrinkParameter
+        {
+            public int FontSize { get; set; }           // 0x10
+            public float NecessaryWidth { get; set; }   // 0x14
+
+            // RVA: 0x1919404
+            public ShrinkFirstLineWidthParameter(int fontSize, float necessaryWidth)
+            {
+                FontSize = fontSize;
+                NecessaryWidth = necessaryWidth;
+            }
+        }
+
+        public class ShrinkAllLineHeightParameter : IShrinkParameter
+        {
+            public int FontSize { get; set; }           // 0x10
+            public float NecessaryHeight { get; set; }  // 0x14
+            public float LogicalLineHeight { get; set; }// 0x18
+
+            // RVA: 0x1919440
+            public ShrinkAllLineHeightParameter(int fontSize, float necessaryHeight, float logicalLineHeight)
+            {
+                FontSize = fontSize;
+                NecessaryHeight = necessaryHeight;
+                LogicalLineHeight = logicalLineHeight;
+            }
+        }
+
         // RVA: 0x191F958
         public TextViewOverflowExtension()
         {

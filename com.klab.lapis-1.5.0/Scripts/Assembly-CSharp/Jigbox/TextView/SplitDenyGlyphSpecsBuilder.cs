@@ -255,7 +255,7 @@ namespace Jigbox.TextView
 
             if (currentGlyphSpecGroup != null && currentGlyphSpecGroup.Mains.Count >= 1)
             {
-                groups.Add(currentSplitDenyGlyphSpecs.CreateImmutable());
+                groups.Add(currentGlyphSpecGroup.CreateImmutable());
                 CurrentLineOf(output).Add(new SplitDenyGlyphSpecs(groups));
             }
 
