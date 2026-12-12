@@ -24,48 +24,51 @@
 
 ## 未还原哈希
 
-| 类别 | 出现文件                | FNV-1 哈希（十进制） | FNV-1 哈希（十六进制） |
-|------|-------------------------|----------------------|------------------------|
-| 事件 | `SE_BATTLE_WEAPON.bnk`  | 257394787            | `0x0F578863`           |
-| 事件 | `SE_BATTLE.bnk`         | 452547817            | `0x1AF954E9`           |
-| 事件 | `SE_BATTLE_MONSTER.bnk` | 938337391            | `0x37EDE46F`           |
-| 事件 | `SE_BATTLE.bnk`         | 1570965383           | `0x5DA30787`           |
-| 事件 | `SE_ADV.bnk`            | 3103472528           | `0xB8FB3B90`           |
-| 事件 | `SE_BATTLE_SKILL.bnk`   | 3205209700           | `0xBF0B9E64`           |
-| 音效 | `VOX_MAN_007_04.bnk`    | 59662939             | `0x038E625B`           |
-| 音效 | `Init.bnk`              | 1675424737           | `0x63DCF3E1`           |
-| 音效 | `Init.bnk`              | 1703677032           | `0x658C0C68`           |
-| 音效 | `Init.bnk`              | 2513915904           | `0x95D75000`           |
-| 音效 | `SE_UI.bnk`             | 4239446561           | `0xFCB0D221`           |
-| 总线 | `Init.bnk`              | 239156776            | `0x0E413E28`           |
-| 总线 | `Init.bnk`              | 899344689            | `0x359AE931`           |
-| 总线 | `Init.bnk`              | 913856764            | `0x367858FC`           |
-| 总线 | `Init.bnk`              | 1675744202           | `0x63E1D3CA`           |
-| 总线 | `Init.bnk`              | 2161421785           | `0x80D4ADD9`           |
-| 总线 | `Init.bnk`              | 2194287968           | `0x82CA2D60`           |
-| 总线 | `Init.bnk`              | 2386992587           | `0x8E469DCB`           |
-| 总线 | `Init.bnk`              | 2484278094           | `0x9413134E`           |
-| 总线 | `Init.bnk`              | 2728432520           | `0xA2A09388`           |
-| 总线 | `Init.bnk`              | 2953564307           | `0xB00BD093`           |
-| 总线 | `Init.bnk`              | 3578860899           | `0xD5511563`           |
-| 总线 | `Init.bnk`              | 3616511759           | `0xD78F970F`           |
-| 总线 | `Init.bnk`              | 3676874804           | `0xDB28A834`           |
-| 总线 | `Init.bnk`              | 3799707610           | `0xE27AEFDA`           |
-| 总线 | `Init.bnk`              | 3827873527           | `0xE428B6F7`           |
-| 总线 | `Init.bnk`              | 3925439749           | `0xE9F97505`           |
-| 总线 | `Init.bnk`              | 3971798794           | `0xECBCD70A`           |
-| 总线 | `Init.bnk`              | 4201966069           | `0xFA74E9F5`           |
-| RTPC | `Init.bnk`              | 301039304            | `0x11F17EC8`           |
-| RTPC | `Init.bnk`              | 551420105            | `0x20DE00C9`           |
-| RTPC | `Init.bnk`              | 760992004            | `0x2D5BD104`           |
-| RTPC | `Init.bnk`              | 1293274452           | `0x4D15CD54`           |
-| RTPC | `Init.bnk`              | 2069771137           | `0x7B5E3381`           |
-| RTPC | `Init.bnk`              | 2305565029           | `0x896C2165`           |
-| RTPC | `Init.bnk`              | 2519192747           | `0x9627D4AB`           |
-| RTPC | `Init.bnk`              | 3202361783           | `0xBEE029B7`           |
-| RTPC | `Init.bnk`              | 3283064653           | `0xC3AF974D`           |
-| 变量 | `Init.bnk`              | 74289166             | `0x046D900E`           |
-| 变量 | `Init.bnk`              | 2113257272           | `0x7DF5BF38`           |
-| 变量 | `Init.bnk`              | 2651321384           | `0x9E07F428`           |
+> FNV 还原结果见各 assets/SoundBanks/*/wwnames.txt 清单
+
+| 类别                            | 出现文件                           | FNV-1 哈希（十进制） | FNV-1 哈希（十六进制） |
+|---------------------------------|------------------------------------|----------------------|------------------------|
+| 音效 (SFX NAMES)                | `Init.bnk`                         | 1675424737           | `0x63DCF3E1`           |
+| 音效 (SFX NAMES)                | `Init.bnk`                         | 1703677032           | `0x658C0C68`           |
+| 音效 (SFX NAMES)                | `Init.bnk`                         | 2513915904           | `0x95D75000`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 239156776            | `0x0E413E28`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 899344689            | `0x359AE931`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 913856764            | `0x367858FC`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 1675744202           | `0x63E1D3CA`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 2161421785           | `0x80D4ADD9`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 2194287968           | `0x82CA2D60`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 2386992587           | `0x8E469DCB`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 2484278094           | `0x9413134E`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 2728432520           | `0xA2A09388`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 2953564307           | `0xB00BD093`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 3578860899           | `0xD5511563`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 3616511759           | `0xD78F970F`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 3676874804           | `0xDB28A834`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 3799707610           | `0xE27AEFDA`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 3827873527           | `0xE428B6F7`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 3925439749           | `0xE9F97505`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 3971798794           | `0xECBCD70A`           |
+| 总线 (BUS NAMES)                | `Init.bnk`                         | 4201966069           | `0xFA74E9F5`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 301039304            | `0x11F17EC8`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 551420105            | `0x20DE00C9`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 760992004            | `0x2D5BD104`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 1293274452           | `0x4D15CD54`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 2069771137           | `0x7B5E3381`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 2305565029           | `0x896C2165`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 2519192747           | `0x9627D4AB`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 3202361783           | `0xBEE029B7`           |
+| 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 3283064653           | `0xC3AF974D`           |
+| 变量 (VARIABLE NAMES)           | `Init.bnk`                         | 74289166             | `0x046D900E`           |
+| 变量 (VARIABLE NAMES)           | `Init.bnk`                         | 2113257272           | `0x7DF5BF38`           |
+| 变量 (VARIABLE NAMES)           | `Init.bnk`                         | 2651321384           | `0x9E07F428`           |
+| 音效 (SFX NAMES)                | `Japanese (JP)/VOX_MAN_007_04.bnk` | 59662939             | `0x038E625B`           |
+| 事件 (EVENT NAMES)              | `SE_ADV.bnk`                       | 3103472528           | `0xB8FB3B90`           |
+| 事件 (EVENT NAMES)              | `SE_BATTLE.bnk`                    | 452547817            | `0x1AF954E9`           |
+| 事件 (EVENT NAMES)              | `SE_BATTLE.bnk`                    | 1570965383           | `0x5DA30787`           |
+| 事件 (EVENT NAMES)              | `SE_BATTLE_MONSTER.bnk`            | 938337391            | `0x37EDE46F`           |
+| 事件 (EVENT NAMES)              | `SE_BATTLE_WEAPON.bnk`             | 257394787            | `0x0F578863`           |
+| 事件 (EVENT NAMES)              | `SE_BATTLE_SKILL.bnk`              | 3205209700           | `0xBF0B9E64`           |
+| 音效 (SFX NAMES)                | `SE_UI.bnk`                        | 4239446561           | `0xFCB0D221`           |
+| 事件 (EVENT NAMES)              | `Sound_Control.bnk`                | 452547817            | `0x1AF954E9`           |
 
 [bnnm/wwiser-utils: REVERSING WWISE NUMBERS]: https://github.com/bnnm/wwiser-utils/blob/master/doc/NAMES.md
