@@ -5,3 +5,6 @@
 
 ## 3D 模型渲染
 见 [rendering.md](rendering.md)
+
+## 角色模型与动作
+见 [character-model.md](character-model.md)

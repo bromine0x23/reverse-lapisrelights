@@ -1,6 +1,6 @@
 # 3D 模型渲染
 
-本文基于 `1.5.0` 版本还原的 C# 代码（`Assembly-CSharp.dll`）、反编译 Lua 脚本与最终版本 AssetBundles（着色器 GLES3 反编译片段、角色/敌方模型与材质），整理游戏的 3D 模型资产结构、卡通渲染着色器体系、光照阴影、表情与物理驱动、后处理管线及画质分级机制。
+本文基于 `1.5.0` 版本还原的 C# 代码（`Assembly-CSharp.dll`）、反编译 Lua 脚本与最终版本 AssetBundles（着色器 GLES3 反编译片段与材质），整理游戏的卡通渲染着色器体系、光照阴影、后处理管线及画质分级机制。角色模型资产结构、模块化换装、表情/物理驱动与武器动作详见 [character-model.md](character-model.md)。
 
 ## 概要
 
@@ -10,9 +10,7 @@
 | 角色着色器 | `Lapis/Character/*` 共 14 个着色器，采用 Half-Lambert + Smoothstep 阶梯漫反射、`_ShadeTex` 暗部染色/AO、多形态高光、菲涅尔边缘光与单 Pass 扩展双像素光      |
 | 描边方案   | 独立 `OUTLINE` Pass（`Cull Front`），裁剪空间按 `gl_Position.w` 等宽法线外扩 + 屏幕宽高比补偿；顶点色 `R` 控宽、`G` 控深度偏移；头发改用 `TANGENT` 平滑法线 |
 | 面部与眼部 | 面部用 `dot(L, HeadUp)` 与 `_MaskTex.a` 控制额头刘海阴影、`_MainTex.a` 驱动腮红；眼部按顶点色 `R` 区分虹膜与高光层，支持 UV 旋转与正弦闪烁 HDR 高光         |
-| 模型装配   | 共享基础骨架（`skeletons.bdl`）+ 位掩码槽位模块换装（`AvatarSystem` / `SkinningAvatarPart`）；运行时通过 `MaterialPropertyBlock` 覆写单角色材质参数         |
 | 阴影方案   | 双轨切换：高画质启用实时 ShadowMap（Fallback `Lapis/Character/ShadowCaster`）；关闭实时阴影时回退至 `GeometricShadowCast` 脚底几何投影                      |
-| 物理与表情 | 头发/服饰摆动采用 Unity Job System 并行弹簧骨（`SpringJobMgr` + `SpringBoneJob`）；表情结合 `SkinnedMeshRenderer` BlendShapes、眼骨注视与材质属性           |
 | 画质分级   | Lua 层按 4 档（`Ultra`/`High`/`Medium`/`Low`）联动 `Shader.globalMaximumLOD`（`400`/`300`/`200`/`100`）、蒙皮骨骼数、贴图 Mip 降级与后处理开关              |
 
 ## 整体渲染架构
@@ -60,43 +58,9 @@ flowchart TB
     Comp -.->|" RenderTexture "| UI3D
 ```
 
-## 3D 模型资产与运行时装配
-
-### 资产组织与网格/贴图规格
-
-游戏角色采用 **骨架与部件解耦** 的模块化打包方式（`AssetBundles/assets/products/resources/actors/`），典型角色（以 Tiara `tia` + UR 服装为例）与敌方模型规格如下：
-
-| 资产包                      | 网格部件                                                         | 顶点数 / 三角面 | 骨骼数       | BlendShapes       | 顶点属性通道                                        | 贴图与压缩格式                                                                             |
-|-----------------------------|------------------------------------------------------------------|-----------------|--------------|-------------------|-----------------------------------------------------|--------------------------------------------------------------------------------------------|
-| `actors/skeletons.bdl`      | 基础人形骨架 + `GeometricShadowCast`                             | —               | 共享骨骼层级 | 0                 | —                                                   | —                                                                                          |
-| `avatars/tia/human.bdl`     | `face_GEO`                                                       | 1,877 / 2,700   | 1            | 14（眼 6 + 口 8） | `Pos, Norm, Tan, Color, UV0, UV1, BlendI`           | `Face_00` (`1024²` ASTC 6x6)<br>`Face_00d` (`512²` ASTC 6x6)<br>`Face_00b` (`512²` Alpha8) |
-| `avatars/tia/human.bdl`     | `brow_GEO`                                                       | 96 / 120        | 1            | 6（`browA..F`）   | `Pos, Norm, Tan, UV0, UV1, BlendI`                  | 共用 `Face_00`                                                                             |
-| `avatars/tia/human.bdl`     | `eye_GEO`                                                        | 134 / 160       | 2（左/右眼） | 0                 | `Pos, Norm, Tan, Color, UV0, BlendI`                | `Eye_00` (`512²` ASTC 6x6)                                                                 |
-| `avatars/tia/human.bdl`     | `hair_GEO`                                                       | 2,860 / 3,532   | 71           | 0                 | `Pos, Norm, Tan, Color, UV0, BlendW4, BlendI4`      | 共用 `Face_00`/`00d` + `Face_00s` (`512²`)                                                 |
-| `ava_tia_suit_ur001.bdl`    | `Suit_Ur001_GEO1`（2 SubMesh：`_FC` Cutout / `_FT` Transparent） | 14,184 / 18,955 | 103          | 0                 | `Pos, Norm, Tan, Color, UV0, UV1, BlendW4, BlendI4` | 主贴图 `1024²`；`d`/`s`/`f` 均 `512²` ASTC 6x6                                             |
-| `enemies/en0001/models.bdl` | `EN0001_GEO`（3 套换色材质共享单网格）                           | 1,039 / 543     | 7            | 0                 | `Pos, Norm, Tan, UV0, BlendI`                       | 主贴图与 `d` 图均 `512²` ASTC 6x6                                                          |
-
-* **贴图通道约定**：
-    * `_MainTex`：RGB 为固有色；面部贴图 A 通道兼作腮红蒙版（`1 - A`）；Cutout/Transparent 服装 A 通道为透明度；眼部贴图 A 通道为高光形状。
-    * `_ShadeTex`（后缀 `d`）：RGB 为暗部相乘染色（`MainTex * ShadeTex`），A 通道为烘焙环境光遮蔽（AO）。
-    * `_SpecularTex`（后缀 `s`）：RGB 为高光颜色，A 通道为高光指数（`A * 128`）。
-    * `_FeatureTex`（后缀 `f`）：`R` = Ramp 软硬过渡（`0` 软 / `1` 硬）、`G` = 各向异性或亮片蒙版、`B` = 边缘光蒙版、`A` = 自发光蒙版。
-    * `_MaskTex`（后缀 `b`，`Alpha8`）：面部额头刘海阴影蒙版。
-* **顶点属性复用**：
-    * `COLOR.r`：描边粗细权重（眼部网格中复用为虹膜 `0` / 高光层非 `0` 标记）；`COLOR.g`：描边深度退让权重（`1 - G` 越大越向后推 Z，防止面部五官描边穿插）。
-    * `TANGENT.xyz`：在 `Lapis/Character/Hair` 描边 Pass 中存储平滑法线以消除发梢断边。
-    * `UV1`：描边 Pass 采样 `_MainTex` 颜色时使用 `TEXCOORD1`（敌方着色器除外，使用 `TEXCOORD0`）。
-
-### 运行时装配与物理驱动
-
-* **模块化换装（`Oz.ActorModule`）**：`AvatarFactory` 加载 `AvatarSetting`（`ScriptableObject`），按 `eAvatarType`（`Skinning` / `Attach`）构建 `SkinningAvatarPart` 或 `AttachableAvatarPart`。
-  `AvatarSystem.PutOn` 以位掩码 `Slot` 卸载冲突部位（`(part.Slot & slot) >= 1`），`SkinningAvatarPart.Equip` 将部件额外骨骼合并入 `SkeletonSystem` 并重定向 `SkinnedMeshRenderer` 骨骼引用，对名称含
-  `BREAST_GEO` 的网格应用体型缩放（`ApplyBreastScale`），同时挂载 `SpringSetting` 物理参数与 `HeelSetting` 高跟鞋脚踝角度/高度补偿。
-* **材质隔离**：`AvatarSystem.SetMaterialProperty` 与表情系统统一经由 `MaterialPropertyBlock` 修改单角色参数，避免触发材质实例化破坏合批。
-* **并行弹簧骨物理（`Physical.RuntimeOpt` / `SpringJobMgr`）**：头发、裙摆与配饰使用自定义弹簧骨系统。运行时由 `SpringJobMgr` 将 `SpringBoneJob`（动力学解算）与 `ApplySpringBoneResultJob`（写回
-  `TransformAccessArray`）串联调度至 Unity Job System 并行执行。
-
 ## 角色着色器体系（`Lapis/Character/*`）
+
+> 贴图通道约定（`_MainTex`/`_ShadeTex`/`_SpecularTex`/`_FeatureTex`/`_MaskTex`）与顶点属性复用（`COLOR.rg`/`TANGENT`/`UV1`）见 [character-model.md](character-model.md#贴图通道与顶点属性约定)。
 
 ### 着色器清单
 
@@ -170,15 +134,6 @@ flowchart TB
 | `300`（High）             | 逐像素 + 实时阴影                                | Body Base 裁剪高光与 Rim；Face/Hair/Feature 保留核心效果 | `PIXELLIGHT1/2` | 开启      | 双 Pass（Back → Front）                                     |
 | `200`（Medium）           | 退化为逐顶点 `N·L`，关闭实时阴影                 | 裁剪                                                     | 关闭            | 关闭      | 退化为单 Pass `Cull Off`（Feature Transparent 保留双 Pass） |
 | `100`（Low）              | 无 `_ShadeTex` 纯贴图乘光色（`DisableBatching`） | 裁剪                                                     | 关闭            | 关闭      | 单 Pass 无光照                                              |
-
-## 面部表情与视线驱动
-
-* **表情混合（`Oz.ActorModule.ExpressionAnimator`）**：
-    * 由 `FaceState` 统一描述单组表情，每帧 `ApplyChanges()` 同步驱动三类通道：
-        1. **BlendShapes**：写入 `brow_GEO`（眉形）与 `face_GEO`（眼形叠加自动眨眼插值 `m_EyeBlinkRate`、口型 `MouthBlendOpen/HalfClose/Close` 及 `ActorLipSync` 语音口型）。
-        2. **面部材质参数**：通过 `MaterialPropertyBlock` 写入 `face_GEO` 的 `_CheekPower` 与 `_ForeheadShade`。
-        3. **眼部控制**：联动 `EyeDirection.SetHighlight`（写入 `eye_GEO` 的 `_HighLight`）与 `SetEyeScale`（缩放 `EyeL_01`/`EyeR_01` 骨骼实现瞳孔收缩）。
-* **视线与高光追踪（`EyeDirection`）**：在 `CustomLateUpdate()` 中以 `Head_PartsRooT_EXJ` 为基准旋转/偏移 `EyeL_01`、`EyeR_01` 注视目标，并根据 `highlightTargetObject` 相对方向动态更新眼部高光属性。
 
 ## 场景环境、阴影与特殊材质
 
