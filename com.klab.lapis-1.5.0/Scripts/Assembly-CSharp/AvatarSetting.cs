@@ -17,6 +17,14 @@ public class AvatarSetting : ScriptableObject
     public SpringSetting SpringSetting { get; private set; }
     public bool RebindAnimator { get; private set; }
 
+    public eAvatarType m_Type { get { return Type; } }
+    public GameObject m_Prefab { get { return Prefab; } }
+    public int m_Slot { get { return Slot; } }
+    public string m_Dummy { get { return Dummy; } }
+    public HeelSetting m_HeelSetting { get { return HeelSetting; } }
+    public SpringSetting m_SpringSetting { get { return SpringSetting; } }
+    public bool m_RebindAnimator { get { return RebindAnimator; } }
+
     // RVA: 0x198DB40
     public AvatarSetting()
     {

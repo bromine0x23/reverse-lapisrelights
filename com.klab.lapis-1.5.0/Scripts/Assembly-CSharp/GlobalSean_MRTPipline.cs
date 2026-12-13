@@ -122,4 +122,10 @@ public class MRTPipline : Pipline
     {
         clearColorHDR = new CommandBuffer { name = "clearColorHDR" };
     }
+
+    public static class Keys
+    {
+        public const string KeyWords = "MRT";
+        public const string KW_MRT_COLORHDR = "MRT_COLORHDR";
+    }
 }

@@ -21,18 +21,37 @@ namespace Oz.ActorModule
         protected StringSpringColliderDictionary m_DictSpringColliders;
         [SerializeField]
         protected List<Renderer> m_Renderers;
+        [SerializeField]
+        private GameObject m_Prefab;
+        [SerializeField]
+        protected SpringSetting m_SpringSetting;
+        [SerializeField]
+        protected HeelSetting m_HeelSetting;
+        [SerializeField]
+        private int m_Slot;
+        [SerializeField]
+        protected GameObject m_Model;
+        private MaterialPropertyBlock m_MaterialPropertyBlock;
+
+        public GameObject Prefab { get { return m_Prefab; } }
+        public SpringSetting SpringSetting { get { return m_SpringSetting; } }
+        public HeelSetting HeelSetting { get { return m_HeelSetting; } }
+        public int Slot { get { return m_Slot; } }
+        public GameObject Model { get { return m_Model; } }
+
         [field: SerializeField]
-        public GameObject Prefab { get; private set; }
-        [field: SerializeField]
-        public SpringSetting SpringSetting { get; private set; }
-        [field: SerializeField]
-        public HeelSetting HeelSetting { get; private set; }
-        [field: SerializeField]
-        public int Slot { get; private set; }
-        [field: SerializeField]
-        public GameObject Model { get; private set; }
-        [field: SerializeField]
-        public MaterialPropertyBlock MaterialPropertyBlock { get; private set; }
+        public MaterialPropertyBlock MaterialPropertyBlock
+        {
+            get
+            {
+                if (m_MaterialPropertyBlock == null)
+                {
+                    m_MaterialPropertyBlock = new MaterialPropertyBlock();
+                }
+                return m_MaterialPropertyBlock;
+            }
+            private set { m_MaterialPropertyBlock = value; }
+        }
 
         // RVA: 0x16AFBB4
         public static AvatarPart Build(AvatarSetting avatarSetting, bool needBonesAdjust = false)
@@ -71,45 +90,38 @@ namespace Oz.ActorModule
         }
 
         // RVA: 0x16AFDA0
-        public MaterialPropertyBlock get_MaterialPropertyBlock()
-        {
-            if (MaterialPropertyBlock == null)
-            {
-                MaterialPropertyBlock = new MaterialPropertyBlock();
-            }
-            return MaterialPropertyBlock;
-        }
+        // MaterialPropertyBlock 属性已提供 getter，删除重复的 get_ 方法。
 
         // RVA: 0x16AF51C
         public AvatarPart(int slot, GameObject prefab, SpringSetting springSetting, HeelSetting heelSetting)
         {
-            Prefab = prefab;
-            Slot = slot;
-            MaterialPropertyBlock = new MaterialPropertyBlock();
+            m_Prefab = prefab;
+            m_Slot = slot;
+            m_MaterialPropertyBlock = new MaterialPropertyBlock();
             m_Bones = new StringTransformDictionary();
             m_Renderers = new List<Renderer>();
-            SpringSetting = springSetting;
-            HeelSetting = heelSetting;
+            m_SpringSetting = springSetting;
+            m_HeelSetting = heelSetting;
         }
 
         // RVA: 0x16AF884
         protected bool Create()
         {
-            if (Prefab != null)
+            if (m_Prefab != null)
             {
-                Model = Object.Instantiate(Prefab);
+                m_Model = Object.Instantiate(m_Prefab);
             }
-            return Model != null;
+            return m_Model != null;
         }
 
         // RVA: 0x16AF9E0
         protected void Destroy()
         {
-            if (Model != null)
+            if (m_Model != null)
             {
-                Model.transform.SetParent(null);
-                Object.Destroy(Model);
-                Model = null;
+                m_Model.transform.SetParent(null);
+                Object.Destroy(m_Model);
+                m_Model = null;
             }
         }
 

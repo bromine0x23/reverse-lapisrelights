@@ -16,7 +16,7 @@ public class EyeDirection : MonoBehaviour
     private Transform eyeRoot;
     private GameObject eyeLeft;
     private GameObject eyeRight;
-    private GameObject highlightTargetObject;
+    public GameObject highlightTargetObject;
     private EyeSettings setting;
     private Vector3 offsetLeft;
     private Vector3 rotateLeft;
@@ -187,8 +187,8 @@ public class EyeDirection : MonoBehaviour
         Vector3 local = eyeRoot.transform.worldToLocalMatrix.MultiplyVector(direction).normalized;
 
         return new Vector2(
-            Mathf.Clamp(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg, -setting.MoveRatio, setting.MoveRatio),
-            Mathf.Clamp(Mathf.Atan2(local.y, local.z) * Mathf.Rad2Deg, -setting.MoveRatio, setting.MoveRatio));
+            Mathf.Clamp(Mathf.Atan2(local.x, local.z) * 57.29578f, -setting.MoveRatio, setting.MoveRatio),
+            Mathf.Clamp(Mathf.Atan2(local.y, local.z) * 57.29578f, -setting.MoveRatio, setting.MoveRatio));
     }
 
     // RVA: 0x175129C

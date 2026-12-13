@@ -23,6 +23,8 @@ public class SpringBoneParameter
 
     private const string BonePathPrefix = "Reference/Bip001/Route_Bone/";
 
+    public int BoneLevel { get { return boneLevel; } }
+
     public int boneLevel
     {
         get

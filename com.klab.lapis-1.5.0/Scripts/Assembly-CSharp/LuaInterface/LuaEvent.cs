@@ -24,6 +24,10 @@ namespace LuaInterface
         private LuaTable self;
         private LuaFunction _add;
         private LuaFunction _remove;
+        private int count = 1;
+        private bool IsAlive = true;
+        private int reference = -1;
+        private string name;
 
         // RVA: 0x2293154
         public LuaEvent(LuaTable table)

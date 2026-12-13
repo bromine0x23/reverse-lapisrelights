@@ -748,7 +748,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x22985AC
-        private bool CheckClassType(Type t, IntPtr L, int pos)
+        public bool CheckClassType(Type t, IntPtr L, int pos)
         {
                         int udata = LuaDLL.tolua_rawnetobj(L, pos);
 

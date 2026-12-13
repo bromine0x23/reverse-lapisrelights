@@ -56,7 +56,7 @@ namespace LuaInterface
                             }
                         }
 
-                        object ret = method.Invoke(args);
+                        object ret = method.Invoke(null, args);
                         int count = 1;
                         ToLua.Push(L, ret);
 

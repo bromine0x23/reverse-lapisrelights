@@ -25,6 +25,15 @@ public class ScaleSettings : ScriptableObject
     [field: SerializeField]
     public int BreastSmall { get; set; }
 
+    // ActorModule 还原代码沿用字段名，这里提供只读别名。
+    public bool isLoli { get { return IsLoli; } }
+    public float scaleRatio { get { return ScaleRatio; } }
+    public System.Collections.Generic.List<ScaleData> listScaleData { get { return ListScaleData; } }
+    public int breastUp { get { return BreastUp; } }
+    public int breastDown { get { return BreastDown; } }
+    public int breastLarger { get { return BreastLarger; } }
+    public int breastSmall { get { return BreastSmall; } }
+
     // RVA: 0x1B77300
     public ScaleSettings()
     {

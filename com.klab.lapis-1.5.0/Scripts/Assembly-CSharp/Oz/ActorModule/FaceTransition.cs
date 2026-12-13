@@ -27,7 +27,10 @@ namespace Oz.ActorModule
         public float destEyeHighlight;
         public float srcEyeScale;
         public float destEyeScale;
-        public bool isDone { get; }
+        public bool isDone
+        {
+            get { return time >= duration; }
+        }
 
         // RVA: 0x13F024C
         public FaceTransition(
@@ -140,10 +143,5 @@ namespace Oz.ActorModule
             eyeScale = Mathf.Lerp(srcEyeScale, destEyeScale, weight);
         }
 
-        // RVA: 0x13F09D8
-        public bool get_isDone()
-        {
-            return time >= duration;
-        }
     }
 }

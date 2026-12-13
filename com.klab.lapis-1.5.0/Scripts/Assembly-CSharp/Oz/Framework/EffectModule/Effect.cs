@@ -40,7 +40,7 @@ namespace Oz.Framework.EffectModule
             if (effectPrefab != null)
             {
                 resid = effectPrefab.GetInstanceID();
-                effectObject = Object.Instantiate(effectPrefab);
+                effectObject = UnityEngine.Object.Instantiate(effectPrefab);
                 uid = effectObject.GetInstanceID();
 
                 ptcs.AddRange(effectObject.GetComponentsInChildren<ParticleSystem>());
@@ -67,7 +67,7 @@ namespace Oz.Framework.EffectModule
 
             if (effectObject != null)
             {
-                Object.Destroy(effectObject);
+                UnityEngine.Object.Destroy(effectObject);
             }
         }
 

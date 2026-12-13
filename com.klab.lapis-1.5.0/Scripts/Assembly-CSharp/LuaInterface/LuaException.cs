@@ -28,16 +28,14 @@ namespace LuaInterface
         public static int SendMsgCount;
         public static IntPtr L;
         protected string _stack;
-        public override string StackTrace { get; }
-
         // RVA: 0x229349C
-        public string get_StackTrace()
+        public override string StackTrace
         {
-            return _stack;
+            get { return _stack; }
         }
 
         // RVA: 0x228AFE4
-        public LuaException(string msg, Exception e, int skip = 1)
+        public LuaException(string msg, Exception e = null, int skip = 1) : base(msg)
         {
                         if (e != null)
                         {
@@ -73,7 +71,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x22934A4
-        public static void ExtractFormattedStackTrace(StackTrace trace, StringBuilder sb, StackTrace skip)
+        public static void ExtractFormattedStackTrace(StackTrace trace, StringBuilder sb, StackTrace skip = null)
         {
                         int begin = 0;
 

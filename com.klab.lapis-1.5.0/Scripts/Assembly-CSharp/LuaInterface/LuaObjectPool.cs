@@ -49,11 +49,10 @@ namespace LuaInterface
         // RVA: 0x229CEC0
         public void Clear()
         {
-                        //_call = null;
-                        _add = null;
-                        _remove = null;
-                        self = null;            
-                        luaState = null;
+                        list.Clear();
+                        head = new PoolNode(0, null);
+                        list.Add(head);
+                        count = 1;
         }
 
         // RVA: 0x229CF24

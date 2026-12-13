@@ -21,6 +21,7 @@ namespace LuaInterface
 {
     public static partial class ToLua
     {
+        private static readonly LuaMatchType matchType = new LuaMatchType();
         private static Type monoType;
         public static ToLua.LuaTableToVar[] ToVarMap;
         public static Dictionary<Type, ToLua.LuaPushVarObject> VarPushMap;
@@ -41,8 +42,8 @@ namespace LuaInterface
         // RVA: 0x1F70B5C
         public static void OpenLibs(IntPtr L)
         {
-                        InitMathf(L);
-                        InitLayer(L);
+                        LuaUnityLibs.InitMathf(L);
+                        LuaUnityLibs.InitLayer(L);
         }
 
         // RVA: 0x1F70F74
@@ -63,7 +64,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6EC04
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int Panic(IntPtr L)
         {
                         string reason = String.Format("PANIC: unprotected error in call to Lua API ({0})", LuaDLL.lua_tostring(L, -1));
@@ -71,7 +72,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6ECC8
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int Print(IntPtr L)
         {
                         try
@@ -139,7 +140,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6F244
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int Loader(IntPtr L)
         {
                         try
@@ -175,7 +176,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6F6A4
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         public static int DoFile(IntPtr L)
         {
                         try
@@ -214,7 +215,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6FB5C
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         public static int LoadFile(IntPtr L)
         {
                         try
@@ -245,7 +246,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6FE98
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int IsNull(IntPtr L)
         {
                         LuaTypes t = LuaDLL.lua_type(L, 1);
@@ -272,7 +273,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6FFA0
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int BufferToString(IntPtr L)
         {
                         try
@@ -307,7 +308,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F702C0
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetClassType(IntPtr L)
         {
                         int reference = LuaDLL.tolua_getmetatableref(L, 1);
@@ -337,7 +338,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F70488
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int TableToArray(IntPtr L)
         {
                         try
@@ -361,7 +362,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F70678
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         public static int op_ToString(IntPtr L)
         {
                         object obj = ToLua.ToObject(L, 1);
@@ -616,7 +617,7 @@ namespace LuaInterface
                         }
         }
 
-        public static Nullable<T> ToNullable<T>(IntPtr L, int stackPos)
+        public static Nullable<T> ToNullable<T>(IntPtr L, int stackPos) where T : struct
         {
                         if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
                         {
@@ -697,53 +698,25 @@ namespace LuaInterface
         // RVA: 0x1F734C8
         public static LuaTable CheckLuaTable(IntPtr L, int stackPos)
         {
-                        LuaTypes luaType = LuaDLL.lua_type(L, pos);
-                        return luaType == LuaTypes.LUA_TTABLE || luaType == LuaTypes.LUA_TNIL;
+                        return ToLuaTable(L, stackPos);
         }
 
         // RVA: 0x1F735E8
         public static LuaThread CheckLuaThread(IntPtr L, int stackPos)
         {
-                        LuaTypes luaType = LuaDLL.lua_type(L, pos);
-                        return luaType == LuaTypes.LUA_TTHREAD || luaType == LuaTypes.LUA_TNIL;
+                        return ToLuaThread(L, stackPos);
         }
 
         // RVA: 0x1F73708
         public static LuaBaseRef CheckLuaBaseRef(IntPtr L, int stackPos)
         {
-                        LuaTypes luaType = LuaDLL.lua_type(L, pos);
-
-                        switch(luaType)
-                        {
-                            case LuaTypes.LUA_TNIL:
-                                return true;
-                            case LuaTypes.LUA_TFUNCTION:
-                                return true;
-                            case LuaTypes.LUA_TTABLE:
-                                return true;
-                            case LuaTypes.LUA_TTHREAD:
-                                return true;
-                            default:
-                                return false;
-                        }            
+                        return null;
         }
 
         // RVA: 0x1F738EC
         public static string CheckString(IntPtr L, int stackPos)
         {
-                        LuaTypes luaType = LuaDLL.lua_type(L, pos);
-
-                        switch (luaType)
-                        {
-                            case LuaTypes.LUA_TNIL:
-                                return true;
-                            case LuaTypes.LUA_TSTRING:
-                                return true;
-                            case LuaTypes.LUA_TUSERDATA:
-                                return CheckClassType(typeof(string), L, pos);
-                            default:
-                                return false;
-                        }            
+                        return LuaDLL.lua_tostring(L, stackPos);
         }
 
         // RVA: 0x1F73B4C
@@ -766,17 +739,9 @@ namespace LuaInterface
         // RVA: 0x1F71750
         public static Type CheckMonoType(IntPtr L, int stackPos)
         {
-                        LuaTypes luaType = LuaDLL.lua_type(L, pos);
-
-                        switch (luaType)
-                        {
-                            case LuaTypes.LUA_TNIL:
-                                return true;
-                            case LuaTypes.LUA_TUSERDATA:
-                                return CheckClassType(monoType, L, pos);
-                            default:
-                                return false;
-                        }            
+                        LuaTypes luaType = LuaDLL.lua_type(L, stackPos);
+                        if (luaType == LuaTypes.LUA_TNIL) return null;
+                        return ToObject(L, stackPos) as Type;
         }
 
         // RVA: 0x1F73C40
@@ -960,45 +925,25 @@ namespace LuaInterface
         // RVA: 0x1F74714
         public static Color CheckColor(IntPtr L, int stackPos)
         {
-                        if (LuaDLL.lua_type(L, pos) == LuaTypes.LUA_TTABLE)
-                        {
-                            return LuaDLL.tolua_getvaluetype(L, pos) == LuaValueType.Color;
-                        }
-
-                        return false;            
+                        return ToColor(L, stackPos);
         }
 
         // RVA: 0x1F74884
         public static Ray CheckRay(IntPtr L, int stackPos)
         {
-                        if (LuaDLL.lua_type(L, pos) == LuaTypes.LUA_TTABLE)
-                        {
-                            return LuaDLL.tolua_getvaluetype(L, pos) == LuaValueType.Ray;
-                        }
-
-                        return false;            
+                        return ToRay(L, stackPos);
         }
 
         // RVA: 0x1F749C8
         public static Bounds CheckBounds(IntPtr L, int stackPos)
         {
-                        if (LuaDLL.lua_type(L, pos) == LuaTypes.LUA_TTABLE)
-                        {
-                            return LuaDLL.tolua_getvaluetype(L, pos) == LuaValueType.Bounds;
-                        }
-
-                        return false;            
+                        return ToBounds(L, stackPos);
         }
 
         // RVA: 0x1F74B0C
         public static LayerMask CheckLayerMask(IntPtr L, int stackPos)
         {
-                        if (LuaDLL.lua_type(L, pos) == LuaTypes.LUA_TTABLE)
-                        {
-                            return LuaDLL.tolua_getvaluetype(L, pos) == LuaValueType.LayerMask;
-                        }
-
-                        return false;            
+                        return ToLayerMask(L, stackPos);
         }
 
         public static T CheckValue<T>(IntPtr L, int stackPos)
@@ -1006,7 +951,7 @@ namespace LuaInterface
                         return StackTraits<T>.Check(L, stackPos);
         }
 
-        public static Nullable<T> CheckNullable<T>(IntPtr L, int stackPos)
+        public static Nullable<T> CheckNullable<T>(IntPtr L, int stackPos) where T : struct
         {
                         if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
                         {
@@ -1132,7 +1077,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F756EC
-        public static Object CheckUnityObject(IntPtr L, int stackPos, Type type)
+        public static UnityEngine.Object CheckUnityObject(IntPtr L, int stackPos, Type type)
         {
                         int udata = LuaDLL.tolua_rawnetobj(L, stackPos);
                         object obj = null;
@@ -1219,12 +1164,14 @@ namespace LuaInterface
         // RVA: 0x1F71498
         public static object[] CheckObjectArray(IntPtr L, int stackPos)
         {
-                        return CheckArray(typeof(object[]), L, pos);
+                        if (!matchType.CheckArray(typeof(object[]), L, stackPos)) return null;
+                        return ToObjectArray(L, stackPos);
         }
 
         public static T[] CheckObjectArray<T>(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch(luatype)
                         {
@@ -1233,27 +1180,27 @@ namespace LuaInterface
                             case LuaTypes.LUA_TTABLE:
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 T[] list = new T[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);
+                                    LuaDLL.lua_rawgeti(L, top, i);
 
-                                    if (!TypeTraits<T>.Check(L, pos))
+                                    if (!TypeTraits<T>.Check(L, top))
                                     {
                                         LuaDLL.lua_pop(L, 1);
-                                        LuaDLL.luaL_typerror(L, stackPos, typeof(T[]).FullName);
+                                        LuaDLL.luaL_typerror(L, top, typeof(T[]).FullName);
                                         return list;
                                     }
 
-                                    list[i - 1] = StackTraits<T>.To(L, pos);
+                                    list[i - 1] = StackTraits<T>.To(L, top);
                                     LuaDLL.lua_pop(L, 1);
                                 }
                                 return list;
                             case LuaTypes.LUA_TUSERDATA:
-                                return (T[])CheckObject(L, stackPos, typeof(T[]));
+                                return (T[])CheckObject(L, top, typeof(T[]));
                             default:
-                                LuaDLL.luaL_typerror(L, stackPos, TypeTraits<T[]>.GetTypeName());
+                                LuaDLL.luaL_typerror(L, top, TypeTraits<T[]>.GetTypeName());
                                 return null;
                         }
         }
@@ -1261,33 +1208,34 @@ namespace LuaInterface
         public static T[] CheckStructArray<T>(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch (luatype)
                         {
                             case LuaTypes.LUA_TTABLE:                    
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 T[] list = new T[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);                        
+                                    LuaDLL.lua_rawgeti(L, top, i);                        
 
-                                    if (!TypeTraits<T>.Check(L, pos))
+                                    if (!TypeTraits<T>.Check(L, top))
                                     {
                                         LuaDLL.lua_pop(L, 1);
-                                        LuaDLL.luaL_typerror(L, stackPos, typeof(T[]).FullName);
+                                        LuaDLL.luaL_typerror(L, top, typeof(T[]).FullName);
                                         return list;
                                     }
 
-                                    list[i-1] = StackTraits<T>.To(L, pos);
+                                    list[i-1] = StackTraits<T>.To(L, top);
                                     LuaDLL.lua_pop(L, 1);                        
                                 }
                                 return list;       
                             case LuaTypes.LUA_TUSERDATA:
-                                return (T[])CheckObject(L, stackPos, typeof(T[]));
+                                return (T[])CheckObject(L, top, typeof(T[]));
                             default:
-                                LuaDLL.luaL_typerror(L, stackPos, TypeTraits<T[]>.GetTypeName());
+                                LuaDLL.luaL_typerror(L, top, TypeTraits<T[]>.GetTypeName());
                                 return null;
                         }
         }
@@ -1315,13 +1263,14 @@ namespace LuaInterface
         // RVA: 0x1F75F00
         public static byte[] CheckByteBuffer(IntPtr L, int stackPos)
         {
-                        LuaTypes luaType = LuaDLL.lua_type(L, pos);
-                        return luaType == LuaTypes.LUA_TSTRING || luaType == LuaTypes.LUA_TNIL;
+                        if (!matchType.CheckArray(typeof(byte[]), L, stackPos)) return null;
+                        return ToByteBuffer(L, stackPos);
         }
 
         public static T[] CheckNumberArray<T>(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch(luatype)
                         {
@@ -1330,28 +1279,28 @@ namespace LuaInterface
                             case LuaTypes.LUA_TTABLE:                    
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 T[] list = new T[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);                        
+                                    LuaDLL.lua_rawgeti(L, top, i);                        
 
-                                    if (!TypeTraits<T>.Check(L, pos))
+                                    if (!TypeTraits<T>.Check(L, top))
                                     {
                                         LuaDLL.lua_pop(L, 1);
-                                        LuaDLL.luaL_typerror(L, stackPos, TypeTraits<T[]>.GetTypeName());
+                                        LuaDLL.luaL_typerror(L, top, TypeTraits<T[]>.GetTypeName());
                                         return list;
                                     }
 
-                                    list[i - 1] = StackTraits<T>.To(L, pos);
+                                    list[i - 1] = StackTraits<T>.To(L, top);
                                     LuaDLL.lua_pop(L, 1);
                                 }
 
                                 return list;
                             case LuaTypes.LUA_TUSERDATA:
-                                return (T[])CheckObject(L, stackPos, typeof(T[]));
+                                return (T[])CheckObject(L, top, typeof(T[]));
                             default:
-                                LuaDLL.luaL_typerror(L, stackPos, TypeTraits<T[]>.GetTypeName());
+                                LuaDLL.luaL_typerror(L, top, TypeTraits<T[]>.GetTypeName());
                                 return null;
                         }
         }
@@ -1359,13 +1308,15 @@ namespace LuaInterface
         // RVA: 0x1F76104
         public static bool[] CheckBoolArray(IntPtr L, int stackPos)
         {
-                        return CheckArray(typeof(bool[]), L, pos);
+                        if (!matchType.CheckArray(typeof(bool[]), L, stackPos)) return null;
+                        return ToBoolArray(L, stackPos);
         }
 
         // RVA: 0x1F763F0
         public static string[] CheckStringArray(IntPtr L, int stackPos)
         {
-                        return CheckArray(typeof(string[]), L, pos);
+                        if (!matchType.CheckArray(typeof(string[]), L, stackPos)) return null;
+                        return ToStringArray(L, stackPos);
         }
 
         // RVA: 0x1F76774
@@ -1430,11 +1381,11 @@ namespace LuaInterface
                         }
 
                         object[] list = new object[count];
-                        int pos = 0;
+                        int index = 0;
 
-                        while (pos < count)
+                        while (index < count)
                         {
-                            list[pos++] = ToVarObject(L, stackPos++);                                                
+                            list[index++] = ToVarObject(L, index++);                                                
                         }
 
                         return list;
@@ -1448,11 +1399,11 @@ namespace LuaInterface
                         }
 
                         T[] list = new T[count];            
-                        int pos = 0; 
+                        int index = 0; 
 
-                        while (pos < count)
+                        while (index < count)
                         {
-                            list[pos++] = StackTraits<T>.To(L, stackPos++);                 
+                            list[index++] = StackTraits<T>.To(L, index++);                 
                         }
 
                         return list;
@@ -1467,11 +1418,11 @@ namespace LuaInterface
                         }
 
                         string[] list = new string[count];
-                        int pos = 0;   
+                        int index = 0;   
 
-                        while (pos < count)
+                        while (index < count)
                         {
-                            list[pos++] = ToString(L, stackPos++);                       
+                            list[index++] = ToString(L, index++);                       
                         }
 
                         return list;
@@ -1485,11 +1436,11 @@ namespace LuaInterface
                         }
 
                         T[] list = new T[count];            
-                        int pos = 0;       
+                        int index = 0;       
 
-                        while (pos < count)
+                        while (index < count)
                         {                                
-                            list[pos++] = StackTraits<T>.To(L, stackPos++);
+                            list[index++] = StackTraits<T>.To(L, index++);
                         }
 
                         return list;
@@ -1504,11 +1455,11 @@ namespace LuaInterface
                         }
 
                         char[] list = new char[count];
-                        int pos = 0;
+                        int index = 0;
 
-                        while (pos < count)
+                        while (index < count)
                         {
-                            list[pos++] = (char)LuaDLL.lua_tointeger(L, stackPos++);                                 
+                            list[index++] = (char)LuaDLL.lua_tointeger(L, index++);                                 
                         }
 
                         return list;
@@ -1523,11 +1474,11 @@ namespace LuaInterface
                         }
 
                         bool[] list = new bool[count];
-                        int pos = 0;
+                        int index = 0;
 
-                        while (pos < count)
+                        while (index < count)
                         {
-                            list[pos++] = LuaDLL.luaL_checkboolean(L, stackPos++);                
+                            list[index++] = LuaDLL.luaL_checkboolean(L, index++);                
                         }
 
                         return list;
@@ -1541,11 +1492,11 @@ namespace LuaInterface
                         }
 
                         T[] list = new T[count];                                    
-                        int pos = 0;
+                        int index = 0;
 
-                        while (pos < count)
+                        while (index < count)
                         {                                
-                            list[pos++] = StackTraits<T>.Check(L, stackPos++);
+                            list[index++] = StackTraits<T>.Check(L, index++);
                         }
 
                         return list;
@@ -1560,11 +1511,11 @@ namespace LuaInterface
                         }
 
                         char[] list = new char[count];
-                        int pos = 0;
+                        int index = 0;
 
-                        while (pos < count)
+                        while (index < count)
                         {
-                            list[pos++] = (char)LuaDLL.luaL_checkinteger(L, stackPos++);                
+                            list[index++] = (char)LuaDLL.luaL_checkinteger(L, index++);                
                         }
 
                         return list;
@@ -1579,11 +1530,11 @@ namespace LuaInterface
                         }
 
                         string[] list = new string[count];                        
-                        int pos = 0;
+                        int index = 0;
 
-                        while (pos < count)
+                        while (index < count)
                         {
-                            list[pos++] = CheckString(L, stackPos++);                                                
+                            list[index++] = CheckString(L, index++);                                                
                         }
 
                         return list;
@@ -1597,11 +1548,11 @@ namespace LuaInterface
                         }
 
                         T[] list = new T[count];            
-                        int pos = 0;
+                        int index = 0;
 
-                        while (pos < count)
+                        while (index < count)
                         {                
-                            list[pos++] = StackTraits<T>.Check(L, stackPos++);
+                            list[index++] = StackTraits<T>.Check(L, index++);
                         }
 
                         return list;
@@ -1651,6 +1602,7 @@ namespace LuaInterface
         public static T[] ToNumberArray<T>(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch (luatype)
                         {
@@ -1659,26 +1611,26 @@ namespace LuaInterface
                             case LuaTypes.LUA_TTABLE:
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 T[] list = new T[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);
+                                    LuaDLL.lua_rawgeti(L, top, i);
 
-                                    if (!TypeTraits<T>.Check(L, pos))
+                                    if (!TypeTraits<T>.Check(L, top))
                                     {
                                         LuaDLL.lua_pop(L, 1);
-                                        LuaDLL.luaL_typerror(L, stackPos, TypeTraits<T[]>.GetTypeName());
+                                        LuaDLL.luaL_typerror(L, top, TypeTraits<T[]>.GetTypeName());
                                         return list;
                                     }
 
-                                    list[i - 1] = StackTraits<T>.To(L, pos);
+                                    list[i - 1] = StackTraits<T>.To(L, top);
                                     LuaDLL.lua_pop(L, 1);
                                 }
 
                                 return list;
                             case LuaTypes.LUA_TUSERDATA:
-                                return (T[])ToObject(L, stackPos);
+                                return (T[])ToObject(L, top);
                             default:
                                 return null;
                         }
@@ -1688,6 +1640,7 @@ namespace LuaInterface
         public static bool[] ToBoolArray(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch (luatype)
                         {
@@ -1696,26 +1649,26 @@ namespace LuaInterface
                             case LuaTypes.LUA_TTABLE:
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 bool[] list = new bool[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);
+                                    LuaDLL.lua_rawgeti(L, top, i);
 
-                                    if (LuaDLL.lua_type(L, pos) != LuaTypes.LUA_TBOOLEAN)
+                                    if (LuaDLL.lua_type(L, top) != LuaTypes.LUA_TBOOLEAN)
                                     {
                                         LuaDLL.lua_pop(L, 1);
-                                        LuaDLL.luaL_typerror(L, stackPos, "bool[]");
+                                        LuaDLL.luaL_typerror(L, top, "bool[]");
                                         return list;
                                     }
 
-                                    list[i - 1] = LuaDLL.lua_toboolean(L, pos);
+                                    list[i - 1] = LuaDLL.lua_toboolean(L, top);
                                     LuaDLL.lua_pop(L, 1);
                                 }
 
                                 return list;
                             case LuaTypes.LUA_TUSERDATA:
-                                return (bool[])ToObject(L, stackPos);
+                                return (bool[])ToObject(L, top);
                             default:
                                 return null;
                         }
@@ -1725,6 +1678,7 @@ namespace LuaInterface
         public static string[] ToStringArray(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch(luatype)
                         {
@@ -1733,25 +1687,25 @@ namespace LuaInterface
                             case LuaTypes.LUA_TTABLE:
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 string[] list = new string[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);
+                                    LuaDLL.lua_rawgeti(L, top, i);
 
-                                    if (!TypeTraits<string>.Check(L, pos))
+                                    if (!TypeTraits<string>.Check(L, top))
                                     {
                                         LuaDLL.lua_pop(L, 1);
-                                        LuaDLL.luaL_typerror(L, stackPos, "string[]");
+                                        LuaDLL.luaL_typerror(L, top, "string[]");
                                         return list;
                                     }
 
-                                    list[i - 1] = StackTraits<string>.To(L, pos);
+                                    list[i - 1] = StackTraits<string>.To(L, top);
                                     LuaDLL.lua_pop(L, 1);
                                 }
                                 return list;
                             case LuaTypes.LUA_TUSERDATA:
-                                return (string[])ToObject(L, stackPos);
+                                return (string[])ToObject(L, top);
                             default:
                                 return null;
                         }                    
@@ -1761,6 +1715,7 @@ namespace LuaInterface
         public static object[] ToObjectArray(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch(luatype)
                         {
@@ -1769,17 +1724,17 @@ namespace LuaInterface
                             case LuaTypes.LUA_TTABLE:
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 object[] list = new object[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);
-                                    list[i - 1] = ToVarObject(L, pos);
+                                    LuaDLL.lua_rawgeti(L, top, i);
+                                    list[i - 1] = ToVarObject(L, top);
                                     LuaDLL.lua_pop(L, 1);
                                 }
                                 return list;
                             case LuaTypes.LUA_TUSERDATA:
-                                return (object[])ToObject(L, stackPos);
+                                return (object[])ToObject(L, top);
                             default:
                                 return null;
                         }
@@ -1788,6 +1743,7 @@ namespace LuaInterface
         public static T[] ToObjectArray<T>(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch (luatype)
                         {
@@ -1796,25 +1752,25 @@ namespace LuaInterface
                             case LuaTypes.LUA_TTABLE:
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 T[] list = new T[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);
+                                    LuaDLL.lua_rawgeti(L, top, i);
 
-                                    if (!TypeTraits<T>.Check(L, pos))
+                                    if (!TypeTraits<T>.Check(L, top))
                                     {
                                         LuaDLL.lua_pop(L, 1);
-                                        LuaDLL.luaL_typerror(L, stackPos, typeof(T[]).FullName);
+                                        LuaDLL.luaL_typerror(L, top, typeof(T[]).FullName);
                                         return list;
                                     }
 
-                                    list[i - 1] = StackTraits<T>.To(L, pos);
+                                    list[i - 1] = StackTraits<T>.To(L, top);
                                     LuaDLL.lua_pop(L, 1);
                                 }
                                 return list;
                             case LuaTypes.LUA_TUSERDATA:
-                                return (T[])ToObject(L, stackPos);
+                                return (T[])ToObject(L, top);
                             default:
                                 return null;
                         }
@@ -1823,6 +1779,7 @@ namespace LuaInterface
         public static T[] ToStructArray<T>(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch (luatype)
                         {
@@ -1831,25 +1788,25 @@ namespace LuaInterface
                             case LuaTypes.LUA_TTABLE:
                                 int len = LuaDLL.lua_objlen(L, stackPos);
                                 T[] list = new T[len];
-                                int pos = LuaDLL.lua_gettop(L) + 1;
+                                top = LuaDLL.lua_gettop(L) + 1;
 
                                 for (int i = 1; i <= len; i++)
                                 {
-                                    LuaDLL.lua_rawgeti(L, stackPos, i);
+                                    LuaDLL.lua_rawgeti(L, top, i);
 
-                                    if (!TypeTraits<T>.Check(L, pos))
+                                    if (!TypeTraits<T>.Check(L, top))
                                     {
                                         LuaDLL.lua_pop(L, 1);
-                                        LuaDLL.luaL_typerror(L, stackPos, typeof(T[]).FullName);
+                                        LuaDLL.luaL_typerror(L, top, typeof(T[]).FullName);
                                         return list;
                                     }
 
-                                    list[i - 1] = StackTraits<T>.To(L, pos);
+                                    list[i - 1] = StackTraits<T>.To(L, top);
                                     LuaDLL.lua_pop(L, 1);
                                 }
                                 return list;
                             case LuaTypes.LUA_TUSERDATA:
-                                return (T[])ToObject(L, stackPos);
+                                return (T[])ToObject(L, top);
                             default:
                                 return null;
                         }
@@ -2190,7 +2147,7 @@ namespace LuaInterface
                         StackTraits<T>.Push(L, v);
         }
 
-        public static void PusNullable<T>(IntPtr L, Nullable<T> v)
+        public static void PusNullable<T>(IntPtr L, Nullable<T> v) where T : struct
         {
                         if (v == null)
                         {
@@ -2276,7 +2233,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F7848C
-        public static void Push(IntPtr L, Object obj)
+        public static void Push(IntPtr L, object obj)
         {
             if (obj == null)
             {
@@ -2343,7 +2300,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F79BCC
-        public static void Push(IntPtr L, object obj)
+        public static void Push(IntPtr L, UnityEngine.Object obj)
         {
                         ToLua.Push(L, obj);
         }
@@ -2395,6 +2352,7 @@ namespace LuaInterface
         public static Delegate CheckDelegate(Type t, IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch (luatype)
                         {
@@ -2414,6 +2372,7 @@ namespace LuaInterface
         public static Delegate CheckDelegate<T>(IntPtr L, int stackPos)
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
+            int top = 0;
 
                         switch (luatype)
                         {

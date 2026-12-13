@@ -23,13 +23,13 @@ namespace Oz.Utility
         // RVA: 0x13E2414
         public static void Disable()
         {
-            FingerGestures.instance.enabled = false;
+            FingerGestures.Instance.enabled = false;
         }
 
         // RVA: 0x13E24C8
         public static void Enable()
         {
-            FingerGestures.instance.enabled = true;
+            FingerGestures.Instance.enabled = true;
         }
 
         // RVA: 0x13E257C
@@ -45,9 +45,9 @@ namespace Oz.Utility
         // RVA: 0x13E2624
         public static void SetScreenRaycasterCamera(Camera camera)
         {
-            if (FingerGestures.instance != null)
+            if (FingerGestures.Instance != null)
             {
-                ScreenRaycaster screenRaycaster = FingerGestures.instance.GetComponent<ScreenRaycaster>();
+                ScreenRaycaster screenRaycaster = FingerGestures.Instance.GetComponent<ScreenRaycaster>();
                 if (screenRaycaster != null)
                 {
                     screenRaycaster.Cameras = new List<Camera> { camera };
@@ -58,9 +58,9 @@ namespace Oz.Utility
         // RVA: 0x13E27A4
         public static void SetScreenRaycasterLayerMask(string str)
         {
-            if (FingerGestures.instance != null)
+            if (FingerGestures.Instance != null)
             {
-                ScreenRaycaster screenRaycaster = FingerGestures.instance.GetComponent<ScreenRaycaster>();
+                ScreenRaycaster screenRaycaster = FingerGestures.Instance.GetComponent<ScreenRaycaster>();
                 if (screenRaycaster != null)
                 {
                     screenRaycaster.IgnoreLayerMask =
@@ -73,9 +73,9 @@ namespace Oz.Utility
         public static int GetFingersCount()
         {
             int count = 0;
-            if (FingerGestures.instance != null)
+            if (FingerGestures.Instance != null)
             {
-                for (int i = 0; i < FingerGestures.MaxFingers; i++)
+                for (int i = 0; i < FingerGestures.Instance.MaxFingers; i++)
                 {
                     count += FingerGestures.GetFinger(i).IsDown ? 1 : 0;
                 }

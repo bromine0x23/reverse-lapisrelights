@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using LuaInterface;
+using Oz.ActorModule;
 using UnityEngine;
 
 public class ScenarioActors : Module
@@ -40,7 +41,7 @@ public class ScenarioActors : Module
                 LuaTable table = Kit.Lua.GetEmptyTable();
                 for (int i = 0; i < param.avatas.Count; i++)
                 {
-                    table.set_Item(i, param.avatas[i]);
+                    table[i] = param.avatas[i];
                 }
                 factory = (ActorFactory)func.Invoke<int, object, object>(param.actorId, table);
                 table.Dispose();

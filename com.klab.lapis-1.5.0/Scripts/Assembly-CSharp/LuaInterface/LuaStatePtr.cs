@@ -106,7 +106,7 @@ namespace LuaInterface
         // RVA: 0x1909490
         public bool LuaCheckStack(int args)
         {
-            return LuaDLL.lua_checkstack(L, args);
+            return LuaDLL.lua_checkstack(L, args) != 0;
         }
 
         // RVA: 0x1909518
@@ -118,25 +118,25 @@ namespace LuaInterface
         // RVA: 0x190959C
         public bool LuaIsNumber(int idx)
         {
-            return LuaDLL.lua_isnumber(L, idx);
+            return LuaDLL.lua_isnumber(L, idx) != 0;
         }
 
         // RVA: 0x1909624
         public bool LuaIsString(int index)
         {
-            return LuaDLL.lua_isstring(L, index);
+            return LuaDLL.lua_isstring(L, index) != 0;
         }
 
         // RVA: 0x19096AC
         public bool LuaIsCFunction(int index)
         {
-            return LuaDLL.lua_iscfunction(L, index);
+            return LuaDLL.lua_iscfunction(L, index) != 0;
         }
 
         // RVA: 0x1909734
         public bool LuaIsUserData(int index)
         {
-            return LuaDLL.lua_isuserdata(L, index);
+            return LuaDLL.lua_isuserdata(L, index) != 0;
         }
 
         // RVA: 0x1907A84
@@ -166,19 +166,19 @@ namespace LuaInterface
         // RVA: 0x1909930
         public bool LuaEqual(int idx1, int idx2)
         {
-            return LuaDLL.lua_equal(L, idx1, idx2);
+            return LuaDLL.lua_equal(L, idx1, idx2) != 0;
         }
 
         // RVA: 0x19099C0
         public bool LuaRawEqual(int idx1, int idx2)
         {
-            return LuaDLL.lua_rawequal(L, idx1, idx2);
+            return LuaDLL.lua_rawequal(L, idx1, idx2) != 0;
         }
 
         // RVA: 0x1909A50
         public bool LuaLessThan(int idx1, int idx2)
         {
-            return LuaDLL.lua_lessthan(L, idx1, idx2);
+            return LuaDLL.lua_lessthan(L, idx1, idx2) != 0;
         }
 
         // RVA: 0x1909AE0
@@ -418,7 +418,7 @@ namespace LuaInterface
         // RVA: 0x190A908
         public bool LuaNext(int index)
         {
-            return LuaDLL.lua_next(L, index);
+            return LuaDLL.lua_next(L, index) != 0;
         }
 
         // RVA: 0x190A990
@@ -448,49 +448,49 @@ namespace LuaInterface
         // RVA: 0x190AB3C
         public bool lua_isfunction(int n)
         {
-            return LuaDLL.lua_type(L, n);
+            return LuaDLL.lua_type(L, n) == LuaTypes.LUA_TFUNCTION;
         }
 
         // RVA: 0x190ABC4
         public bool lua_istable(int n)
         {
-            return LuaDLL.lua_type(L, n);
+            return LuaDLL.lua_type(L, n) == LuaTypes.LUA_TTABLE;
         }
 
         // RVA: 0x190AC4C
         public bool lua_islightuserdata(int n)
         {
-            return LuaDLL.lua_type(L, n);
+            return LuaDLL.lua_type(L, n) == LuaTypes.LUA_TLIGHTUSERDATA;
         }
 
         // RVA: 0x190ACD4
         public bool lua_isnil(int n)
         {
-            return LuaDLL.lua_type(L, n);
+            return LuaDLL.lua_type(L, n) == LuaTypes.LUA_TNIL;
         }
 
         // RVA: 0x190AD5C
         public bool lua_isboolean(int n)
         {
-            return LuaDLL.lua_type(L, n);
+            return LuaDLL.lua_type(L, n) == LuaTypes.LUA_TBOOLEAN;
         }
 
         // RVA: 0x190ADE4
         public bool lua_isthread(int n)
         {
-            return LuaDLL.lua_type(L, n);
+            return LuaDLL.lua_type(L, n) == LuaTypes.LUA_TTHREAD;
         }
 
         // RVA: 0x190AE6C
         public bool lua_isnone(int n)
         {
-            return LuaDLL.lua_type(L, n);
+            return LuaDLL.lua_type(L, n) == LuaTypes.LUA_TNONE;
         }
 
         // RVA: 0x190AEF4
         public bool lua_isnoneornil(int n)
         {
-            return LuaDLL.lua_type(L, n);
+            return (int)LuaDLL.lua_type(L, n) <= 0;
         }
 
         // RVA: 0x190AF7C
@@ -572,7 +572,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1905318
-        public int LuaTypeError(int stackPos, string tname, string t2)
+        public int LuaTypeError(int stackPos, string tname, string t2 = null)
         {
             return LuaDLL.luaL_typerror(L, stackPos, tname, t2);
         }
@@ -683,25 +683,25 @@ namespace LuaInterface
         // RVA: 0x190B954
         public int LuaGetStack(int level, ref Lua_Debug ar)
         {
-            return LuaDLL.lua_getstack(L, level, ar);
+            return LuaDLL.lua_getstack(L, level, ref ar);
         }
 
         // RVA: 0x190B9D8
         public int LuaGetInfo(string what, ref Lua_Debug ar)
         {
-            return LuaDLL.lua_getinfo(L, what, ar);
+            return LuaDLL.lua_getinfo(L, what, ref ar);
         }
 
         // RVA: 0x190BA5C
         public string LuaGetLocal(ref Lua_Debug ar, int n)
         {
-            return LuaDLL.lua_getlocal(L, ar, n);
+            return LuaDLL.lua_getlocal(L, ref ar, n);
         }
 
         // RVA: 0x190BAE0
         public string LuaSetLocal(ref Lua_Debug ar, int n)
         {
-            return LuaDLL.lua_setlocal(L, ar, n);
+            return LuaDLL.lua_setlocal(L, ref ar, n);
         }
 
         // RVA: 0x190BB64

@@ -22,7 +22,7 @@ public partial class Switch : ScenarioClip
     // RVA: 0x1ACCD54
     public override Playable CreatePlayable(PlayableGraph graph, GameObject go)
     {
-        ScriptPlayable<SwitchBehaviour> playable = ScriptPlayable<SwitchBehaviour>.Create(graph, go, 0);
+        ScriptPlayable<SwitchBehaviour> playable = ScriptPlayable<SwitchBehaviour>.Create(graph, 0);
         SwitchBehaviour behaviour = playable.GetBehaviour();
 
         behaviour.cases = new List<Switch.Case>(Cases.Count);

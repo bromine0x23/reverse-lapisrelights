@@ -6,6 +6,7 @@
 
 using System;
 using System.Collections;
+using System.IO;
 using System.Collections.Generic;
 using LuaInterface;
 using UnityEngine;
@@ -23,18 +24,13 @@ namespace LuaInterface
         protected List<string> searchPaths;
         protected Dictionary<string, AssetBundle> zipMap;
         protected static LuaFileUtils instance;
-        public static LuaFileUtils Instance { get; set; }
-
-        // RVA: 0x2294528
-        public static LuaFileUtils get_Instance()
+        private int count = 1;
+        private bool IsAlive = true;
+        // RVA: 0x2294528 / 0x2294590
+        public static LuaFileUtils Instance
         {
-            return instance;
-        }
-
-        // RVA: 0x2294590
-        protected static void set_Instance(LuaFileUtils value)
-        {
-            instance = value;
+            get { return instance; }
+            protected set { instance = value; }
         }
 
         // RVA: 0x22945FC
@@ -44,6 +40,8 @@ namespace LuaInterface
         }
 
         // RVA: 0x22946C4
+        private void Dispose(bool disposing) { }
+
         public virtual void Dispose()
         {
                         --count;
@@ -58,7 +56,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x2294848
-        public bool AddSearchPath(string path, bool front = False)
+        public bool AddSearchPath(string path, bool front = false)
         {
                         int index = searchPaths.IndexOf(path);
 

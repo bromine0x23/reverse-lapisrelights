@@ -12,6 +12,10 @@ public class ScaleData
     public string BoneName { get; private set; }
     public Vector3 Scale { get; private set; }
 
+    // ActorModule 还原代码沿用字段名，这里提供只读别名。
+    public string m_BoneName { get { return BoneName; } }
+    public Vector3 m_Scale { get { return Scale; } }
+
     // RVA: 0x1B77204
     public ScaleData()
     {

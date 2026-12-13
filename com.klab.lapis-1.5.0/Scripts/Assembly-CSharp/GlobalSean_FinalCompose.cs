@@ -123,4 +123,11 @@ public class FinalCompose : EffectRenderWithSetting<PiplineSetting>
             Context.command.Blit(pipline.Color.texture, (BuiltinRenderTextureType)0, composeMat, 0);
         }
     }
+
+    public enum Passes
+    {
+        Uber = 0,
+        COLORADJUST_DEBUG = 1,
+        TONEMAPPING_DEBUG = 2,
+    }
 }

@@ -23,7 +23,7 @@ namespace LuaInterface
 
         // RVA: 0x2ED47F4
         [Extension]
-        public static void AppendLineEx(StringBuilder sb, string str = "")
+        public static void AppendLineEx(this StringBuilder sb, string str = "")
         {
             sb.Append(str).Append("\r\n");
         }

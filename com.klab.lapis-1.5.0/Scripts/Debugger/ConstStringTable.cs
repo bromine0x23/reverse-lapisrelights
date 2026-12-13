@@ -28,12 +28,12 @@ using UnityEngine.UI;
 
             for (int i = 0; i < 100; i++)
             {
-                secDict[i] = i.ToString("00").Intern();
+                secDict[i] = i.ToString("00");
             }
 
             for (int i = 0; i < 10; i++)
             {
-                tenDict[i] = i.ToString().Intern();
+                tenDict[i] = i.ToString();
             }
         }
 

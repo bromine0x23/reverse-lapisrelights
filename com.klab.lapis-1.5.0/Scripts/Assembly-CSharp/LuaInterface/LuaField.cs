@@ -5,6 +5,7 @@
 // =============================================================================
 
 using System;
+using System.Globalization;
 using System.Reflection;
 using System.Collections;
 using System.Collections.Generic;
@@ -35,12 +36,12 @@ namespace LuaInterface
         public int Get(IntPtr L)
         {
             #if !MULTI_STATE
-                        return mainState;
+                        return 0;
             #else
 
-                        if (mainState != null && mainState.L == ptr)
+                        if (LuaState.mainState != null && LuaState.mainState.L == ptr)
                         {
-                            return mainState;
+                            return LuaState.mainState;
                         }            
 
                         LuaState state = null;

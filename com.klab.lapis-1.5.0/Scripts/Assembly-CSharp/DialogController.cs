@@ -58,7 +58,7 @@ public class DialogController : UIController
 
         if (ScenarioKit.Instance != null)
         {
-            foreach (GameObject actor in ScenarioKit.Instance.Actors.Actors)
+            foreach (Actor actor in ScenarioKit.Instance.Actors.Actors)
             {
                 ExpressionAnimator animator = actor.GetComponentInChildren<ExpressionAnimator>();
                 if (animator.LipSyncVoice != null)
@@ -116,7 +116,7 @@ public class DialogController : UIController
 
         if (!string.IsNullOrEmpty(data.PlayVoice) && !string.IsNullOrEmpty(data.Textkey))
         {
-            GameObject actor = ScenarioKit.Instance.Actors.GetActor(data.NameKey);
+            Actor actor = ScenarioKit.Instance.Actors.GetActor(data.NameKey);
             if (actor != null)
             {
                 ExpressionAnimator animator = actor.GetComponentInChildren<ExpressionAnimator>();

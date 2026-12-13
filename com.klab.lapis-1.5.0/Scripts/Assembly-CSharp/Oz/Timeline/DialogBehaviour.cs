@@ -2,7 +2,7 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Oz.Timeline.DialogBehaviour
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
-//        OnGraphStart 取 ScenarioUI.GetController<TimelineController>()，
+//        OnGraphStart 取 ScenarioUI.GetController<DialogController>()，
 //        ProcessFrame 在 context.localTime > dialog.DelayStart 时触发 OnDialogPlay
 // =============================================================================
 
@@ -18,38 +18,42 @@ namespace Oz.Timeline
         public bool videoPlayed;
         private bool played;
         public DialogController Controller;
-        public override bool Await { get; }
-        public Dialog dialogData { get; }
 
-        // RVA: 0x13D6DE4
-        public bool get_Await()
+        public override bool Await
         {
-            if (ScenarioKit.Instance != null)
+            // RVA: 0x13D6DE4
+            get
             {
-                Dialog data = get_dialogData();
-                if (data != null && data.video != null)
+                if (ScenarioKit.Instance != null)
                 {
-                    return true;
-                }
+                    Dialog data = dialogData;
+                    if (data != null && data.video != null)
+                    {
+                        return true;
+                    }
 
-                DialogController controller =
-                    (DialogController)ScenarioKit.Instance.UI.GetController<TimelineController>();
-                if (controller != null)
-                {
-                    return true;
+                    DialogController controller =
+                        (DialogController)ScenarioKit.Instance.UI.GetController<DialogController>();
+                    if (controller != null)
+                    {
+                        return true;
+                    }
                 }
+                return RuntimeAwait;
             }
-            return RuntimeAwait;
         }
 
-        // RVA: 0x13D6F1C
-        public Dialog get_dialogData()
+        public Dialog dialogData
         {
-            if (context == null)
+            // RVA: 0x13D6F1C
+            get
             {
-                return null;
+                if (context == null)
+                {
+                    return null;
+                }
+                return context.clip as Dialog;
             }
-            return context.clip as Dialog;
         }
 
         // RVA: 0x13D6FA8
@@ -65,7 +69,7 @@ namespace Oz.Timeline
 
             if (ScenarioKit.Instance != null)
             {
-                Controller = (DialogController)ScenarioKit.Instance.UI.GetController<TimelineController>();
+                Controller = (DialogController)ScenarioKit.Instance.UI.GetController<DialogController>();
             }
         }
 
@@ -90,7 +94,7 @@ namespace Oz.Timeline
                 return;
             }
 
-            Dialog data = get_dialogData();
+            Dialog data = dialogData;
             if (data != null && context.localTime > data.DelayStart)
             {
                 played = true;

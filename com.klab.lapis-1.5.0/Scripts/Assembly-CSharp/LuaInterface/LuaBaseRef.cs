@@ -5,6 +5,7 @@
 // =============================================================================
 
 using System;
+using System.Runtime.CompilerServices;
 using System.Collections;
 using System.Collections.Generic;
 using LuaInterface;
@@ -20,7 +21,7 @@ namespace LuaInterface
     public abstract class LuaBaseRef : IDisposable
     {
         public string name;
-        protected int reference;
+        public int reference;
         protected LuaState luaState;
         protected ObjectTranslator translator;
         protected bool beDisposed;
@@ -36,16 +37,9 @@ namespace LuaInterface
         }
 
         // RVA: 0x2288890
-        protected override void Finalize()
+        ~LuaBaseRef()
         {
-            try
-            {
-                Dispose(false);
-            }
-            finally
-            {
-                base.Finalize();
-            }
+            Dispose(false);
         }
 
         // RVA: 0x2288910

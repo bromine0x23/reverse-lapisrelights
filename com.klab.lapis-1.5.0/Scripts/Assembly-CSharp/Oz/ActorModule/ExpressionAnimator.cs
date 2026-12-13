@@ -8,6 +8,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using LuaInterface;
+using Oz.GameFramework.Runtime;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -65,35 +66,39 @@ namespace Oz.ActorModule
         private FaceTransition m_Transition;
         [field: SerializeField]
         public bool IsBlinkActive { get; private set; }
-        public bool IsBlinkAnimating { get; }
+        public bool IsBlinkAnimating
+        {
+            get { return m_TimeRemaining > 0f; }
+        }
+
         public VoiceVowel Voice { get; private set; }
-        public LipSync LipSyncVoice { get; private set; }
-        public MaterialPropertyBlock MaterialPropertyBlock { get; private set; }
 
-        // RVA: 0x16B0DBC
-        public bool get_IsBlinkAnimating()
+        private LipSync m_LipSyncVoice;
+        public LipSync LipSyncVoice
         {
-            return m_TimeRemaining > 0f;
+            get
+            {
+                if (m_LipSyncVoice == null && m_FaceSMR != null)
+                {
+                    m_LipSyncVoice = new LipSync(m_FaceSMR);
+                }
+                return m_LipSyncVoice;
+            }
+            private set { m_LipSyncVoice = value; }
         }
 
-        // RVA: 0x16B0DDC
-        public LipSync get_LipSyncVoice()
+        private MaterialPropertyBlock m_MaterialPropertyBlock;
+        public MaterialPropertyBlock MaterialPropertyBlock
         {
-            if (LipSyncVoice == null && m_FaceSMR != null)
+            get
             {
-                LipSyncVoice = new LipSync(m_FaceSMR);
+                if (m_MaterialPropertyBlock == null)
+                {
+                    m_MaterialPropertyBlock = new MaterialPropertyBlock();
+                }
+                return m_MaterialPropertyBlock;
             }
-            return LipSyncVoice;
-        }
-
-        // RVA: 0x16B0E98
-        public MaterialPropertyBlock get_MaterialPropertyBlock()
-        {
-            if (MaterialPropertyBlock == null)
-            {
-                MaterialPropertyBlock = new MaterialPropertyBlock();
-            }
-            return MaterialPropertyBlock;
+            private set { m_MaterialPropertyBlock = value; }
         }
 
         // RVA: 0x16B0F04
@@ -212,17 +217,17 @@ namespace Oz.ActorModule
                         }
                     }
 
-                    m_ExpressionState[state.Expression] = state;
+                    m_ExpressionState[(int)state.Expression] = state;
                 }
             }
 
             InitParam(browHandles, eyeHandles, mouthHandles);
 
-            if (m_NowExpression == (int)eFaceExpression.UNKNOWN)
+            if (m_NowExpression == eFaceExpression.UNKNOWN)
             {
-                m_NowExpression = (int)eFaceExpression.USUALLY;
+                m_NowExpression = eFaceExpression.USUALLY;
             }
-            SetExpression(m_NowExpression, m_NowMouthOpen);
+            SetExpression((int)m_NowExpression, m_NowMouthOpen);
             IsBlinkActive = true;
 
             if (m_VowelSetting != null && m_FaceSMR != null)
@@ -389,7 +394,7 @@ namespace Oz.ActorModule
         public void MixExpression(int expression, bool mouthOpen, float weight)
         {
             FaceState state = null;
-            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue(expression, out state))
+            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue((int)expression, out state))
             {
                 return;
             }
@@ -448,7 +453,7 @@ namespace Oz.ActorModule
         public void SetExpressionMouth(int expression, bool mouthOpen)
         {
             FaceState state = null;
-            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue(expression, out state))
+            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue((int)expression, out state))
             {
                 return;
             }
@@ -466,7 +471,7 @@ namespace Oz.ActorModule
         public void SetExpression(int expression, bool mouthOpen)
         {
             FaceState state = null;
-            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue(expression, out state))
+            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue((int)expression, out state))
             {
                 return;
             }
@@ -602,12 +607,12 @@ namespace Oz.ActorModule
         public void Play(eFaceExpression expression, bool mouthOpen)
         {
             FaceState state = null;
-            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue(expression, out state))
+            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue((int)expression, out state))
             {
                 return;
             }
 
-            SetExpression(expression, mouthOpen);
+            SetExpression((int)expression, mouthOpen);
 
             if (IsBlinkActive && state.AutoBlink && m_NowExpression != expression && m_FacialSettings != null)
             {
@@ -623,7 +628,7 @@ namespace Oz.ActorModule
         public void CrossFade(eFaceExpression expression, bool mouthOpen, float duration)
         {
             FaceState state = null;
-            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue(expression, out state))
+            if (m_ExpressionState == null || !m_ExpressionState.TryGetValue((int)expression, out state))
             {
                 return;
             }
@@ -676,7 +681,7 @@ namespace Oz.ActorModule
                 if (m_TimeInterval <= 0f)
                 {
                     m_TimeInterval = m_FacialSettings.BlinkInterval;
-                    if (Random.Range(0f, 1f) > m_FacialSettings.BlinkThreshold)
+                    if (UnityEngine.Random.Range(0f, 1f) > m_FacialSettings.BlinkThreshold)
                     {
                         m_TimeRemaining = m_FacialSettings.BlinkDuration;
                     }
@@ -694,7 +699,7 @@ namespace Oz.ActorModule
         }
 
         // RVA: 0x16B2E4C
-        private void OnAnimationEvent(Object data)
+        private void OnAnimationEvent(object data)
         {
             ExpressionEventData eventData = data as ExpressionEventData;
             if (eventData == null)
@@ -716,7 +721,7 @@ namespace Oz.ActorModule
         public ExpressionAnimator()
         {
             m_EyeBlinkRate = 1f;
-            m_NowExpression = (int)eFaceExpression.UNKNOWN;
+            m_NowExpression = eFaceExpression.UNKNOWN;
         }
     }
 }

@@ -8,7 +8,7 @@ using TimeLine;
 
 namespace BaseTimeLine
 {
-    public class RefControlMixer : Mixer
+    public class RefControlMixer : TimeLine.Mixer
     {
         // RVA: 0x199667C
         public RefControlMixer()

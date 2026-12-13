@@ -40,7 +40,7 @@ namespace LuaInterface
             base.Dispose();
         }
 
-        public T ToDelegate<T>()
+        public T ToDelegate<T>() where T : class
         {
                         return DelegateTraits<T>.Create(this) as T;
         }
@@ -538,7 +538,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x22959B4
-        public void Push(Object o)
+        public void Push(UnityEngine.Object o)
         {
             try
             {

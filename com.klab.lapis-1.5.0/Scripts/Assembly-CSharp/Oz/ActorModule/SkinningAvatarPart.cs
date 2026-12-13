@@ -59,7 +59,7 @@ namespace Oz.ActorModule
             if (m_SpringSetting != null)
             {
                 skeletonSystem.SetupSpringParameter(
-                    m_SpringSetting, ref m_DictSpringBones, ref m_DictSpringColliders, false);
+                    m_SpringSetting, out m_DictSpringBones, out m_DictSpringColliders, false);
             }
 
             if (m_HeelSetting != null)

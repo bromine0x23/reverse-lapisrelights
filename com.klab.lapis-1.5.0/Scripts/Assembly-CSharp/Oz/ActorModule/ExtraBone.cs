@@ -15,9 +15,9 @@ namespace Oz.ActorModule
         private int m_RefCount;
 
         // RVA: 0x13F01E0
-        public Transform get_Bone()
+        public Transform Bone
         {
-            return m_Bone;
+            get { return m_Bone; }
         }
 
         // RVA: 0x13F01E8

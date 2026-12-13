@@ -37,7 +37,7 @@ namespace Oz.ActorModule
             {
                 foreach (string key in overrideClips.Keys)
                 {
-                    AnimationClip clip = overrideClips[key].m_Object as AnimationClip;
+                    AnimationClip clip = overrideClips[key].Asset as AnimationClip;
                     OverrideClips.Add(key, clip);
                     OverrideAnimatorController[key] = clip;
 

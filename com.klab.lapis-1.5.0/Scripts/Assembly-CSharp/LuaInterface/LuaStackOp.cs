@@ -200,19 +200,19 @@ namespace LuaInterface
         // RVA: 0x18F3174
         public EventObject CheckEventObject(IntPtr L, int stackPos)
         {
-            return ToLua.CheckObject<EventObject>(L, stackPos);
+            return (EventObject)ToLua.CheckObject<EventObject>(L, stackPos);
         }
 
         // RVA: 0x18F3270
         public Transform CheckTransform(IntPtr L, int stackPos)
         {
-            return ToLua.CheckObject<Transform>(L, stackPos);
+            return (Transform)ToLua.CheckObject<Transform>(L, stackPos);
         }
 
         // RVA: 0x18F336C
         public GameObject CheckGameObject(IntPtr L, int stackPos)
         {
-            return ToLua.CheckObject<GameObject>(L, stackPos);
+            return (GameObject)ToLua.CheckObject<GameObject>(L, stackPos);
         }
 
         // RVA: 0x18F344C
@@ -461,55 +461,55 @@ namespace LuaInterface
         // RVA: 0x18F4C04
         public short[] ToInt16Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<short>(L, stackPos);
         }
 
         // RVA: 0x18F4C84
         public ushort[] ToUInt16Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<ushort>(L, stackPos);
         }
 
         // RVA: 0x18F4D04
         public Decimal[] ToDecimalArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<Decimal>(L, stackPos);
         }
 
         // RVA: 0x18F4D84
         public float[] ToFloatArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<float>(L, stackPos);
         }
 
         // RVA: 0x18F4E04
         public double[] ToDoubleArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<double>(L, stackPos);
         }
 
         // RVA: 0x18F4E84
         public int[] ToInt32Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<int>(L, stackPos);
         }
 
         // RVA: 0x18F4F04
         public uint[] ToUInt32Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<uint>(L, stackPos);
         }
 
         // RVA: 0x18F4F84
         public long[] ToInt64Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<long>(L, stackPos);
         }
 
         // RVA: 0x18F5004
         public ulong[] ToUInt64Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<ulong>(L, stackPos);
         }
 
         // RVA: 0x18F5084
@@ -519,7 +519,9 @@ namespace LuaInterface
             {
                 return null;
             }
-            return LuaDLL.tolua_getvec3(L, stackPos);
+            float x, y, z;
+            LuaDLL.tolua_getvec3(L, stackPos, out x, out y, out z);
+            return new Vector3(x, y, z);
         }
 
         // RVA: 0x18F5198
@@ -529,7 +531,9 @@ namespace LuaInterface
             {
                 return null;
             }
-            return LuaDLL.tolua_getquat(L, stackPos);
+            float qx, qy, qz, qw;
+            LuaDLL.tolua_getquat(L, stackPos, out qx, out qy, out qz, out qw);
+            return new Quaternion(qx, qy, qz, qw);
         }
 
         // RVA: 0x18F52B0
@@ -539,7 +543,9 @@ namespace LuaInterface
             {
                 return null;
             }
-            return LuaDLL.tolua_getvec2(L, stackPos);
+            float vx, vy;
+            LuaDLL.tolua_getvec2(L, stackPos, out vx, out vy);
+            return new Vector2(vx, vy);
         }
 
         // RVA: 0x18F53B4
@@ -549,7 +555,9 @@ namespace LuaInterface
             {
                 return null;
             }
-            return LuaDLL.tolua_getclr(L, stackPos);
+            float r, g, b, a;
+            LuaDLL.tolua_getclr(L, stackPos, out r, out g, out b, out a);
+            return new Color(r, g, b, a);
         }
 
         // RVA: 0x18F54CC
@@ -559,7 +567,9 @@ namespace LuaInterface
             {
                 return null;
             }
-            return LuaDLL.tolua_getvec4(L, stackPos);
+            float x4, y4, z4, w4;
+            LuaDLL.tolua_getvec4(L, stackPos, out x4, out y4, out z4, out w4);
+            return new Vector4(x4, y4, z4, w4);
         }
 
         // RVA: 0x18F55E4
@@ -595,37 +605,37 @@ namespace LuaInterface
         // RVA: 0x18F58C8
         public Vector3[] ToVec3Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<Vector3>(L, stackPos);
         }
 
         // RVA: 0x18F5948
         public Quaternion[] ToQuatArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<Quaternion>(L, stackPos);
         }
 
         // RVA: 0x18F59C8
         public Vector2[] ToVec2Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<Vector2>(L, stackPos);
         }
 
         // RVA: 0x18F5A48
         public Color[] ToColorArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<Color>(L, stackPos);
         }
 
         // RVA: 0x18F5AC8
         public Vector4[] ToVec4Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<Vector4>(L, stackPos);
         }
 
         // RVA: 0x18F5B48
         public Type[] ToTypeArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<sbyte>(L, stackPos);
+            return ToLua.ToNumberArray<Type>(L, stackPos);
         }
 
         // RVA: 0x18F5BC8
@@ -767,55 +777,55 @@ namespace LuaInterface
         // RVA: 0x18F6964
         public short[] CheckInt16Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<short>(L, stackPos);
         }
 
         // RVA: 0x18F69E4
         public ushort[] CheckUInt16Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<ushort>(L, stackPos);
         }
 
         // RVA: 0x18F6A64
         public Decimal[] CheckDecimalArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<Decimal>(L, stackPos);
         }
 
         // RVA: 0x18F6AE4
         public float[] CheckFloatArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<float>(L, stackPos);
         }
 
         // RVA: 0x18F6B64
         public double[] CheckDoubleArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<double>(L, stackPos);
         }
 
         // RVA: 0x18F6BE4
         public int[] CheckInt32Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<int>(L, stackPos);
         }
 
         // RVA: 0x18F6C64
         public uint[] CheckUInt32Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<uint>(L, stackPos);
         }
 
         // RVA: 0x18F6CE4
         public long[] CheckInt64Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<long>(L, stackPos);
         }
 
         // RVA: 0x18F6D64
         public ulong[] CheckUInt64Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<ulong>(L, stackPos);
         }
 
         // RVA: 0x18F6DE4
@@ -901,37 +911,37 @@ namespace LuaInterface
         // RVA: 0x18F7538
         public Vector3[] CheckVec3Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<Vector3>(L, stackPos);
         }
 
         // RVA: 0x18F75B8
         public Quaternion[] CheckQuatArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<Quaternion>(L, stackPos);
         }
 
         // RVA: 0x18F7638
         public Vector2[] CheckVec2Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<Vector2>(L, stackPos);
         }
 
         // RVA: 0x18F76B8
         public Color[] CheckColorArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<Color>(L, stackPos);
         }
 
         // RVA: 0x18F7738
         public Vector4[] CheckVec4Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<Vector4>(L, stackPos);
         }
 
         // RVA: 0x18F77B8
         public Type[] CheckTypeArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<sbyte>(L, stackPos);
+            return ToLua.CheckNumberArray<Type>(L, stackPos);
         }
 
         // RVA: 0x18F7838
@@ -1085,7 +1095,7 @@ namespace LuaInterface
                 LuaDLL.lua_pushnil(L);
                 return;
             }
-            LuaDLL.tolua_pushvec3(L, v3.Value);
+            LuaDLL.tolua_pushvec3(L, v3.Value.x, v3.Value.y, v3.Value.z);
         }
 
         // RVA: 0x18F8508
@@ -1096,7 +1106,7 @@ namespace LuaInterface
                 LuaDLL.lua_pushnil(L);
                 return;
             }
-            LuaDLL.tolua_pushquat(L, n.Value);
+            LuaDLL.tolua_pushquat(L, n.Value.x, n.Value.y, n.Value.z, n.Value.w);
         }
 
         // RVA: 0x18F8608
@@ -1107,7 +1117,7 @@ namespace LuaInterface
                 LuaDLL.lua_pushnil(L);
                 return;
             }
-            LuaDLL.tolua_pushvec2(L, n.Value);
+            LuaDLL.tolua_pushvec2(L, n.Value.x, n.Value.y);
         }
 
         // RVA: 0x18F8704
@@ -1118,7 +1128,7 @@ namespace LuaInterface
                 LuaDLL.lua_pushnil(L);
                 return;
             }
-            LuaDLL.tolua_pushclr(L, n.Value);
+            LuaDLL.tolua_pushclr(L, n.Value.r, n.Value.g, n.Value.b, n.Value.a);
         }
 
         // RVA: 0x18F8804
@@ -1129,7 +1139,7 @@ namespace LuaInterface
                 LuaDLL.lua_pushnil(L);
                 return;
             }
-            LuaDLL.tolua_pushvec4(L, n.Value);
+            LuaDLL.tolua_pushvec4(L, n.Value.x, n.Value.y, n.Value.z, n.Value.w);
         }
 
         // RVA: 0x18F8904

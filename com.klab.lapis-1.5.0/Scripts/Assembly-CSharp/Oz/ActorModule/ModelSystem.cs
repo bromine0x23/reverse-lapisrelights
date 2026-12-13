@@ -28,31 +28,38 @@ namespace Oz.ActorModule
         private StringTransformDictionary m_Bones;
         [SerializeField]
         protected List<Renderer> m_Renderers;
-        [field: SerializeField]
-        public ScaleSettings ScaleSettings { get; private set; }
-        [field: SerializeField]
-        public GameObject Prefab { get; private set; }
-        [field: SerializeField]
-        public GameObject Root { get; private set; }
-        [field: SerializeField]
-        public MaterialPropertyBlock MaterialPropertyBlock { get; private set; }
+        [SerializeField]
+        protected ScaleSettings m_ScaleSettings;
+        [SerializeField]
+        protected GameObject m_Prefab;
+        [SerializeField]
+        private GameObject m_Root;
+        private MaterialPropertyBlock m_MaterialPropertyBlock;
 
-        // RVA: 0x13F2320
-        public MaterialPropertyBlock get_MaterialPropertyBlock()
+        public ScaleSettings ScaleSettings { get { return m_ScaleSettings; } }
+        public GameObject Prefab { get { return m_Prefab; } }
+        public GameObject Root { get { return m_Root; } }
+
+        [field: SerializeField]
+        public MaterialPropertyBlock MaterialPropertyBlock
         {
-            if (MaterialPropertyBlock == null)
+            get
             {
-                MaterialPropertyBlock = new MaterialPropertyBlock();
+                if (m_MaterialPropertyBlock == null)
+                {
+                    m_MaterialPropertyBlock = new MaterialPropertyBlock();
+                }
+                return m_MaterialPropertyBlock;
             }
-            return MaterialPropertyBlock;
+            private set { m_MaterialPropertyBlock = value; }
         }
 
         // RVA: 0x13F238C
         public ModelSystem(Transform parent, GameObject modelPrefab, ScaleSettings scaleSettings)
         {
-            Prefab = modelPrefab;
+            m_Prefab = modelPrefab;
             m_Parent = parent;
-            ScaleSettings = scaleSettings;
+            m_ScaleSettings = scaleSettings;
             m_OriginBoneScales = new StringVector3Dictionary();
             m_Bones = new StringTransformDictionary();
             m_Renderers = new List<Renderer>();
@@ -61,11 +68,11 @@ namespace Oz.ActorModule
         // RVA: 0x13F24FC
         public virtual void Create()
         {
-            Root = Object.Instantiate(Prefab, m_Parent);
-            Root.name = "Model";
-            m_Animator = Root.GetComponent<Animator>();
-            m_Renderers.AddRange(Root.GetComponentsInChildren<Renderer>());
-            TransformExtentions.RecursiveFindChildrenPath(Root.transform, m_Bones);
+            m_Root = Object.Instantiate(m_Prefab, m_Parent);
+            m_Root.name = "Model";
+            m_Animator = m_Root.GetComponent<Animator>();
+            m_Renderers.AddRange(m_Root.GetComponentsInChildren<Renderer>());
+            TransformExtentions.RecursiveFindChildrenPath(m_Root.transform, m_Bones);
             ApplyScale();
         }
 
@@ -73,7 +80,7 @@ namespace Oz.ActorModule
         public virtual void Destroy()
         {
             m_Renderers.Clear();
-            Object.Destroy(Root);
+            Object.Destroy(m_Root);
         }
 
         // RVA: 0x13F26A8
@@ -136,7 +143,7 @@ namespace Oz.ActorModule
         // RVA: 0x13F2A80
         public virtual void SetScale(AssetRef scaleSettings)
         {
-            SetScale(scaleSettings.m_Object as ScaleSettings);
+            SetScale(scaleSettings.Asset as ScaleSettings);
         }
 
         // RVA: 0x13F2B24
@@ -221,6 +228,16 @@ namespace Oz.ActorModule
                     bone.localScale = Vector3.Scale(originScale, data.m_Scale);
                 }
             }
+        }
+
+        public T AddMissingComponent<T>() where T : Component
+        {
+            T comp = m_Root.GetComponent<T>();
+            if (comp == null)
+            {
+                comp = m_Root.AddComponent<T>();
+            }
+            return comp;
         }
 
         // RVA: 0x13F3258

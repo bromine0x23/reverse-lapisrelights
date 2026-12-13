@@ -5,6 +5,7 @@
 // =============================================================================
 
 using System;
+using System.Globalization;
 using System.Reflection;
 using System.Collections;
 using System.Collections.Generic;
@@ -35,12 +36,12 @@ namespace LuaInterface
         public int Get(IntPtr L)
         {
             #if !MULTI_STATE
-                        return mainState;
+                        return 0;
             #else
 
-                        if (mainState != null && mainState.L == ptr)
+                        if (LuaState.mainState != null && LuaState.mainState.L == ptr)
                         {
-                            return mainState;
+                            return LuaState.mainState;
                         }            
 
                         LuaState state = null;
@@ -67,19 +68,19 @@ namespace LuaInterface
                             {
                                 object arg0 = ToLua.CheckVarObject(L, 2, kclass);
                                 object arg1 = ToLua.ToVarObject(L, 3);
-                                if (arg1 != null) arg1 = TypeChecker.ChangeType(arg1, field.FieldType);
-                                field.SetValue(arg0, arg1);
+                                if (arg1 != null) arg1 = TypeChecker.ChangeType(arg1, property.PropertyType);
+                                property.SetValue(arg0, arg1);
                                 return 0;
                             }
                             else if (count == 6)
                             {
                                 object arg0 = ToLua.CheckVarObject(L, 2, kclass);
                                 object arg1 = ToLua.ToVarObject(L, 3);
-                                if (arg1 != null) arg1 = TypeChecker.ChangeType(arg1, field.FieldType);
+                                if (arg1 != null) arg1 = TypeChecker.ChangeType(arg1, property.PropertyType);
                                 BindingFlags arg2 = (BindingFlags)LuaDLL.luaL_checknumber(L, 4);
                                 Binder arg3 = (Binder)ToLua.CheckObject(L, 5, typeof(Binder));
                                 CultureInfo arg4 = (CultureInfo)ToLua.CheckObject(L, 6, typeof(CultureInfo));                    
-                                field.SetValue(arg0, arg1, arg2, arg3, arg4);
+                                property.SetValue(arg0, arg1, arg2, arg3, null, arg4);
                                 return 0;
                             }
                             else

@@ -29,7 +29,7 @@ namespace TimeLine
         // RVA: 0x144D5A8
         public override Playable CreatePlayable(PlayableGraph graph, GameObject go)
         {
-            ScriptPlayable<Behaviour> playable = ScriptPlayable<Behaviour>.Create(graph, go, 0);
+            ScriptPlayable<Behaviour> playable = ScriptPlayable<Behaviour>.Create(graph, 0);
             SetContext(playable.GetBehaviour());
             return playable;
         }

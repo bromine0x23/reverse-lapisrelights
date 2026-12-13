@@ -89,4 +89,16 @@ public class ZBufferPipline : Pipline
 
     // RVA: 0x2C77B18
     public ZBufferPipline() : base() { }
+
+    public static class Keys
+    {
+        public const string KeyWords = "ZBuffer";
+    }
+
+    public enum Passes
+    {
+        blit = 0,
+        encodeDepth = 1,
+        decodeDepth = 2,
+    }
 }

@@ -5,6 +5,7 @@
 // =============================================================================
 
 using System;
+using System.Runtime.CompilerServices;
 using System.Reflection;
 using System.Collections;
 using System.Collections.Generic;
@@ -23,6 +24,11 @@ namespace LuaInterface
         public LuaFunction func;
         public LuaTable self;
         public MethodInfo method;
+        private int reference = -1;
+        private string name;
+        private int count = 1;
+        private bool IsAlive = true;
+        private void Dispose(bool disposing) { }
 
         // RVA: 0x22928E4
         public LuaDelegate(LuaFunction func)

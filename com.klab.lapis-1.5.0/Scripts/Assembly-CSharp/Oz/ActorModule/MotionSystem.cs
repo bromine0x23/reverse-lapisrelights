@@ -142,7 +142,7 @@ namespace Oz.ActorModule
         // RVA: 0x13F415C
         public void SetOverrideAnimatorController(AssetRef controller)
         {
-            m_Animator.runtimeAnimatorController = controller.m_Object as RuntimeAnimatorController;
+            m_Animator.runtimeAnimatorController = controller.Asset as RuntimeAnimatorController;
         }
 
         // RVA: 0x13F4200
@@ -173,7 +173,7 @@ namespace Oz.ActorModule
         // RVA: 0x13F42D0
         public void Play(AssetRef assetRef)
         {
-            Play(assetRef.m_Object as AnimationClip);
+            Play(assetRef.Asset as AnimationClip);
         }
 
         // RVA: 0x13F4350
@@ -216,13 +216,13 @@ namespace Oz.ActorModule
         // RVA: 0x13F4578
         public void CrossFade(AssetRef assetRef, float normalizedTransitionDuration)
         {
-            CrossFade(assetRef.m_Object as AnimationClip, normalizedTransitionDuration);
+            CrossFade(assetRef.Asset as AnimationClip, normalizedTransitionDuration);
         }
 
         // RVA: 0x13F4750
         public void CrossFadeFixedTime(AssetRef assetRef, float normalizedTransitionDuration)
         {
-            CrossFadeFixedTime(assetRef.m_Object as AnimationClip, normalizedTransitionDuration);
+            CrossFadeFixedTime(assetRef.Asset as AnimationClip, normalizedTransitionDuration);
         }
 
         // RVA: 0x13F47E0

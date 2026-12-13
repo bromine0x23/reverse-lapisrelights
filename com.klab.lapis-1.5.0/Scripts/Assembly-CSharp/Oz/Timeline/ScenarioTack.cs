@@ -11,7 +11,7 @@ using UnityEngine.Timeline;
 
 namespace Oz.Timeline
 {
-    public class ScenarioTack : Track
+    public class ScenarioTack : TimeLine.Track
     {
 
         // RVA: 0x13DBFDC

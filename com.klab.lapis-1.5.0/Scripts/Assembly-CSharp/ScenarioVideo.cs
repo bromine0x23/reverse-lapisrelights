@@ -24,7 +24,7 @@ public class ScenarioVideo : UIView
     }
 
     // RVA: 0x1947108
-    private void OnAwait(Behaviour.Context obj)
+    private void OnAwait(TimeLine.Behaviour.Context obj)
     {
         if (obj == null)
         {

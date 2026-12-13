@@ -9,6 +9,9 @@ public class ExpressionEffectEvent
     public float Time { get; private set; }
     public string EffectName { get; private set; }
 
+    public float m_Time { get { return Time; } }
+    public string m_EffectName { get { return EffectName; } }
+
     // RVA: 0x174F3E8
     public ExpressionEffectEvent()
     {

@@ -12,6 +12,7 @@ using System.IO;
 using System.Text;
 using ICSharpCode.SharpZipLib.GZip;
 using Oz.GameFramework.Runtime.Resource;
+using Oz.Timeline;
 using UnityEngine;
 
 public class ScenarioSaveLoad : Module

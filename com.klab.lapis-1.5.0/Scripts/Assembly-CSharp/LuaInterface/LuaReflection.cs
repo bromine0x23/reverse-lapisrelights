@@ -22,6 +22,10 @@ namespace LuaInterface
     {
         public List<Assembly> list;
         private static LuaReflection _reflection;
+        private int count = 1;
+        private bool IsAlive = true;
+        private int reference = -1;
+        private void Dispose(bool disposing) { }
 
         // RVA: 0x22A07C4
         public LuaReflection()
@@ -38,20 +42,20 @@ namespace LuaInterface
         // RVA: 0x22A09F0
         public static void OpenLibs(IntPtr L)
         {
-                        InitMathf(L);
-                        InitLayer(L);
+                        LuaUnityLibs.InitMathf(L);
+                        LuaUnityLibs.InitLayer(L);
         }
 
         // RVA: 0x22A0DA0
         public static LuaReflection Get(IntPtr L)
         {
             #if !MULTI_STATE
-                        return mainState;
+                        return _reflection;
             #else
 
-                        if (mainState != null && mainState.L == ptr)
+                        if (LuaState.mainState != null && LuaState.mainState.L == ptr)
                         {
-                            return mainState;
+                            return LuaState.mainState;
                         }            
 
                         LuaState state = null;
@@ -68,7 +72,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x229DC30
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int OpenReflectionLibs(IntPtr L)
         {
                         try
@@ -91,7 +95,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x229DE20
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int FindType(IntPtr L)
         {
                         string name = ToLua.CheckString(L, 1);
@@ -114,7 +118,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x229DFEC
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int LoadAssembly(IntPtr L)
         {
                         try
@@ -146,7 +150,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x229E1D0
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetMethod(IntPtr L)
         {
                         try
@@ -204,7 +208,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x229E530
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetConstructor(IntPtr L)
         {
                         try
@@ -237,7 +241,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x229E8B4
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetTypeMethod(IntPtr L)
         {
                         try
@@ -331,7 +335,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x229F410
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetProperty(IntPtr L)
         {
                         try
@@ -433,7 +437,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x22A00C8
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetField(IntPtr L)
         {
                         try
@@ -469,7 +473,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x22A04BC
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int CreateInstance(IntPtr L)
         {
                         try

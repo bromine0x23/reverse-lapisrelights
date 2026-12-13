@@ -11,7 +11,7 @@ using UnityEngine.Timeline;
 
 namespace Oz.Timeline
 {
-    public class ScenarioMixer : Mixer
+    public class ScenarioMixer : TimeLine.Mixer
     {
 
         // RVA: 0x13DBFD4

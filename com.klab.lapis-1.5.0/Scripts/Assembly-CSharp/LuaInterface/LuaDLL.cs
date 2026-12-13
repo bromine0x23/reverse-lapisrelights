@@ -431,7 +431,7 @@ namespace LuaInterface
         // RVA: 0x228D198
         public static int lua_getgccount(IntPtr L)
         {
-            return lua_gc(L, (int)LuaGCOptions.LUA_GCCOUNT, 0);
+            return lua_gc(L, LuaGCOptions.LUA_GCCOUNT, 0);
         }
 
         [DllImport(LUADLL, CallingConvention = CallingConvention.Cdecl)]
@@ -519,7 +519,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x228DFBC
-        public static int luaL_typerror(IntPtr L, int stackPos, string tname, string t2)
+        public static int luaL_typerror(IntPtr L, int stackPos, string tname, string t2 = null)
         {
             if (t2 == null)
             {
@@ -557,7 +557,7 @@ namespace LuaInterface
         public static double luaL_checknumber(IntPtr L, int stackPos)
         {
             double d = lua_tonumber(L, stackPos);
-            if (d == 0.0 && !lua_isnumber(L, stackPos))
+            if (d == 0.0 && lua_isnumber(L, stackPos) == 0)
             {
                 luaL_typerror(L, stackPos, "number");
             }
@@ -578,7 +578,7 @@ namespace LuaInterface
         public static int luaL_checkinteger(IntPtr L, int stackPos)
         {
             int d = tolua_tointeger(L, stackPos);
-            if (d == 0 && !lua_isnumber(L, stackPos))
+            if (d == 0 && lua_isnumber(L, stackPos) == 0)
             {
                 luaL_typerror(L, stackPos, "number");
             }
@@ -608,7 +608,7 @@ namespace LuaInterface
         // RVA: 0x228E640
         public static void luaL_checkstack(IntPtr L, int space, string mes)
         {
-            if (!lua_checkstack(L, space))
+            if (lua_checkstack(L, space) == 0)
             {
                 throw new LuaException(string.Format("stack overflow {0}", space));
             }

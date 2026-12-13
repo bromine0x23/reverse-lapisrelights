@@ -11,7 +11,7 @@ using TimeLine;
 
 namespace BaseTimeLine
 {
-    public class RefControlBehaviour : Behaviour
+    public class RefControlBehaviour : TimeLine.Behaviour
     {
         public RefControlClip Clip
         {

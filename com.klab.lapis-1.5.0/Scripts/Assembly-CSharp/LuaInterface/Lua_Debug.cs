@@ -31,11 +31,19 @@ namespace LuaInterface
         public int lastlinedefined;
         public byte[] _short_src;
         public int i_ci;
-        public string namewhat { get; }
-        public string name { get; }
-        public string what { get; }
-        public string source { get; }
-        public string short_src { get; }
+        // RVA: 0x1F6DE08 / 0x1F6DE10 / 0x1F6DE18 / 0x1F6DE20 / 0x1F6DE80
+        public string namewhat { get { return tostring(_namewhat); } }
+        public string name { get { return tostring(_name); } }
+        public string what { get { return tostring(_what); } }
+        public string source { get { return tostring(_source); } }
+        public string short_src
+        {
+            get
+            {
+                if (_short_src == null) return string.Empty;
+                return Encoding.UTF8.GetString(_short_src, 0, GetShortSrcLen(_short_src));
+            }
+        }
 
         // RVA: 0x1F6DD5C
         private string tostring(IntPtr p)
@@ -45,30 +53,6 @@ namespace LuaInterface
                 return LuaDLL.lua_ptrtostring(p, LuaDLL.tolua_strlen(p));
             }
             return string.Empty;
-        }
-
-        // RVA: 0x1F6DE08
-        public string get_namewhat()
-        {
-            return tostring(_namewhat);
-        }
-
-        // RVA: 0x1F6DE10
-        public string get_name()
-        {
-            return tostring(_name);
-        }
-
-        // RVA: 0x1F6DE18
-        public string get_what()
-        {
-            return tostring(_what);
-        }
-
-        // RVA: 0x1F6DE20
-        public string get_source()
-        {
-            return tostring(_source);
         }
 
         // RVA: 0x1F6DE28
@@ -84,14 +68,5 @@ namespace LuaInterface
             return str.Length < 0x7F ? str.Length : 0x7F;
         }
 
-        // RVA: 0x1F6DE80
-        public string get_short_src()
-        {
-            if (_short_src == null)
-            {
-                return string.Empty;
-            }
-            return Encoding.UTF8.GetString(_short_src, 0, GetShortSrcLen(_short_src));
-        }
     }
 }

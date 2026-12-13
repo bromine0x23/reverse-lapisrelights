@@ -76,11 +76,10 @@ namespace LuaInterface
         // RVA: 0x2297E64
         public static void Clear()
         {
-                        //_call = null;
-                        _add = null;
-                        _remove = null;
-                        self = null;            
-                        luaState = null;
+                        if (injectionFlagCache != null)
+                            System.Array.Clear(injectionFlagCache, 0, injectionFlagCache.Length);
+                        if (injectFunctionCache != null)
+                            System.Array.Clear(injectFunctionCache, 0, injectFunctionCache.Length);
         }
 
         // RVA: 0x2297F6C

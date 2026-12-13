@@ -12,6 +12,11 @@ public class ExpressionEvent
     public bool MouthOpen { get; private set; }
     public float TransitionDuration { get; private set; }
 
+    public float m_Time { get { return Time; } }
+    public eFaceExpression m_Expression { get { return Expression; } }
+    public bool m_MouthOpen { get { return MouthOpen; } }
+    public float m_TransitionDuration { get { return TransitionDuration; } }
+
     // RVA: 0x174F478
     public ExpressionEvent()
     {

@@ -223,4 +223,18 @@ public class Blur : EffectRenderWithSetting<BlurSetting>
         Context.command.ReleaseTemporaryRT(rt2);
         base.RenderImage();
     }
+
+    public enum Passes
+    {
+        SimpleBlur = 0,
+        GaussianBlur = 1,
+        GaussianDirectionBlur = 2,
+        Grainy = 3,
+        Hexagon = 4,
+    }
+
+    public enum DofPasses
+    {
+        CaptureCoc = 0,
+    }
 }

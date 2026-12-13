@@ -10,6 +10,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Oz.Timeline;
 
 namespace Oz.ActorModule
 {
@@ -17,7 +18,7 @@ namespace Oz.ActorModule
     {
         public InteractSetting InteractSettingFile;
         private LinkedList<IBehaviourTask> m_Tasks;
-        public GameObject SkeletonRoot { get; }
+        public GameObject SkeletonRoot => SkeletonSystem.Root;
         [field: SerializeField]
         public GameObject Root { get; private set; }
         [field: SerializeField]
@@ -28,19 +29,7 @@ namespace Oz.ActorModule
         public MotionSystem MotionSystem { get; private set; }
         [field: SerializeField]
         public ExpressionSystem ExpressionSystem { get; private set; }
-        public bool IsLoli { get; }
-
-        // RVA: 0x16ADE0C
-        public GameObject get_SkeletonRoot()
-        {
-            return SkeletonSystem.Root;
-        }
-
-        // RVA: 0x16ADE4C
-        public bool get_IsLoli()
-        {
-            return SkeletonSystem.ScaleSettings.isLoli;
-        }
+        public bool IsLoli => SkeletonSystem.ScaleSettings.isLoli;
 
         // RVA: 0x16ADE74
         public void Init(
@@ -83,7 +72,7 @@ namespace Oz.ActorModule
             MotionSystem.Destroy();
             AvatarSystem.Destroy();
             SkeletonSystem.Destroy();
-            Object.Destroy(gameObject);
+            UnityEngine.Object.Destroy(gameObject);
         }
 
         // RVA: 0x16AE3E8
@@ -146,7 +135,7 @@ namespace Oz.ActorModule
 
                 if (task.Check())
                 {
-                    if (task is MotionTask && MotionSystem.IsInTransition)
+                    if (task is MotionTask && MotionSystem.IsInTransition())
                     {
                         node = next;
                         continue;

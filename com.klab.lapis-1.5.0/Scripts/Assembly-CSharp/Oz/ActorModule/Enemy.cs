@@ -7,6 +7,7 @@
 // =============================================================================
 
 using UnityEngine;
+using Oz.Timeline;
 
 namespace Oz.ActorModule
 {
@@ -18,12 +19,9 @@ namespace Oz.ActorModule
         public MotionSystem MotionSystem { get; private set; }
         [field: SerializeField]
         public GameObject Root { get; private set; }
-        public GameObject ModelRoot { get; }
-
-        // RVA: 0x16B0AC8
-        public GameObject get_ModelRoot()
+        public GameObject ModelRoot
         {
-            return ModelSystem.Root;
+            get { return ModelSystem.Root; }
         }
 
         // RVA: 0x16B0AE0

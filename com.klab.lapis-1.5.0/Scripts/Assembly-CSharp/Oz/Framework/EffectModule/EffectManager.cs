@@ -8,6 +8,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using LuaInterface;
+using Oz.GameFramework.Runtime.Resource;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;

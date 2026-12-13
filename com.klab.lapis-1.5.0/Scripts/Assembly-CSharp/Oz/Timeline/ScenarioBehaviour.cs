@@ -12,7 +12,7 @@ using UnityEngine.Timeline;
 
 namespace Oz.Timeline
 {
-    public class ScenarioBehaviour : Behaviour
+    public class ScenarioBehaviour : TimeLine.Behaviour
     {
 
         // RVA: 0x13D7408

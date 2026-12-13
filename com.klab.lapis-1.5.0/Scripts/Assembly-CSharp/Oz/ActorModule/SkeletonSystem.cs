@@ -7,6 +7,8 @@
 //        ClearSpringParameter 均已按反汇编还原。
 // =============================================================================
 
+using Physical.RuntimeOpt;
+using Oz.Utility;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -79,7 +81,7 @@ namespace Oz.ActorModule
             List<Renderer> renderers,
             bool rebindAnimator)
         {
-            MergeBones(model.transform, m_Root.transform, dictExtraBonePath, renderers);
+            MergeBones(model.transform, Root.transform, dictExtraBonePath, renderers);
 
             if (m_Animator != null && rebindAnimator)
             {
@@ -257,7 +259,7 @@ namespace Oz.ActorModule
         {
             if (m_SpringManager != null)
             {
-                m_SpringManager.preventUpdateBone = enabled;
+                m_SpringManager.SetPreventUpdateBone(enabled);
             }
         }
 
@@ -298,7 +300,7 @@ namespace Oz.ActorModule
             springBones = new StringSpringBoneDictionary();
             springColliders = new StringSpringColliderDictionary();
 
-            if (m_Root == null || setting == null)
+            if (Root == null || setting == null)
             {
                 return;
             }
@@ -309,7 +311,7 @@ namespace Oz.ActorModule
                 for (int i = 0; i < setting.boneParameters.Length; i++)
                 {
                     SpringBoneParameter param = setting.boneParameters[i];
-                    Transform node = m_Root.transform.Find(param.nodeName);
+                    Transform node = Root.transform.Find(param.nodeName);
                     if (node == null)
                     {
                         continue;
@@ -319,7 +321,7 @@ namespace Oz.ActorModule
                     bone.DoAwake(node, node.name);
                     springBones.Add(param.nodeName, bone);
 
-                    bone.child = m_Root.transform.Find(param.childPath);
+                    bone.child = Root.transform.Find(param.childPath);
                     bone.boneAxis = param.boneAxis;
                     bone.radius = param.radius;
                     bone.stiffnessForce = param.stiffnessForce;
@@ -362,7 +364,7 @@ namespace Oz.ActorModule
                 for (int i = 0; i < setting.colliderParameters.Length; i++)
                 {
                     SpringColliderParameter param = setting.colliderParameters[i];
-                    Transform node = m_Root.transform.Find(param.nodeName);
+                    Transform node = Root.transform.Find(param.nodeName);
                     if (node == null)
                     {
                         continue;
@@ -404,7 +406,7 @@ namespace Oz.ActorModule
             Dictionary<string, SpringBone> springBones,
             Dictionary<string, SpringCollider> springColliders)
         {
-            if (m_Root == null)
+            if (Root == null)
             {
                 return;
             }

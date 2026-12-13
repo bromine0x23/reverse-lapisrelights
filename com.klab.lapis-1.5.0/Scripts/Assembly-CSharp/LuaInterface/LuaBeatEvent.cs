@@ -21,9 +21,13 @@ namespace LuaInterface
     {
         protected LuaState luaState;
         protected bool beDisposed;
+        private int count = 1;
+        private bool IsAlive = true;
         private LuaTable self;
         private LuaFunction _add;
         private LuaFunction _remove;
+        private int reference = -1;
+        private string name;
 
         // RVA: 0x2288BD8
         public LuaBeatEvent(LuaTable table)

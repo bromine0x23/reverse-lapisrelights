@@ -27,7 +27,7 @@ namespace BaseTimeLine
         // RVA: 0x199647C
         public override Playable CreatePlayable(PlayableGraph graph, GameObject go)
         {
-            ScriptPlayable<RefControlBehaviour> playable = ScriptPlayable<RefControlBehaviour>.Create(graph, go, 0);
+            ScriptPlayable<RefControlBehaviour> playable = ScriptPlayable<RefControlBehaviour>.Create(graph, 0);
             SetContext(playable.GetBehaviour());
             return playable;
         }

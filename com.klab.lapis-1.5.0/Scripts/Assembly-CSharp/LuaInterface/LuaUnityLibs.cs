@@ -51,7 +51,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E8C0
-        private static void InitMathf(IntPtr L)
+        public static void InitMathf(IntPtr L)
         {
                         LuaDLL.lua_getglobal(L, "Mathf");
                         LuaDLL.lua_pushstring(L, "PerlinNoise");
@@ -61,7 +61,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E9A8
-        private static void InitLayer(IntPtr L)
+        public static void InitLayer(IntPtr L)
         {
                         LuaDLL.tolua_createtable(L, "Layer");
 
@@ -81,7 +81,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E0E4
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int PerlinNoise(IntPtr L)
         {
                         try
@@ -109,7 +109,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E280
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutVector3(IntPtr L)
         {
                         ToLua.PushOut<Vector3>(L, new LuaOut<Vector3>());
@@ -117,7 +117,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E320
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutVector2(IntPtr L)
         {
                         ToLua.PushOut<Vector2>(L, new LuaOut<Vector2>());
@@ -125,7 +125,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E3C0
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutVector4(IntPtr L)
         {
                         ToLua.PushOut<Vector4>(L, new LuaOut<Vector4>());
@@ -133,7 +133,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E460
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutColor(IntPtr L)
         {
                         ToLua.PushOut<Color>(L, new LuaOut<Color>());
@@ -141,7 +141,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E500
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutQuaternion(IntPtr L)
         {
                         ToLua.PushOut<Quaternion>(L, new LuaOut<Quaternion>());
@@ -149,7 +149,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E5A0
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutRay(IntPtr L)
         {
                         ToLua.PushOut<Ray>(L, new LuaOut<Ray>());
@@ -157,7 +157,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E640
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutBounds(IntPtr L)
         {
                         ToLua.PushOut<Bounds>(L, new LuaOut<Bounds>());
@@ -165,7 +165,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E6E0
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutRaycastHit(IntPtr L)
         {
                         ToLua.PushOut<RaycastHit>(L, new LuaOut<RaycastHit>());
@@ -173,7 +173,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E780
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutTouch(IntPtr L)
         {
                         ToLua.PushOut<Touch>(L, new LuaOut<Touch>());
@@ -181,7 +181,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E820
-        [MonoPInvokeCallback]
+        [MonoPInvokeCallback(typeof(LuaCSFunction))]
         private static int GetOutLayerMask(IntPtr L)
         {
                         ToLua.PushOut<LayerMask>(L, new LuaOut<LayerMask>());

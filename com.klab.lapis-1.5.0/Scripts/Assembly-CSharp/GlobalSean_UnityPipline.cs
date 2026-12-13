@@ -42,4 +42,12 @@ public class UnityPipline : Pipline
 
     // RVA: 0x24E01CC
     public UnityPipline() : base() { }
+
+    public enum Passes
+    {
+        blit = 0,
+        alpha = 1,
+        depth = 2,
+        normal = 3,
+    }
 }

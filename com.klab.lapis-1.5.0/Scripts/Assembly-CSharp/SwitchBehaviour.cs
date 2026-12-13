@@ -63,7 +63,7 @@ public class SwitchBehaviour : ScenarioBehaviour
             foreach (Actor actor in ScenarioKit.Instance.Actors.Actors)
             {
                 ExpressionAnimator expressionAnimator = actor.GetComponentInChildren<ExpressionAnimator>();
-                if (expressionAnimator && expressionAnimator.LipSyncVoice)
+                if (expressionAnimator != null && expressionAnimator.LipSyncVoice != null)
                 {
                     expressionAnimator.LipSyncVoice.OnEnd();
                 }
