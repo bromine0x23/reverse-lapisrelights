@@ -16,5 +16,8 @@ public class InterferenceSettings
     // RVA: 0x1762D88
     public InterferenceSettings()
     {
+        Speed = 10f;
+        Density = 8f;
+        MaxDisplacement = 2f;
     }
 }

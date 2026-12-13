@@ -3,40 +3,27 @@
 //  SeanLib 依赖的全局类型
 // =============================================================================
 
-using System.Runtime.CompilerServices;
 using SeanLib.Core;
 public class InterpRange : InspectorPlus.InspectorPlusAttribute
 {
 	public float Min
 	{
 // RVA: 0x1763220
-		[CompilerGenerated]
-		get
-		{
-			return default(float);
-		}
+		get;
 // RVA: 0x1763228
-		[CompilerGenerated]
-		private set
-		{
-		}
+		private set;
 	}
 	public float Max
 	{
 // RVA: 0x1763230
-		[CompilerGenerated]
-		get
-		{
-			return default(float);
-		}
+		get;
 // RVA: 0x1763238
-		[CompilerGenerated]
-		private set
-		{
-		}
+		private set;
 	}
 // RVA: 0x1763240
 	public InterpRange(float min, float max)
 	{
+		Min = min;
+		Max = max;
 	}
 }

@@ -56,24 +56,24 @@ namespace Oz.ActorModule
         // RVA: 0x16AFBB4
         public static AvatarPart Build(AvatarSetting avatarSetting, bool needBonesAdjust = false)
         {
-            if (avatarSetting.m_Type == eAvatarType.Skinning)
+            if (avatarSetting.Type == eAvatarType.Skinning)
             {
                 return new SkinningAvatarPart(
                     avatarSetting.Slot,
                     avatarSetting.Prefab,
                     avatarSetting.SpringSetting,
                     avatarSetting.HeelSetting,
-                    avatarSetting.m_RebindAnimator,
+                    avatarSetting.RebindAnimator,
                     needBonesAdjust);
             }
 
-            if (avatarSetting.m_Type != eAvatarType.Attach)
+            if (avatarSetting.Type != eAvatarType.Attach)
             {
                 return null;
             }
 
             return new AttachableAvatarPart(
-                avatarSetting.Slot, avatarSetting.Prefab, avatarSetting.m_Dummy);
+                avatarSetting.Slot, avatarSetting.Prefab, avatarSetting.Dummy);
         }
 
         // RVA: 0x16AFCDC

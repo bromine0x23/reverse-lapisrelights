@@ -4,7 +4,7 @@
 //  来源：dump_model.json + IDA ARM64
 //        0x1633C90 / 0x1633F84 / 0x1634168 / 0x1634358 / 0x16343D8
 //  说明：AnimatorOverrideController 的 Idle/Idle1、AnimStart/AnimStart1、StateN
-//        槽位切换由 Animator 自身 bool 状态驱动；StateN 循环下标按自然语义还原，标 [推断]。
+//        槽位切换由 Animator 自身 bool 状态驱动。
 // =============================================================================
 
 using System.Collections.Generic;
@@ -16,11 +16,6 @@ public class ActorAnimationState
     // RVA: 0x1633C90
     public static AnimatorOverrideController SetLoopAnimation(Animator animator, AnimatorOverrideController overrider, AnimationClip loopanim)
     {
-        if (animator == null)
-        {
-            throw new System.NullReferenceException();
-        }
-
         bool isOverride = animator.runtimeAnimatorController is AnimatorOverrideController;
 
         if (!isOverride && overrider != animator.runtimeAnimatorController)
@@ -34,49 +29,24 @@ public class ActorAnimationState
 
         if (overrider == null)
         {
-            overrider = (AnimatorOverrideController)animator.runtimeAnimatorController;
+            overrider = animator.runtimeAnimatorController as AnimatorOverrideController;
         }
 
-        if (animator.GetBool("Idle1"))
+        bool idle1 = animator.GetBool("Idle1");
+        if (overrider[idle1 ? "Idle1" : "Idle"] != loopanim)
         {
-            if (overrider["Idle1"] != loopanim)
-            {
-                overrider["Idle"] = loopanim;
-            }
+            overrider[idle1 ? "Idle" : "Idle1"] = loopanim;
+            animator.SetBool("Idle1", !animator.GetBool("Idle1"));
         }
-        else
-        {
-            if (overrider["Idle"] != loopanim)
-            {
-                overrider["Idle1"] = loopanim;
-            }
-        }
-
-        animator.SetBool("Idle1", !animator.GetBool("Idle1"));
         return overrider;
     }
 
     // RVA: 0x1633F84
     public static void PlayAnim(Animator animator, AnimatorOverrideController overrider, List<AnimationClip> anims)
     {
-        if (anims == null)
-        {
-            throw new System.NullReferenceException();
-        }
-
-        if (anims.Count == 0)
+        if (anims.Count == 0 || !overrider)
         {
             return;
-        }
-
-        if (animator == null)
-        {
-            return;
-        }
-
-        if (overrider == null)
-        {
-            throw new System.NullReferenceException();
         }
 
         AnimationClip first = anims[0];
@@ -92,8 +62,7 @@ public class ActorAnimationState
 
         animator.SetBool("AnimStart1", !animator.GetBool("AnimStart1"));
 
-        // [推断] 多段动画槽位 StateN 的循环区间无法从反汇编唯一确定，
-        //        这里采用 1..Count-1 的自然下标。
+        // 0x16340AC–0x1634118：X23 初值 5，数组索引及 State 后缀均为 X23 - 4。
         for (int i = 1; i < anims.Count; i++)
         {
             overrider["State" + i] = anims[i];
@@ -106,34 +75,19 @@ public class ActorAnimationState
     // RVA: 0x1634168
     public static void PlayAnim(Animator animator, AnimationClip anim)
     {
-        if (animator == null)
-        {
-            throw new System.NullReferenceException();
-        }
-
         AnimatorOverrideController overrider =
             animator.runtimeAnimatorController as AnimatorOverrideController;
-        if (overrider == null)
+        if (!overrider)
         {
             return;
         }
 
-        if (animator.GetBool("Idle1"))
+        bool idle1 = animator.GetBool("Idle1");
+        if (overrider[idle1 ? "Body@Idle1" : "Body@Idle"] != anim)
         {
-            if (overrider["Body@Idle1"] != anim)
-            {
-                overrider["Body@Idle"] = anim;
-            }
+            overrider[idle1 ? "Body@Idle" : "Body@Idle1"] = anim;
+            animator.SetBool("Idle1", !animator.GetBool("Idle1"));
         }
-        else
-        {
-            if (overrider["Body@Idle"] != anim)
-            {
-                overrider["Body@Idle1"] = anim;
-            }
-        }
-
-        animator.SetBool("Idle1", !animator.GetBool("Idle1"));
     }
 
     // RVA: 0x1634358

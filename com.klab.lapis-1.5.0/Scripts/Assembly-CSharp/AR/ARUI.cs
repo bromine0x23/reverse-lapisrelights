@@ -54,25 +54,35 @@ namespace AR
         public void SetState(int step) => this.step = (ARStep)step;
 
         // RVA: 0x162AED4
-        public void ShowVisualARPlane() => SetPlaneVisuals(true);
-
-        // RVA: 0x162B234
-        public void HideVisualARPlane() => SetPlaneVisuals(false);
-
-        // [推断] 两段循环仅 enabled 的常量不同，合并为私有辅助方法。
-        private static void SetPlaneVisuals(bool visible)
+        public void ShowVisualARPlane()
         {
             foreach (var plane in FindObjectsOfType<ARPlane>())
             {
                 var renderer = plane.GetComponent<Renderer>();
-                if (renderer) renderer.enabled = visible;
-                plane.enabled = visible;
+                if (renderer) renderer.enabled = true;
+                plane.enabled = true;
             }
-            foreach (var manager in FindObjectsOfType<ARPlaneManager>()) manager.enabled = visible;
-            foreach (var mesh in FindObjectsOfType<ARPlaneMeshVisualizer>()) mesh.enabled = visible;
-            foreach (var line in FindObjectsOfType<LineRenderer>()) line.enabled = visible;
-            foreach (var cloud in FindObjectsOfType<ARPointCloudParticleVisualizer>()) cloud.enabled = visible;
-            foreach (var manager in FindObjectsOfType<ARPointCloudManager>()) manager.enabled = visible;
+            foreach (var manager in FindObjectsOfType<ARPlaneManager>()) manager.enabled = true;
+            foreach (var mesh in FindObjectsOfType<ARPlaneMeshVisualizer>()) mesh.enabled = true;
+            foreach (var line in FindObjectsOfType<LineRenderer>()) line.enabled = true;
+            foreach (var cloud in FindObjectsOfType<ARPointCloudParticleVisualizer>()) cloud.enabled = true;
+            foreach (var manager in FindObjectsOfType<ARPointCloudManager>()) manager.enabled = true;
+        }
+
+        // RVA: 0x162B234
+        public void HideVisualARPlane()
+        {
+            foreach (var plane in FindObjectsOfType<ARPlane>())
+            {
+                var renderer = plane.GetComponent<Renderer>();
+                if (renderer) renderer.enabled = false;
+                plane.enabled = false;
+            }
+            foreach (var manager in FindObjectsOfType<ARPlaneManager>()) manager.enabled = false;
+            foreach (var mesh in FindObjectsOfType<ARPlaneMeshVisualizer>()) mesh.enabled = false;
+            foreach (var line in FindObjectsOfType<LineRenderer>()) line.enabled = false;
+            foreach (var cloud in FindObjectsOfType<ARPointCloudParticleVisualizer>()) cloud.enabled = false;
+            foreach (var manager in FindObjectsOfType<ARPointCloudManager>()) manager.enabled = false;
         }
 
         // RVA: 0x162B594

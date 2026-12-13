@@ -19,89 +19,49 @@ namespace Oz.Timeline
 {
     public class Timeline
     {
+        public GameObject gameObject { get; set; }
         private AssetRef timelinePrefab;
         public PlayableDirector playableDirector;
-        public GameObject gameObject { get; set; }
-        public PlayState state { get; }
-        public double duration { get; }
-        public double time { get; set; }
-        public double initialTime { get; set; }
-        public DirectorUpdateMode timeUpdateMode { get; set; }
-        public DirectorWrapMode extrapolationMode { get; set; }
-        public bool playOnAwake { get; set; }
-
-
 
         // RVA: 0x13DD024
-        public PlayState get_state()
-        {
-            return playableDirector.state;
-        }
+        public PlayState state => playableDirector.state;
 
         // RVA: 0x13DD040
-        public double get_duration()
+        public double duration => playableDirector.duration;
+
+        // RVA: 0x13DD05C / 0x13DD078
+        public double time
         {
-            return playableDirector.duration;
+            get => playableDirector.time;
+            set => playableDirector.time = value;
         }
 
-        // RVA: 0x13DD05C
-        public double get_time()
+        // RVA: 0x13DD094 / 0x13DD0B0
+        public double initialTime
         {
-            return playableDirector.time;
+            get => playableDirector.initialTime;
+            set => playableDirector.initialTime = value;
         }
 
-        // RVA: 0x13DD078
-        public void set_time(double value)
+        // RVA: 0x13DD0CC / 0x13DD0E8
+        public DirectorUpdateMode timeUpdateMode
         {
-            playableDirector.time = value;
+            get => playableDirector.timeUpdateMode;
+            set => playableDirector.timeUpdateMode = value;
         }
 
-        // RVA: 0x13DD094
-        public double get_initialTime()
+        // RVA: 0x13DD104 / 0x13DD120
+        public DirectorWrapMode extrapolationMode
         {
-            return playableDirector.initialTime;
+            get => playableDirector.extrapolationMode;
+            set => playableDirector.extrapolationMode = value;
         }
 
-        // RVA: 0x13DD0B0
-        public void set_initialTime(double value)
+        // RVA: 0x13DD13C / 0x13DD158
+        public bool playOnAwake
         {
-            playableDirector.initialTime = value;
-        }
-
-        // RVA: 0x13DD0CC
-        public DirectorUpdateMode get_timeUpdateMode()
-        {
-            return playableDirector.timeUpdateMode;
-        }
-
-        // RVA: 0x13DD0E8
-        public void set_timeUpdateMode(DirectorUpdateMode value)
-        {
-            playableDirector.timeUpdateMode = value;
-        }
-
-        // RVA: 0x13DD104
-        public DirectorWrapMode get_extrapolationMode()
-        {
-            return playableDirector.extrapolationMode;
-        }
-
-        // RVA: 0x13DD120
-        public void set_extrapolationMode(DirectorWrapMode value)
-        {
-            playableDirector.extrapolationMode = value;
-        }
-
-        // RVA: 0x13DD13C
-        public bool get_playOnAwake()
-        {
-            return playableDirector.playOnAwake;
-        }
-
-        // RVA: 0x13DD158
-        public void set_playOnAwake(bool value)
-        {
-            playableDirector.playOnAwake = value;
+            get => playableDirector.playOnAwake;
+            set => playableDirector.playOnAwake = value;
         }
 
         // RVA: 0x13DD178

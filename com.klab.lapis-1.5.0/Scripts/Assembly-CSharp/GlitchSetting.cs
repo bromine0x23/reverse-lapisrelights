@@ -6,14 +6,19 @@
 
 using UnityEngine;
 
+// 属性构造器 0x114EB7C
+[System.Serializable, BindEffectRender(typeof(GlitchEffect))]
+[CreateAssetMenu(fileName = "Glitch", menuName = "SeanPostProcessV2/PostFX/Glitch")]
 public class GlitchSetting : PostEffectSetting<GlitchSetting>
 {
+    [Tooltip("Automatically activate/deactivate the effect randomly.")]
     public bool RandomActivation;                    // 0x20
-    public Vector2 RandomEvery;                      // 0x24
-    public Vector2 RandomDuration;                   // 0x2C
+    public Vector2 RandomEvery = new Vector2(1f, 2f);    // 0x24
+    public Vector2 RandomDuration = new Vector2(1f, 2f); // 0x2C
+    [Tooltip("Glitch type.")]
     public GlitchingMode Mode;                       // 0x34
-    public InterferenceSettings SettingsInterferences; // 0x38
-    public TearingSettings SettingsTearing;          // 0x40
+    public InterferenceSettings SettingsInterferences = new InterferenceSettings(); // 0x38
+    public TearingSettings SettingsTearing = new TearingSettings(); // 0x40
 
     // RVA: 0x1931DEC
     public override string EffectName
@@ -28,11 +33,5 @@ public class GlitchSetting : PostEffectSetting<GlitchSetting>
     }
 
     // RVA: 0x1931E3C
-    public GlitchSetting() : base()
-    {
-        RandomEvery = new Vector2(1f, 2f);
-        RandomDuration = new Vector2(1f, 2f);
-        SettingsInterferences = new InterferenceSettings();
-        SettingsTearing = new TearingSettings();
-    }
+    public GlitchSetting() : base() { }
 }

@@ -12,6 +12,7 @@ public class AvatarFactory
 {
     private string m_AvatarSettingPath;
 
+    // RVA: 0x198CA90 / 0x198CA98
     public AssetRef AvatarSetting { get; private set; }
 
     // RVA: 0x198CAA0
