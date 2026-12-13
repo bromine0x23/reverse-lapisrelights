@@ -14,3 +14,6 @@
 
 ## 活动
 [Events.md](Events.md)
+
+## 剧情
+[Stories.md](Stories.md)
