@@ -17,3 +17,6 @@
 
 ## 剧情
 [Stories.md](Stories.md)
+
+## 卡牌技能
+[Skills.md](Skills.md)
