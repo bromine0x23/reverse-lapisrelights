@@ -2,3 +2,6 @@
 
 ## 网络协议
 见 [network.md](network.md)
+
+## 3D 模型渲染
+见 [rendering.md](rendering.md)
