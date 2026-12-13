@@ -86,10 +86,10 @@ flowchart TB
    当默认 `_Ramp = 0.95` 时，明暗过渡带集中在 `[0.475, 0.525]`，形成锐利二次元赛璐璐边界；启用实时阴影（`SHADOWS_SCREEN`）时，阴影衰减进一步参与暗部混合。
 
 2. **面部专用光照与腮红（`Face`）**：
-    * 腮红: $\mathbf{C}_{\text{base}} = \text{lerp}(\text{MainTex}.rgb,\; \text{CheekColor}.rgb,\; (1 - \text{MainTex}.a)\cdot \text{CheekPower})$。
-    * 阴影不使用常规 $\mathbf{N}\cdot\mathbf{L}$ 以避免面部硬边畸变，而是取角色头部世界空间上方向 $\mathbf{U}_{\text{head}}$
-      与主光点积 $u = \sqrt{\max((\mathbf{L}\cdot\mathbf{U}_{\text{head}})\cdot 0.5 + 0.5,\; 0)}$，结合额头遮罩 $f = \text{smoothstep}(0, 1, (\text{ForeheadShade} - \text{MaskTex}.a)\cdot 20)$ 叠压二次暗色
-      `ShadeTex.rgb²` 并取 $\min(u, (1 - f)\cdot \text{ShadeTex}.a)$。
+    * 腮红: $`\mathbf{C}_{\text{base}} = \text{lerp}(\text{MainTex}.rgb,\; \text{CheekColor}.rgb,\; (1 - \text{MainTex}.a)\cdot \text{CheekPower})`$。
+    * 阴影不使用常规 $`\mathbf{N}\cdot\mathbf{L}`$ 以避免面部硬边畸变，而是取角色头部世界空间上方向 $`\mathbf{U}_{\text{head}}`$
+      与主光点积 $`u = \sqrt{\max((\mathbf{L}\cdot\mathbf{U}_{\text{head}})\cdot 0.5 + 0.5,\; 0)}`$，结合额头遮罩 $`f = \text{smoothstep}(0, 1, (\text{ForeheadShade} - \text{MaskTex}.a)\cdot 20)`$ 叠压二次暗色
+      `ShadeTex.rgb²` 并取 $`\min(u, (1 - f)\cdot \text{ShadeTex}.a)`$。
 
 3. **边缘光（Rim Light）**：
    $$r = \text{saturate}\!\left((1 - \text{saturate}(\mathbf{N}\cdot\mathbf{V}))^{\text{RimParam}.z}\cdot \text{RimParam}.y + \text{RimParam}.x\right)\cdot \text{RimParam}.w \cdot \max(\mathbf{N}\cdot\mathbf{L}, 0)$$
@@ -97,11 +97,11 @@ flowchart TB
    其中 `_SceneRim` 与 `_RimColor` 由 `Oz.Graphics.ShaderSettings` 全局下发。
 
 4. **高光与程序化亮片**：
-    * **Body Base / Enemy**：Blinn-Phong $(\max(\mathbf{N}\cdot\mathbf{H}, 0.01))^{\text{Shininess}\times 128}$ 经 `_Ramp` / `_SpecularRamp` 做 Smoothstep 阶梯化。
+    * **Body Base / Enemy**：Blinn-Phong $`(\max(\mathbf{N}\cdot\mathbf{H}, 0.01))^{\text{Shininess}\times 128}`$ 经 `_Ramp` / `_SpecularRamp` 做 Smoothstep 阶梯化。
     * **Body Feature**：通过 `ANISOMODE_KAJIYAKAY_T` / `ANISOMODE_CIRCLE` + `_AnisoOffset` 实现织物/金属各向异性高光，并叠加 `_Emission * _FeatureTex.a`。
-    * **Body Feature Sparkle**：在片元内按 `_SparkleParam = (resolution, size, frequency, strength)` 对 UV 网格做 3×3 邻域哈希点距判定，结合屏幕空间坐标 `screenPos.x` 与 $\mathbf{N}\cdot\mathbf{L}$
+    * **Body Feature Sparkle**：在片元内按 `_SparkleParam = (resolution, size, frequency, strength)` 对 UV 网格做 3×3 邻域哈希点距判定，结合屏幕空间坐标 `screenPos.x` 与 $`\mathbf{N}\cdot\mathbf{L}`$
       驱动正弦闪烁，实现视角/动作变化时的演出服亮片反射。
-    * **Eye 高光层**：当 `in_COLOR0.r != 0` 时，绕 UV 中心 `(0.5, 0.5)` 旋转 $\theta = \text{RotAng} + \text{Amplitude}\cdot\sin(\text{Time}.w \cdot \text{Period})$ 采样 `_MainTex.a`，经
+    * **Eye 高光层**：当 `in_COLOR0.r != 0` 时，绕 UV 中心 `(0.5, 0.5)` 旋转 $`\theta = \text{RotAng} + \text{Amplitude}\cdot\sin(\text{Time}.w \cdot \text{Period})`$ 采样 `_MainTex.a`，经
       `_MainTex.a * _HighLight - in_COLOR0.r + 0.5 < 0` 裁剪后直接输出 HDR `_Brightness`（默认 `2.0`，配合 Bloom 产生星光感）。
 
 5. **单 Pass 扩展双像素光（`PIXELLIGHT1` / `PIXELLIGHT2`）**：
@@ -148,7 +148,7 @@ flowchart TB
 * **双轨阴影系统（`ShadowSettings` + `GeometricShadowCast`）**：
     * 当实时阴影开启（`QualitySettingUtil.GetShadows() == true`）且未勾选 `ForceGeometryShadow` 时，清空场景中所有 `GeometricShadowCast` 的网格与材质，由 Unity 实时 ShadowMap（
       `QualitySettings.shadowDistance`，默认 `15f`，离开场景复原为 `12f`）渲染。
-    * 当实时阴影关闭或强制启用几何影时，在 `LateUpdate` 中向下射线检测地面高度 `worldHeight`（距离 `10f`），按角色离地高度归一化 $h = \text{Clamp01}((y - \text{worldHeight}) / \text{MaxHeight})$ 采样
+    * 当实时阴影关闭或强制启用几何影时，在 `LateUpdate` 中向下射线检测地面高度 `worldHeight`（距离 `10f`），按角色离地高度归一化 $`h = \text{Clamp01}((y - \text{worldHeight}) / \text{MaxHeight})`$ 采样
       `ScaleCurve`、`OffsetCurve`、`AlphaCurve`，通过 `MaterialPropertyBlock` 写入 `_Value = (scale, offset, alpha, 0)` 并将投影面片置于 `worldHeight + 0.01f`。
 
 ### 场景、物件与舞台专用着色器

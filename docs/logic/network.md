@@ -265,7 +265,7 @@ gSessionKey = sessionKey;
 1. **Unary 请求签名（`CommonRequest.signature`）**：
    $$\text{sig}_{\text{req}} = \text{Hex}(\text{HMAC-SHA1}(K,\; \text{BE32}(\text{msgId}) \parallel \text{rawBody} \parallel \text{BE64}(\text{playerId}) \parallel \text{UTF8}(\text{platform})))$$
     * 注意：`rawBody` 是**未打包、未加密**的原始 Protobuf 字节（无包体时省略该段），而非带 12 字节头的 `payload`。
-    * 密钥 $K$ 选择优先级（`KcAppSetting.EnableProtocolEncrypt = true`）：
+    * 密钥 $`K`$ 选择优先级（`KcAppSetting.EnableProtocolEncrypt = true`）：
         * `msgId == 9000`（`HEART_MSGID`）→ `StartUpKey`
         * `msgId == 1001`（`LOGIN_MSGID`）→ `cachedSession`
         * `needAuth == false`（如 `P1000`/`P1002`/`P1020`）→ `StartUpKey`（同时将 `msgId` 记入 `noAuthMsg` 集合供响应验签）
