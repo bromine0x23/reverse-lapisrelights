@@ -49,6 +49,7 @@ AUX_Reverb_Long
 AUX_Reverb_Short
 bgm
 BGM_Amb
+BGM_Menu_com
 BGM_Menu_Gacha
 Master Audio Bus = 0
 MUSIC
@@ -64,7 +65,6 @@ VOX_Episode
 VOX_System
 # 899344689
 # 913856764
-# 3616511759
 
 ### SFX NAMES (Init.bnk)
 Extreme_Limiting_1

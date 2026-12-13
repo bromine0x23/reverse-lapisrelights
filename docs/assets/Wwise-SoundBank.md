@@ -31,7 +31,6 @@
 | 音效 (SFX NAMES)                | `Init.bnk`                         | 1703677032           | `0x658C0C68`           |
 | 总线 (BUS NAMES)                | `Init.bnk`                         | 899344689            | `0x359AE931`           |
 | 总线 (BUS NAMES)                | `Init.bnk`                         | 913856764            | `0x367858FC`           |
-| 总线 (BUS NAMES)                | `Init.bnk`                         | 3616511759           | `0xD78F970F`           |
 | 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 301039304            | `0x11F17EC8`           |
 | 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 551420105            | `0x20DE00C9`           |
 | 参数 (RTPC/GAME-VARIABLE NAMES) | `Init.bnk`                         | 760992004            | `0x2D5BD104`           |

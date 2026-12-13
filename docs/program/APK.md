@@ -261,8 +261,8 @@ flowchart TD
 | `libil2cpp.so` | 69,005,904 / 55,628,352 | 游戏 IL2CPP AOT 代码；[libil2cpp.so.md](libil2cpp.so.md) |
 | `libunity.so` | 17,913,576 / 13,530,112 | Unity `2019.4.26f1c1` 引擎运行时；[libunity.so.md](libunity.so.md) |
 | `libmain.so` | 6,424 / 18,468 | Unity JNI 引导；[libmain.so.md](libmain.so.md) |
-| `lib_burst_generated.so` | 17,272 / 15,492 | Unity Burst 生成代码 |
-| `libgrpc_csharp_ext.so` | 23,694,960 / 21,967,400 | gRPC C# 原生扩展 |
+| `lib_burst_generated.so` | 17,272 / 15,492 | Unity Burst 生成代码；[lib_burst_generated.so.md](lib_burst_generated.so.md) |
+| `libgrpc_csharp_ext.so` | 23,694,960 / 21,967,400 | gRPC C# 原生扩展；[libgrpc_csharp_ext.so.md](libgrpc_csharp_ext.so.md) |
 | `libAkSoundEngine.so` | 4,239,504 / 2,917,184 | Wwise `2019.2.5` 音频引擎；[libAkSoundEngine.so.md](libAkSoundEngine.so.md) |
 | `libFirebaseCppApp-6_16_0.so` | 5,157,048 / 4,166,560 | Firebase C++ SDK `6.16.0` |
 | `libFirebaseCppMessaging.so` | 121,040 / 94,752 | Firebase C++ Messaging |
