@@ -5,3 +5,6 @@
 
 ## 角色
 [Characters.md](Characters.md)
+
+## 角色卡牌
+[Cards.md](Cards.md)
