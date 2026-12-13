@@ -20,3 +20,7 @@
 ## 游戏数据
 
 见 [data/](data/README.md)
+
+## 游戏逻辑
+
+见 [logic/](logic/README.md)

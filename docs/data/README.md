@@ -1,4 +1,4 @@
-# 逆向结论：游戏逻辑
+# 分析结论：游戏数据
 
 ## 数据库
 [Database.md](Database.md)
