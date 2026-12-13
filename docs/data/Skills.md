@@ -226,129 +226,129 @@ erDiagram
 
 | 技能 ID | 所属卡牌 | 技能名 | MP | 最高级 | Timeline | `ActionKey` | 目标、倍率与关联 Buff（Lv.1~满级） |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `1010011` | `101001` (艾什莉·R) | リジッドスフィア | 7 | 3 | `3003` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide; 倍率:0.525/0.7875/1.05; 护盾:0.13/0.195/0.26 |
-| `1011011` | `101101` (艾什莉·SR) | ナイト・ステージ | 7 | 3 | `3103` | `ADD_SHIELD_PER` | 目标:Friend; 护盾:0.24/0.36/0.48 |
-| `1012011` | `101201` (艾什莉·UR) | 舞台上の騎士 | 10 | 3 | `3103` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF` | 目标:SelectedOtherSide,Self; 倍率:1.33/1.67/2; Buff:`taunt`、`Add_Dmg_Dec_Skill`(0.12/0.16/0.192) |
-| `1012111` | `101202` (艾什莉·SSR) | 小さな暴走 | 10 | 3 | `3108` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide; 倍率:1.43/1.91/2.4; 护盾:0.24/0.31/0.4 |
-| `1013011` | `101301` (艾什莉·UR) | 祈りと断罪の誓剣 | 12 | 3 | `3301` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:MinHpFriend2,OtherSide; 倍率:1.28/1.6/1.92; Buff:`1HP_Shield`(1/2/2) |
-| `1014011` | `101401` (艾什莉·UR) | 神聖な姿 | 10 | 3 | `3329` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide; 倍率:0.76/1.01/1.28; 护盾:0.19/0.26/0.33 |
-| `1020011` | `102001` (拉薇·R) | チア・ストライク | 5 | 3 | `3001` | `ADD_MAG_DMG_MUL`, `ADD_HP_ATTRI` | 目标:MinHpFriend,SelectedOtherSide; 倍率:1.12/1.52/1.92; 治疗:0.32/0.47/0.63 |
-| `1021011` | `102101` (拉薇·SR) | チア・ステージ | 8 | 3 | `3101` | `ADD_HP_ATTRI` | 目标:SelfAndMinHpFriend; 治疗:0.351/0.527/0.702 |
-| `1022011` | `102201` (拉薇·UR) | 新たな試み | 12 | 3 | `3002` | `ADD_BUFF`, `ADD_HP_ATTRI` | 目标:MinHpFriend2,SelfAndMinHpFriend; 治疗:0.64/0.8/0.96; Buff:`1HP_Shield`(1/2/2) |
-| `1022111` | `102202` (拉薇·SSR) | 君への甘い応援 | 8 | 3 | `3107` | `ADD_BUFF`, `ADD_HP_ATTRI` | 目标:Friend,MinHpFriend; 治疗:0.65/0.86/1.08; Buff:`Add_Attri_Per_Skill_Amor`(0.29/0.38/0.48) |
-| `1023011` | `102301` (拉薇·UR) | スイートマジック | 10 | 3 | `3304` | `ADD_BUFF`, `ADD_HP_ATTRI` | 目标:Friend,MinHpFriend; 治疗:0.86/1.14/1.44; Buff:`Add_Attri_Val_Skill_Critical`(0.0674/0.0896/0.1125) |
-| `1030011` | `103001` (莉奈特·R) | レイジバースト | 5 | 3 | `3002` | `ADD_MAG_DMG_MUL` | 目标:OtherSide; 倍率:0.31/0.46/0.62 |
-| `1031011` | `103101` (莉奈特·SR) | ドキドキの舞台 | 7 | 3 | `3102` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.34/2.01/2.68 |
-| `1032011` | `103201` (莉奈特·UR) | 決意のステージ | 10 | 3 | `3103` | `ADD_MAG_DMG_MUL` | 目标:OtherSide; 倍率:1.51/2.01/2.53 |
-| `1032111` | `103202` (莉奈特·SSR) | 照れ屋の勇気 | 8 | 3 | `3108` | `ADD_MAG_DMG_MUL` | 目标:OtherSide; 倍率:1.15/1.53/1.92 |
-| `1033011` | `103301` (莉奈特·UR) | 優しき精霊の書 | 10 | 3 | `3305` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:3.73/4.67/5.6 |
-| `1034011` | `103401` (莉奈特·UR) | プレゼントは私？！ | 12 | 3 | `3338` | `ADD_MAG_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide; 倍率:1.9/2.3/2.7; Buff:`Mark_Buff_Enchantment`(13) |
-| `1040011` | `104001` (洛赛塔·R) | チョーク投げ | 7 | 3 | `3003` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.31/1.96/2.61 |
-| `1041011` | `104101` (洛赛塔·SR) | 全力舞台 | 8 | 3 | `3102` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.71/2.56/3.41 |
-| `1042011` | `104201` (洛赛塔·UR) | 委員長ステージ | 10 | 3 | `3101` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide,Self; 倍率:1; Buff:`Add_Attri_Val_Skill_CriticalDam`(0.4/0.5/0.6) |
-| `1042111` | `104202` (洛赛塔·SSR) | 心静かに | 8 | 3 | `3104` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide,Self; 倍率:0.57/0.76/0.96; Buff:`Add_Attri_Val_Skill_Dodge`(0.144/0.191/0.24) |
-| `1043011` | `104301` (洛赛塔·UR) | クロノス・レイ | 12 | 3 | `3303` | `ADD_PHY_DMG_MUL` | 目标:MinPdefOtherSide2; 倍率:0.51/0.64/0.77 |
-| `1044011` | `104401` (洛赛塔·UR) | 月光桜影 | 12 | 3 | `3343` | `ADD_PHY_DMG_MUL`, `DOT_OUTBREAK` | 目标:OtherSide,SelectedOtherSide; 倍率:2.4/3.6/4.8 |
-| `1050011` | `105001` (缇亚拉·R) | プチパニッシュ | 5 | 3 | `3001` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:0.94/1.4/1.87 |
-| `1051011` | `105101` (缇亚拉·SR) | 花の公演 | 8 | 3 | `3102` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.71/2.56/3.41 |
-| `1052011` | `105201` (缇亚拉·UR) | プリンセスステージ | 8 | 3 | `3101` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:Friend,OtherSide; 倍率:0.47/0.59/0.71; Buff:`Add_Attri_Per_Skill_MagAttack`(0.21/0.27/0.32) |
-| `1052111` | `105202` (缇亚拉·SSR) | 大好きな花と | 10 | 3 | `3104` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide; 倍率:0.48/0.64/0.8; Buff:`poison`(0.03) |
-| `1053011` | `105301` (缇亚拉·UR) | ブルーム・キュア | 10 | 3 | `3302` | `REBORN`, `ADD_BUFF` | 目标:Friend; 复活HP:0.23/0.34/0.45; Buff:`Add_Attri_Per_Skill_Amor`(0.43/0.53/0.64) |
-| `1054011` | `105401` (缇亚拉·UR) | スカイ・ステージ | 9 | 3 | `3328` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide; 倍率:0.43/0.57/0.72; Buff:`Reduce_Attri_Val_Skill_AntiCritical`(0.14/0.22/0.3) |
-| `2010011` | `201001` (月·R) | マジックボール | 7 | 3 | `3001` | `ADD_HP_ATTRI` | 目标:Friend; 治疗:0.168/0.252/0.336 |
-| `2011011` | `201101` (月·SR) | 星の公演 | 8 | 3 | `3102` | `ADD_HP_ATTRI`, `CLEAR_BUFF_TYPE_COUNT` | 目标:DotRandomFriend,MinHpFriend; 治疗:0.36/0.54/0.72 |
-| `2012011` | `201201` (月·UR) | 実験する優等生 | 15 | 3 | `3002` | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend; Buff:`Add_Attri_Val_Skill_Critical`(0.035/0.047/0.047)、`Add_Attack_Per_Skill`(0.18/0.24/0.3) |
-| `2012111` | `201202` (月·SSR) | 安らぎの浜辺 | 10 | 3 | `3110` | `ADD_HP_ATTRI`, `ADD_BUFF`, `ADD_BUFF` | 目标:Friend; 治疗:0.108/0.162/0.216; Buff:`Hot_Heal_Attri_Skill`(0.08/0.12/0.16)、`Hot_Clear_Buff_Skill`(0.1/0.15/0.2) |
-| `2013011` | `201301` (月·UR) | 星夜のセレナーデ | 10 | 3 | `3315` | `ADD_HP_ATTRI`, `ADD_BUFF` | 目标:Friend; 治疗:0.251/0.334/0.42; Buff:`Add_Attri_Per_Skill_MagAttack`(0.23/0.29/0.35) |
-| `2014011` | `201401` (月·UR) | ツンデレマジック | 10 | 3 | `3333` | `ADD_HP_ATTRI`, `CLEAR_BUFF_TYPE`, `BUFF_TIME_ADD_TYPE` | 目标:Friend,Random1; 治疗:0.226/0.283/0.34 |
-| `2020011` | `202001` (米露菲·R) | 秘密の配合 | 5 | 3 | `3002` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide; 倍率:0.74/1.11/1.49 |
-| `2021011` | `202101` (米露菲·SR) | 抱擁ライブ | 7 | 3 | `3101` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.49/2.33/2.98 |
-| `2022011` | `202201` (米露菲·UR) | よい子にしてて | 12 | 3 | `3003` | `DMG_DEBUFF_POWER` | 目标:SelectedOtherSide; 倍率:1.13/1.41/1.7 |
-| `2022111` | `202202` (米露菲·SSR) | 強運お姉さん | 8 | 3 | `3109` | `ADD_PHY_DMG_MUL`, `ADD_BUFF_STACK` | 目标:SelectedOtherSide; 倍率:0.8/1.06/1.34; Buff:`fire`(0.03) |
-| `2023011` | `202301` (米露菲·UR) | 献身の涼風 | 10 | 3 | `3311` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide,SelectedOtherSide; 倍率:0.9/1.2/1.51; Buff:`Add_CriticalRatio_Inc_Skill`(0.072/0.095/0.12) |
-| `2024011` | `202401` (米露菲·UR) | アイスフィーバー | 10 | 3 | `3334` | `ADD_PHY_DMG_MUL` | 目标:OtherSide; 倍率:1 |
-| `2024021` | `202402` (米露菲·UR) | 桜花流光 | 7 | 3 | `3342` | `ADD_PHY_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide; 倍率:1.4/1.9/2.4; Buff:`poison`(0.03) |
-| `2030011` | `203001` (费奥娜·R) | 一発必中 | 5 | 3 | `3001` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:0.93/1.39/1.86 |
-| `2031011` | `203101` (费奥娜·SR) | パッションポーズ | 7 | 3 | `3103` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.49/2.23/2.98 |
-| `2032011` | `203201` (费奥娜·UR) | ペイントボール | 10 | 3 | `3001` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF_STACK` | 目标:SelectedOtherSide; 倍率:1.95/2.44/2.93; Buff:`poison`(0.03) |
-| `2032111` | `203202` (费奥娜·SSR) | イマジナルズーム | 12 | 3 | `3112` | `ADD_PHY_MAG_DMG_MUL`, `DOT_OUTBREAK` | 目标:OtherSide; 倍率:1.03/1.36/1.72 |
-| `2033011` | `203301` (费奥娜·UR) | シーファンタズム | 10 | 3 | `3313` | `ADD_PHY_MAG_DMG_MUL` | 目标:OtherSide; 倍率:1.13/1.41/1.7 |
-| `3010011` | `301001` (艾米莉亚·R) | ブラッシャー | 7 | 3 | `3003` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.3/1.95/2.61 |
-| `3011011` | `301101` (艾米莉亚·SR) | ノブレスステージ | 5 | 3 | `3102` | `CHANGE_SESSION`, `ADD_BUFF` | 目标:Friend; Buff:`Add_CriticalRatio_Skill2`(0.03/0.035/0.04); 转球:3 |
-| `3012011` | `301201` (艾米莉亚·UR) | 高貴なる舞台 | 12 | 3 | `3103` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide,SelectedOtherSide; 倍率:0.56/0.7/0.85; Buff:`bleed`(0.03) |
-| `3012111` | `301202` (艾米莉亚·SSR) | 潮風に揺られて | 8 | 3 | `3110` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide; 倍率:1.14/1.52/1.92; Buff:`Disable_Heal` |
-| `3013011` | `301301` (艾米莉亚·UR) | ローズパレス | 10 | 3 | `3307` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide; 倍率:2.13/2.66/3.2; Buff:`Reduce_Amor_Per_Skill`(0.33/0.42/0.5) |
-| `3014011` | `301401` (艾米莉亚·UR) | 幸せな瞬間 | 10 | 3 | `3330` | `ADD_PHY_MAG_DMG_MUL`, `BUFF_TIME_ADD_TYPE` | 目标:Friend,OtherSide,Random1; 倍率:0.42/0.63/0.85 |
-| `3020011` | `302001` (埃尔法·R) | 自動迎撃モード | 7 | 3 | `3003` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide; 倍率:0.65/0.975/1.3; 护盾:0.12/0.18/0.24 |
-| `3021011` | `302101` (埃尔法·SR) | 魔律人形ライブ | 8 | 3 | `3102` | `CHANGE_SESSION`, `ADD_SHIELD_PER` | 目标:Friend; 护盾:0.12/0.18/0.24; 转球:1 |
-| `3022011` | `302201` (埃尔法·UR) | 迎撃システム発動 | 12 | 3 | `3003` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide; 倍率:1.71/2.13/2.56; 护盾:0.4/0.5/0.6 |
-| `3022111` | `302202` (埃尔法·SSR) | 超高速調理 | 10 | 3 | `3111` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF` | 目标:LastTargets,SelectedOtherSide,Self; 倍率:0.86/1.14/1.44; Buff:`taunt`、`Add_Dmg_Dec_Skill`(0.15/0.2/0.26) |
-| `3023011` | `302301` (埃尔法·UR) | エネルギー解放 | 10 | 3 | `3310` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER`, `ADD_BUFF` | 目标:Friend,OtherSide,Self; 倍率:0.88/1.1/1.33; 护盾:0.3/0.38/0.46; Buff:`Group_Tank_Skill`(0.2/0.25/0.3) |
-| `3024011` | `302401` (埃尔法·UR) | 桜嵐舞踏 | 10 | 3 | `3341` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,OtherSide,SelectedOtherSide,Self; 倍率:1.05/1.95/2.85; Buff:`taunt`、`Add_Attri_Val_Skill_ReduceDamage`(0.08/0.16/0.24)、`Add_Attri_Val_Dot`(0.3/0.4/0.5) |
-| `3030011` | `303001` (赛露莎·R) | ワイルドピッチ | 5 | 3 | `3001` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide; 倍率:0.31/0.465/0.62 |
-| `3031011` | `303101` (赛露莎·SR) | 全力ダンス | 7 | 3 | `3101` | `ADD_PHY_DMG_MUL` | 目标:OtherSide; 倍率:0.37/0.56/0.75 |
+| `1010011` | `101001` (艾什莉·R) | リジッドスフィア | 7 | 3 | `3003` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide<br>倍率:0.525/0.7875/1.05<br>护盾:0.13/0.195/0.26 |
+| `1011011` | `101101` (艾什莉·SR) | ナイト・ステージ | 7 | 3 | `3103` | `ADD_SHIELD_PER` | 目标:Friend<br>护盾:0.24/0.36/0.48 |
+| `1012011` | `101201` (艾什莉·UR) | 舞台上の騎士 | 10 | 3 | `3103` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF` | 目标:SelectedOtherSide,Self<br>倍率:1.33/1.67/2<br>Buff:`taunt`、`Add_Dmg_Dec_Skill`(0.12/0.16/0.192) |
+| `1012111` | `101202` (艾什莉·SSR) | 小さな暴走 | 10 | 3 | `3108` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide<br>倍率:1.43/1.91/2.4<br>护盾:0.24/0.31/0.4 |
+| `1013011` | `101301` (艾什莉·UR) | 祈りと断罪の誓剣 | 12 | 3 | `3301` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:MinHpFriend2,OtherSide<br>倍率:1.28/1.6/1.92<br>Buff:`1HP_Shield`(1/2/2) |
+| `1014011` | `101401` (艾什莉·UR) | 神聖な姿 | 10 | 3 | `3329` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide<br>倍率:0.76/1.01/1.28<br>护盾:0.19/0.26/0.33 |
+| `1020011` | `102001` (拉薇·R) | チア・ストライク | 5 | 3 | `3001` | `ADD_MAG_DMG_MUL`, `ADD_HP_ATTRI` | 目标:MinHpFriend,SelectedOtherSide<br>倍率:1.12/1.52/1.92<br>治疗:0.32/0.47/0.63 |
+| `1021011` | `102101` (拉薇·SR) | チア・ステージ | 8 | 3 | `3101` | `ADD_HP_ATTRI` | 目标:SelfAndMinHpFriend<br>治疗:0.351/0.527/0.702 |
+| `1022011` | `102201` (拉薇·UR) | 新たな試み | 12 | 3 | `3002` | `ADD_BUFF`, `ADD_HP_ATTRI` | 目标:MinHpFriend2,SelfAndMinHpFriend<br>治疗:0.64/0.8/0.96<br>Buff:`1HP_Shield`(1/2/2) |
+| `1022111` | `102202` (拉薇·SSR) | 君への甘い応援 | 8 | 3 | `3107` | `ADD_BUFF`, `ADD_HP_ATTRI` | 目标:Friend,MinHpFriend<br>治疗:0.65/0.86/1.08<br>Buff:`Add_Attri_Per_Skill_Amor`(0.29/0.38/0.48) |
+| `1023011` | `102301` (拉薇·UR) | スイートマジック | 10 | 3 | `3304` | `ADD_BUFF`, `ADD_HP_ATTRI` | 目标:Friend,MinHpFriend<br>治疗:0.86/1.14/1.44<br>Buff:`Add_Attri_Val_Skill_Critical`(0.0674/0.0896/0.1125) |
+| `1030011` | `103001` (莉奈特·R) | レイジバースト | 5 | 3 | `3002` | `ADD_MAG_DMG_MUL` | 目标:OtherSide<br>倍率:0.31/0.46/0.62 |
+| `1031011` | `103101` (莉奈特·SR) | ドキドキの舞台 | 7 | 3 | `3102` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.34/2.01/2.68 |
+| `1032011` | `103201` (莉奈特·UR) | 決意のステージ | 10 | 3 | `3103` | `ADD_MAG_DMG_MUL` | 目标:OtherSide<br>倍率:1.51/2.01/2.53 |
+| `1032111` | `103202` (莉奈特·SSR) | 照れ屋の勇気 | 8 | 3 | `3108` | `ADD_MAG_DMG_MUL` | 目标:OtherSide<br>倍率:1.15/1.53/1.92 |
+| `1033011` | `103301` (莉奈特·UR) | 優しき精霊の書 | 10 | 3 | `3305` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:3.73/4.67/5.6 |
+| `1034011` | `103401` (莉奈特·UR) | プレゼントは私？！ | 12 | 3 | `3338` | `ADD_MAG_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide<br>倍率:1.9/2.3/2.7<br>Buff:`Mark_Buff_Enchantment`(13) |
+| `1040011` | `104001` (洛赛塔·R) | チョーク投げ | 7 | 3 | `3003` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.31/1.96/2.61 |
+| `1041011` | `104101` (洛赛塔·SR) | 全力舞台 | 8 | 3 | `3102` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.71/2.56/3.41 |
+| `1042011` | `104201` (洛赛塔·UR) | 委員長ステージ | 10 | 3 | `3101` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide,Self<br>倍率:1<br>Buff:`Add_Attri_Val_Skill_CriticalDam`(0.4/0.5/0.6) |
+| `1042111` | `104202` (洛赛塔·SSR) | 心静かに | 8 | 3 | `3104` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide,Self<br>倍率:0.57/0.76/0.96<br>Buff:`Add_Attri_Val_Skill_Dodge`(0.144/0.191/0.24) |
+| `1043011` | `104301` (洛赛塔·UR) | クロノス・レイ | 12 | 3 | `3303` | `ADD_PHY_DMG_MUL` | 目标:MinPdefOtherSide2<br>倍率:0.51/0.64/0.77 |
+| `1044011` | `104401` (洛赛塔·UR) | 月光桜影 | 12 | 3 | `3343` | `ADD_PHY_DMG_MUL`, `DOT_OUTBREAK` | 目标:OtherSide,SelectedOtherSide<br>倍率:2.4/3.6/4.8 |
+| `1050011` | `105001` (缇亚拉·R) | プチパニッシュ | 5 | 3 | `3001` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:0.94/1.4/1.87 |
+| `1051011` | `105101` (缇亚拉·SR) | 花の公演 | 8 | 3 | `3102` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.71/2.56/3.41 |
+| `1052011` | `105201` (缇亚拉·UR) | プリンセスステージ | 8 | 3 | `3101` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:Friend,OtherSide<br>倍率:0.47/0.59/0.71<br>Buff:`Add_Attri_Per_Skill_MagAttack`(0.21/0.27/0.32) |
+| `1052111` | `105202` (缇亚拉·SSR) | 大好きな花と | 10 | 3 | `3104` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide<br>倍率:0.48/0.64/0.8<br>Buff:`poison`(0.03) |
+| `1053011` | `105301` (缇亚拉·UR) | ブルーム・キュア | 10 | 3 | `3302` | `REBORN`, `ADD_BUFF` | 目标:Friend<br>复活HP:0.23/0.34/0.45<br>Buff:`Add_Attri_Per_Skill_Amor`(0.43/0.53/0.64) |
+| `1054011` | `105401` (缇亚拉·UR) | スカイ・ステージ | 9 | 3 | `3328` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide<br>倍率:0.43/0.57/0.72<br>Buff:`Reduce_Attri_Val_Skill_AntiCritical`(0.14/0.22/0.3) |
+| `2010011` | `201001` (月·R) | マジックボール | 7 | 3 | `3001` | `ADD_HP_ATTRI` | 目标:Friend<br>治疗:0.168/0.252/0.336 |
+| `2011011` | `201101` (月·SR) | 星の公演 | 8 | 3 | `3102` | `ADD_HP_ATTRI`, `CLEAR_BUFF_TYPE_COUNT` | 目标:DotRandomFriend,MinHpFriend<br>治疗:0.36/0.54/0.72 |
+| `2012011` | `201201` (月·UR) | 実験する優等生 | 15 | 3 | `3002` | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend<br>Buff:`Add_Attri_Val_Skill_Critical`(0.035/0.047/0.047)、`Add_Attack_Per_Skill`(0.18/0.24/0.3) |
+| `2012111` | `201202` (月·SSR) | 安らぎの浜辺 | 10 | 3 | `3110` | `ADD_HP_ATTRI`, `ADD_BUFF`, `ADD_BUFF` | 目标:Friend<br>治疗:0.108/0.162/0.216<br>Buff:`Hot_Heal_Attri_Skill`(0.08/0.12/0.16)、`Hot_Clear_Buff_Skill`(0.1/0.15/0.2) |
+| `2013011` | `201301` (月·UR) | 星夜のセレナーデ | 10 | 3 | `3315` | `ADD_HP_ATTRI`, `ADD_BUFF` | 目标:Friend<br>治疗:0.251/0.334/0.42<br>Buff:`Add_Attri_Per_Skill_MagAttack`(0.23/0.29/0.35) |
+| `2014011` | `201401` (月·UR) | ツンデレマジック | 10 | 3 | `3333` | `ADD_HP_ATTRI`, `CLEAR_BUFF_TYPE`, `BUFF_TIME_ADD_TYPE` | 目标:Friend,Random1<br>治疗:0.226/0.283/0.34 |
+| `2020011` | `202001` (米露菲·R) | 秘密の配合 | 5 | 3 | `3002` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:0.74/1.11/1.49 |
+| `2021011` | `202101` (米露菲·SR) | 抱擁ライブ | 7 | 3 | `3101` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.49/2.33/2.98 |
+| `2022011` | `202201` (米露菲·UR) | よい子にしてて | 12 | 3 | `3003` | `DMG_DEBUFF_POWER` | 目标:SelectedOtherSide<br>倍率:1.13/1.41/1.7 |
+| `2022111` | `202202` (米露菲·SSR) | 強運お姉さん | 8 | 3 | `3109` | `ADD_PHY_DMG_MUL`, `ADD_BUFF_STACK` | 目标:SelectedOtherSide<br>倍率:0.8/1.06/1.34<br>Buff:`fire`(0.03) |
+| `2023011` | `202301` (米露菲·UR) | 献身の涼風 | 10 | 3 | `3311` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide,SelectedOtherSide<br>倍率:0.9/1.2/1.51<br>Buff:`Add_CriticalRatio_Inc_Skill`(0.072/0.095/0.12) |
+| `2024011` | `202401` (米露菲·UR) | アイスフィーバー | 10 | 3 | `3334` | `ADD_PHY_DMG_MUL` | 目标:OtherSide<br>倍率:1 |
+| `2024021` | `202402` (米露菲·UR) | 桜花流光 | 7 | 3 | `3342` | `ADD_PHY_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide<br>倍率:1.4/1.9/2.4<br>Buff:`poison`(0.03) |
+| `2030011` | `203001` (费奥娜·R) | 一発必中 | 5 | 3 | `3001` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:0.93/1.39/1.86 |
+| `2031011` | `203101` (费奥娜·SR) | パッションポーズ | 7 | 3 | `3103` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.49/2.23/2.98 |
+| `2032011` | `203201` (费奥娜·UR) | ペイントボール | 10 | 3 | `3001` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF_STACK` | 目标:SelectedOtherSide<br>倍率:1.95/2.44/2.93<br>Buff:`poison`(0.03) |
+| `2032111` | `203202` (费奥娜·SSR) | イマジナルズーム | 12 | 3 | `3112` | `ADD_PHY_MAG_DMG_MUL`, `DOT_OUTBREAK` | 目标:OtherSide<br>倍率:1.03/1.36/1.72 |
+| `2033011` | `203301` (费奥娜·UR) | シーファンタズム | 10 | 3 | `3313` | `ADD_PHY_MAG_DMG_MUL` | 目标:OtherSide<br>倍率:1.13/1.41/1.7 |
+| `3010011` | `301001` (艾米莉亚·R) | ブラッシャー | 7 | 3 | `3003` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.3/1.95/2.61 |
+| `3011011` | `301101` (艾米莉亚·SR) | ノブレスステージ | 5 | 3 | `3102` | `CHANGE_SESSION`, `ADD_BUFF` | 目标:Friend<br>Buff:`Add_CriticalRatio_Skill2`(0.03/0.035/0.04)<br>转球:3 |
+| `3012011` | `301201` (艾米莉亚·UR) | 高貴なる舞台 | 12 | 3 | `3103` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide,SelectedOtherSide<br>倍率:0.56/0.7/0.85<br>Buff:`bleed`(0.03) |
+| `3012111` | `301202` (艾米莉亚·SSR) | 潮風に揺られて | 8 | 3 | `3110` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide<br>倍率:1.14/1.52/1.92<br>Buff:`Disable_Heal` |
+| `3013011` | `301301` (艾米莉亚·UR) | ローズパレス | 10 | 3 | `3307` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide<br>倍率:2.13/2.66/3.2<br>Buff:`Reduce_Amor_Per_Skill`(0.33/0.42/0.5) |
+| `3014011` | `301401` (艾米莉亚·UR) | 幸せな瞬間 | 10 | 3 | `3330` | `ADD_PHY_MAG_DMG_MUL`, `BUFF_TIME_ADD_TYPE` | 目标:Friend,OtherSide,Random1<br>倍率:0.42/0.63/0.85 |
+| `3020011` | `302001` (埃尔法·R) | 自動迎撃モード | 7 | 3 | `3003` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide<br>倍率:0.65/0.975/1.3<br>护盾:0.12/0.18/0.24 |
+| `3021011` | `302101` (埃尔法·SR) | 魔律人形ライブ | 8 | 3 | `3102` | `CHANGE_SESSION`, `ADD_SHIELD_PER` | 目标:Friend<br>护盾:0.12/0.18/0.24<br>转球:1 |
+| `3022011` | `302201` (埃尔法·UR) | 迎撃システム発動 | 12 | 3 | `3003` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide<br>倍率:1.71/2.13/2.56<br>护盾:0.4/0.5/0.6 |
+| `3022111` | `302202` (埃尔法·SSR) | 超高速調理 | 10 | 3 | `3111` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF` | 目标:LastTargets,SelectedOtherSide,Self<br>倍率:0.86/1.14/1.44<br>Buff:`taunt`、`Add_Dmg_Dec_Skill`(0.15/0.2/0.26) |
+| `3023011` | `302301` (埃尔法·UR) | エネルギー解放 | 10 | 3 | `3310` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER`, `ADD_BUFF` | 目标:Friend,OtherSide,Self<br>倍率:0.88/1.1/1.33<br>护盾:0.3/0.38/0.46<br>Buff:`Group_Tank_Skill`(0.2/0.25/0.3) |
+| `3024011` | `302401` (埃尔法·UR) | 桜嵐舞踏 | 10 | 3 | `3341` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,OtherSide,SelectedOtherSide,Self<br>倍率:1.05/1.95/2.85<br>Buff:`taunt`、`Add_Attri_Val_Skill_ReduceDamage`(0.08/0.16/0.24)、`Add_Attri_Val_Dot`(0.3/0.4/0.5) |
+| `3030011` | `303001` (赛露莎·R) | ワイルドピッチ | 5 | 3 | `3001` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:0.31/0.465/0.62 |
+| `3031011` | `303101` (赛露莎·SR) | 全力ダンス | 7 | 3 | `3101` | `ADD_PHY_DMG_MUL` | 目标:OtherSide<br>倍率:0.37/0.56/0.75 |
 | `3032011` | `303201` (赛露莎·UR) | ワイルドスロー | 10 | 3 | `3001` | `ADD_PHY_DMG_MUL` | 目标:OtherSide |
-| `3032111` | `303202` (赛露莎·SSR) | サバイバルクック | 10 | 3 | `3111` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide,Self; 倍率:0.38/0.5/0.64; Buff:`Add_CriticalRatio_Passive`(0.083/0.11/0.14) |
-| `3033011` | `303301` (赛露莎·UR) | 月夜に駆ける | 10 | 3 | `3312` | `ADD_BUFF`, `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide,Self; 倍率:1; Buff:`Add_Attri_Val_Skill_CriticalDam`(0.5/0.625/0.75) |
-| `3034011` | `303401` (赛露莎·UR) | クリスマス・ギフト | 15 | 3 | `3335` | `ADD_BUFF_STACK`, `ADD_PHY_DMG_MUL` | 目标:OtherSide; 倍率:1; Buff:`Mark_Buff_Frozen`(11) |
-| `3040011` | `304001` (嘉奈特·R) | 秘薬錬成 | 4 | 3 | `3002` | `ADD_BUFF_PR` | 目标:SelectedOtherSide; Buff:`sleep`、`0`、`6` |
-| `3041011` | `304101` (嘉奈特·SR) | 幻影の舞台 | 8 | 3 | `3102` | `ADD_MAG_DMG_MUL`, `CHANGE_SESSION` | 目标:SelectedOtherSide; 倍率:0.85/1.27/1.7; 转球:2 |
-| `3042011` | `304201` (嘉奈特·UR) | ゴーストステージ | 10 | 3 | `3103` | `ADD_BUFF_STACK`, `ADD_BUFF` | 目标:OtherSide,SelectedOtherSide; Buff:`Mark_Buff_Stun`(12)、`Reduce_Attri_Per_Skill_MagDef`(0.3/0.375/0.45) |
-| `3042111` | `304202` (嘉奈特·SSR) | 秘密のリハーサル | 8 | 3 | `3106` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.37/1.83/2.3 |
-| `3043011` | `304301` (嘉奈特·UR) | 夢幻泡影 | 10 | 3 | `3306` | `DMG_DEBUFF_POWER` | 目标:OtherSide; 倍率:1.5/1.88/2.26 |
-| `3044011` | `304401` (嘉奈特·UR) | バレンタインの夜に | 10 | 3 | `3340` | `ADD_BUFF_STACK`, `ADD_BUFF_STACK`, `ADD_MAG_DMG_MUL` | 目标:LastTargets,SelectedOtherSide; 倍率:3.3/4.45/5.6; Buff:`Mark_Reduce_Attribute_HitDamage_1`(0.1)、`Mark_Buff_Enchantment`(13) |
-| `4010011` | `401001` (抚子·R) | 乙女の矜持 | 5 | 3 | `3001` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide; 倍率:0.2/0.25/0.3; 护盾:0.13/0.195/0.26 |
-| `4011011` | `401101` (抚子·SR) | ろっくポーズ | 7 | 3 | `3103` | `ADD_BUFF`, `ADD_SHIELD_PER` | 目标:Friend; 护盾:0.06/0.09/0.12; Buff:`Add_CriticalRatio_Skill`(0.06/0.075/0.1) |
-| `4012011` | `401201` (抚子·UR) | ろっくな舞台 | 12 | 3 | `3101` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:Friend,SelectedOtherSide; 倍率:2.67/3.33/4; Buff:`Attri_Shield_Skill`(1/1.6/2) |
-| `4012111` | `401202` (抚子·SSR) | 黄昏時の邂逅 | 8 | 3 | `3107` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide,Self; 倍率:0.68/0.91/1.15; Buff:`Hot_AddShield_Skill`(0.08/0.1/0.13) |
-| `4013011` | `401301` (抚子·UR) | ミーティアプレア | 12 | 3 | `3308` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_SHIELD_PER` | 目标:Friend,OtherSide; 倍率:0.85/1.06/1.28; 护盾:0.16/0.2/0.24; Buff:`Mag_Shield_Reflection2_Skill`(0.5/0.75/1) |
-| `4014011` | `401401` (抚子·UR) | 大和撫子 | 12 | 3 | `3331` | `ADD_BUFF`, `ADD_SHIELD_PER` | 目标:Friend; 护盾:0.26/0.35/0.44; Buff:`Ignore_Buff_Type_Ex_AddBuff` |
-| `4020011` | `402001` (椿·R) | 妙薬調合 | 5 | 3 | `3002` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide; 倍率:0.46/0.69/0.93 |
-| `4021011` | `402101` (椿·SR) | 姉の舞台 | 7 | 3 | `3101` | `ADD_PHY_DMG_MUL` | 目标:OtherSide; 倍率:0.74/1.11/1.49 |
-| `4022011` | `402201` (椿·UR) | 護花善姉（モーション未実装の為仮称） | 10 | 3 | - | `ADD_PHY_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide,SelectedOtherSide; 倍率:0.7/0.83/1.06; Buff:`bleed`(0.03) |
-| `4022111` | `402202` (椿·SSR) | 心のポートレート | 10 | 3 | `3112` | `ADD_PHY_DMG_MUL`, `CHANGE_SESSION` | 目标:OtherSide; 倍率:0.31/0.41/0.52; 转球:3 |
-| `4023011` | `402301` (椿·UR) | 破邪顕炎弓 | 12 | 3 | `3314` | `ADD_PHY_DMG_MUL`, `DOT_OUTBREAK` | 目标:OtherSide; 倍率:0.42/0.53/0.64 |
-| `4024011` | `402401` (椿·UR) | サウザンド・バルーン | 9 | 3 | `3326` | `ADD_BUFF`, `ADD_BUFF`, `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide,Self; 倍率:0.74/0.98/1.24; Buff:`Add_Attri_Val_ActiveSkill_CriticalDam`(0.24/0.3/0.36)、`Add_Attri_Val_Skill_Critical`(0.09/0.12/0.15) |
-| `4030011` | `403001` (枫·R) | 内緒の研究 | 7 | 3 | `3002` | `ADD_BUFF` | 目标:Friend; Buff:`Add_Attri_Per_Skill_MagAttack`(0.4/0.5/0.6) |
-| `4031011` | `403101` (枫·SR) | いもうと舞台 | 8 | 3 | `3103` | `ADD_MAG_DMG_MUL`, `ADD_BUFF` | 目标:Friend,OtherSide; 倍率:0.42/0.63/0.85; Buff:`Add_Amor_Attack_Per_Skill`(0.14/0.17/0.2) |
-| `4032011` | `403201` (枫·UR) | キュートステージ | 15 | 3 | `3101` | `ADD_MAG_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide,Self; 倍率:1.92/2.4/2.88; Buff:`Ignore_Buff_Type` |
-| `4032111` | `403202` (枫·SSR) | 小さな憧れ | 10 | 3 | `3106` | `ADD_MAG_DMG_MUL`, `CHANGE_SESSION` | 目标:SelectedOtherSide; 倍率:0.91/1.21/1.53; 转球:2 |
-| `4033011` | `403301` (枫·UR) | 紅陽ノ舞 | 10 | 3 | `3309` | `ADD_MAG_DMG_MUL` | 目标:OtherSide; 倍率:1.33/1.67/2 |
-| `4034011` | `403401` (枫·UR) | クリスマス・マジック | 10 | 3 | `3336` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1 |
-| `5010011` | `501001` (菈图菈·R) | マジ・アタック！ | 7 | 3 | `3003` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.35/1.95/2.61 |
-| `5011011` | `501101` (菈图菈·SR) | イケイケライブ | 8 | 3 | `3103` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide,SelectedOtherSide; 倍率:0.42/0.63/0.85; Buff:`Reduce_Amor_Per_Skill`(0.3/0.45/0.6) |
-| `5012011` | `501201` (菈图菈·UR) | アゲアゲステージ | 12 | 3 | `3101` | `ADD_BUFF`, `ADD_BUFF`, `ADD_PHY_MAG_DMG_MUL` | 目标:OtherSide,Self; 倍率:2.1/2.6/3.16; Buff:`Add_CriticalRatio_Skill`(0.09/0.12/0.15)、`Add_CriticalDamage_Skill`(0.3/0.375/0.45) |
-| `5012111` | `501202` (菈图菈·SSR) | アクシデント！ | 10 | 3 | `3107` | `ADD_PHY_MAG_DMG_MUL`, `CHANGE_SESSION` | 目标:SelectedOtherSide; 倍率:0.68/0.91/1.15; 转球:1 |
-| `5013011` | `501301` (菈图菈·UR) | スタードリーマー | 10 | 3 | `3320` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:1.42/1.77/2.13 |
-| `5014011` | `501401` (菈图菈·UR) | 大胆アタック！ | 7 | 3 | `3339` | `ADD_PHY_MAG_DMG_MUL`, `CLEAR_BUFF_TYPE`, `ADD_BUFF` | 目标:Friend,OtherSide; 倍率:1.2/1.3/1.4; Buff:`Ignore_Buff_Type_Skill` |
-| `5020011` | `502001` (香蓓·R) | リトルマイハート | 5 | 3 | `3002` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide; 倍率:0.93/1.39/1.86 |
-| `5021011` | `502101` (香蓓·SR) | キメッポーズ | 7 | 3 | `3103` | `ADD_PHY_DMG_MUL`, `ADD_BUFF_PR` | 目标:SelectedOtherSide; 倍率:0.9/1.35/1.8; Buff:`sleep`、`0`、`1` |
-| `5022011` | `502201` (香蓓·UR) | 可憐な舞台 | 15 | 3 | `3101` | `DMG_DEBUFF_POWER` | 目标:OtherSide; 倍率:1.2/1.5/1.8 |
-| `5022111` | `502202` (香蓓·SSR) | 軽やかハート | 10 | 3 | `3109` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:Friend,SelectedOtherSide; 倍率:2.29/3.05/3.84; Buff:`Add_Attri_Val_Skill_Dodge`(0.064/0.086/0.108) |
-| `5023011` | `502301` (香蓓·UR) | ピュアハーモニー | 10 | 3 | `3321` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF` | 目标:SelectedOtherSide,Self; 倍率:1.42/1.77/2.13; Buff:`Add_Attri_Val_Skill_Dodge`(0.12/0.15/0.18)、`Add_Attri_Val_Skill_Critical`(0.1125/0.1407/0.1688) |
-| `5030011` | `503001` (玛莉贝丽·R) | 新薬完成 | 5 | 3 | `3002` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide; 倍率:0.93/1.39/1.86 |
-| `5031011` | `503101` (玛莉贝丽·SR) | おどおどライブ | 7 | 3 | `3102` | `ADD_MAG_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide; 倍率:0.6/0.9/1.2; Buff:`Reduce_Amor_Per_Skill`(0.21/0.32/0.43) |
-| `5032011` | `503201` (玛莉贝丽·UR) | 勇気の舞台 | 10 | 3 | `3101` | `ADD_MAG_DMG_MUL`, `DOT_OUTBREAK` | 目标:SelectedOtherSide; 倍率:2.21/2.8/3.12 |
-| `5032111` | `503202` (玛莉贝丽·SSR) | 踏み出す一歩 | 10 | 3 | `3108` | `ADD_MAG_DMG_MUL`, `COPY_BUFFS` | 目标:SelectedOtherSide; 倍率:1.29/1.72/2.16 |
-| `5033011` | `503301` (玛莉贝丽·UR) | スポットライト | 12 | 3 | `3317` | `ADD_MAG_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF` | 目标:SelectedOtherSide; 倍率:1.7/2.13/2.56; Buff:`Reduce_Attri_Val_Skill_PhyDef`(0.2/0.25/0.3)、`Reduce_Attri_Val_Skill_MagDef`(0.2/0.25/0.3) |
-| `5034011` | `503401` (玛莉贝丽·UR) | 羊さん、突撃！ | 12 | 3 | `3327` | `ADD_BUFF_STACK`, `ADD_MAG_DMG_MUL` | 目标:OtherSide; 倍率:0.46/0.6/0.74; Buff:`Mark_Reduce_Attribute_HitDamage`(0.08) |
-| `6010011` | `601001` (安吉莉卡·R) | キュアポーション | 8 | 3 | `3002` | `ADD_BUFF` | 目标:Friend; Buff:`Hot_Heal_Attri_Skill`(0.15/0.22/0.3) |
-| `6011011` | `601101` (安吉莉卡·SR) | エンジェルステージ | 8 | 3 | `3102` | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend; Buff:`Add_Amor_Per_Skill`(0.3/0.375/0.45)、`Hot_Heal_Attri_Skill`(0.054/0.081/0.108) |
-| `6012011` | `601201` (安吉莉卡·UR) | 天使？の舞台 | 12 | 3 | `3101` | `ADD_MAG_DMG_MUL`, `ADD_BUFF` | 目标:Friend,SelectedOtherSide; 倍率:5.3/6.6/8; Buff:`Add_Attri_Val_Skill_Hit`(0.07/0.14/0.21) |
-| `6012111` | `601202` (安吉莉卡·SSR) | ハッピーラッキー | 10 | 3 | `3109` | `ADD_HP_ATTRI`, `ADD_BUFF` | 目标:Friend; 治疗:0.216/0.324/0.432; Buff:`Hot_Clear_Buff_Skill`(0.1/0.15/0.2) |
-| `6013011` | `601301` (安吉莉卡·UR) | イノセントヒール | 10 | 3 | `3319` | `ADD_BUFF`, `ADD_HP_ATTRI` | 目标:Friend; 治疗:0.3/0.375/0.45; Buff:`Add_Attri_Val_Skill_ReduceDamage`(0.084/0.105/0.126) |
-| `6020011` | `602001` (露西菲尔·R) | 乾坤一投 | 5 | 3 | `3003` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide; 倍率:0.93/1.39/1.86 |
-| `6021011` | `602101` (露西菲尔·SR) | ラッキーステージ | 8 | 3 | `3103` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:SelectAnd2,Self; 倍率:0.68/1.02/1.36; Buff:`Add_Attri_Per_Ex` |
-| `6022011` | `602201` (露西菲尔·UR) | 幸運の舞台 | 10 | 3 | `3101` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,OtherSide; 倍率:0.88/1.06/1.32; 护盾:0.065/0.1/0.13 |
-| `6022111` | `602202` (露西菲尔·SSR) | 夜のしじま | 10 | 3 | `3104` | `ADD_PHY_DMG_MUL`, `BUFF_STACK` | 目标:SelectedOtherSide; 倍率:1.43/1.91/2.4 |
-| `6023011` | `602301` (露西菲尔·UR) | エンドオブゲーム | 10 | 3 | `3318` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide; 倍率:2.48/3.1/3.73; 护盾:0.3/0.375/0.45 |
-| `6024021` | `602402` (露西菲尔·UR) | クリスマス・ライト | 10 | 3 | `3337` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF`, `ADD_SHIELD_PER` | 目标:Friend,OtherSide; 倍率:0.3/0.35/0.4; 护盾:0.1/0.125/0.15; Buff:`taunt`、`Add_Attri_Val_Skill_ReduceDamage`(0.1/0.15/0.2) |
-| `7013011` | `701301` (伊莉莎·UR) | プリンセスメロディ | 10 | 3 | `3322` | `ADD_PHY_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide,SelectedOtherSide; 倍率:3/4.2/5.4; Buff:`fire`(0.03) |
-| `7023011` | `702301` (克洛伊·UR) | イリュージョンタクト | 12 | 3 | `3323` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER`, `ADD_BUFF` | 目标:Friend,OtherSide,Self; 倍率:1.5/2/2.5; 护盾:0.27/0.34/0.41; Buff:`TakeDmging_HealValue`(0.1/0.15/0.2) |
-| `7024011` | `702401` (克洛伊·UR) | 夏の癒やし | 12 | 3 | `3332` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER`, `ADD_BUFF` | 目标:Friend,OtherSide; 倍率:0.53/0.67/0.8; 护盾:0.15/0.21/0.27; Buff:`Add_Buff_Stack_TakeDamage_Frost` |
-| `7033011` | `703301` (安洁·UR) | エンジェリックフェザー | 14 | 3 | `3316` | `ADD_HP_ATTRI`, `ADD_BUFF` | 目标:Friend,MaxPhyMagAttackFriend1; 治疗:0.4/0.6/0.8; Buff:`Add_Attri_Val_Skill_CriticalDam`(0.15/0.2/0.25) |
-| `7043011` | `704301` (卡米拉·UR) | ヴァンパイアローズ | 10 | 3 | `3324` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide,RandomOtherSide; 倍率:3/4/5; Buff:`Reduce_Amor_Per_Skill`(0.3/0.4/0.5) |
-| `7053011` | `705301` (让叶·UR) | ブリリアント・ステップ | 10 | 3 | `3325` | `ADD_MAG_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF_STACK` | 目标:LastTargets,SelectedOtherSide; 倍率:3.5/4.5/6.5; Buff:`Reduce_Attri_Val_Skill_MagDef`(0.1/0.15/0.2)、`Stack_Atk`(0.15) |
+| `3032111` | `303202` (赛露莎·SSR) | サバイバルクック | 10 | 3 | `3111` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide,Self<br>倍率:0.38/0.5/0.64<br>Buff:`Add_CriticalRatio_Passive`(0.083/0.11/0.14) |
+| `3033011` | `303301` (赛露莎·UR) | 月夜に駆ける | 10 | 3 | `3312` | `ADD_BUFF`, `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide,Self<br>倍率:1<br>Buff:`Add_Attri_Val_Skill_CriticalDam`(0.5/0.625/0.75) |
+| `3034011` | `303401` (赛露莎·UR) | クリスマス・ギフト | 15 | 3 | `3335` | `ADD_BUFF_STACK`, `ADD_PHY_DMG_MUL` | 目标:OtherSide<br>倍率:1<br>Buff:`Mark_Buff_Frozen`(11) |
+| `3040011` | `304001` (嘉奈特·R) | 秘薬錬成 | 4 | 3 | `3002` | `ADD_BUFF_PR` | 目标:SelectedOtherSide<br>Buff:`sleep`、`0`、`6` |
+| `3041011` | `304101` (嘉奈特·SR) | 幻影の舞台 | 8 | 3 | `3102` | `ADD_MAG_DMG_MUL`, `CHANGE_SESSION` | 目标:SelectedOtherSide<br>倍率:0.85/1.27/1.7<br>转球:2 |
+| `3042011` | `304201` (嘉奈特·UR) | ゴーストステージ | 10 | 3 | `3103` | `ADD_BUFF_STACK`, `ADD_BUFF` | 目标:OtherSide,SelectedOtherSide<br>Buff:`Mark_Buff_Stun`(12)、`Reduce_Attri_Per_Skill_MagDef`(0.3/0.375/0.45) |
+| `3042111` | `304202` (嘉奈特·SSR) | 秘密のリハーサル | 8 | 3 | `3106` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.37/1.83/2.3 |
+| `3043011` | `304301` (嘉奈特·UR) | 夢幻泡影 | 10 | 3 | `3306` | `DMG_DEBUFF_POWER` | 目标:OtherSide<br>倍率:1.5/1.88/2.26 |
+| `3044011` | `304401` (嘉奈特·UR) | バレンタインの夜に | 10 | 3 | `3340` | `ADD_BUFF_STACK`, `ADD_BUFF_STACK`, `ADD_MAG_DMG_MUL` | 目标:LastTargets,SelectedOtherSide<br>倍率:3.3/4.45/5.6<br>Buff:`Mark_Reduce_Attribute_HitDamage_1`(0.1)、`Mark_Buff_Enchantment`(13) |
+| `4010011` | `401001` (抚子·R) | 乙女の矜持 | 5 | 3 | `3001` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide<br>倍率:0.2/0.25/0.3<br>护盾:0.13/0.195/0.26 |
+| `4011011` | `401101` (抚子·SR) | ろっくポーズ | 7 | 3 | `3103` | `ADD_BUFF`, `ADD_SHIELD_PER` | 目标:Friend<br>护盾:0.06/0.09/0.12<br>Buff:`Add_CriticalRatio_Skill`(0.06/0.075/0.1) |
+| `4012011` | `401201` (抚子·UR) | ろっくな舞台 | 12 | 3 | `3101` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:Friend,SelectedOtherSide<br>倍率:2.67/3.33/4<br>Buff:`Attri_Shield_Skill`(1/1.6/2) |
+| `4012111` | `401202` (抚子·SSR) | 黄昏時の邂逅 | 8 | 3 | `3107` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide,Self<br>倍率:0.68/0.91/1.15<br>Buff:`Hot_AddShield_Skill`(0.08/0.1/0.13) |
+| `4013011` | `401301` (抚子·UR) | ミーティアプレア | 12 | 3 | `3308` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_SHIELD_PER` | 目标:Friend,OtherSide<br>倍率:0.85/1.06/1.28<br>护盾:0.16/0.2/0.24<br>Buff:`Mag_Shield_Reflection2_Skill`(0.5/0.75/1) |
+| `4014011` | `401401` (抚子·UR) | 大和撫子 | 12 | 3 | `3331` | `ADD_BUFF`, `ADD_SHIELD_PER` | 目标:Friend<br>护盾:0.26/0.35/0.44<br>Buff:`Ignore_Buff_Type_Ex_AddBuff` |
+| `4020011` | `402001` (椿·R) | 妙薬調合 | 5 | 3 | `3002` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:0.46/0.69/0.93 |
+| `4021011` | `402101` (椿·SR) | 姉の舞台 | 7 | 3 | `3101` | `ADD_PHY_DMG_MUL` | 目标:OtherSide<br>倍率:0.74/1.11/1.49 |
+| `4022011` | `402201` (椿·UR) | 護花善姉（モーション未実装の為仮称） | 10 | 3 | - | `ADD_PHY_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide,SelectedOtherSide<br>倍率:0.7/0.83/1.06<br>Buff:`bleed`(0.03) |
+| `4022111` | `402202` (椿·SSR) | 心のポートレート | 10 | 3 | `3112` | `ADD_PHY_DMG_MUL`, `CHANGE_SESSION` | 目标:OtherSide<br>倍率:0.31/0.41/0.52<br>转球:3 |
+| `4023011` | `402301` (椿·UR) | 破邪顕炎弓 | 12 | 3 | `3314` | `ADD_PHY_DMG_MUL`, `DOT_OUTBREAK` | 目标:OtherSide<br>倍率:0.42/0.53/0.64 |
+| `4024011` | `402401` (椿·UR) | サウザンド・バルーン | 9 | 3 | `3326` | `ADD_BUFF`, `ADD_BUFF`, `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide,Self<br>倍率:0.74/0.98/1.24<br>Buff:`Add_Attri_Val_ActiveSkill_CriticalDam`(0.24/0.3/0.36)、`Add_Attri_Val_Skill_Critical`(0.09/0.12/0.15) |
+| `4030011` | `403001` (枫·R) | 内緒の研究 | 7 | 3 | `3002` | `ADD_BUFF` | 目标:Friend<br>Buff:`Add_Attri_Per_Skill_MagAttack`(0.4/0.5/0.6) |
+| `4031011` | `403101` (枫·SR) | いもうと舞台 | 8 | 3 | `3103` | `ADD_MAG_DMG_MUL`, `ADD_BUFF` | 目标:Friend,OtherSide<br>倍率:0.42/0.63/0.85<br>Buff:`Add_Amor_Attack_Per_Skill`(0.14/0.17/0.2) |
+| `4032011` | `403201` (枫·UR) | キュートステージ | 15 | 3 | `3101` | `ADD_MAG_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide,Self<br>倍率:1.92/2.4/2.88<br>Buff:`Ignore_Buff_Type` |
+| `4032111` | `403202` (枫·SSR) | 小さな憧れ | 10 | 3 | `3106` | `ADD_MAG_DMG_MUL`, `CHANGE_SESSION` | 目标:SelectedOtherSide<br>倍率:0.91/1.21/1.53<br>转球:2 |
+| `4033011` | `403301` (枫·UR) | 紅陽ノ舞 | 10 | 3 | `3309` | `ADD_MAG_DMG_MUL` | 目标:OtherSide<br>倍率:1.33/1.67/2 |
+| `4034011` | `403401` (枫·UR) | クリスマス・マジック | 10 | 3 | `3336` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1 |
+| `5010011` | `501001` (菈图菈·R) | マジ・アタック！ | 7 | 3 | `3003` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.35/1.95/2.61 |
+| `5011011` | `501101` (菈图菈·SR) | イケイケライブ | 8 | 3 | `3103` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide,SelectedOtherSide<br>倍率:0.42/0.63/0.85<br>Buff:`Reduce_Amor_Per_Skill`(0.3/0.45/0.6) |
+| `5012011` | `501201` (菈图菈·UR) | アゲアゲステージ | 12 | 3 | `3101` | `ADD_BUFF`, `ADD_BUFF`, `ADD_PHY_MAG_DMG_MUL` | 目标:OtherSide,Self<br>倍率:2.1/2.6/3.16<br>Buff:`Add_CriticalRatio_Skill`(0.09/0.12/0.15)、`Add_CriticalDamage_Skill`(0.3/0.375/0.45) |
+| `5012111` | `501202` (菈图菈·SSR) | アクシデント！ | 10 | 3 | `3107` | `ADD_PHY_MAG_DMG_MUL`, `CHANGE_SESSION` | 目标:SelectedOtherSide<br>倍率:0.68/0.91/1.15<br>转球:1 |
+| `5013011` | `501301` (菈图菈·UR) | スタードリーマー | 10 | 3 | `3320` | `ADD_PHY_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:1.42/1.77/2.13 |
+| `5014011` | `501401` (菈图菈·UR) | 大胆アタック！ | 7 | 3 | `3339` | `ADD_PHY_MAG_DMG_MUL`, `CLEAR_BUFF_TYPE`, `ADD_BUFF` | 目标:Friend,OtherSide<br>倍率:1.2/1.3/1.4<br>Buff:`Ignore_Buff_Type_Skill` |
+| `5020011` | `502001` (香蓓·R) | リトルマイハート | 5 | 3 | `3002` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:0.93/1.39/1.86 |
+| `5021011` | `502101` (香蓓·SR) | キメッポーズ | 7 | 3 | `3103` | `ADD_PHY_DMG_MUL`, `ADD_BUFF_PR` | 目标:SelectedOtherSide<br>倍率:0.9/1.35/1.8<br>Buff:`sleep`、`0`、`1` |
+| `5022011` | `502201` (香蓓·UR) | 可憐な舞台 | 15 | 3 | `3101` | `DMG_DEBUFF_POWER` | 目标:OtherSide<br>倍率:1.2/1.5/1.8 |
+| `5022111` | `502202` (香蓓·SSR) | 軽やかハート | 10 | 3 | `3109` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:Friend,SelectedOtherSide<br>倍率:2.29/3.05/3.84<br>Buff:`Add_Attri_Val_Skill_Dodge`(0.064/0.086/0.108) |
+| `5023011` | `502301` (香蓓·UR) | ピュアハーモニー | 10 | 3 | `3321` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF` | 目标:SelectedOtherSide,Self<br>倍率:1.42/1.77/2.13<br>Buff:`Add_Attri_Val_Skill_Dodge`(0.12/0.15/0.18)、`Add_Attri_Val_Skill_Critical`(0.1125/0.1407/0.1688) |
+| `5030011` | `503001` (玛莉贝丽·R) | 新薬完成 | 5 | 3 | `3002` | `ADD_MAG_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:0.93/1.39/1.86 |
+| `5031011` | `503101` (玛莉贝丽·SR) | おどおどライブ | 7 | 3 | `3102` | `ADD_MAG_DMG_MUL`, `ADD_BUFF` | 目标:SelectedOtherSide<br>倍率:0.6/0.9/1.2<br>Buff:`Reduce_Amor_Per_Skill`(0.21/0.32/0.43) |
+| `5032011` | `503201` (玛莉贝丽·UR) | 勇気の舞台 | 10 | 3 | `3101` | `ADD_MAG_DMG_MUL`, `DOT_OUTBREAK` | 目标:SelectedOtherSide<br>倍率:2.21/2.8/3.12 |
+| `5032111` | `503202` (玛莉贝丽·SSR) | 踏み出す一歩 | 10 | 3 | `3108` | `ADD_MAG_DMG_MUL`, `COPY_BUFFS` | 目标:SelectedOtherSide<br>倍率:1.29/1.72/2.16 |
+| `5033011` | `503301` (玛莉贝丽·UR) | スポットライト | 12 | 3 | `3317` | `ADD_MAG_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF` | 目标:SelectedOtherSide<br>倍率:1.7/2.13/2.56<br>Buff:`Reduce_Attri_Val_Skill_PhyDef`(0.2/0.25/0.3)、`Reduce_Attri_Val_Skill_MagDef`(0.2/0.25/0.3) |
+| `5034011` | `503401` (玛莉贝丽·UR) | 羊さん、突撃！ | 12 | 3 | `3327` | `ADD_BUFF_STACK`, `ADD_MAG_DMG_MUL` | 目标:OtherSide<br>倍率:0.46/0.6/0.74<br>Buff:`Mark_Reduce_Attribute_HitDamage`(0.08) |
+| `6010011` | `601001` (安吉莉卡·R) | キュアポーション | 8 | 3 | `3002` | `ADD_BUFF` | 目标:Friend<br>Buff:`Hot_Heal_Attri_Skill`(0.15/0.22/0.3) |
+| `6011011` | `601101` (安吉莉卡·SR) | エンジェルステージ | 8 | 3 | `3102` | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend<br>Buff:`Add_Amor_Per_Skill`(0.3/0.375/0.45)、`Hot_Heal_Attri_Skill`(0.054/0.081/0.108) |
+| `6012011` | `601201` (安吉莉卡·UR) | 天使？の舞台 | 12 | 3 | `3101` | `ADD_MAG_DMG_MUL`, `ADD_BUFF` | 目标:Friend,SelectedOtherSide<br>倍率:5.3/6.6/8<br>Buff:`Add_Attri_Val_Skill_Hit`(0.07/0.14/0.21) |
+| `6012111` | `601202` (安吉莉卡·SSR) | ハッピーラッキー | 10 | 3 | `3109` | `ADD_HP_ATTRI`, `ADD_BUFF` | 目标:Friend<br>治疗:0.216/0.324/0.432<br>Buff:`Hot_Clear_Buff_Skill`(0.1/0.15/0.2) |
+| `6013011` | `601301` (安吉莉卡·UR) | イノセントヒール | 10 | 3 | `3319` | `ADD_BUFF`, `ADD_HP_ATTRI` | 目标:Friend<br>治疗:0.3/0.375/0.45<br>Buff:`Add_Attri_Val_Skill_ReduceDamage`(0.084/0.105/0.126) |
+| `6020011` | `602001` (露西菲尔·R) | 乾坤一投 | 5 | 3 | `3003` | `ADD_PHY_DMG_MUL` | 目标:SelectedOtherSide<br>倍率:0.93/1.39/1.86 |
+| `6021011` | `602101` (露西菲尔·SR) | ラッキーステージ | 8 | 3 | `3103` | `ADD_PHY_DMG_MUL`, `ADD_BUFF` | 目标:SelectAnd2,Self<br>倍率:0.68/1.02/1.36<br>Buff:`Add_Attri_Per_Ex` |
+| `6022011` | `602201` (露西菲尔·UR) | 幸運の舞台 | 10 | 3 | `3101` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,OtherSide<br>倍率:0.88/1.06/1.32<br>护盾:0.065/0.1/0.13 |
+| `6022111` | `602202` (露西菲尔·SSR) | 夜のしじま | 10 | 3 | `3104` | `ADD_PHY_DMG_MUL`, `BUFF_STACK` | 目标:SelectedOtherSide<br>倍率:1.43/1.91/2.4 |
+| `6023011` | `602301` (露西菲尔·UR) | エンドオブゲーム | 10 | 3 | `3318` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER` | 目标:Friend,SelectedOtherSide<br>倍率:2.48/3.1/3.73<br>护盾:0.3/0.375/0.45 |
+| `6024021` | `602402` (露西菲尔·UR) | クリスマス・ライト | 10 | 3 | `3337` | `ADD_PHY_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF`, `ADD_SHIELD_PER` | 目标:Friend,OtherSide<br>倍率:0.3/0.35/0.4<br>护盾:0.1/0.125/0.15<br>Buff:`taunt`、`Add_Attri_Val_Skill_ReduceDamage`(0.1/0.15/0.2) |
+| `7013011` | `701301` (伊莉莎·UR) | プリンセスメロディ | 10 | 3 | `3322` | `ADD_PHY_DMG_MUL`, `ADD_BUFF_STACK` | 目标:OtherSide,SelectedOtherSide<br>倍率:3/4.2/5.4<br>Buff:`fire`(0.03) |
+| `7023011` | `702301` (克洛伊·UR) | イリュージョンタクト | 12 | 3 | `3323` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER`, `ADD_BUFF` | 目标:Friend,OtherSide,Self<br>倍率:1.5/2/2.5<br>护盾:0.27/0.34/0.41<br>Buff:`TakeDmging_HealValue`(0.1/0.15/0.2) |
+| `7024011` | `702401` (克洛伊·UR) | 夏の癒やし | 12 | 3 | `3332` | `ADD_PHY_DMG_MUL`, `ADD_SHIELD_PER`, `ADD_BUFF` | 目标:Friend,OtherSide<br>倍率:0.53/0.67/0.8<br>护盾:0.15/0.21/0.27<br>Buff:`Add_Buff_Stack_TakeDamage_Frost` |
+| `7033011` | `703301` (安洁·UR) | エンジェリックフェザー | 14 | 3 | `3316` | `ADD_HP_ATTRI`, `ADD_BUFF` | 目标:Friend,MaxPhyMagAttackFriend1<br>治疗:0.4/0.6/0.8<br>Buff:`Add_Attri_Val_Skill_CriticalDam`(0.15/0.2/0.25) |
+| `7043011` | `704301` (卡米拉·UR) | ヴァンパイアローズ | 10 | 3 | `3324` | `ADD_PHY_MAG_DMG_MUL`, `ADD_BUFF` | 目标:OtherSide,RandomOtherSide<br>倍率:3/4/5<br>Buff:`Reduce_Amor_Per_Skill`(0.3/0.4/0.5) |
+| `7053011` | `705301` (让叶·UR) | ブリリアント・ステップ | 10 | 3 | `3325` | `ADD_MAG_DMG_MUL`, `ADD_BUFF`, `ADD_BUFF_STACK` | 目标:LastTargets,SelectedOtherSide<br>倍率:3.5/4.5/6.5<br>Buff:`Reduce_Attri_Val_Skill_MagDef`(0.1/0.15/0.2)、`Stack_Atk`(0.15) |
 
 ### 2. 卡牌特殊音符球技明细（83 条）
 
@@ -442,194 +442,194 @@ erDiagram
 
 | 技能 ID | 所属卡牌 | 技能名 | 最高级 | `ActionKey` | 目标与关联 Buff / 数值（Lv.1~满级） |
 | --- | --- | --- | --- | --- | --- |
-| `1010012` | `101001` (艾什莉·R) | 不撓不屈・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.024/0.048) |
-| `1011012` | `101101` (艾什莉·SR) | 不撓不屈・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.024/0.048/0.072) |
-| `1012013` | `101201` (艾什莉·UR) | 不退転の覚悟 | 3 | `ADD_BUFF` | 目标:Self; Buff:`No_Dead_Passive`(1/2/3) |
-| `1012012` | `101201` (艾什莉·UR) | 不撓不屈・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `1012112` | `101202` (艾什莉·SSR) | 不撓不屈・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.032/0.064/0.096) |
+| `1010012` | `101001` (艾什莉·R) | 不撓不屈・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.024/0.048) |
+| `1011012` | `101101` (艾什莉·SR) | 不撓不屈・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.024/0.048/0.072) |
+| `1012013` | `101201` (艾什莉·UR) | 不退転の覚悟 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`No_Dead_Passive`(1/2/3) |
+| `1012012` | `101201` (艾什莉·UR) | 不撓不屈・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `1012112` | `101202` (艾什莉·SSR) | 不撓不屈・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.032/0.064/0.096) |
 | `1013013` | `101301` (艾什莉·UR) | 騎士の矜持 | 3 | `REFRESH_ROUND_HP_CUSTOM` | 目标:Self |
-| `1013012` | `101301` (艾什莉·UR) | 不撓不屈・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `1014013` | `101401` (艾什莉·UR) | 騎士の矜持 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Per_PassiveSkill_MaxShield`(0.1/0.175/0.25) |
-| `1014012` | `101401` (艾什莉·UR) | 不撓不屈・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `1020012` | `102001` (拉薇·R) | 真心の応援・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.06/0.12) |
-| `1021012` | `102101` (拉薇·SR) | 真心の応援・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.06/0.12/0.18) |
-| `1022013` | `102201` (拉薇·UR) | 幸運の女神 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Stack_Power_Increase2`(1.05/1.1/1.2) |
-| `1022012` | `102201` (拉薇·UR) | 真心の応援・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
-| `1022112` | `102202` (拉薇·SSR) | 真心の応援・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
-| `1023013` | `102301` (拉薇·UR) | 応援再開！ | 3 | `ADD_BUFF` | 目标:Self; Buff:`Im_Back_Passive`(0.18/0.36/0.6) |
-| `1023012` | `102301` (拉薇·UR) | 真心の応援・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.12/0.24/0.36) |
-| `1030012` | `103001` (莉奈特·R) | 魔導書の導き・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08) |
-| `1031012` | `103101` (莉奈特·SR) | 魔導書の導き・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `1032013` | `103201` (莉奈特·UR) | 読み解くもの・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Job_Intelligence1`(0.04/0.08/0.12) |
-| `1032012` | `103201` (莉奈特·UR) | 魔導書の導き・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
-| `1032113` | `103202` (莉奈特·SSR) | 読み解くもの・中 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Job_Intelligence1`(0.03/0.06) |
-| `1032112` | `103202` (莉奈特·SSR) | 魔導書の導き・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `1033013` | `103301` (莉奈特·UR) | 読み解くもの・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Job_Intelligence1`(0.04/0.08/0.12) |
-| `1033012` | `103301` (莉奈特·UR) | 魔導書の導き・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
-| `1034013` | `103401` (莉奈特·UR) | ドキドキハート | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Enchantment`、`Session_Blue_ForceMp_Skill`(1/2/3) |
-| `1034012` | `103401` (莉奈特·UR) | エナジーゲイン | 3 | `ADD_BUFF` | 目标:Self; Buff:`Refresh_Dead_Add_Mp_Skill`(10/15/20) |
-| `1040012` | `104001` (洛赛塔·R) | 精密射撃・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
-| `1041012` | `104101` (洛赛塔·SR) | 精密射撃・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
-| `1042013` | `104201` (洛赛塔·UR) | 焔の魔弾 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Fire` |
-| `1042012` | `104201` (洛赛塔·UR) | 精密射撃・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `1042113` | `104202` (洛赛塔·SSR) | アクロバット | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Val_Passive_Dodge`(0.03/0.06)、`Add_Attri_Dodging_Passive_AddDamage`(0.0125/0.025) |
-| `1042112` | `104202` (洛赛塔·SSR) | 精密射撃・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18) |
-| `1043013` | `104301` (洛赛塔·UR) | テンションアップ | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_AfterAttack_PhyAttack` |
-| `1043012` | `104301` (洛赛塔·UR) | 精密射撃・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `1044013` | `104401` (洛赛塔·UR) | 春色爛漫 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Own_Buff_Dmg_Inc_Passive`(0.1/0.2/0.3) |
-| `1044012` | `104401` (洛赛塔·UR) | 夜桜の宴 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_Buff_AfterAttack_Times_Passive_Critical_1`(0.2/0.3/0.4)、`Session_Dmg_Buff_Criti_Poison` |
-| `1050012` | `105001` (缇亚拉·R) | 憧れと決意・小 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06) |
-| `1051012` | `105101` (缇亚拉·SR) | 憧れと決意・小 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06/0.09)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06/0.09) |
-| `1052012` | `105201` (缇亚拉·UR) | 憧れと決意・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `1052113` | `105202` (缇亚拉·SSR) | 魔草学の知識 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Own_Buff_Dmg_Inc_Passive`(0.15/0.225) |
-| `1052112` | `105202` (缇亚拉·SSR) | 憧れと決意・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `1053012` | `105301` (缇亚拉·UR) | 憧れと決意・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `1054013` | `105401` (缇亚拉·UR) | フラワリー・クラウド | 3 | `ADD_BUFF` | 目标:Friend; Buff:`Add_Attri_Criting_Halo_CriticalDam`(0.1/0.15/0.2) |
-| `1054012` | `105401` (缇亚拉·UR) | 憧れと決意・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `2010012` | `201001` (月·R) | 追駆の思慕・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.06/0.12) |
-| `2011012` | `201101` (月·SR) | 追駆の思慕・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.06/0.12/0.18) |
-| `2012012` | `201201` (月·UR) | 追駆の思慕・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
-| `2012112` | `201202` (月·SSR) | 追駆の思慕・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
-| `2013013` | `201301` (月·UR) | 魔力増幅 | 3 | `ADD_MP_ONCE` | 目标:self; 回MP:4/6/8 |
-| `2013012` | `201301` (月·UR) | 追駆の思慕・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.12/0.24/0.36) |
-| `2014013` | `201401` (月·UR) | エネルギッシュ | 3 | `ADD_BUFF` | 目标:Friend; Buff:`Hot_Heal_Attri_Skill`(0.08/0.12/0.15) |
-| `2014012` | `201401` (月·UR) | ひらめき・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.12/0.24/0.36) |
-| `2020012` | `202001` (米露菲·R) | 慈愛の包容力・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
-| `2021012` | `202101` (米露菲·SR) | 慈愛の包容力・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
-| `2022013` | `202201` (米露菲·UR) | しとやかな仕草 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Enchantment` |
-| `2022012` | `202201` (米露菲·UR) | 慈愛の包容力・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `2022113` | `202202` (米露菲·SSR) | 細やかな気遣い | 2 | `ADD_BUFF` | 目标:Friend; Buff:`Hot_Heal_Skill`(0.025/0.05) |
-| `2022112` | `202202` (米露菲·SSR) | 慈愛の包容力・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18) |
-| `2023013` | `202301` (米露菲·UR) | 清廉な氷風 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Frozen` |
-| `2023012` | `202301` (米露菲·UR) | 慈愛の包容力・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `2024013` | `202401` (米露菲·UR) | 急所凍結 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Own_Buff_Dmg_Crit_Passive`(0.15/0.25/0.355) |
-| `2024012` | `202401` (米露菲·UR) | 精密射撃・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `2024022` | `202402` (米露菲·UR) | 夜桜の慈しみ | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `2024023` | `202402` (米露菲·UR) | 春風の香り | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Poison` |
-| `2030012` | `203001` (费奥娜·R) | 溢れる情熱・小 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06) |
-| `2031012` | `203101` (费奥娜·SR) | 溢れる情熱・小 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06/0.09)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06/0.09) |
-| `2032012` | `203201` (费奥娜·UR) | 溢れる情熱・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `2032113` | `203202` (费奥娜·SSR) | 鮮烈な色彩 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Poison` |
-| `2032112` | `203202` (费奥娜·SSR) | 溢れる情熱・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `2033013` | `203301` (费奥娜·UR) | 躍動する彩り | 3 | `ADD_BUFF` | 目标:Self; Buff:`Own_Buff_Dmg_Inc_Passive`(0.07/0.14/0.2) |
-| `2033012` | `203301` (费奥娜·UR) | 溢れる情熱・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `3010012` | `301001` (艾米莉亚·R) | 気高き華・小 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06) |
-| `3011012` | `301101` (艾米莉亚·SR) | 気高き華・小 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06/0.09)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06/0.09) |
-| `3012012` | `301201` (艾米莉亚·UR) | 気高き華・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `3012113` | `301202` (艾米莉亚·SSR) | ローズフィールド | 2 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_AfterAttack_MagAttack` |
-| `3012112` | `301202` (艾米莉亚·SSR) | 気高き華・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `3013013` | `301301` (艾米莉亚·UR) | 夜薔薇の棘・大 | 3 | `ADD_BUFF` | 目标:OtherSide; Buff:`Add_Phy_Dmg_Inc_Skill`(0.1/0.175/0.25) |
-| `3013012` | `301301` (艾米莉亚·UR) | 気高き華・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `3014013` | `301401` (艾米莉亚·UR) | 夜薔薇の棘・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_TakeDmging_Halo_Amor`(0.15/0.275/0.4) |
-| `3014012` | `301401` (艾米莉亚·UR) | 気高き華・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `3020012` | `302001` (埃尔法·R) | メイドの嗜み・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.024/0.048) |
-| `3021012` | `302101` (埃尔法·SR) | メイドの嗜み・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.024/0.048/0.072) |
-| `3022012` | `302201` (埃尔法·UR) | メイドの嗜み・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `3022113` | `302202` (埃尔法·SSR) | メイドの心得 | 2 | `ADD_BUFF` | 目标:Friend; Buff:`Add_Attri_Per_Passive_Amor`(0.07/0.14) |
-| `3022112` | `302202` (埃尔法·SSR) | メイドの嗜み・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.032/0.064/0.096) |
-| `3023013` | `302301` (埃尔法·UR) | メイド三原則 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Skill_Val_ReduceDamage`(0.125/0.1875/0.25) |
-| `3023012` | `302301` (埃尔法·UR) | メイドの嗜み・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `3024013` | `302401` (埃尔法·UR) | 春の祝福 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Take_Dmg_Buff_Passive_21`、`Heal_Halo_Dot`(0.1/0.15/0.2) |
-| `3024012` | `302401` (埃尔法·UR) | 夜桜の守護 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12)、`TakeDmging_AddShieldValue`(0.25/0.35/0.45) |
-| `3030012` | `303001` (赛露莎·R) | 野生の勘・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
-| `3031012` | `303101` (赛露莎·SR) | ワイルドセンス | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
-| `3032013` | `303201` (赛露莎·UR) | 炎の爪 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Fire` |
-| `3032012` | `303201` (赛露莎·UR) | 野生の勘・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `3032113` | `303202` (赛露莎·SSR) | 電光石火 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_ArmorBreak`、`Add_Attri_Val_Passive_CriticalDam`(0.1/0.2) |
-| `3032112` | `303202` (赛露莎·SSR) | 野生の勘・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18) |
-| `3033013` | `303301` (赛露莎·UR) | 満月に吠える | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,Self; Buff:`Session_Dmg_Buff_ArmorBreak`、`Add_Attri_Job_Speed1`(0.03/0.06/0.09) |
-| `3033012` | `303301` (赛露莎·UR) | 野生の勘・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `3034013` | `303401` (赛露莎·UR) | スノウ・マーカー | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Frozen` |
-| `3034012` | `303401` (赛露莎·UR) | ハートフルマフラー | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `3040012` | `304001` (嘉奈特·R) | 幽雅な微笑・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08) |
-| `3041012` | `304101` (嘉奈特·SR) | 幽雅な微笑・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `3042013` | `304201` (嘉奈特·UR) | たゆたう影 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Own_Buff_Dmg_Inc_Passive`(0.15/0.225/0.3) |
-| `3042012` | `304201` (嘉奈特·UR) | 幽雅な微笑・大 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16) |
-| `3042113` | `304202` (嘉奈特·SSR) | 全てを捧げて | 2 | `ADD_MP_ONCE` | 目标:self; 回MP:4/6 |
-| `3042112` | `304202` (嘉奈特·SSR) | 幽雅な微笑・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `3043013` | `304301` (嘉奈特·UR) | 幻夜の蝶 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
-| `3043012` | `304301` (嘉奈特·UR) | 幽雅な微笑・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
-| `3044013` | `304401` (嘉奈特·UR) | 極甘プレゼント | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Session_Blue_Heal_Halo_Self`(0.05/0.1/0.15)、`Session_Blue_Halo`(0.08/0.16/0.24) |
-| `3044012` | `304401` (嘉奈特·UR) | ラブリーギフト | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`ForceMp_Criting_Halo`(2/3/4)、`Own_Buff_Dmg_Crit_Passive`(0.15/0.25/0.35) |
-| `4010012` | `401001` (抚子·R) | ろっく魂・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.024/0.048) |
-| `4011012` | `401101` (抚子·SR) | ろっく魂・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.024/0.048/0.072) |
-| `4012013` | `401201` (抚子·UR) | 反骨スピリット | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_TakeDmging_Passive_AddDamage`(0.01/0.015/0.02) |
-| `4012012` | `401201` (抚子·UR) | ろっく魂・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `1013012` | `101301` (艾什莉·UR) | 不撓不屈・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `1014013` | `101401` (艾什莉·UR) | 騎士の矜持 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Per_PassiveSkill_MaxShield`(0.1/0.175/0.25) |
+| `1014012` | `101401` (艾什莉·UR) | 不撓不屈・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `1020012` | `102001` (拉薇·R) | 真心の応援・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.06/0.12) |
+| `1021012` | `102101` (拉薇·SR) | 真心の応援・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.06/0.12/0.18) |
+| `1022013` | `102201` (拉薇·UR) | 幸運の女神 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Stack_Power_Increase2`(1.05/1.1/1.2) |
+| `1022012` | `102201` (拉薇·UR) | 真心の応援・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
+| `1022112` | `102202` (拉薇·SSR) | 真心の応援・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
+| `1023013` | `102301` (拉薇·UR) | 応援再開！ | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Im_Back_Passive`(0.18/0.36/0.6) |
+| `1023012` | `102301` (拉薇·UR) | 真心の応援・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.12/0.24/0.36) |
+| `1030012` | `103001` (莉奈特·R) | 魔導書の導き・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08) |
+| `1031012` | `103101` (莉奈特·SR) | 魔導書の導き・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `1032013` | `103201` (莉奈特·UR) | 読み解くもの・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Job_Intelligence1`(0.04/0.08/0.12) |
+| `1032012` | `103201` (莉奈特·UR) | 魔導書の導き・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
+| `1032113` | `103202` (莉奈特·SSR) | 読み解くもの・中 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Job_Intelligence1`(0.03/0.06) |
+| `1032112` | `103202` (莉奈特·SSR) | 魔導書の導き・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `1033013` | `103301` (莉奈特·UR) | 読み解くもの・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Job_Intelligence1`(0.04/0.08/0.12) |
+| `1033012` | `103301` (莉奈特·UR) | 魔導書の導き・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
+| `1034013` | `103401` (莉奈特·UR) | ドキドキハート | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Enchantment`、`Session_Blue_ForceMp_Skill`(1/2/3) |
+| `1034012` | `103401` (莉奈特·UR) | エナジーゲイン | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Refresh_Dead_Add_Mp_Skill`(10/15/20) |
+| `1040012` | `104001` (洛赛塔·R) | 精密射撃・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
+| `1041012` | `104101` (洛赛塔·SR) | 精密射撃・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
+| `1042013` | `104201` (洛赛塔·UR) | 焔の魔弾 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Fire` |
+| `1042012` | `104201` (洛赛塔·UR) | 精密射撃・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `1042113` | `104202` (洛赛塔·SSR) | アクロバット | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Val_Passive_Dodge`(0.03/0.06)、`Add_Attri_Dodging_Passive_AddDamage`(0.0125/0.025) |
+| `1042112` | `104202` (洛赛塔·SSR) | 精密射撃・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18) |
+| `1043013` | `104301` (洛赛塔·UR) | テンションアップ | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_AfterAttack_PhyAttack` |
+| `1043012` | `104301` (洛赛塔·UR) | 精密射撃・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `1044013` | `104401` (洛赛塔·UR) | 春色爛漫 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Own_Buff_Dmg_Inc_Passive`(0.1/0.2/0.3) |
+| `1044012` | `104401` (洛赛塔·UR) | 夜桜の宴 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_Buff_AfterAttack_Times_Passive_Critical_1`(0.2/0.3/0.4)、`Session_Dmg_Buff_Criti_Poison` |
+| `1050012` | `105001` (缇亚拉·R) | 憧れと決意・小 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06) |
+| `1051012` | `105101` (缇亚拉·SR) | 憧れと決意・小 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06/0.09)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06/0.09) |
+| `1052012` | `105201` (缇亚拉·UR) | 憧れと決意・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `1052113` | `105202` (缇亚拉·SSR) | 魔草学の知識 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Own_Buff_Dmg_Inc_Passive`(0.15/0.225) |
+| `1052112` | `105202` (缇亚拉·SSR) | 憧れと決意・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `1053012` | `105301` (缇亚拉·UR) | 憧れと決意・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `1054013` | `105401` (缇亚拉·UR) | フラワリー・クラウド | 3 | `ADD_BUFF` | 目标:Friend<br>Buff:`Add_Attri_Criting_Halo_CriticalDam`(0.1/0.15/0.2) |
+| `1054012` | `105401` (缇亚拉·UR) | 憧れと決意・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `2010012` | `201001` (月·R) | 追駆の思慕・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.06/0.12) |
+| `2011012` | `201101` (月·SR) | 追駆の思慕・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.06/0.12/0.18) |
+| `2012012` | `201201` (月·UR) | 追駆の思慕・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
+| `2012112` | `201202` (月·SSR) | 追駆の思慕・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
+| `2013013` | `201301` (月·UR) | 魔力増幅 | 3 | `ADD_MP_ONCE` | 目标:self<br>回MP:4/6/8 |
+| `2013012` | `201301` (月·UR) | 追駆の思慕・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.12/0.24/0.36) |
+| `2014013` | `201401` (月·UR) | エネルギッシュ | 3 | `ADD_BUFF` | 目标:Friend<br>Buff:`Hot_Heal_Attri_Skill`(0.08/0.12/0.15) |
+| `2014012` | `201401` (月·UR) | ひらめき・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.12/0.24/0.36) |
+| `2020012` | `202001` (米露菲·R) | 慈愛の包容力・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
+| `2021012` | `202101` (米露菲·SR) | 慈愛の包容力・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
+| `2022013` | `202201` (米露菲·UR) | しとやかな仕草 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Enchantment` |
+| `2022012` | `202201` (米露菲·UR) | 慈愛の包容力・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `2022113` | `202202` (米露菲·SSR) | 細やかな気遣い | 2 | `ADD_BUFF` | 目标:Friend<br>Buff:`Hot_Heal_Skill`(0.025/0.05) |
+| `2022112` | `202202` (米露菲·SSR) | 慈愛の包容力・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18) |
+| `2023013` | `202301` (米露菲·UR) | 清廉な氷風 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Frozen` |
+| `2023012` | `202301` (米露菲·UR) | 慈愛の包容力・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `2024013` | `202401` (米露菲·UR) | 急所凍結 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Own_Buff_Dmg_Crit_Passive`(0.15/0.25/0.355) |
+| `2024012` | `202401` (米露菲·UR) | 精密射撃・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `2024022` | `202402` (米露菲·UR) | 夜桜の慈しみ | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `2024023` | `202402` (米露菲·UR) | 春風の香り | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Poison` |
+| `2030012` | `203001` (费奥娜·R) | 溢れる情熱・小 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06) |
+| `2031012` | `203101` (费奥娜·SR) | 溢れる情熱・小 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06/0.09)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06/0.09) |
+| `2032012` | `203201` (费奥娜·UR) | 溢れる情熱・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `2032113` | `203202` (费奥娜·SSR) | 鮮烈な色彩 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Poison` |
+| `2032112` | `203202` (费奥娜·SSR) | 溢れる情熱・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `2033013` | `203301` (费奥娜·UR) | 躍動する彩り | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Own_Buff_Dmg_Inc_Passive`(0.07/0.14/0.2) |
+| `2033012` | `203301` (费奥娜·UR) | 溢れる情熱・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `3010012` | `301001` (艾米莉亚·R) | 気高き華・小 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06) |
+| `3011012` | `301101` (艾米莉亚·SR) | 気高き華・小 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06/0.09)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06/0.09) |
+| `3012012` | `301201` (艾米莉亚·UR) | 気高き華・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `3012113` | `301202` (艾米莉亚·SSR) | ローズフィールド | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_AfterAttack_MagAttack` |
+| `3012112` | `301202` (艾米莉亚·SSR) | 気高き華・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `3013013` | `301301` (艾米莉亚·UR) | 夜薔薇の棘・大 | 3 | `ADD_BUFF` | 目标:OtherSide<br>Buff:`Add_Phy_Dmg_Inc_Skill`(0.1/0.175/0.25) |
+| `3013012` | `301301` (艾米莉亚·UR) | 気高き華・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `3014013` | `301401` (艾米莉亚·UR) | 夜薔薇の棘・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_TakeDmging_Halo_Amor`(0.15/0.275/0.4) |
+| `3014012` | `301401` (艾米莉亚·UR) | 気高き華・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `3020012` | `302001` (埃尔法·R) | メイドの嗜み・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.024/0.048) |
+| `3021012` | `302101` (埃尔法·SR) | メイドの嗜み・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.024/0.048/0.072) |
+| `3022012` | `302201` (埃尔法·UR) | メイドの嗜み・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `3022113` | `302202` (埃尔法·SSR) | メイドの心得 | 2 | `ADD_BUFF` | 目标:Friend<br>Buff:`Add_Attri_Per_Passive_Amor`(0.07/0.14) |
+| `3022112` | `302202` (埃尔法·SSR) | メイドの嗜み・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.032/0.064/0.096) |
+| `3023013` | `302301` (埃尔法·UR) | メイド三原則 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Skill_Val_ReduceDamage`(0.125/0.1875/0.25) |
+| `3023012` | `302301` (埃尔法·UR) | メイドの嗜み・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `3024013` | `302401` (埃尔法·UR) | 春の祝福 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Take_Dmg_Buff_Passive_21`、`Heal_Halo_Dot`(0.1/0.15/0.2) |
+| `3024012` | `302401` (埃尔法·UR) | 夜桜の守護 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12)、`TakeDmging_AddShieldValue`(0.25/0.35/0.45) |
+| `3030012` | `303001` (赛露莎·R) | 野生の勘・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
+| `3031012` | `303101` (赛露莎·SR) | ワイルドセンス | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
+| `3032013` | `303201` (赛露莎·UR) | 炎の爪 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Fire` |
+| `3032012` | `303201` (赛露莎·UR) | 野生の勘・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `3032113` | `303202` (赛露莎·SSR) | 電光石火 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_ArmorBreak`、`Add_Attri_Val_Passive_CriticalDam`(0.1/0.2) |
+| `3032112` | `303202` (赛露莎·SSR) | 野生の勘・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18) |
+| `3033013` | `303301` (赛露莎·UR) | 満月に吠える | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,Self<br>Buff:`Session_Dmg_Buff_ArmorBreak`、`Add_Attri_Job_Speed1`(0.03/0.06/0.09) |
+| `3033012` | `303301` (赛露莎·UR) | 野生の勘・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `3034013` | `303401` (赛露莎·UR) | スノウ・マーカー | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Frozen` |
+| `3034012` | `303401` (赛露莎·UR) | ハートフルマフラー | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `3040012` | `304001` (嘉奈特·R) | 幽雅な微笑・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08) |
+| `3041012` | `304101` (嘉奈特·SR) | 幽雅な微笑・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `3042013` | `304201` (嘉奈特·UR) | たゆたう影 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Own_Buff_Dmg_Inc_Passive`(0.15/0.225/0.3) |
+| `3042012` | `304201` (嘉奈特·UR) | 幽雅な微笑・大 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16) |
+| `3042113` | `304202` (嘉奈特·SSR) | 全てを捧げて | 2 | `ADD_MP_ONCE` | 目标:self<br>回MP:4/6 |
+| `3042112` | `304202` (嘉奈特·SSR) | 幽雅な微笑・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `3043013` | `304301` (嘉奈特·UR) | 幻夜の蝶 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
+| `3043012` | `304301` (嘉奈特·UR) | 幽雅な微笑・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
+| `3044013` | `304401` (嘉奈特·UR) | 極甘プレゼント | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Session_Blue_Heal_Halo_Self`(0.05/0.1/0.15)、`Session_Blue_Halo`(0.08/0.16/0.24) |
+| `3044012` | `304401` (嘉奈特·UR) | ラブリーギフト | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`ForceMp_Criting_Halo`(2/3/4)、`Own_Buff_Dmg_Crit_Passive`(0.15/0.25/0.35) |
+| `4010012` | `401001` (抚子·R) | ろっく魂・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.024/0.048) |
+| `4011012` | `401101` (抚子·SR) | ろっく魂・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.024/0.048/0.072) |
+| `4012013` | `401201` (抚子·UR) | 反骨スピリット | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_TakeDmging_Passive_AddDamage`(0.01/0.015/0.02) |
+| `4012012` | `401201` (抚子·UR) | ろっく魂・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
 | `4012113` | `401202` (抚子·SSR) | ボリュームアップ | 2 | `REFRESH_ROUND_HP_CUSTOM` | 目标:Self |
-| `4012112` | `401202` (抚子·SSR) | ろっく魂・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.032/0.064/0.096) |
-| `4013013` | `401301` (抚子·UR) | 魂の鼓動 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Job_Strength1`(0.015/0.03/0.045) |
-| `4013012` | `401301` (抚子·UR) | ろっく魂・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `4014013` | `401401` (抚子·UR) | 魂の鼓動 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Val_ActiveSkill_ReduceDamage`(0.078/0.1/0.13) |
-| `4014012` | `401401` (抚子·UR) | ろっく魂・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `4020012` | `402001` (椿·R) | 弓禅一如・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
-| `4021012` | `402101` (椿·SR) | 弓禅一如・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
-| `4022013` | `402201` (椿·UR) | 祓い清めの矢 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Own_Buff_Dmg_Inc_Passive`(0.15/0.225/0.3) |
-| `4022012` | `402201` (椿·UR) | 弓禅一如・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `4022112` | `402202` (椿·SSR) | 弓禅一如・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18) |
-| `4023013` | `402301` (椿·UR) | 不知火の矢 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Dmg_Buff_Fire` |
-| `4023012` | `402301` (椿·UR) | 弓禅一如・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `4024013` | `402401` (椿·UR) | 慈しみの歌声 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Atking_Passive_Critical`(0.01/0.0125/0.015)、`Add_Attri_Criting_Halo_PhyAttack`(0.025/0.0375/0.05) |
-| `4024012` | `402401` (椿·UR) | 弓禅一如・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `4030012` | `403001` (枫·R) | 星の占術・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08) |
-| `4031012` | `403101` (枫·SR) | 星の占術・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `4032012` | `403201` (枫·UR) | 星の占術・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
-| `4032112` | `403202` (枫·SSR) | 星の占術・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `4033013` | `403301` (枫·UR) | 厄除けの形代 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Im_Back_Passive`(0.18/0.36/0.6) |
-| `4033012` | `403301` (枫·UR) | 星の占術・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
-| `4034013` | `403401` (枫·UR) | ゆきやこんこ | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18)、`Own_Buff_Dmg_Crit_Passive`(0.2/0.25/0.3) |
-| `4034012` | `403401` (枫·UR) | 心からのプレゼント | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
-| `5010012` | `501001` (菈图菈·R) | イマドキ女子・小 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06) |
-| `5011012` | `501101` (菈图菈·SR) | イマドキ女子・小 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06/0.09)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06/0.09) |
-| `5012012` | `501201` (菈图菈·UR) | イマドキ女子・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `5012112` | `501202` (菈图菈·SSR) | イマドキ女子・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `5013013` | `501301` (菈图菈·UR) | 気分アゲアゲ | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Val_Passive_Dodge`(0.03/0.06/0.09)、`Add_Attri_Atking_Passive_PhyAttack`(0.015/0.03/0.045) |
-| `5013012` | `501301` (菈图菈·UR) | イマドキ女子・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `5014013` | `501401` (菈图菈·UR) | 甘すぎシュガー | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:OtherSide,Self; Buff:`Reduce_Attri_Val_Skill_PhyAttack`(0.15/0.3/0.45)、`Session_Blue_ForceMp_Halo`(1/2/3) |
-| `5014012` | `501401` (菈图菈·UR) | スイートムード | 3 | `ADD_BUFF` | 目标:Self; Buff:`Ignore_Buff_Type_Ex_AddBuff_1` |
-| `5020012` | `502001` (香蓓·R) | ピュアハート・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
-| `5021012` | `502101` (香蓓·SR) | ピュアハート・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
-| `5022012` | `502201` (香蓓·UR) | ピュアハート・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `5022113` | `502202` (香蓓·SSR) | あまねく友愛 | 2 | `ADD_BUFF` | 目标:Friend; Buff:`Add_Attri_Per_Passive_PhyDef`(0.1/0.175) |
-| `5022112` | `502202` (香蓓·SSR) | ピュアハート・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_Attri_Atking_Passive_Critical`(0.025/0.05/0.075) |
-| `5023013` | `502301` (香蓓·UR) | 子猫のキモチ | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Val_Passive_Dodge`(0.025/0.05/0.075)、`Add_Attri_Dodging_Passive_PhyAttack`(0.05/0.075/0.1) |
-| `5023012` | `502301` (香蓓·UR) | ピュアハート・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
-| `5030012` | `503001` (玛莉贝丽·R) | 小さな発明家・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08) |
-| `5031012` | `503101` (玛莉贝丽·SR) | 小さな発明家・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
-| `5032013` | `503201` (玛莉贝丽·UR) | 奮う勇気・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
-| `5032012` | `503201` (玛莉贝丽·UR) | 小さな発明家・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
-| `5032113` | `503202` (玛莉贝丽·SSR) | 心休まる場所・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Session_Blue_ForceMp_Skill`(1/2) |
-| `5032112` | `503202` (玛莉贝丽·SSR) | 小さな発明家・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
-| `5033013` | `503301` (玛莉贝丽·UR) | 奮う勇気・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
-| `5033012` | `503301` (玛莉贝丽·UR) | 小さな発明家・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
-| `5034013` | `503401` (玛莉贝丽·UR) | こっそりサポート | 3 | `ADD_BUFF` | 目标:Friend; Buff:`ForceMp_Criting_Halo`(1/2/3) |
-| `5034012` | `503401` (玛莉贝丽·UR) | 小さな発明家・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
-| `6010012` | `601001` (安吉莉卡·R) | 博愛加護・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.06/0.12) |
-| `6011012` | `601101` (安吉莉卡·SR) | 博愛加護・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.06/0.12/0.18) |
-| `6012012` | `601201` (安吉莉卡·UR) | 博愛加護・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
-| `6012112` | `601202` (安吉莉卡·SSR) | 博愛加護・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
-| `6013012` | `601301` (安吉莉卡·UR) | 博愛加護・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Heal_In_Sessioning_Blue`(0.12/0.24/0.36) |
-| `6020012` | `602001` (露西菲尔·R) | 秘めたる力・小 | 2 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.024/0.048) |
-| `6021012` | `602101` (露西菲尔·SR) | 秘めたる力・小 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.024/0.048/0.072) |
+| `4012112` | `401202` (抚子·SSR) | ろっく魂・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.032/0.064/0.096) |
+| `4013013` | `401301` (抚子·UR) | 魂の鼓動 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Job_Strength1`(0.015/0.03/0.045) |
+| `4013012` | `401301` (抚子·UR) | ろっく魂・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `4014013` | `401401` (抚子·UR) | 魂の鼓動 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Val_ActiveSkill_ReduceDamage`(0.078/0.1/0.13) |
+| `4014012` | `401401` (抚子·UR) | ろっく魂・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `4020012` | `402001` (椿·R) | 弓禅一如・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
+| `4021012` | `402101` (椿·SR) | 弓禅一如・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
+| `4022013` | `402201` (椿·UR) | 祓い清めの矢 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Own_Buff_Dmg_Inc_Passive`(0.15/0.225/0.3) |
+| `4022012` | `402201` (椿·UR) | 弓禅一如・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `4022112` | `402202` (椿·SSR) | 弓禅一如・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18) |
+| `4023013` | `402301` (椿·UR) | 不知火の矢 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Dmg_Buff_Fire` |
+| `4023012` | `402301` (椿·UR) | 弓禅一如・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `4024013` | `402401` (椿·UR) | 慈しみの歌声 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Atking_Passive_Critical`(0.01/0.0125/0.015)、`Add_Attri_Criting_Halo_PhyAttack`(0.025/0.0375/0.05) |
+| `4024012` | `402401` (椿·UR) | 弓禅一如・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `4030012` | `403001` (枫·R) | 星の占術・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08) |
+| `4031012` | `403101` (枫·SR) | 星の占術・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `4032012` | `403201` (枫·UR) | 星の占術・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
+| `4032112` | `403202` (枫·SSR) | 星の占術・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `4033013` | `403301` (枫·UR) | 厄除けの形代 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Im_Back_Passive`(0.18/0.36/0.6) |
+| `4033012` | `403301` (枫·UR) | 星の占術・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
+| `4034013` | `403401` (枫·UR) | ゆきやこんこ | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18)、`Own_Buff_Dmg_Crit_Passive`(0.2/0.25/0.3) |
+| `4034012` | `403401` (枫·UR) | 心からのプレゼント | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
+| `5010012` | `501001` (菈图菈·R) | イマドキ女子・小 | 2 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06) |
+| `5011012` | `501101` (菈图菈·SR) | イマドキ女子・小 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.03/0.06/0.09)、`Add_FinalDmg_Sessioning_Blue`(0.03/0.06/0.09) |
+| `5012012` | `501201` (菈图菈·UR) | イマドキ女子・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `5012112` | `501202` (菈图菈·SSR) | イマドキ女子・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `5013013` | `501301` (菈图菈·UR) | 気分アゲアゲ | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Val_Passive_Dodge`(0.03/0.06/0.09)、`Add_Attri_Atking_Passive_PhyAttack`(0.015/0.03/0.045) |
+| `5013012` | `501301` (菈图菈·UR) | イマドキ女子・大 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `5014013` | `501401` (菈图菈·UR) | 甘すぎシュガー | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:OtherSide,Self<br>Buff:`Reduce_Attri_Val_Skill_PhyAttack`(0.15/0.3/0.45)、`Session_Blue_ForceMp_Halo`(1/2/3) |
+| `5014012` | `501401` (菈图菈·UR) | スイートムード | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Ignore_Buff_Type_Ex_AddBuff_1` |
+| `5020012` | `502001` (香蓓·R) | ピュアハート・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08) |
+| `5021012` | `502101` (香蓓·SR) | ピュアハート・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12) |
+| `5022012` | `502201` (香蓓·UR) | ピュアハート・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `5022113` | `502202` (香蓓·SSR) | あまねく友愛 | 2 | `ADD_BUFF` | 目标:Friend<br>Buff:`Add_Attri_Per_Passive_PhyDef`(0.1/0.175) |
+| `5022112` | `502202` (香蓓·SSR) | ピュアハート・中 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.04/0.08/0.12)、`Add_Attri_Atking_Passive_Critical`(0.025/0.05/0.075) |
+| `5023013` | `502301` (香蓓·UR) | 子猫のキモチ | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Val_Passive_Dodge`(0.025/0.05/0.075)、`Add_Attri_Dodging_Passive_PhyAttack`(0.05/0.075/0.1) |
+| `5023012` | `502301` (香蓓·UR) | ピュアハート・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24) |
+| `5030012` | `503001` (玛莉贝丽·R) | 小さな発明家・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08) |
+| `5031012` | `503101` (玛莉贝丽·SR) | 小さな発明家・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.04/0.08/0.12) |
+| `5032013` | `503201` (玛莉贝丽·UR) | 奮う勇気・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
+| `5032012` | `503201` (玛莉贝丽·UR) | 小さな発明家・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
+| `5032113` | `503202` (玛莉贝丽·SSR) | 心休まる場所・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Blue_ForceMp_Skill`(1/2) |
+| `5032112` | `503202` (玛莉贝丽·SSR) | 小さな発明家・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18) |
+| `5033013` | `503301` (玛莉贝丽·UR) | 奮う勇気・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
+| `5033012` | `503301` (玛莉贝丽·UR) | 小さな発明家・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
+| `5034013` | `503401` (玛莉贝丽·UR) | こっそりサポート | 3 | `ADD_BUFF` | 目标:Friend<br>Buff:`ForceMp_Criting_Halo`(1/2/3) |
+| `5034012` | `503401` (玛莉贝丽·UR) | 小さな発明家・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Blue_ForceMp_Skill`(1/2/3) |
+| `6010012` | `601001` (安吉莉卡·R) | 博愛加護・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.06/0.12) |
+| `6011012` | `601101` (安吉莉卡·SR) | 博愛加護・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.06/0.12/0.18) |
+| `6012012` | `601201` (安吉莉卡·UR) | 博愛加護・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
+| `6012112` | `601202` (安吉莉卡·SSR) | 博愛加護・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.09/0.16/0.27) |
+| `6013012` | `601301` (安吉莉卡·UR) | 博愛加護・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Heal_In_Sessioning_Blue`(0.12/0.24/0.36) |
+| `6020012` | `602001` (露西菲尔·R) | 秘めたる力・小 | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.024/0.048) |
+| `6021012` | `602101` (露西菲尔·SR) | 秘めたる力・小 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.024/0.048/0.072) |
 | `6022013` | `602201` (露西菲尔·UR) | 冴え渡る直感 | 2 | `REFRESH_ROUND_HP_CUSTOM` | 目标:Self |
-| `6022012` | `602201` (露西菲尔·UR) | 秘めたる力・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `6022113` | `602202` (露西菲尔·SSR) | ポーカーフェイス | 2 | `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Per_Passive_MagDef`(0.05/0.1) |
-| `6022112` | `602202` (露西菲尔·SSR) | 秘めたる力・中 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.032/0.064/0.096) |
-| `6023013` | `602301` (露西菲尔·UR) | 覇者の振る舞い | 3 | `ADD_BUFF` | 目标:Friend; Buff:`Add_Attri_Per_Skill_PhyAttack`(0.075/0.15/0.2) |
-| `6023012` | `602301` (露西菲尔·UR) | 秘めたる力・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `6024023` | `602402` (露西菲尔·UR) | 白雪の印 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Add_Buff_Stack_TakeDamage_Frost` |
-| `6024022` | `602402` (露西菲尔·UR) | ハート・イルミネイト | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `7013013` | `701301` (伊莉莎·UR) | 緋色の剣技 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_Attri_Atking_Passive_AddDamage`(0.004/0.008/0.012)、`Add_Attri_Atking_Halo_CriticalDam`(0.015/0.03/0.045) |
-| `7013012` | `701301` (伊莉莎·UR) | 凛然たる眼差し | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24)、`Session_Dmg_Buff_Fire` |
-| `7023013` | `702301` (克洛伊·UR) | 蒼き死神の矜持 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend; Buff:`Add_Attri_Val_Passive_AddDamage`(0.05/0.1/0.15)、`Add_Attri_Val_Passive_Critical`(0.05/0.1/0.15) |
-| `7023012` | `702301` (克洛伊·UR) | 冷静沈着 | 3 | `ADD_BUFF`, `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12)、`Shield_Inc_Passive`(0.2/0.3/0.4)、`TakeDmging_AddShieldValue`(0.1/0.15/0.2) |
+| `6022012` | `602201` (露西菲尔·UR) | 秘めたる力・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `6022113` | `602202` (露西菲尔·SSR) | ポーカーフェイス | 2 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Per_Passive_MagDef`(0.05/0.1) |
+| `6022112` | `602202` (露西菲尔·SSR) | 秘めたる力・中 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.032/0.064/0.096) |
+| `6023013` | `602301` (露西菲尔·UR) | 覇者の振る舞い | 3 | `ADD_BUFF` | 目标:Friend<br>Buff:`Add_Attri_Per_Skill_PhyAttack`(0.075/0.15/0.2) |
+| `6023012` | `602301` (露西菲尔·UR) | 秘めたる力・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `6024023` | `602402` (露西菲尔·UR) | 白雪の印 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Add_Buff_Stack_TakeDamage_Frost` |
+| `6024022` | `602402` (露西菲尔·UR) | ハート・イルミネイト | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `7013013` | `701301` (伊莉莎·UR) | 緋色の剣技 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_Attri_Atking_Passive_AddDamage`(0.004/0.008/0.012)、`Add_Attri_Atking_Halo_CriticalDam`(0.015/0.03/0.045) |
+| `7013012` | `701301` (伊莉莎·UR) | 凛然たる眼差し | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.08/0.16/0.24)、`Session_Dmg_Buff_Fire` |
+| `7023013` | `702301` (克洛伊·UR) | 蒼き死神の矜持 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend<br>Buff:`Add_Attri_Val_Passive_AddDamage`(0.05/0.1/0.15)、`Add_Attri_Val_Passive_Critical`(0.05/0.1/0.15) |
+| `7023012` | `702301` (克洛伊·UR) | 冷静沈着 | 3 | `ADD_BUFF`, `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12)、`Shield_Inc_Passive`(0.2/0.3/0.4)、`TakeDmging_AddShieldValue`(0.1/0.15/0.2) |
 | `7024013` | `702401` (克洛伊·UR) | エネルギッシュ | 3 | `REFRESH_ROUND_HP_CUSTOM` | 目标:Self |
-| `7024012` | `702401` (克洛伊·UR) | 不屈・大 | 3 | `ADD_BUFF` | 目标:Self; Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
-| `7033013` | `703301` (安洁·UR) | 天真爛漫 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend; Buff:`TakeDmging_HealValue_CriticalHeal`(0.1/0.125/0.15)、`Add_Attri_TakeDmging_Passive_AntiCriticalDam`(0.01/0.02/0.03) |
-| `7033012` | `703301` (安洁·UR) | ピュアエンジェル | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,Self; Buff:`Session_Blue_ForceMp_Skill`(1/2/3)、`Attri_Shield_Skill`(0.1/0.15/0.2) |
-| `7043013` | `704301` (卡米拉·UR) | エスコート | 3 | `ADD_BUFF` | 目标:Friend; Buff:`Session_Dmg_Buff_Stack_Atk_1` |
-| `7043012` | `704301` (卡米拉·UR) | 貴公子の流儀 | 3 | `ADD_BUFF`, `ADD_BUFF`, `ADD_BUFF` | 目标:Self; Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18)、`ForceMp_Damage_Buff_1`(1/2/3) |
-| `7053013` | `705301` (让叶·UR) | ダンスパートナー | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,Self; Buff:`Add_Attri_Job_Intelligence1`(0.08/0.16/0.24)、`Session_Dmg_Buff_35` |
-| `7053012` | `705301` (让叶·UR) | ヤマトの舞姫 | 3 | `ADD_BUFF`, `ADD_MP_ONCE` | 目标:Self,self; 回MP:4/6/8; Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
+| `7024012` | `702401` (克洛伊·UR) | 不屈・大 | 3 | `ADD_BUFF` | 目标:Self<br>Buff:`Session_Yellow_Shield_Passive`(0.04/0.08/0.12) |
+| `7033013` | `703301` (安洁·UR) | 天真爛漫 | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend<br>Buff:`TakeDmging_HealValue_CriticalHeal`(0.1/0.125/0.15)、`Add_Attri_TakeDmging_Passive_AntiCriticalDam`(0.01/0.02/0.03) |
+| `7033012` | `703301` (安洁·UR) | ピュアエンジェル | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,Self<br>Buff:`Session_Blue_ForceMp_Skill`(1/2/3)、`Attri_Shield_Skill`(0.1/0.15/0.2) |
+| `7043013` | `704301` (卡米拉·UR) | エスコート | 3 | `ADD_BUFF` | 目标:Friend<br>Buff:`Session_Dmg_Buff_Stack_Atk_1` |
+| `7043012` | `704301` (卡米拉·UR) | 貴公子の流儀 | 3 | `ADD_BUFF`, `ADD_BUFF`, `ADD_BUFF` | 目标:Self<br>Buff:`Add_FinalDmg_Sessioning_Red`(0.06/0.12/0.18)、`Add_FinalDmg_Sessioning_Blue`(0.06/0.12/0.18)、`ForceMp_Damage_Buff_1`(1/2/3) |
+| `7053013` | `705301` (让叶·UR) | ダンスパートナー | 3 | `ADD_BUFF`, `ADD_BUFF` | 目标:Friend,Self<br>Buff:`Add_Attri_Job_Intelligence1`(0.08/0.16/0.24)、`Session_Dmg_Buff_35` |
+| `7053012` | `705301` (让叶·UR) | ヤマトの舞姫 | 3 | `ADD_BUFF`, `ADD_MP_ONCE` | 目标:Self,self<br>回MP:4/6/8<br>Buff:`Add_FinalDmg_Sessioning_Blue`(0.08/0.16/0.24) |
 
 ### 4. 卡牌属性被动技明细（18 条）
 
