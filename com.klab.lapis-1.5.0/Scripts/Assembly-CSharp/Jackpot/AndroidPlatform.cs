@@ -5,6 +5,7 @@
 // =============================================================================
 
 using System;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Text;
@@ -531,7 +532,7 @@ namespace Jackpot
         }
 
         // RVA: 0x1766C50
-        public static void ShowToastMessage(string message, bool isLong)
+        public static void ShowToastMessage(string message, bool isLong = false)
         {
                         MainThreadDispatcher.Post(delegate
                         {
@@ -646,7 +647,7 @@ namespace Jackpot
 
         public class AndroidPlatformListener : AndroidJavaProxy
         {
-            private Action<string> OnLoadResemaraDetectionIdentifierComplete;
+            public Action<string> OnLoadResemaraDetectionIdentifierComplete;
 
             public AndroidPlatformListener()
                 : base("com.klab.jackpot.Listener")

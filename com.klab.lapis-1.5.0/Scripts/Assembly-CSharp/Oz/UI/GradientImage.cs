@@ -20,14 +20,14 @@ namespace Oz.UI
         // RVA: 0x13DF16C
         protected override void OnPopulateMesh(VertexHelper toFill)
         {
-            Sprite sprite = overrideSprite != null ? overrideSprite : m_Sprite;
-            if (sprite == null)
+            Sprite spr = overrideSprite != null ? overrideSprite : sprite;
+            if (spr == null)
             {
                 base.OnPopulateMesh(toFill);
             }
-            else if (m_Type == Type.Simple)
+            else if (type == Type.Simple)
             {
-                GenerateSimpleSprite(toFill, m_PreserveAspect);
+                GenerateSimpleSprite(toFill, preserveAspect);
             }
         }
 
@@ -73,12 +73,12 @@ namespace Oz.UI
         // RVA: 0x13DF8FC
         private Vector4 GetDrawingDimensions(bool shouldPreserveAspect)
         {
-            Sprite sprite = overrideSprite != null ? overrideSprite : m_Sprite;
+            Sprite spr = overrideSprite != null ? overrideSprite : sprite;
 
-            Vector4 padding = sprite == null ? Vector4.zero : DataUtility.GetPadding(sprite);
-            Vector2 size = sprite == null
+            Vector4 padding = spr == null ? Vector4.zero : DataUtility.GetPadding(spr);
+            Vector2 size = spr == null
                 ? Vector2.zero
-                : new Vector2(sprite.rect.width, sprite.rect.height);
+                : new Vector2(spr.rect.width, spr.rect.height);
 
             Rect r = GetPixelAdjustedRect();
             int spriteW = Mathf.RoundToInt(size.x);
@@ -102,6 +102,25 @@ namespace Oz.UI
                 r.y + r.height * v.w);
 
             return v;
+        }
+
+        // Image.PreserveSpriteAspectRatio 为 private，这里按同语义实现
+        private void PreserveSpriteAspectRatio(ref Rect rect, Vector2 spriteSize)
+        {
+            float spriteRatio = spriteSize.x / spriteSize.y;
+            float rectRatio = rect.width / rect.height;
+            if (spriteRatio > rectRatio)
+            {
+                float oldHeight = rect.height;
+                rect.height = rect.width * (1f / spriteRatio);
+                rect.y += (oldHeight - rect.height) * rectTransform.pivot.y;
+            }
+            else
+            {
+                float oldWidth = rect.width;
+                rect.width = rect.height * spriteRatio;
+                rect.x += (oldWidth - rect.width) * rectTransform.pivot.x;
+            }
         }
 
         // RVA: 0x13DFDB4

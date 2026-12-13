@@ -5,6 +5,7 @@
 // =============================================================================
 
 using System;
+using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using LuaInterface;
@@ -178,6 +179,10 @@ namespace Jackpot
                         Log(LogLevel.Fatal, callerName, FormatObjects(obj, moreObjects));
         }
 
+        private Logger()
+        {
+        }
+
         // RVA: 0x19F460C
         private Logger(string callerName)
         {
@@ -272,7 +277,7 @@ namespace Jackpot
         private static void BootStrapCore()
         {
                         bootStrap = null;
-                        logLevel = (Debug.isDebugBuild ? LogLevel.All : LogLevel.Fatal);
+                        logLevel = (UnityEngine.Debug.isDebugBuild ? LogLevel.All : LogLevel.Fatal);
                         DebugLogHandler.Initialize();
         }
 

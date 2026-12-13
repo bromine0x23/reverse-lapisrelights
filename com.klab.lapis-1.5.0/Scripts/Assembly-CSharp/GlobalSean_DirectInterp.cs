@@ -7,76 +7,11 @@ using System;
 using System.Runtime.CompilerServices;
 public class DirectInterp : ISettingInterp
 {
-	public virtual SeanPostProcessSetting From
-	{
-// RVA: 0x1743E44
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x1743E4C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
-	public virtual SeanPostProcessSetting To
-	{
-// RVA: 0x1743E54
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x1743E5C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
-	public SeanPostProcessSetting output
-	{
-// RVA: 0x1743E64
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x1743E6C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
-	public Action OnStart
-	{
-// RVA: 0x1743E74
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x1743E7C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
-	public Action OnEnd
-	{
-// RVA: 0x1743E84
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x1743E8C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
+	public virtual SeanPostProcessSetting From { get; set; }
+	public virtual SeanPostProcessSetting To { get; set; }
+	public SeanPostProcessSetting output { get; set; }
+	public Action OnStart { get; set; }
+	public Action OnEnd { get; set; }
 // RVA: 0x1743E94
 	public void Start()
 	{

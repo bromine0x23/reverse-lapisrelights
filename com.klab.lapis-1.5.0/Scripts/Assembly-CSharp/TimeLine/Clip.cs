@@ -16,8 +16,11 @@ namespace TimeLine
     public class Clip : PlayableAsset, ITimelineClipAsset, IPropertyPreview
     {
         public bool Await;
+        [NonSerialized]
         public TimelineClip clipInfo;
+        [NonSerialized]
         public Mixer mixer;
+        [NonSerialized]
         public Behaviour behaviour;
 
         public virtual ClipCaps clipCaps

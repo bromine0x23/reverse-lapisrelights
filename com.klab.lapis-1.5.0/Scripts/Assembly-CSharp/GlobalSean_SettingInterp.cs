@@ -10,76 +10,11 @@ using UnityEngine;
 [Serializable]
 public abstract class SettingInterp : ScriptableObject, ISettingInterp
 {
-	public virtual SeanPostProcessSetting From
-	{
-// RVA: 0x17D6024
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x17D602C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
-	public virtual SeanPostProcessSetting To
-	{
-// RVA: 0x17D6034
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x17D603C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
-	public SeanPostProcessSetting output
-	{
-// RVA: 0x17D6044
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x17D604C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
-	public Action OnStart
-	{
-// RVA: 0x17D6054
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x17D605C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
-	public Action OnEnd
-	{
-// RVA: 0x17D6064
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
-// RVA: 0x17D606C
-		[CompilerGenerated]
-		set
-		{
-		}
-	}
+	public virtual SeanPostProcessSetting From { get; set; }
+	public virtual SeanPostProcessSetting To { get; set; }
+	public SeanPostProcessSetting output { get; set; }
+	public Action OnStart { get; set; }
+	public Action OnEnd { get; set; }
 // RVA: 0x17D6074
 	public virtual void Start()
 	{

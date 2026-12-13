@@ -5,6 +5,7 @@
 // =============================================================================
 
 using System;
+using System.Threading;
 using System.Collections;
 using System.Collections.Generic;
 using LuaInterface;
@@ -30,34 +31,6 @@ namespace Jackpot
         private static Action<Exception> ExceptionCallback { get { Initialize(); return exceptionCallback; } set { Initialize(); exceptionCallback = value ?? DefaultExceptionCallback; } }
         public static bool IsMainThread { get { Initialize(); return Thread.CurrentThread.ManagedThreadId == mainThreadId; } }
         private static MainThreadDispatcher Instance { get { Initialize(); return instance; } }
-        // RVA: 0x19F5570
-        private static Action<Exception> get_ExceptionCallback()
-        {
-            Initialize();
-            return exceptionCallback;
-        }
-
-        // RVA: 0x19F5AAC
-        public static void set_ExceptionCallback(Action<Exception> value)
-        {
-            Initialize();
-            exceptionCallback = value ?? DefaultExceptionCallback;
-        }
-
-        // RVA: 0x19F3EC0
-        public static bool get_IsMainThread()
-        {
-            Initialize();
-            return Thread.CurrentThread.ManagedThreadId == mainThreadId;
-        }
-
-        // RVA: 0x19F5B58
-        private static MainThreadDispatcher get_Instance()
-        {
-            Initialize();
-            return instance;
-        }
-
         // RVA: 0x19F5BC4
         private void Update()
         {

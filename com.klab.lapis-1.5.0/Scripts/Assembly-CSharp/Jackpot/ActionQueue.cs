@@ -36,27 +36,6 @@ namespace Jackpot
                 }
             }
         }
-        // RVA: 0x1763C18
-        private List<Action> get_frontBuffer()
-        {
-            return buffers[frontBufferIndex];
-        }
-
-        // RVA: 0x1763C58
-        public bool get_IsProcessing()
-        {
-            return isDequeing;
-        }
-
-        // RVA: 0x1763C60
-        public int get_Count()
-        {
-            lock (gate)
-            {
-                return frontBuffer.Count;
-            }
-        }
-
         // RVA: 0x1763D24
         public ActionQueue()
         {

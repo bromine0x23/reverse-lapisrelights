@@ -32,7 +32,7 @@ public class LipSync
     private bool _voiceDownload;
     private string _voiceName;
 
-    public bool LipSyncEnabled { get; private set; }
+    public bool LipSyncEnabled { get; internal set; }
     public float LipFullSize { get; internal set; }
     public float LipHalfSize { get; internal set; }
 

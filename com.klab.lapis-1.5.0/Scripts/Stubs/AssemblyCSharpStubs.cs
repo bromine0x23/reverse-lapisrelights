@@ -10,18 +10,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>桩：Backtrace 集成入口。</summary>
-public static class BackTraceKcSupport
-{
-    public static Backtrace.Unity.BacktraceClient Create() { return null; }
-    public static void SetUserIdAndVer(string usedId) { }
-}
-
-/// <summary>桩：点击特效组件。</summary>
-public class ClickEffect : MonoBehaviour
-{
-    public void Initialize() { }
-}
 
 /// <summary>桩：通知初始化组件。</summary>
 public class NofiticationInit : MonoBehaviour { }
@@ -41,6 +29,12 @@ public static class AppsFlyerService
 /// <summary>桩：红点管理器。</summary>
 public static class RedDotManager
 {
+    private static System.Text.StringBuilder m_CachedSb = new System.Text.StringBuilder();
+    public static System.Text.StringBuilder CachedSb
+    {
+        get { return m_CachedSb; }
+        set { m_CachedSb = value; }
+    }
     public static void Clear() { }
 }
 

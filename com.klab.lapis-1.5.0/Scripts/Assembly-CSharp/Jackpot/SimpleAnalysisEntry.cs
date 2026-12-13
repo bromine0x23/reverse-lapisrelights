@@ -25,18 +25,6 @@ namespace Jackpot
         public string Key { get { return key; } }
         public string Value { get { return value; } }
         public bool IsValid { get { return valid; } }
-        // RVA: 0x1EA4EA8
-        public string get_Key()
-        {
-            return key;
-        }
-
-        // RVA: 0x1EA4EB0
-        public string get_Value()
-        {
-            return value;
-        }
-
 
         // RVA: 0x1EA4EC0
         public SimpleAnalysisEntry(string key, string value, bool valid)

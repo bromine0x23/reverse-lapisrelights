@@ -80,25 +80,25 @@ namespace Jackpot
         // RVA: 0x16BE2F4
         public static bool op_LessThan(Version left, Version right)
         {
-            return left.versionTuple.CompareTo(right.versionTuple) < 0;
+            return ((IComparable)left.versionTuple).CompareTo(right.versionTuple) < 0;
         }
 
         // RVA: 0x16BE3C8
         public static bool op_LessThanOrEqual(Version left, Version right)
         {
-            return left.versionTuple.CompareTo(right.versionTuple) <= 0;
+            return ((IComparable)left.versionTuple).CompareTo(right.versionTuple) <= 0;
         }
 
         // RVA: 0x16BE4A0
         public static bool op_GreaterThan(Version left, Version right)
         {
-            return left.versionTuple.CompareTo(right.versionTuple) > 0;
+            return ((IComparable)left.versionTuple).CompareTo(right.versionTuple) > 0;
         }
 
         // RVA: 0x16BE578
         public static bool op_GreaterThanOrEqual(Version left, Version right)
         {
-            return left.versionTuple.CompareTo(right.versionTuple) >= 0;
+            return ((IComparable)left.versionTuple).CompareTo(right.versionTuple) >= 0;
         }
 
         // RVA: 0x16BE2D8
