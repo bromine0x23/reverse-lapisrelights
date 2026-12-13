@@ -9,20 +9,21 @@
 关键库（APK 内共 24 个库 × 2 套 ABI，完整清单见 [APK.md](APK.md)）：
 ```
 lib\
-  arm64-v8a\            # 用于64位ARM架构
-    libil2cpp.so        # 游戏主要代码
-    libmain.so          # Unity JNI 引导（libunity.so 装载）
-    libtolua.so         # 用于处理 LuaJit 脚本
-    libklbsqlite3.so    # 用于处理数据库
-    libLapis.so         # AssetBundle 流解密
-    libUnityPlugin.so   # IL2CPP 元数据解密插件（game.dat）
-    libjackpot-core.so  # 安全校验与反作弊
-    libklabniceway.so   # DEX 脱壳、ClassLoader 替换与反调试
-    libassistant1.so    # 完整性看门狗
-    libassistant2.so    # 完整性看门狗
-    libunity.so         # 游戏引擎 Unity 2019.4.26f1c1 运行时
-    libAkSoundEngine.so # 音频引擎 Wwise 2019.2.5 
-  armeabi-v7a\          # 用于32位ARM架构
+  arm64-v8a\              # 用于64位ARM架构
+    libil2cpp.so          # 游戏主要代码
+    libmain.so            # Unity JNI 引导（libunity.so 装载）
+    libtolua.so           # 用于处理 LuaJit 脚本
+    libklbsqlite3.so      # 用于处理数据库
+    libLapis.so           # AssetBundle 流解密
+    libUnityPlugin.so     # IL2CPP 元数据解密插件（game.dat）
+    libjackpot-core.so    # 安全校验与反作弊
+    libklabniceway.so     # DEX 脱壳、ClassLoader 替换与反调试
+    libassistant1.so      # 完整性看门狗
+    libassistant2.so      # 完整性看门狗
+    libunity.so           # 游戏引擎 Unity 2019.4.26f1c1 运行时
+    libAkSoundEngine.so   # 音频引擎 Wwise 2019.2.5 
+    libgrpc_csharp_ext.so # gRPC C# 原生扩展库
+  armeabi-v7a\            # 用于32位ARM架构
 ```
 
 * [libil2cpp.so](libil2cpp.so.md)
@@ -37,6 +38,7 @@ lib\
 * [libassistant2.so](libassistant2.so.md)
 * [libunity.so](libunity.so.md)
 * [libAkSoundEngine.so](libAkSoundEngine.so.md)
+* [libgrpc_csharp_ext.so](libgrpc_csharp_ext.so.md)
 
 ## 二进制库加密
 
