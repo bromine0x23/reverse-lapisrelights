@@ -67,10 +67,10 @@ VOX_System
 # 3616511759
 
 ### SFX NAMES (Init.bnk)
+Extreme_Limiting_1
 Hall_Large
 No_Output
 system
-# 1675424737
 # 1703677032
 
 ### BASE RTPC/GAME-VARIABLE NAMES (Init.bnk)
@@ -107,79 +107,79 @@ homebgm
 
 ### EVENT NAMES (MUSIC_0001.bnk)
 Play_MUSIC_0001
-Play_MUSIC_0001_preview
+Play_MUSIC_0001_Preview
 
 ### EVENT NAMES (MUSIC_0002.bnk)
 Play_MUSIC_0002
-Play_MUSIC_0002_preview
+Play_MUSIC_0002_Preview
 
 ### EVENT NAMES (MUSIC_0003.bnk)
 Play_MUSIC_0003
-Play_MUSIC_0003_preview
+Play_MUSIC_0003_Preview
 
 ### EVENT NAMES (MUSIC_0004.bnk)
 Play_MUSIC_0004
-Play_MUSIC_0004_preview
+Play_MUSIC_0004_Preview
 
 ### EVENT NAMES (MUSIC_0005.bnk)
 Play_MUSIC_0005
-Play_MUSIC_0005_preview
+Play_MUSIC_0005_Preview
 
 ### EVENT NAMES (MUSIC_0006.bnk)
 Play_MUSIC_0006
-Play_MUSIC_0006_preview
+Play_MUSIC_0006_Preview
 
 ### EVENT NAMES (MUSIC_0007.bnk)
 Play_MUSIC_0007
-Play_MUSIC_0007_preview
+Play_MUSIC_0007_Preview
 
 ### EVENT NAMES (MUSIC_0008.bnk)
 Play_MUSIC_0008
-Play_MUSIC_0008_preview
+Play_MUSIC_0008_Preview
 
 ### EVENT NAMES (MUSIC_0009.bnk)
 Play_MUSIC_0009
-Play_MUSIC_0009_preview
+Play_MUSIC_0009_Preview
 
 ### EVENT NAMES (MUSIC_0010.bnk)
 Play_MUSIC_0010
-Play_MUSIC_0010_preview
+Play_MUSIC_0010_Preview
 
 ### EVENT NAMES (MUSIC_0011.bnk)
 Play_MUSIC_0011
-Play_MUSIC_0011_preview
+Play_MUSIC_0011_Preview
 
 ### EVENT NAMES (MUSIC_0012.bnk)
 Play_MUSIC_0012
-Play_MUSIC_0012_preview
+Play_MUSIC_0012_Preview
 
 ### EVENT NAMES (MUSIC_0013.bnk)
 Play_MUSIC_0013
-Play_MUSIC_0013_preview
+Play_MUSIC_0013_Preview
 
 ### EVENT NAMES (MUSIC_0017.bnk)
 Play_MUSIC_0017
-Play_MUSIC_0017_preview
+Play_MUSIC_0017_Preview
 
 ### EVENT NAMES (MUSIC_0018.bnk)
 Play_MUSIC_0018
-Play_MUSIC_0018_preview
+Play_MUSIC_0018_Preview
 
 ### EVENT NAMES (MUSIC_0025.bnk)
 Play_MUSIC_0025
-Play_MUSIC_0025_preview
+Play_MUSIC_0025_Preview
 
 ### EVENT NAMES (MUSIC_0027.bnk)
 Play_MUSIC_0027
-Play_MUSIC_0027_preview
+Play_MUSIC_0027_Preview
 
 ### EVENT NAMES (MUSIC_0028.bnk)
 Play_MUSIC_0028
-Play_MUSIC_0028_preview
+Play_MUSIC_0028_Preview
 
 ### EVENT NAMES (MUSIC_0029.bnk)
 Play_MUSIC_0029
-Play_MUSIC_0029_preview
+Play_MUSIC_0029_Preview
 
 ### EVENT NAMES (MUSIC_CD_0001.bnk)
 Play_MUSIC_CD_0001

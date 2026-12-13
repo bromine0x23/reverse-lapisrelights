@@ -28,7 +28,6 @@
 
 | 类别                            | 出现文件                           | FNV-1 哈希（十进制） | FNV-1 哈希（十六进制） |
 |---------------------------------|------------------------------------|----------------------|------------------------|
-| 音效 (SFX NAMES)                | `Init.bnk`                         | 1675424737           | `0x63DCF3E1`           |
 | 音效 (SFX NAMES)                | `Init.bnk`                         | 1703677032           | `0x658C0C68`           |
 | 总线 (BUS NAMES)                | `Init.bnk`                         | 899344689            | `0x359AE931`           |
 | 总线 (BUS NAMES)                | `Init.bnk`                         | 913856764            | `0x367858FC`           |
@@ -43,8 +42,6 @@
 | 变量 (VARIABLE NAMES)           | `Init.bnk`                         | 74289166             | `0x046D900E`           |
 | 变量 (VARIABLE NAMES)           | `Init.bnk`                         | 2113257272           | `0x7DF5BF38`           |
 | 变量 (VARIABLE NAMES)           | `Init.bnk`                         | 2651321384           | `0x9E07F428`           |
-| 音效 (SFX NAMES)                | `Japanese (JP)/VOX_MAN_007_04.bnk` | 59662939             | `0x038E625B`           |
 | 事件 (EVENT NAMES)              | `SE_BATTLE.bnk`                    | 1570965383           | `0x5DA30787`           |
-| 音效 (SFX NAMES)                | `SE_UI.bnk`                        | 4239446561           | `0xFCB0D221`           |
 
 [bnnm/wwiser-utils: REVERSING WWISE NUMBERS]: https://github.com/bnnm/wwiser-utils/blob/master/doc/NAMES.md

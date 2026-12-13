@@ -204,10 +204,10 @@ VOX_System
 # 3616511759
 
 ### SFX NAMES (Init.bnk)
+Extreme_Limiting_1
 Hall_Large
 No_Output
 system
-# 1675424737
 # 1703677032
 
 ### BASE RTPC/GAME-VARIABLE NAMES (Init.bnk)
@@ -3297,7 +3297,7 @@ play_vox_man_007_04_0120_0034
 play_vox_man_007_04_0120_0048
 
 ### SFX NAMES (langs/VOX_MAN_007_04.bnk)
-# 59662939
+Dialog_Too_Quiet
 
 ### EVENT NAMES (langs/VOX_MAN_007_05.bnk)
 play_vox_man_007_05_0010_0042
