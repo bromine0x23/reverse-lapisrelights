@@ -8,3 +8,6 @@
 
 ## 角色卡牌
 [Cards.md](Cards.md)
+
+## 卡池
+[CardPools.md](CardPools.md)
