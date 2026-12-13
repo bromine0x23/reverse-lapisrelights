@@ -81,8 +81,11 @@ flowchart TB
 ### 核心着色公式（基于 GLES3 反编译）
 
 1. **卡通阶梯漫反射（Body / Hair / Enemy）**：
+
    $$t = \text{smoothstep}\!\left(\frac{\text{Ramp}}{2},\; 1 - \frac{\text{Ramp}}{2},\; \frac{\mathbf{N}\cdot\mathbf{L} + 1}{2}\right), \qquad m = \min(t,\; \text{ShadeTex}.a)$$
+
    $$\mathbf{C}_{\text{diff}} = \text{lerp}(\text{MainTex}.rgb \cdot \text{ShadeTex}.rgb,\; \text{MainTex}.rgb,\; m)$$
+
    当默认 `_Ramp = 0.95` 时，明暗过渡带集中在 `[0.475, 0.525]`，形成锐利二次元赛璐璐边界；启用实时阴影（`SHADOWS_SCREEN`）时，阴影衰减进一步参与暗部混合。
 
 2. **面部专用光照与腮红（`Face`）**：
@@ -92,8 +95,11 @@ flowchart TB
       `ShadeTex.rgb²` 并取 $`\min(u, (1 - f)\cdot \text{ShadeTex}.a)`$。
 
 3. **边缘光（Rim Light）**：
+
    $$r = \text{saturate}\!\left((1 - \text{saturate}(\mathbf{N}\cdot\mathbf{V}))^{\text{RimParam}.z}\cdot \text{RimParam}.y + \text{RimParam}.x\right)\cdot \text{RimParam}.w \cdot \max(\mathbf{N}\cdot\mathbf{L}, 0)$$
+
    $$\mathbf{C}_{\text{rim}} = \text{lerp}(\mathbf{C}_{\text{diff}},\; \text{RimColor}.rgb,\; \text{SceneRim}) \cdot r$$
+
    其中 `_SceneRim` 与 `_RimColor` 由 `Oz.Graphics.ShaderSettings` 全局下发。
 
 4. **高光与程序化亮片**：
