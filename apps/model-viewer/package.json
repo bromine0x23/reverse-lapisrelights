@@ -1,0 +1,13 @@
+{
+  "name": "lapis-model-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lapis Re:LiGHTs model viewer (three.js) - vendored three.js r170",
+  "type": "module",
+  "scripts": {
+    "start": "python tools/dev_server.py 8765"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

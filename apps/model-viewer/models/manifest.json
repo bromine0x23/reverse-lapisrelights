@@ -1,0 +1,594 @@
+{
+ "slotOrder": [
+  "Head",
+  "Hair",
+  "Body",
+  "Ornament",
+  "FaceUp",
+  "FaceDown",
+  "Waist",
+  "Back"
+ ],
+ "teams": [
+  {
+   "id": 1,
+   "name": "LiGHTs"
+  },
+  {
+   "id": 3,
+   "name": "IV KLORE"
+  },
+  {
+   "id": 4,
+   "name": "この花は乙女"
+  },
+  {
+   "id": 5,
+   "name": "シュガーポケッツ"
+  },
+  {
+   "id": 6,
+   "name": "Sadistic★Candy"
+  },
+  {
+   "id": 2,
+   "name": "supernova"
+  },
+  {
+   "id": 7,
+   "name": "Ray"
+  },
+  {
+   "id": 900,
+   "name": "其他"
+  }
+ ],
+ "expressions": [
+  {
+   "id": 1,
+   "name": "USUALLY"
+  },
+  {
+   "id": 2,
+   "name": "ANGRY"
+  },
+  {
+   "id": 3,
+   "name": "SAD"
+  },
+  {
+   "id": 4,
+   "name": "HAPPY"
+  },
+  {
+   "id": 5,
+   "name": "THINK"
+  },
+  {
+   "id": 6,
+   "name": "SURPRISE"
+  },
+  {
+   "id": 7,
+   "name": "SERIOUS"
+  },
+  {
+   "id": 8,
+   "name": "SHY"
+  },
+  {
+   "id": 9,
+   "name": "BAD"
+  },
+  {
+   "id": 10,
+   "name": "BITTER_SMILE"
+  },
+  {
+   "id": 11,
+   "name": "DOYA"
+  },
+  {
+   "id": 12,
+   "name": "DELSION"
+  },
+  {
+   "id": 13,
+   "name": "RELAX"
+  },
+  {
+   "id": 14,
+   "name": "ANIXUETY"
+  },
+  {
+   "id": 15,
+   "name": "PANIC"
+  },
+  {
+   "id": 16,
+   "name": "SERIOUSLY"
+  },
+  {
+   "id": 17,
+   "name": "AMAZEED"
+  },
+  {
+   "id": 18,
+   "name": "WORRY"
+  },
+  {
+   "id": 19,
+   "name": "EMBARRASSED"
+  },
+  {
+   "id": 20,
+   "name": "SHY_SMILE"
+  },
+  {
+   "id": 21,
+   "name": "EMBARRASSED_SMILE"
+  },
+  {
+   "id": 22,
+   "name": "ANXIETY"
+  },
+  {
+   "id": 23,
+   "name": "HAPPINESS"
+  },
+  {
+   "id": 24,
+   "name": "TRY_HARD"
+  },
+  {
+   "id": 25,
+   "name": "LOUR"
+  },
+  {
+   "id": 26,
+   "name": "LOOKS_VERY_SORRY"
+  },
+  {
+   "id": 27,
+   "name": "CRY_WITH_JOY"
+  },
+  {
+   "id": 28,
+   "name": "SORROWFUL"
+  },
+  {
+   "id": 29,
+   "name": "NERVOUS"
+  },
+  {
+   "id": 30,
+   "name": "FORCED_SMILE"
+  },
+  {
+   "id": 31,
+   "name": "CRY"
+  },
+  {
+   "id": 32,
+   "name": "PAIN"
+  },
+  {
+   "id": 33,
+   "name": "INDIGNANT"
+  },
+  {
+   "id": 34,
+   "name": "EARNEST"
+  },
+  {
+   "id": 35,
+   "name": "VAINLY_ATTEMPT2"
+  },
+  {
+   "id": 36,
+   "name": "FLUSTERED"
+  },
+  {
+   "id": 37,
+   "name": "FRANTIC"
+  },
+  {
+   "id": 38,
+   "name": "ASTONISHMENT"
+  },
+  {
+   "id": 39,
+   "name": "THINKING_SERIOUSLY"
+  },
+  {
+   "id": 40,
+   "name": "BLUSHING_BUT_COLD"
+  },
+  {
+   "id": 41,
+   "name": "LISTLESS"
+  },
+  {
+   "id": 42,
+   "name": "ANIXUETY2"
+  },
+  {
+   "id": 43,
+   "name": "WINK"
+  },
+  {
+   "id": 44,
+   "name": "RELAX2"
+  },
+  {
+   "id": 45,
+   "name": "IMMERSION"
+  },
+  {
+   "id": 46,
+   "name": "SQUEEZE_YOUR_EYES_WITHOUT_LAUGHING"
+  },
+  {
+   "id": 47,
+   "name": "WAIL"
+  },
+  {
+   "id": 48,
+   "name": "CLOSE_YOUR_EYES_AND_CRY"
+  },
+  {
+   "id": 49,
+   "name": "BE_SCARED"
+  },
+  {
+   "id": 50,
+   "name": "SOME_HELPLESS"
+  },
+  {
+   "id": 51,
+   "name": "LOSE_ONES_MIND"
+  },
+  {
+   "id": 52,
+   "name": "MYSTERIOUS"
+  },
+  {
+   "id": 53,
+   "name": "BE_EXCITED2"
+  },
+  {
+   "id": 54,
+   "name": "CHUUNIBYOU"
+  },
+  {
+   "id": 55,
+   "name": "CHUUNIBYOU_2"
+  },
+  {
+   "id": 56,
+   "name": "LAUGH"
+  },
+  {
+   "id": 57,
+   "name": "PRIMNESS"
+  },
+  {
+   "id": 58,
+   "name": "ANGRY1"
+  },
+  {
+   "id": 59,
+   "name": "LANGUOR"
+  },
+  {
+   "id": 97,
+   "name": "SMILE_ALL"
+  },
+  {
+   "id": 98,
+   "name": "PANIC_ALL"
+  },
+  {
+   "id": 99,
+   "name": "SHY_ALL"
+  },
+  {
+   "id": 100,
+   "name": "DOYA_ALL"
+  },
+  {
+   "id": 101,
+   "name": "USUALLY2"
+  },
+  {
+   "id": 102,
+   "name": "ANGRY2"
+  },
+  {
+   "id": 103,
+   "name": "SAD2"
+  },
+  {
+   "id": 104,
+   "name": "HAPPY2"
+  },
+  {
+   "id": 105,
+   "name": "THINK2"
+  },
+  {
+   "id": 106,
+   "name": "SURPRISE2"
+  },
+  {
+   "id": 107,
+   "name": "SERIOUS2"
+  },
+  {
+   "id": 108,
+   "name": "SHY2"
+  },
+  {
+   "id": 109,
+   "name": "BAD2"
+  },
+  {
+   "id": 110,
+   "name": "BITTER_SMILE2"
+  },
+  {
+   "id": 111,
+   "name": "DOYA2"
+  },
+  {
+   "id": 198,
+   "name": "LAZY"
+  },
+  {
+   "id": 199,
+   "name": "MOE"
+  },
+  {
+   "id": 200,
+   "name": "blink"
+  },
+  {
+   "id": 201,
+   "name": "USUALLY3"
+  },
+  {
+   "id": 202,
+   "name": "ANGRY3"
+  },
+  {
+   "id": 203,
+   "name": "SAD3"
+  },
+  {
+   "id": 204,
+   "name": "HAPPY3"
+  },
+  {
+   "id": 205,
+   "name": "THINK3"
+  },
+  {
+   "id": 206,
+   "name": "SURPRISE3"
+  },
+  {
+   "id": 207,
+   "name": "SERIOUS3"
+  },
+  {
+   "id": 208,
+   "name": "SHY3"
+  },
+  {
+   "id": 209,
+   "name": "BAD3"
+  },
+  {
+   "id": 210,
+   "name": "BITTER_SMILE3"
+  },
+  {
+   "id": 211,
+   "name": "DOYA3"
+  },
+  {
+   "id": 212,
+   "name": "wink2"
+  },
+  {
+   "id": 213,
+   "name": "happy4"
+  },
+  {
+   "id": 214,
+   "name": "happy5"
+  },
+  {
+   "id": 215,
+   "name": "openmouse"
+  },
+  {
+   "id": 216,
+   "name": "openmouse2"
+  },
+  {
+   "id": 217,
+   "name": "tired"
+  },
+  {
+   "id": 218,
+   "name": "what"
+  },
+  {
+   "id": 219,
+   "name": "openeye"
+  },
+  {
+   "id": 999,
+   "name": "UNKNOWN"
+  }
+ ],
+ "characters": [
+  {
+   "short": "TIA",
+   "label": "ティアラ",
+   "team": 1,
+   "file": "characters/tia.json"
+  },
+  {
+   "short": "ROS",
+   "label": "ロゼッタ",
+   "team": 1,
+   "file": "characters/ros.json"
+  },
+  {
+   "short": "LAV",
+   "label": "ラヴィ",
+   "team": 1,
+   "file": "characters/lav.json"
+  },
+  {
+   "short": "ASH",
+   "label": "アシュレイ",
+   "team": 1,
+   "file": "characters/ash.json"
+  },
+  {
+   "short": "LIN",
+   "label": "リネット",
+   "team": 1,
+   "file": "characters/lin.json"
+  },
+  {
+   "short": "EMI",
+   "label": "エミリア",
+   "team": 3,
+   "file": "characters/emi.json"
+  },
+  {
+   "short": "ALP",
+   "label": "あるふぁ",
+   "team": 3,
+   "file": "characters/alp.json"
+  },
+  {
+   "short": "SAL",
+   "label": "サルサ",
+   "team": 3,
+   "file": "characters/sal.json"
+  },
+  {
+   "short": "GAR",
+   "label": "ガーネット",
+   "team": 3,
+   "file": "characters/gar.json"
+  },
+  {
+   "short": "NAD",
+   "label": "ナデシコ",
+   "team": 4,
+   "file": "characters/nad.json"
+  },
+  {
+   "short": "TSU",
+   "label": "ツバキ",
+   "team": 4,
+   "file": "characters/tsu.json"
+  },
+  {
+   "short": "KAE",
+   "label": "カエデ",
+   "team": 4,
+   "file": "characters/kae.json"
+  },
+  {
+   "short": "RAT",
+   "label": "ラトゥーラ",
+   "team": 5,
+   "file": "characters/rat.json"
+  },
+  {
+   "short": "CHA",
+   "label": "シャンペ",
+   "team": 5,
+   "file": "characters/cha.json"
+  },
+  {
+   "short": "MAR",
+   "label": "メアリーベリー",
+   "team": 5,
+   "file": "characters/mar.json"
+  },
+  {
+   "short": "ANG",
+   "label": "アンジェリカ",
+   "team": 6,
+   "file": "characters/ang.json"
+  },
+  {
+   "short": "LUC",
+   "label": "ルキフェル",
+   "team": 6,
+   "file": "characters/luc.json"
+  },
+  {
+   "short": "YUE",
+   "label": "ユエ",
+   "team": 2,
+   "file": "characters/yue.json"
+  },
+  {
+   "short": "MIL",
+   "label": "ミルフィーユ",
+   "team": 2,
+   "file": "characters/mil.json"
+  },
+  {
+   "short": "FIO",
+   "label": "フィオナ",
+   "team": 2,
+   "file": "characters/fio.json"
+  },
+  {
+   "short": "ELI",
+   "label": "エリザ",
+   "team": 7,
+   "file": "characters/eli.json"
+  },
+  {
+   "short": "CHL",
+   "label": "クロエ",
+   "team": 7,
+   "file": "characters/chl.json"
+  },
+  {
+   "short": "ANL",
+   "label": "あんじぇ",
+   "team": 7,
+   "file": "characters/anl.json"
+  },
+  {
+   "short": "CAM",
+   "label": "カミラ",
+   "team": 7,
+   "file": "characters/cam.json"
+  },
+  {
+   "short": "YUZ",
+   "label": "ユズリハ",
+   "team": 7,
+   "file": "characters/yuz.json"
+  },
+  {
+   "short": "M01",
+   "label": "モブ（共通）",
+   "team": 900,
+   "file": "characters/m01.json"
+  }
+ ]
+}

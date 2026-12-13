@@ -1,0 +1,16 @@
+# generated model exports (large binaries, regenerate with tools/build_catalog.py)
+models/*
+!models/manifest.json
+tools/unity-baker/*
+
+# derived indexes / screenshots / logs
+.cache/
+.shots/
+build_catalog.log
+export_parts.log
+
+__pycache__/
+*.pyc
+
+node_modules/
+package-lock.json

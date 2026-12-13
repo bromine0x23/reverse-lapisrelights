@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lapis Re:LiGHTs 模型浏览器</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-jp">ラピスリライツ</span>
+      <span class="brand-en">LAPIS RE:LIGHTS</span>
+      <span class="brand-tag">MODEL VIEWER</span>
+    </div>
+    <div class="model-title">
+      <span id="modelName">—</span>
+      <span id="modelSub"></span>
+    </div>
+  </header>
+
+  <aside class="sidebar left">
+    <div class="panel-heading">角色 <span>CHARACTERS</span></div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="搜索角色 / 组合…" autocomplete="off" />
+    </div>
+    <div id="characterList" class="character-list"></div>
+  </aside>
+
+  <aside class="sidebar right">
+    <nav class="tabs">
+      <button class="tab active" data-tab="look">搭配</button>
+      <button class="tab" data-tab="face">表情</button>
+      <button class="tab" data-tab="anim">动作</button>
+      <button class="tab" data-tab="body">体型</button>
+      <button class="tab" data-tab="render">渲染</button>
+      <button class="tab" data-tab="info">信息</button>
+    </nav>
+
+    <section class="tab-panel active" data-panel="look">
+      <div class="group">
+        <div class="group-title">部件搭配 <span id="partStatus"></span></div>
+        <div id="slotList" class="slot-list"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="face">
+      <div class="group">
+        <div class="group-title">表情预设 <button class="mini" id="resetExpression">关闭</button></div>
+        <select id="expressionSelect" class="wide-select"></select>
+        <div class="slider-row">
+          <label for="mouthState">口型</label>
+          <select id="mouthState" class="inline-select">
+            <option value="close">闭口</option>
+            <option value="half">半开</option>
+            <option value="open">张口</option>
+          </select>
+          <span></span>
+        </div>
+        <label class="switch"><input type="checkbox" id="blinkToggle" checked /><span>自动眨眼</span></label>
+        <div class="body-note" id="expressionInfo"></div>
+      </div>
+      <div class="group">
+        <div class="group-title">Blend Shapes <button class="mini" id="resetMorphs">重置</button></div>
+        <div id="morphList" class="morph-list"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="anim">
+      <div class="group">
+        <div class="group-title">动作 <button class="mini" id="resetAnim">关闭</button></div>
+        <div class="slider-row">
+          <label for="animCategory">分类</label>
+          <select id="animCategory" class="inline-select"></select>
+          <span></span>
+        </div>
+        <input id="animSearch" class="wide-select anim-search" type="search" placeholder="搜索动作…" autocomplete="off" />
+        <div id="animList" class="anim-list"></div>
+      </div>
+      <div class="group">
+        <div class="group-title">播放</div>
+        <label class="switch"><input type="checkbox" id="animPlaying" /><span>播放</span></label>
+        <label class="switch"><input type="checkbox" id="animLoop" checked /><span>循环</span></label>
+        <label class="slider-row">速度 <input type="range" id="animSpeed" min="0" max="2" step="0.05" value="1" /><output id="animSpeedOut"></output></label>
+        <label class="slider-row anim-time">进度 <input type="range" id="animSeek" min="0" max="1" step="0.001" value="0" /><output id="animTimeOut"></output></label>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="body">
+      <div class="group">
+        <div class="group-title">体型 <button class="mini" id="resetBodyType">重置</button></div>
+        <div id="bodyControls" class="body-controls"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="render">
+      <div class="group head-only">
+        <div class="group-title">渲染参数 <button class="mini" id="resetRender">重置</button></div>
+      </div>
+      <div class="group">
+        <div class="group-title">管线与阴影</div>
+        <div class="slider-row">
+          <label for="shaderLOD">Shader LOD</label>
+          <select id="shaderLOD" class="inline-select">
+            <option value="400" selected>400 · Ultra</option>
+            <option value="300">300 · High</option>
+            <option value="200">200 · Medium</option>
+            <option value="100">100 · Low</option>
+          </select>
+          <span></span>
+        </div>
+        <div class="slider-row">
+          <label for="shadowMode">阴影方案</label>
+          <select id="shadowMode" class="inline-select">
+            <option value="realtime" selected>实时 ShadowMap</option>
+            <option value="geometric">几何投影 (Blob)</option>
+            <option value="off">关闭</option>
+          </select>
+          <span></span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-title">主光源与像素光</div>
+        <label class="slider-row">方位 <input type="range" id="lightAzimuth" min="-180" max="180" step="1" value="-30" /><output id="lightAzimuthOut"></output></label>
+        <label class="slider-row">高度 <input type="range" id="lightElevation" min="-10" max="89" step="1" value="38" /><output id="lightElevationOut"></output></label>
+        <label class="slider-row">强度 <input type="range" id="lightIntensity" min="0" max="2" step="0.01" value="1" /><output id="lightIntensityOut"></output></label>
+        <label class="slider-row">环境光 <input type="range" id="ambient" min="0" max="1" step="0.01" value="0.76" /><output id="ambientOut"></output></label>
+        <label class="switch"><input type="checkbox" id="pixelLightToggle" /><span>自定义补光 (PIXELLIGHT1)</span></label>
+      </div>
+      <div class="group">
+        <div class="group-title">材质</div>
+        <label class="slider-row">明暗过渡 <input type="range" id="rampSoftness" min="0.2" max="3" step="0.05" value="1" /><output id="rampSoftnessOut"></output></label>
+        <label class="slider-row">阴影色 <input type="range" id="shadeStrength" min="0" max="1.5" step="0.01" value="1" /><output id="shadeStrengthOut"></output></label>
+        <label class="slider-row">局部阴影 <input type="range" id="aoStrength" min="0" max="1" step="0.01" value="1" /><output id="aoStrengthOut"></output></label>
+        <label class="slider-row">边缘光 <input type="range" id="rim" min="0" max="2" step="0.01" value="1" /><output id="rimOut"></output></label>
+        <label class="slider-row">场景染色 <input type="range" id="sceneRim" min="0" max="1" step="0.01" value="0" /><output id="sceneRimOut"></output></label>
+      </div>
+      <div class="group">
+        <div class="group-title">描边</div>
+        <label class="slider-row">描边宽度 <input type="range" id="outlineWidth" min="0" max="3" step="0.05" value="1" /><output id="outlineWidthOut"></output></label>
+      </div>
+      <div class="group">
+        <div class="group-title">画面</div>
+        <label class="slider-row">曝光 <input type="range" id="exposure" min="0.3" max="2" step="0.01" value="1" /><output id="exposureOut"></output></label>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="info">
+      <div id="modelInfo" class="info"></div>
+    </section>
+
+    <div class="sidebar-footer">
+      <div class="group-title">显示</div>
+      <div class="footer-switches">
+        <label class="switch"><input type="checkbox" id="outlineToggle" checked /><span>描边</span></label>
+        <label class="switch"><input type="checkbox" id="wireframeToggle" /><span>线框</span></label>
+        <label class="switch"><input type="checkbox" id="skeletonToggle" /><span>骨骼</span></label>
+        <label class="switch"><input type="checkbox" id="turntableToggle" checked /><span>自动旋转</span></label>
+      </div>
+      <div class="footer-actions">
+        <button class="mini wide" id="resetView">重置视角</button>
+        <button class="mini wide" data-focus-face title="把视角移到脸部（会关闭自动旋转）">面部视角</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="hint">左键拖拽旋转 · 滚轮缩放 · 右键平移</div>
+  <div class="fps" id="fps"></div>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <div class="loading-text">正在载入模型…</div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
