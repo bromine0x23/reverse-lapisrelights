@@ -13,7 +13,7 @@ public abstract class InterpValue
 // RVA: 0x13D207C
 	public T GetValue<T>()
 	{
-		return default(T);
+		return ((InterpValue<T>)this).value;
 	}
 	public abstract bool Interp(InterpValue from, InterpValue to, float t);
 }

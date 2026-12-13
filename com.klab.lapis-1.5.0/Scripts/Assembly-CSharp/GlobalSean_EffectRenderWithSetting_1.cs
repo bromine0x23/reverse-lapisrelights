@@ -17,15 +17,18 @@ public abstract class EffectRenderWithSetting<T> : EffectRenderer where T : Effe
 // RVA: 0x147F25C
 	public override T1 GetSetting<T1>()
 	{
-		return null;
+		return Setting as T1;
 	}
 // RVA: 0x257A6C8
-	public EffectRenderWithSetting(SeanPostProcessContext context)
+	public EffectRenderWithSetting(SeanPostProcessContext context) : base(context)
 	{
 	}
 // RVA: 0x257A6E0
 	public override void RenderImage()
 	{
+		if (Setting.debugShow == 0) return;
+		Context.Interrupt();
+		DebugRender();
 	}
 // RVA: 0x257A74C
 	public virtual void OnSettingChanged()
@@ -34,5 +37,8 @@ public abstract class EffectRenderWithSetting<T> : EffectRenderer where T : Effe
 // RVA: 0x257A750
 	public override void Prepare()
 	{
+		if (!Setting.Changed) return;
+		OnSettingChanged();
+		Setting.Changed = false;
 	}
 }

@@ -14,7 +14,7 @@ public static class GraphicsHelper
 // RVA: 0x17C6E78
 		get
 		{
-			return default(bool);
+			return QualitySettings.activeColorSpace == ColorSpace.Linear;
 		}
 	}
 	public static bool supportsDX11
@@ -22,12 +22,13 @@ public static class GraphicsHelper
 // RVA: 0x17C6E98
 		get
 		{
-			return default(bool);
+			return SystemInfo.graphicsShaderLevel >= 50 && SystemInfo.supportsComputeShaders;
 		}
 	}
 // RVA: 0x17C6EC8
 	public static void Destroy(Object obj)
 	{
+		if (obj != null) Object.Destroy(obj);
 	}
 }
 

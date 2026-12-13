@@ -22,7 +22,7 @@ public abstract class PostEffectSetting : ScriptableObject, IEffectSetting
 // RVA: 0x153E1D8
 		get
 		{
-			return default(PiplineType);
+			return (PiplineType)int.MaxValue;
 		}
 	}
 	public bool Expend
@@ -30,11 +30,12 @@ public abstract class PostEffectSetting : ScriptableObject, IEffectSetting
 // RVA: 0x153E1E0
 		get
 		{
-			return default(bool);
+			return expend;
 		}
 // RVA: 0x153E1E8
 		set
 		{
+			expend = value;
 		}
 	}
 	public bool Changed
@@ -42,11 +43,12 @@ public abstract class PostEffectSetting : ScriptableObject, IEffectSetting
 // RVA: 0x153E1F4
 		get
 		{
-			return default(bool);
+			return changed;
 		}
 // RVA: 0x153E1FC
 		set
 		{
+			changed = value;
 		}
 	}
 	public bool Enable
@@ -54,11 +56,12 @@ public abstract class PostEffectSetting : ScriptableObject, IEffectSetting
 // RVA: 0x153E208
 		get
 		{
-			return default(bool);
+			return enable;
 		}
 // RVA: 0x153E210
 		set
 		{
+			enable = value;
 		}
 	}
 	public int DebugShow
@@ -66,11 +69,12 @@ public abstract class PostEffectSetting : ScriptableObject, IEffectSetting
 // RVA: 0x153E21C
 		get
 		{
-			return default(int);
+			return debugShow;
 		}
 // RVA: 0x153E224
 		set
 		{
+			debugShow = value;
 		}
 	}
 	public virtual int DebugStepCount
@@ -78,7 +82,7 @@ public abstract class PostEffectSetting : ScriptableObject, IEffectSetting
 // RVA: 0x153E22C
 		get
 		{
-			return default(int);
+			return 4;
 		}
 	}
 	public abstract string EffectName
@@ -88,9 +92,12 @@ public abstract class PostEffectSetting : ScriptableObject, IEffectSetting
 // RVA: 0x153E234
 	internal virtual void Interp(PostEffectSetting from, PostEffectSetting to, float t)
 	{
+		enable = from.enable || to.enable;
+		debugShow = to.debugShow;
 	}
 // RVA: 0x153E27C
 	protected PostEffectSetting()
 	{
+		changed = true;
 	}
 }

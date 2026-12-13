@@ -24,11 +24,12 @@ public abstract class EffectSetting : IEffectSetting
 // RVA: 0x17481E8
 		get
 		{
-			return default(bool);
+			return expend;
 		}
 // RVA: 0x17481F0
 		set
 		{
+			expend = value;
 		}
 	}
 	public bool Changed
@@ -36,11 +37,12 @@ public abstract class EffectSetting : IEffectSetting
 // RVA: 0x17481FC
 		get
 		{
-			return default(bool);
+			return changed;
 		}
 // RVA: 0x1748204
 		set
 		{
+			changed = value;
 		}
 	}
 	public bool Enable
@@ -48,11 +50,12 @@ public abstract class EffectSetting : IEffectSetting
 // RVA: 0x1748210
 		get
 		{
-			return default(bool);
+			return enable;
 		}
 // RVA: 0x1748218
 		set
 		{
+			enable = value;
 		}
 	}
 	public int DebugShow
@@ -60,11 +63,12 @@ public abstract class EffectSetting : IEffectSetting
 // RVA: 0x1748224
 		get
 		{
-			return default(int);
+			return debugShow;
 		}
 // RVA: 0x174822C
 		set
 		{
+			debugShow = value;
 		}
 	}
 	public abstract string EffectName
@@ -76,7 +80,7 @@ public abstract class EffectSetting : IEffectSetting
 // RVA: 0x1748234
 		get
 		{
-			return default(int);
+			return 4;
 		}
 	}
 	public virtual PiplineType Available
@@ -84,20 +88,22 @@ public abstract class EffectSetting : IEffectSetting
 // RVA: 0x174823C
 		get
 		{
-			return default(PiplineType);
+			return (PiplineType)int.MaxValue;
 		}
 	}
 // RVA: 0x13CAE78
 	internal virtual T Clone<T>() where T : EffectSetting
 	{
-		return null;
+		return ((EffectSetting<T>)this).Clone();
 	}
 // RVA: 0x1748244
 	internal virtual void Interp(EffectSetting from, EffectSetting to, float t)
 	{
+		enable = (t < 1f && from.enable) || to.enable;
 	}
 // RVA: 0x174828C
 	protected EffectSetting()
 	{
+		changed = true;
 	}
 }

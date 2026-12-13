@@ -9,15 +9,16 @@ using System;
 public sealed class InterpFloat : InterpValue<float>
 {
 // RVA: 0x1763004
-	public InterpFloat()
+	public InterpFloat() : base()
 	{
 	}
 // RVA: 0x1763054
-	public InterpFloat(float DefaulValue)
+	public InterpFloat(float DefaulValue) : base(DefaulValue)
 	{
 	}
 // RVA: 0x17630B4
 	protected override void Interp(float from, float to, float t)
 	{
+		value = from + (to - from) * t;
 	}
 }

@@ -3,7 +3,6 @@
 //  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
 // =============================================================================
 
-using System.Runtime.CompilerServices;
 using SeanLib.PostProcessV2.Tools;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -31,23 +30,16 @@ public sealed class SeanPostProcessContext
 	public bool interrupted
 	{
 // RVA: 0x17C32B8
-		[CompilerGenerated]
-		get
-		{
-			return default(bool);
-		}
+		get;
 // RVA: 0x17C32C0
-		[CompilerGenerated]
-		private set
-		{
-		}
+		private set;
 	}
 	public bool isGBufferAvailable
 	{
 // RVA: 0x17C3398
 		get
 		{
-			return default(bool);
+			return camera.actualRenderingPath == RenderingPath.DeferredShading;
 		}
 	}
 	public Rect viewport
@@ -55,25 +47,45 @@ public sealed class SeanPostProcessContext
 // RVA: 0x17C33C4
 		get
 		{
-			return default(Rect);
+			return camera.rect;
 		}
 	}
 // RVA: 0x17C32CC
 	public void Interrupt()
 	{
+		interrupted = true;
 	}
 // RVA: 0x17C32D8
 	public void Reset()
 	{
+		if (command == null)
+		{
+			command = new CommandBuffer { name = "SeanPostProcessV2" };
+			camera.AddCommandBuffer(CameraEvent.AfterImageEffects, command);
+		}
+		interrupted = false;
+		Last = null;
+		command.Clear();
 	}
 // RVA: 0x17C33E0
 	public RenderTextureFormat GetHDRFormat()
 	{
-		return default(RenderTextureFormat);
+		if (SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf))
+			return RenderTextureFormat.ARGBHalf;
+		return SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGB2101010)
+			? RenderTextureFormat.ARGB2101010 : RenderTextureFormat.Default;
 	}
 // RVA: 0x17C3424
 	public SeanPostProcessContext()
 	{
+		source = new RenderTextureManager.RenderTextureReference("source");
+		destination = new RenderTextureManager.RenderTextureReference("destination");
+		materialFactory = new MaterialManager();
+		renderTextureFactory = new RenderTextureManager();
+		width = Screen.width;
+		height = Screen.height;
+		widthUnScale = Screen.width;
+		heightUnScale = Screen.height;
 	}
 }
 

@@ -3,7 +3,6 @@
 //  SeanLib 依赖的全局类型
 // =============================================================================
 
-using System.Runtime.CompilerServices;
 using SeanLib.PostProcessV2;
 public abstract class EffectRenderer : IEffectRenderer
 {
@@ -12,7 +11,7 @@ public abstract class EffectRenderer : IEffectRenderer
 // RVA: 0x1748064
 		get
 		{
-			return null;
+			return string.Empty;
 		}
 	}
 	public abstract bool Enable
@@ -25,22 +24,15 @@ public abstract class EffectRenderer : IEffectRenderer
 // RVA: 0x17480B4
 		get
 		{
-			return default(bool);
+			return GlobleSetting.Get(KeyWords);
 		}
 	}
 	public SeanPostProcessContext Context
 	{
 // RVA: 0x1748138
-		[CompilerGenerated]
-		get
-		{
-			return null;
-		}
+		get;
 // RVA: 0x1748140
-		[CompilerGenerated]
-		set
-		{
-		}
+		set;
 	}
 // RVA: 0x1748148
 	public EffectRenderer()
@@ -49,11 +41,12 @@ public abstract class EffectRenderer : IEffectRenderer
 // RVA: 0x1748150
 	public EffectRenderer(SeanPostProcessContext context)
 	{
+		Context = context;
 	}
 // RVA: 0x174817C
 	public virtual bool CheckSupport()
 	{
-		return default(bool);
+		return true;
 	}
 // RVA: 0x1748184
 	public virtual void Finally()
@@ -71,12 +64,12 @@ public abstract class EffectRenderer : IEffectRenderer
 // RVA: 0x1748190
 	public virtual string SupportInfo()
 	{
-		return null;
+		return string.Empty;
 	}
 // RVA: 0x13CAE1C
 	public virtual T GetSetting<T>() where T : EffectSetting
 	{
-		return null;
+		return (this as EffectRenderWithSetting<T>)?.Setting;
 	}
 // RVA: 0x17481E0
 	public virtual void DebugRender()

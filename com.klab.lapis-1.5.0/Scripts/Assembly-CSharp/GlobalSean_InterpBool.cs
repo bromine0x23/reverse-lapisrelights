@@ -9,16 +9,21 @@ using System;
 public sealed class InterpBool : InterpValue<bool>
 {
 // RVA: 0x1762DA4
-	public InterpBool()
+	public InterpBool() : base()
 	{
 	}
 // RVA: 0x1762DF4
-	public InterpBool(bool DefaulValue)
+	public InterpBool(bool DefaulValue) : base(DefaulValue)
 	{
 	}
 // RVA: 0x1762E54
 	public override bool Interp(InterpValue from, InterpValue to, float t)
 	{
-		return default(bool);
+		if (!to.Override) return false;
+		bool fromValue = from.GetValue<bool>();
+		bool toValue = to.GetValue<bool>();
+		if (fromValue == toValue) return false;
+		value = to.GetValue<bool>();
+		return true;
 	}
 }

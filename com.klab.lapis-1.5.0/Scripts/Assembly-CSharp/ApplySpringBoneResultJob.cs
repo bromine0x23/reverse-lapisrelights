@@ -16,13 +16,14 @@ public struct ApplySpringBoneResultJob : UnityEngine.Jobs.IJobParallelForTransfo
     public void Execute(int index, TransformAccess transform)
     {
         // 父骨骼尚未写回时跳过（0x1CC19B8–0x1CC19D4）。
-        if (BoneTransforms[index].ParentIndex != -1
-            && !BoneTransforms[BoneTransforms[index].ParentIndex].IsSetted)
+        var buffer = BoneTransforms[index];
+        if (buffer.ParentIndex != -1 && !BoneTransforms[buffer.ParentIndex].IsSetted)
         {
             return;
         }
 
-        transform.rotation = BoneTransforms[index].Rotation;   // 0x1CC19E8
-        BoneTransforms[index].IsSetted = true;                 // 0x1CC19F0
+        transform.rotation = buffer.Rotation;   // 0x1CC19E8
+        buffer.IsSetted = true;                 // 0x1CC19F0
+        BoneTransforms[index] = buffer;
     }
 }

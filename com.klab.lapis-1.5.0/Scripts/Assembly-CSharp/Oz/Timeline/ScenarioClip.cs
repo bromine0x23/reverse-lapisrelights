@@ -24,7 +24,7 @@ namespace Oz.Timeline
         // RVA: 0x13DBEF8
         public override Playable CreatePlayable(PlayableGraph graph, GameObject go)
         {
-            ScriptPlayable<ScenarioBehaviour> playable = ScriptPlayable<ScenarioBehaviour>.Create(graph, go, 0);
+            ScriptPlayable<ScenarioBehaviour> playable = ScriptPlayable<ScenarioBehaviour>.Create(graph, 0);
             SetContext(playable.GetBehaviour());
             return playable;
         }

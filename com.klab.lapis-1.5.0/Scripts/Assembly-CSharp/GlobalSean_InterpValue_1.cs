@@ -12,6 +12,7 @@ public abstract class InterpValue<T> : InterpValue
 // RVA: 0x1BB118C
 	public InterpValue(T DefaulValue)
 	{
+		value = DefaulValue;
 	}
 // RVA: 0x1BB11C4
 	public InterpValue()
@@ -20,20 +21,23 @@ public abstract class InterpValue<T> : InterpValue
 // RVA: 0x1BB11DC
 	public override bool Interp(InterpValue from, InterpValue to, float t)
 	{
-		return default(bool);
+		if (!to.Override) return false;
+		Interp(from.GetValue<T>(), to.GetValue<T>(), t);
+		return true;
 	}
 // RVA: 0x1BB128C
 	public static implicit operator T(InterpValue<T> interpValue)
 	{
-		return default(T);
+		return interpValue.value;
 	}
 // RVA: 0x1BB12A4
 	protected virtual void Interp(T from, T to, float t)
 	{
+		value = t > 0f ? to : from;
 	}
 // RVA: 0x147F300
 	public virtual T1 Clone<T1>() where T1 : InterpValue<T>
 	{
-		return null;
+		return MemberwiseClone() as T1;
 	}
 }

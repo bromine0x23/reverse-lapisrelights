@@ -27,7 +27,7 @@ public abstract class Pipline
 // RVA: 0x15319F0
 		get
 		{
-			return default(Resolution);
+			return current;
 		}
 	}
 	public virtual bool CurrentHDR
@@ -35,7 +35,7 @@ public abstract class Pipline
 // RVA: 0x1531A00
 		get
 		{
-			return default(bool);
+			return currentHDR;
 		}
 	}
 	public abstract Material Operation
@@ -49,10 +49,27 @@ public abstract class Pipline
 // RVA: 0x1531A0C
 	public virtual void OnSettingChanged(PiplineSetting setting, SeanPostProcessContext context)
 	{
+		if (GlobleSetting.Resolution.width != 0 && GlobleSetting.Resolution.height != 0)
+		{
+			current = GlobleSetting.Resolution;
+		}
+		else
+		{
+			current.width = context.width;
+			current.height = context.height;
+			current.refreshRate = Screen.currentResolution.refreshRate;
+		}
+		this.setting = setting;
+		if (GlobleSetting.HDR) currentHDR = setting.AllowHDR.value;
+		this.context = context;
+		Shader.DisableKeyword("SOURCE_UNITY");
+		Shader.DisableKeyword("SOURCE_ZBUFFER");
+		Shader.DisableKeyword("SOURCE_MRT");
 	}
 // RVA: 0x1531BFC
 	public virtual void Release()
 	{
+		context.camera.depthTextureMode = DepthTextureMode.None;
 	}
 	public abstract void RenderImage();
 	public abstract void RenderDebug();
@@ -63,14 +80,19 @@ public abstract class Pipline
 // RVA: 0x1531C2C
 	public virtual RenderTextureManager.RenderTextureReference GetDataTexture(string TextureKey)
 	{
-		return null;
+		return context.renderTextureFactory.Find(TextureKey);
 	}
 // RVA: 0x1531C54
 	public void ClearRenderTexture(RenderTexture rt, Color color)
 	{
+		RenderTexture active = RenderTexture.active;
+		RenderTexture.active = rt;
+		GL.Clear(false, true, color);
+		RenderTexture.active = active;
 	}
 // RVA: 0x1531CD0
 	protected Pipline()
 	{
+		currentHDR = true;
 	}
 }

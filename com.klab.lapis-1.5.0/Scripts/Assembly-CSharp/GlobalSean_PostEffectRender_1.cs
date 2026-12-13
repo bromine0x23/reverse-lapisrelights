@@ -11,11 +11,12 @@ public abstract class PostEffectRender<T> : PostEffectRender where T : IEffectSe
 // RVA: 0x1E4483C
 		get
 		{
-			return default(T);
+			return (T)_setting;
 		}
 // RVA: 0x1E44898
 		set
 		{
+			_setting = value;
 		}
 	}
 	public abstract Material Operation
@@ -29,10 +30,16 @@ public abstract class PostEffectRender<T> : PostEffectRender where T : IEffectSe
 // RVA: 0x1E448A4
 	public override void Prepare()
 	{
+		if (!Setting.Changed) return;
+		OnSettingChanged();
+		Setting.Changed = false;
 	}
 // RVA: 0x1E44A30
 	public override void RenderImage()
 	{
+		if (Setting.DebugShow == 0) return;
+		Context.Interrupt();
+		DebugRender();
 	}
 // RVA: 0x1E44B44
 	protected PostEffectRender()

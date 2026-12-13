@@ -8,11 +8,13 @@ public abstract class PostEffectSetting<T> : PostEffectSetting where T : PostEff
 // RVA: 0x1E44B5C
 	internal virtual void Interp(T from, T to, float t)
 	{
+		base.Interp(from, to, t);
 	}
 // RVA: 0x1E44B74
 	public virtual T Clone()
 	{
-		return null;
+		// [推断] 共享泛型间接调用后按 T 检查返回类型。
+		return Instantiate(this) as T;
 	}
 // RVA: 0x1E44C68
 	protected PostEffectSetting()

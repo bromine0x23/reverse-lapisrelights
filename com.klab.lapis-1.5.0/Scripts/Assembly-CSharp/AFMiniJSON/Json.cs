@@ -56,6 +56,7 @@ namespace AFMiniJSON
                 json = null;
             }
 
+            // RVA: 0x1627BBC
             private Dictionary<string, object> ParseObject()
             {
                 Dictionary<string, object> table = new Dictionary<string, object>();
@@ -66,14 +67,17 @@ namespace AFMiniJSON
                     switch (NextToken)
                     {
                         case TOKEN.NONE:
-                            return table;
+                            return null;
                         case TOKEN.COMMA:
                             continue;
                         case TOKEN.CURLY_CLOSE:
                             return table;
                         default:
                             string name = ParseString();
-                            if (NextToken != TOKEN.COLON) throw new Exception("Expected colon at index " + json);
+                            if (name == null) return null;
+                            if (NextToken != TOKEN.COLON) return null;
+                            // 0x1627C4C：键值分隔符由 ParseObject 读取，NextToken 不消费 ':'。
+                            json.Read();
                             table[name] = ParseValue();
                             break;
                     }
@@ -92,7 +96,7 @@ namespace AFMiniJSON
                     switch (nextToken)
                     {
                         case TOKEN.NONE:
-                            return array;
+                            return null;
                         case TOKEN.COMMA:
                             continue;
                         case TOKEN.SQUARED_CLOSE:
