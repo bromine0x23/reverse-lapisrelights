@@ -266,6 +266,12 @@ void main() {
     vec3 browCol = base.rgb * ( lightCol + evalPixelLight( N, vWorldPosition ) ) * uColor.rgb;
     gl_FragColor = vec4( browCol, 1.0 );
 
+  // ------------------------------------------------------------------ Effect / Unlit
+  #elif defined( KIND_EFFECT )
+    vec3 fxCol = base.rgb * uColor.rgb;
+    float fxAlpha = clamp( alpha, 0.0, 1.0 );
+    gl_FragColor = vec4( fxCol, fxAlpha );
+
   // ------------------------------------------------------------------ Face
   #elif defined( KIND_FACE )
     // Cheek blush: (1 - MainTex.a) * _CheekPower -> _CheekColor

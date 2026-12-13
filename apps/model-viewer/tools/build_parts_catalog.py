@@ -612,6 +612,25 @@ def scan_orphan_parts(
     return found
 
 
+# Map `AvatarData.WeaponAnimController` weapon type -> baked Humanoid Idle clip in `wea_change.bdl`
+WEAPON_IDLE_CLIP_OVERRIDES = {
+    "knightsword": "Ani_Nor_KnightSword_idle001",
+    "twoguns": "Ani_Nor_TwoGun_Idle001",
+}
+
+
+def weapon_pose_clip(controller_path: str) -> str:
+    if not controller_path:
+        return ""
+    stem = controller_path.replace("\\", "/").rsplit("/", 1)[-1]
+    m = re.match(r"^Wea_([A-Za-z0-9]+?)_\d+_Controller$", stem, re.I)
+    if not m:
+        return ""
+    wtype = m.group(1)
+    override = WEAPON_IDLE_CLIP_OVERRIDES.get(wtype.lower())
+    return override if override else f"Ani_Nor_{wtype}_Idle001"
+
+
 def parse_cs_set(text: str) -> list[int]:
     if not text:
         return []
@@ -732,9 +751,9 @@ def main() -> int:
 
     characters = []
 
-    # Playable-character asset folders (plus shared folders) — AvatarData also
-    # has monster / NPC records; those must not leak into the character lists.
-    playable_folders = {"ALL", "BASE"}
+    # Playable-character asset folders (plus shared folders and weapons) — AvatarData
+    # also has monster / NPC records; those must not leak into the character lists.
+    playable_folders = {"ALL", "BASE", "WEA"}
     for row in db.execute("SELECT ActorID FROM CharacterRole"):
         if row[0] in actors:
             m = re.search(r"/avatars/([^/]+)/human", actors[row[0]]["ScaleSettingsAsset"], re.I)
@@ -765,6 +784,10 @@ def main() -> int:
         short = m.group(1).upper()
         defaults = parse_cs_set(actor["DefaultAvatars"])
         owned = parse_cs_set(lists.get(role["CharAvatarListID"], ""))
+        weapons = parse_cs_set(role["WeaponAvatarList"])
+        personal_weapon = role["PersonalWeapon"]
+        if personal_weapon and personal_weapon in weapons:
+            weapons = [personal_weapon] + [w for w in weapons if w != personal_weapon]
         own_folder = short.lower()
         role_lo = role["ID"] * 10000
         role_hi = (role["ID"] + 1) * 10000
@@ -789,10 +812,10 @@ def main() -> int:
             ):
                 candidates.append(aid)
         candidates.sort()
-        role_rows.append((role, actor, short, candidates, defaults, owned))
+        role_rows.append((role, actor, short, candidates, defaults, owned, weapons))
 
-    attributed = {aid for _r, _a, _s, cands, _d, owned in role_rows for aid in (*cands, *owned)}
-    attributed |= {aid for _r, _a, _s, _c, defaults, _o in role_rows for aid in defaults}
+    attributed = {aid for _r, _a, _s, cands, _d, owned, weapons in role_rows for aid in (*cands, *owned, *weapons)}
+    attributed |= {aid for _r, _a, _s, _c, defaults, _o, _w in role_rows for aid in defaults}
 
     # -- shared avatar rows (e.g. story costumes in `ALL`) --------------------
     # Rows with no role mapping / list entry are treated as shared: every
@@ -862,11 +885,11 @@ def main() -> int:
             score += 1
         return (score, -(aid if aid is not None else 0))
 
-    for role, actor, short, candidates, defaults, owned in role_rows:
+    for role, actor, short, candidates, defaults, owned, weapons in role_rows:
         name = lang.get(role["Name"], "") or role["Enname"]
         ids: list[int] = []
         seen: set[int] = set()
-        for aid in candidates + shared_ids + list(defaults) + list(owned):
+        for aid in candidates + shared_ids + list(defaults) + list(owned) + list(weapons):
             if aid in seen or aid not in avatar_rows:
                 continue
             seen.add(aid)
@@ -906,19 +929,22 @@ def main() -> int:
                     continue
                 bucket = slots.setdefault(slot, {})
                 # Outfits pack every fit variant of one item into a single
-                # bundle, so only one entry is kept.
-                bundle_map = slot_bundles.setdefault(slot, {})
-                current_key = bundle_map.get(bundle)
-                if current_key is not None and current_key != key:
-                    current = bucket.get(current_key)
-                    current_id = current["id"] if current else None
-                    if item_priority(current_id, current_key, owned, defaults) >= item_priority(aid, key, owned, defaults):
-                        continue
-                    bucket.pop(current_key, None)
-                bundle_map[bundle] = key
+                # bundle, so only one entry is kept.  Weapons, however, pack
+                # distinct weapon skins (e.g. Wea_Sword_001 & 002) into one
+                # bundle, so keep each weapon key separately.
+                if slot != "Weapon":
+                    bundle_map = slot_bundles.setdefault(slot, {})
+                    current_key = bundle_map.get(bundle)
+                    if current_key is not None and current_key != key:
+                        current = bucket.get(current_key)
+                        current_id = current["id"] if current else None
+                        if item_priority(current_id, current_key, owned, defaults) >= item_priority(aid, key, owned, defaults):
+                            continue
+                        bucket.pop(current_key, None)
+                    bundle_map[bundle] = key
                 existing = bucket.get(key)
                 if existing is None or existing["id"] is None or aid < existing["id"]:
-                    bucket[key] = {
+                    item_data = {
                         "id": aid,
                         "key": key,
                         "label": display,
@@ -927,7 +953,12 @@ def main() -> int:
                         "asset": path,
                         "dir": part_dir(path),
                     }
-                if aid in defaults:
+                    if slot == "Weapon":
+                        pose = weapon_pose_clip(avatar.get("WeaponAnimController") or "")
+                        if pose:
+                            item_data["pose"] = pose
+                    bucket[key] = item_data
+                if aid in defaults and slot != "Weapon":
                     default_keys[slot] = key
 
         # recovered bundles without any AvatarData row
@@ -1027,6 +1058,8 @@ def main() -> int:
                     "slots": [],
                     "label": item["label"],
                 })
+                if item.get("pose") and not info.get("pose"):
+                    info["pose"] = item["pose"]
                 if slot not in info["slots"]:
                     info["slots"].append(slot)
     for key, info in parts.items():
@@ -1162,6 +1195,8 @@ def main() -> int:
             }
             if part.get("specific"):
                 entry["specific"] = True
+            if part.get("pose"):
+                entry["pose"] = part["pose"]
             if part.get("available") is False:
                 entry["available"] = False
             char_parts[key] = entry
@@ -1195,7 +1230,7 @@ def main() -> int:
     )
 
     manifest = {
-        "slotOrder": ["Head", "Hair", "Body", "Ornament", "FaceUp", "FaceDown", "Waist", "Back"],
+        "slotOrder": ["Head", "Hair", "Body", "Weapon", "Ornament", "FaceUp", "FaceDown", "Waist", "Back"],
         "teams": [{"id": t["id"], "name": t["name"]} for t in team_list],
         "expressions": [{"id": eid, "name": name} for eid, name in sorted(expression_names.items())],
         "characters": index,

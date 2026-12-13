@@ -11,6 +11,7 @@ export const CATEGORY_LABELS = {
   favor: '互动',
   favor_like: '好感',
   favor_theme_scene: '场景',
+  weapon: '武器持握',
   battle: '战斗',
   battle_session: '战斗演出',
   story: '剧情',
@@ -89,14 +90,25 @@ export class AnimationLibrary {
     return this;
   }
 
+  clipBones(entry) {
+    if (entry?.bones && entry.bones.length) {
+      if (!entry._bonesLower) {
+        entry._bonesLower = entry.bones.map((name) => name.toLowerCase());
+      }
+      return entry._bonesLower;
+    }
+    return this.bones;
+  }
+
   async clip(entry) {
     if (this.cache.has(entry.file)) return this.cache.get(entry.file);
+    const boneCount = this.clipBones(entry).length;
     const promise = fetch(`${this.base}/${entry.file}`)
       .then((response) => {
         if (!response.ok) throw new Error(`clip: ${response.status}`);
         return response.arrayBuffer();
       })
-      .then((buffer) => decodeClip(buffer, entry, this.bones.length));
+      .then((buffer) => decodeClip(buffer, entry, boneCount));
     this.cache.set(entry.file, promise);
     try {
       return await promise;
@@ -106,11 +118,12 @@ export class AnimationLibrary {
     }
   }
 
-  /** Sample a clip into a pose (bone order matches `library.bones`). */
+  /** Sample a clip into a pose (bone order matches `clipBones(entry)`). */
   async pose(entry, time = 0) {
     const clip = await this.clip(entry);
-    const count = this.bones.length;
-    const quats = this.bones.map(() => new THREE.Quaternion());
+    const bones = this.clipBones(entry);
+    const count = bones.length;
+    const quats = bones.map(() => new THREE.Quaternion());
     const last = clip.frames - 1;
     const x = Math.max(0, Math.min(last, time * clip.fps));
     const i0 = Math.floor(x);
@@ -163,10 +176,10 @@ export class AnimationPlayer {
     this.fadeTime = 0;
     this.onTime = null;
     this._token = 0;
+    this._bones = null;
     this._quats = [];
-    this._pos = new THREE.Vector3();
-    this._posIndex = -1;
-    this._posSlot = -1;
+    this._posEntries = [];
+    this._posMap = new Map();
   }
 
   get length() {
@@ -178,14 +191,14 @@ export class AnimationPlayer {
     this.fadeFrom = null;
     this.fadeTime = 0;
     if (!model) return;
-    if (this.library) model.setAnimationBones(this.library.bones);
+    if (this.library) model.setAnimationBones(this._bones || this.library.bones);
     if (this.clip) this.update(0);
-    else model.applyAnimationPose(null, -1, null, null, 1);
+    else model.applyAnimationPose(null, null, null, 1);
   }
 
   setLibrary(library) {
     this.library = library;
-    if (library && this.model) this.model.setAnimationBones(library.bones);
+    if (library && this.model) this.model.setAnimationBones(this._bones || library.bones);
   }
 
   async play(entry) {
@@ -193,6 +206,9 @@ export class AnimationPlayer {
     const token = ++this._token;
     const clip = await this.library.clip(entry);
     if (token !== this._token) return;
+    const bones = this.library.clipBones(entry);
+    this._bones = bones;
+    this.model.setAnimationBones(bones);
     this.entry = entry;
     this.clip = clip;
     this.time = 0;
@@ -200,27 +216,45 @@ export class AnimationPlayer {
     this.loop = !entry.oneshot;
     this.fadeFrom = this.model.capturePose();
     this.fadeTime = 0;
-    const posSlot = clip.entry.pos
-      ? clip.entry.pos.findIndex((name) => name.toLowerCase() === 'bip001')
-      : -1;
-    this._posSlot = posSlot;
-    this._posIndex = posSlot >= 0 ? this.library.boneIndex.get('bip001') ?? -1 : -1;
-    if (this._quats.length !== this.library.bones.length) {
-      this._quats = this.library.bones.map(() => new THREE.Quaternion());
+    const boneIndex = new Map(bones.map((name, i) => [name, i]));
+    this._posEntries = [];
+    this._posMap = new Map();
+    if (clip.pos && clip.entry.pos) {
+      for (let slot = 0; slot < clip.entry.pos.length; slot++) {
+        const idx = boneIndex.get(clip.entry.pos[slot].toLowerCase());
+        if (idx !== undefined) {
+          const vec = new THREE.Vector3();
+          this._posEntries.push({ slot, idx, vec });
+          this._posMap.set(idx, vec);
+        }
+      }
+    }
+    if (this._quats.length !== bones.length) {
+      this._quats = bones.map(() => new THREE.Quaternion());
     }
     this.update(0);
     if (this.onTime) this.onTime(this.time, this.length, this.playing);
   }
 
-  stop() {
+  stop(immediate = false) {
     this._token++;
     this.entry = null;
     this.clip = null;
     this.time = 0;
     this.playing = false;
-    if (this.model) {
+    this._posEntries = [];
+    this._posMap.clear();
+    if (this.model && !immediate) {
       this.fadeFrom = this.model.capturePose();
       this.fadeTime = 0;
+    } else {
+      this.fadeFrom = null;
+      this.fadeTime = 0;
+      this._bones = this.library?.bones || null;
+      if (this.model && this._bones) {
+        this.model.setAnimationBones(this._bones);
+        this.model.applyAnimationPose(null, null, null, 1);
+      }
     }
     if (this.onTime) this.onTime(0, 0, false);
   }
@@ -228,7 +262,7 @@ export class AnimationPlayer {
   /** Re-apply the model's base pose when no clip is active. */
   refreshBase() {
     if (this.clip || !this.model) return;
-    this.model.applyAnimationPose(null, -1, null, null, 1);
+    this.model.applyAnimationPose(null, null, null, 1);
   }
 
   seek(time) {
@@ -244,7 +278,7 @@ export class AnimationPlayer {
 
   _sample(time) {
     const clip = this.clip;
-    const count = this.library.bones.length;
+    const count = this._bones ? this._bones.length : this.library.bones.length;
     const last = clip.frames - 1;
     const x = Math.max(0, Math.min(last, time * clip.fps));
     const i0 = Math.floor(x);
@@ -266,15 +300,20 @@ export class AnimationPlayer {
         target.slerpQuaternions(qa, qb, frac);
       }
     }
-    if (clip.pos && this._posSlot >= 0) {
+    if (clip.pos && this._posEntries.length) {
       const stride = clip.posCount * 3;
-      const p0 = i0 * stride + this._posSlot * 3;
-      const p1 = i1 * stride + this._posSlot * 3;
-      this._pos.set(
-        clip.pos[p0] + (clip.pos[p1] - clip.pos[p0]) * frac,
-        clip.pos[p0 + 1] + (clip.pos[p1 + 1] - clip.pos[p0 + 1]) * frac,
-        clip.pos[p0 + 2] + (clip.pos[p1 + 2] - clip.pos[p0 + 2]) * frac
-      );
+      const frame0 = i0 * stride;
+      const frame1 = i1 * stride;
+      for (let k = 0; k < this._posEntries.length; k++) {
+        const item = this._posEntries[k];
+        const p0 = frame0 + item.slot * 3;
+        const p1 = frame1 + item.slot * 3;
+        item.vec.set(
+          clip.pos[p0] + (clip.pos[p1] - clip.pos[p0]) * frac,
+          clip.pos[p0 + 1] + (clip.pos[p1 + 1] - clip.pos[p0 + 1]) * frac,
+          clip.pos[p0 + 2] + (clip.pos[p1 + 2] - clip.pos[p0 + 2]) * frac
+        );
+      }
     }
   }
 
@@ -303,17 +342,19 @@ export class AnimationPlayer {
           this.fadeFrom = null;
         }
       }
-      const rootPos = this._posIndex >= 0 ? this._pos : null;
-      model.applyAnimationPose(this._quats, this._posIndex, rootPos, this.fadeFrom, fadeT);
+      const posMap = this._posMap.size ? this._posMap : null;
+      model.applyAnimationPose(this._quats, posMap, this.fadeFrom, fadeT);
       if (this.onTime) this.onTime(this.time, this.clip.length, this.playing);
     } else if (this.fadeFrom) {
       this.fadeTime += dt;
       let fadeT = this.fadeTime / this.fadeDuration;
       if (fadeT >= 1) fadeT = 1;
-      model.applyAnimationPose(null, -1, null, this.fadeFrom, fadeT);
+      model.applyAnimationPose(null, null, this.fadeFrom, fadeT);
       if (fadeT >= 1) {
         this.fadeFrom = null;
-        model.applyAnimationPose(null, -1, null, null, 1);
+        this._bones = this.library?.bones || null;
+        if (this._bones) model.setAnimationBones(this._bones);
+        model.applyAnimationPose(null, null, null, 1);
       }
     }
   }

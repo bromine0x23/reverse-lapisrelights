@@ -122,6 +122,7 @@ const SLOT_LABELS = {
   Head: '头部 / 素顔',
   Hair: '发型',
   Body: '服装',
+  Weapon: '武器',
   Ornament: '头饰',
   FaceUp: '面部·上',
   FaceDown: '面部·下',
@@ -146,6 +147,7 @@ let animLoading = null;
 let animCategory = 'other';
 let animQuery = '';
 let animUiTime = 0;
+let autoWeaponAnim = null;
 
 const loading = document.getElementById('loading');
 const loadingText = loading.querySelector('.loading-text');
@@ -246,7 +248,16 @@ function focusFaceView() {
 }
 
 function clearModel() {
+  if (
+    (autoWeaponAnim && animPlayer.entry?.file === autoWeaponAnim) ||
+    animPlayer.entry?.category === 'weapon'
+  ) {
+    animPlayer.stop(true);
+    markActiveAnim();
+    syncAnimControls();
+  }
   animPlayer.attach(null);
+  autoWeaponAnim = null;
   if (skeletonHelper) {
     skeletonHelper.removeFromParent();
     skeletonHelper.dispose?.();
@@ -365,9 +376,15 @@ async function selectPart(slot, entry) {
     const part = await model.setPart(slot, entry);
     if (model !== currentModel) return;
     applyBodyType();
+    if (animLibrary.bones) {
+      model.setAnimationBones(animLibrary.bones);
+    }
     setStatus('');
     refreshFace();
     buildInfoUI(currentCharacter);
+    if (slot === 'Weapon') {
+      await applyWeaponPose(entry);
+    }
   } catch (error) {
     console.error(error);
     setStatus(`加载失败：${error?.message || error}`);
@@ -404,10 +421,12 @@ function buildSlotUI(character) {
       const option = document.createElement('option');
       option.value = item.key;
       // display: `<AssetBundle name>[ - AvatarData name] (通用|专用)`
+      // Weapons share a bundle across multiple skins (e.g. wea_sword_001 & 002),
+      // so display the weapon key directly.
       const scope = item.specific ? '专用' : '通用';
-      const bundle = (item.bundle || item.key).replace(/\.bdl$/i, '');
+      const baseName = slot === 'Weapon' ? item.key : (item.bundle || item.key).replace(/\.bdl$/i, '');
       const givenName = item.name ?? '';
-      option.textContent = `${bundle}${givenName ? ` - ${givenName}` : ''} (${scope})`;
+      option.textContent = `${baseName}${givenName ? ` - ${givenName}` : ''} (${scope})`;
       option.disabled = item.available === false;
       select.append(option);
     }
@@ -1118,8 +1137,29 @@ function syncAnimControls() {
   }
 }
 
-async function playAnimation(entry) {
+async function applyWeaponPose(entry) {
+  if (!entry || !entry.pose) {
+    if (autoWeaponAnim && animPlayer.entry?.file === autoWeaponAnim) {
+      animPlayer.stop();
+      markActiveAnim();
+      syncAnimControls();
+    }
+    autoWeaponAnim = null;
+    return;
+  }
+  await ensureAnimations();
+  if (!animLibrary.index || !currentModel) return;
+  const clip = animLibrary.index.clips.find(
+    (c) => c.name.toLowerCase() === entry.pose.toLowerCase()
+  );
+  if (!clip) return;
+  autoWeaponAnim = clip.file;
+  await playAnimation(clip, { autoWeapon: true });
+}
+
+async function playAnimation(entry, { autoWeapon = false } = {}) {
   if (!currentModel) return;
+  if (!autoWeapon) autoWeaponAnim = null;
   setStatus(`载入动作 ${entry.name}…`);
   try {
     await animPlayer.play(entry);
@@ -1176,6 +1216,7 @@ animSeekEl.addEventListener('input', () => {
 });
 
 document.getElementById('resetAnim').addEventListener('click', () => {
+  autoWeaponAnim = null;
   animPlayer.stop();
   markActiveAnim();
   syncAnimControls();

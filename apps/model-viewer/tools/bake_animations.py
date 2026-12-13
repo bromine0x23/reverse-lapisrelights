@@ -41,6 +41,9 @@ CATEGORY_BUNDLES = {
         "animations/actor/battle/debut.bdl",
         "animations/actor/battle/win_fail.bdl",
     ],
+    "weapon": [
+        "animations/actor/battle/wea_change.bdl",
+    ],
     "battle-session": [],
     "story": [],
     "dance": [],

@@ -7,8 +7,8 @@
 
 ## 功能
 
-- 25 位角色；**头部 / 发型 / 服装 / 头饰 / 面部（上/下）/ 腰部 / 背部** 可按槽位自由组合
-- 每位角色约 25 套服装、35 个头饰，以及面部 / 腰部 / 背部配件
+- 25 位角色；**头部 / 发型 / 服装 / 武器 / 头饰 / 面部（上/下）/ 腰部 / 背部** 可按槽位自由组合
+- 每位角色约 25 套服装、3 把武器（来自 `CharacterRole.WeaponAvatarList`，共 68 件唯一武器）、35 个头饰，以及面部 / 腰部 / 背部配件
 - 槽位内容来自游戏参数数据库（`CharAvatarListData` + `AvatarData`），不依赖第三方预设组合
 - 还原游戏 `Lapis/Character/*` 卡通渲染管线（详见 `../../docs/logic/rendering.md`）：
   - Half-Lambert + `_Ramp` Smoothstep 阶梯漫反射，`_ShadeTex.a` 烘焙 AO 按 `min(ramp, ao)` 推向暗部染色而非黑灰乘暗；
@@ -55,7 +55,7 @@ python tools/dev_server.py 8765
 | `CharacterTeam` | 组合名称（多语言表）与 `TeamOrder`，用于侧边栏分组与排序 |
 | `ActorData` | 角色短名（`ScaleSettingsAsset`）、`DefaultAvatars`（默认部件） |
 | `CharAvatarListData` | 该角色可用的 `AvatarData` ID 列表（普通部件） |
-| `AvatarData` | 部件槽位（`Head` / `Hair` / `Body` / `Ornament` / `FaceUp` / `FaceDown` / `Waist` / `Back`）与资源路径 |
+| `AvatarData` | 部件槽位（`Head` / `Hair` / `Body` / `Weapon` / `Ornament` / `FaceUp` / `FaceDown` / `Waist` / `Back`）与资源路径 |
 | `AvatarAsset` | 通用部件的按角色路径覆盖 |
 | `Language`（`JP/master_data_lang.sqlite3`） | 角色名、服装/头饰显示名 |
 

@@ -87,6 +87,9 @@ function materialKind(descriptor) {
   if (shader.includes('/Hair')) return { defines: { KIND_HAIR: '1' }, kind: 'hair' };
   if (shader.includes('Sparkle')) return { defines: { KIND_SPARKLE: '1' }, kind: 'sparkle' };
   if (shader.includes('/Enemy')) return { defines: { KIND_ENEMY: '1' }, kind: 'enemy' };
+  if (shader.includes('/Effect/') || shader.includes('/Unlit/') || shader.includes('Particles')) {
+    return { defines: { KIND_EFFECT: '1' }, kind: 'effect' };
+  }
   return { defines: {}, kind: 'body' };
 }
 
@@ -119,8 +122,11 @@ async function buildToonMaterial(mesh, descriptor, textures, fallback) {
   if (usesUv2) extraDefines.USE_UV1 = '1';
 
   const shaderName = (descriptor && descriptor.shader) || '';
-  const isCutout = shaderName.includes('Cutout');
-  const isTransparent = shaderName.includes('Transparent');
+  const isEffect = kind === 'effect';
+  const isGemEffect = isEffect && /\/Gem\//i.test(shaderName);
+  const isAdditive = isEffect && (isGemEffect || /(\(Add\)|Additive|_Add\b|Addtive)/i.test(shaderName));
+  const isCutout = !isEffect && shaderName.includes('Cutout');
+  const isTransparent = !isEffect && shaderName.includes('Transparent');
   if (isCutout) extraDefines.ALPHA_CUTOUT = '1';
   if (isTransparent) extraDefines.ALPHA_BLEND = '1';
 
@@ -138,6 +144,9 @@ async function buildToonMaterial(mesh, descriptor, textures, fallback) {
     keywords.includes('ANISOMODE_KAJIYAKAY') ||
     keywords.includes('ANISOMODE_CIRCLE');
 
+  const baseColorVec = isGemEffect
+    ? (colors._Vein3Color || colors._Vein1Color || colors._MainColor || [1, 1, 1, 1])
+    : (colors._Color || colors._TintColor || colors._MainColor || [1, 1, 1, 1]);
   const uniforms = {
     ...sharedUniforms,
     uMainTex: { value: textures.main || null },
@@ -145,9 +154,9 @@ async function buildToonMaterial(mesh, descriptor, textures, fallback) {
     uMaskTex: { value: textures.mask || null },
     uSpecTex: { value: textures.specular || null },
     uFeatureTex: { value: textures.feature || null },
-    uColor: { value: vec4(colors._Color, [1, 1, 1, 1]) },
+    uColor: { value: vec4(baseColorVec, [1, 1, 1, 1]) },
     uCutoff: { value: floats._Cutoff !== undefined ? floats._Cutoff : 0.5 },
-    uOpacity: { value: 1.0 },
+    uOpacity: { value: isGemEffect ? Math.min(floats._Opacticy ?? 0.5, 0.5) : 1.0 },
     uRamp: { value: rampVal },
     uSpecularRamp: { value: specRampVal },
     uLightRadiance: { value: floats._LightRadiance !== undefined ? floats._LightRadiance : 1.0 },
@@ -174,9 +183,10 @@ async function buildToonMaterial(mesh, descriptor, textures, fallback) {
     fragmentShader,
     defines: extraDefines,
     vertexColors: hasVertexColor,
-    transparent: isTransparent,
-    depthWrite: true,
-    side: THREE.FrontSide,
+    transparent: isTransparent || isEffect,
+    depthWrite: !isEffect,
+    side: isEffect ? THREE.DoubleSide : THREE.FrontSide,
+    blending: isAdditive ? THREE.AdditiveBlending : THREE.NormalBlending,
   });
   material.name = `${fallback.name}::toon`;
   material.userData.lapis = { descriptor, kind, floats, colors };
@@ -184,7 +194,7 @@ async function buildToonMaterial(mesh, descriptor, textures, fallback) {
   const outlineFactor = floats._Outline !== undefined ? floats._Outline : 1.2;
   material.userData.outlineWidth = outlineFactor * 0.003;
   material.userData.outlineColor = vec4(colors._OutlineColor, [0.1098, 0.0625, 0.023, 1.0]);
-  material.userData.hasOutlinePass = kind !== 'eye' && kind !== 'brow' && !isTransparent;
+  material.userData.hasOutlinePass = kind !== 'eye' && kind !== 'brow' && !isEffect && !isTransparent;
   material.userData.isTransparent = isTransparent;
   material.userData.kind = kind;
   return material;
@@ -556,8 +566,19 @@ export class CharacterModel {
 
   /** `bones` is the baked bone order (lowercase), see models/animations. */
   setAnimationBones(bones) {
+    const nextIndex = new Map(bones.map((name, i) => [name, i]));
+    if (this.animNodes && this.animBones) {
+      for (let i = 0; i < this.animNodes.length; i++) {
+        const nodes = this.animNodes[i];
+        if (!nodes || nextIndex.has(this.animBones[i])) continue;
+        for (const node of nodes) {
+          if (node.userData.__restQ) node.quaternion.copy(node.userData.__restQ);
+          if (node.userData.__restP) node.position.copy(node.userData.__restP);
+        }
+      }
+    }
     this.animBones = bones;
-    this._animIndex = new Map(bones.map((name, i) => [name, i]));
+    this._animIndex = nextIndex;
     this._bipIndex = this._animIndex.has('bip001') ? this._animIndex.get('bip001') : -1;
     this._rebuildAnimNodes();
   }
@@ -610,32 +631,38 @@ export class CharacterModel {
     this._baseRoot = pose?.rootPos || null;
   }
 
-  applyAnimationPose(quats, posIndex, rootPosition, fadeFrom, fadeT = 1) {
+  /**
+   * Apply a baked pose.  `quats` is an array of THREE.Quaternion in
+   * `animBones` order (or null for the bind/base pose); `posMap` maps bone
+   * indices to local positions (root `Bip001` plus any animated weapon /
+   * attachment-point bones).  If `fadeFrom` is given, node transforms are
+   * blended from that snapshot by `fadeT` (0..1).
+   */
+  applyAnimationPose(quats, posMap, fadeFrom, fadeT = 1) {
     const lists = this.animNodes;
     if (!lists) return;
     const blend = !!fadeFrom && fadeFrom.size > 0 && fadeT < 1;
-    const rootIndex = posIndex >= 0 ? posIndex : this._bipIndex;
     // with no clip, fall back to the current base pose (if any), then bind
     const base = quats ? null : this._basePose;
     const baseRoot = quats ? null : this._baseRoot;
     for (let i = 0; i < lists.length; i++) {
       const nodes = lists[i];
       if (!nodes) continue;
-      const target = quats ? quats[i] : base ? base[i] : null;
-      const isRoot = i === rootIndex;
+      const targetQ = quats ? quats[i] : base ? base[i] : null;
+      const targetP = posMap ? posMap.get(i) : (i === this._bipIndex ? baseRoot : null);
       for (const node of nodes) {
         const rest = node.userData;
-        let q = target || rest.__restQ;
-        let p = isRoot ? (rootPosition || baseRoot || rest.__restP) : null;
+        let q = targetQ || rest.__restQ;
+        let p = targetP || rest.__restP;
         if (blend) {
           const from = fadeFrom.get(node);
           if (from) {
             q = _poseQuat.slerpQuaternions(from.q, q, fadeT);
-            if (isRoot) p = _posePos.copy(from.p).lerp(p, fadeT);
+            p = _posePos.copy(from.p).lerp(p, fadeT);
           }
         }
         node.quaternion.copy(q);
-        if (isRoot) node.position.copy(p);
+        node.position.copy(p);
       }
     }
     this._updateAnchoredRoots();

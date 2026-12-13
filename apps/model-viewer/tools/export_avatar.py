@@ -338,15 +338,18 @@ class AvatarExporter:
             tris = np.asarray(tris, dtype=np.uint32)
             if tris.size == 0:
                 continue
+            if material_ptrs and i >= len(material_ptrs):
+                continue
             tris = tris.reshape(-1, 3)[:, ::-1].reshape(-1)  # Unity LH -> glTF RH winding
             submeshes.append(tris)
-            primitives.append(
-                {
-                    "attributes": {},
-                    "material": self._material_index(bundle, material_ptrs[i] if i < len(material_ptrs) else None),
-                    "mode": 4,
-                }
-            )
+            mat_idx = self._material_index(bundle, material_ptrs[i] if i < len(material_ptrs) else None)
+            prim_entry = {
+                "attributes": {},
+                "mode": 4,
+            }
+            if mat_idx is not None:
+                prim_entry["material"] = mat_idx
+            primitives.append(prim_entry)
 
         attributes = {
             "POSITION": self.glb.add_accessor(
@@ -435,20 +438,26 @@ class AvatarExporter:
             key = path[len(ref_prefix) :]
             joints.append(self.bones[key])
 
-        # skin weights
+        # skin weights (Unity 2019.4 may omit channel 12 BlendWeights for 1-bone
+        # rigid skinning, leaving only channel 13 BlendIndices with implicit weight 1.0)
         handled = prim["handled"]
         raw_weights = handled.m_BoneWeights or []
         raw_joints = handled.m_BoneIndices or []
         n = prim["vertex_count"]
         j = np.zeros((n, 4), dtype=np.uint16)
         w = np.zeros((n, 4), dtype=np.float32)
-        for vi in range(min(n, len(raw_weights))):
-            rw = np.asarray(raw_weights[vi], dtype=np.float32).reshape(-1)[:4]
-            rj = np.asarray(raw_joints[vi], dtype=np.int64).reshape(-1)[:4]
+        nw = len(raw_weights)
+        nj = len(raw_joints)
+        for vi in range(min(n, max(nw, nj))):
+            rj = np.asarray(raw_joints[vi], dtype=np.int64).reshape(-1)[:4] if vi < nj else np.zeros(0, dtype=np.int64)
+            rw = np.asarray(raw_weights[vi], dtype=np.float32).reshape(-1)[:4] if vi < nw else np.zeros(0, dtype=np.float32)
             ws = np.zeros(4, dtype=np.float32)
             js = np.zeros(4, dtype=np.int64)
-            ws[: len(rw)] = rw
             js[: len(rj)] = rj
+            if len(rw) > 0:
+                ws[: len(rw)] = rw
+            elif len(rj) > 0:
+                ws[0] = 1.0
             order = np.argsort(-ws) if ws.sum() > 0 else np.arange(4)
             ws, js = ws[order], js[order]
             total = float(ws.sum())
@@ -514,6 +523,10 @@ class AvatarExporter:
             if comp.type.name == "MeshFilter":
                 mesh_filter = comp.read_typetree()
         if not mesh_filter:
+            return None
+        _, mesh_obj = self.lib.resolve_ref(bundle, mesh_filter["m_Mesh"])
+        if mesh_obj is None:
+            self.warnings.append(f"skip unresolved static mesh on {item['name']}: {mesh_filter['m_Mesh']}")
             return None
         material_ptrs = list(tt["m_Materials"])
         material_names = []
