@@ -11,3 +11,6 @@
 
 ## 卡池
 [CardPools.md](CardPools.md)
+
+## 活动
+[Events.md](Events.md)
