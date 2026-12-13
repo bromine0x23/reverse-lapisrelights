@@ -80,6 +80,96 @@ def _trs_matrix(trs: dict) -> np.ndarray:
     return m
 
 
+def _vec3_rh(v: dict | None, default=(0.0, 0.0, 0.0)) -> list[float]:
+    if not isinstance(v, dict):
+        return list(default)
+    return [
+        round(-float(v.get("x", 0.0)), 6),
+        round(float(v.get("y", 0.0)), 6),
+        round(float(v.get("z", 0.0)), 6),
+    ]
+
+
+def _leaf(path: str | None) -> str:
+    if not path:
+        return ""
+    return path.replace("\\", "/").rsplit("/", 1)[-1]
+
+
+def extract_spring_setting(lib: AssetLibrary, bundle, setting: dict) -> dict | None:
+    """Read `AvatarSetting.m_SpringSetting` and convert vectors to glTF RH space."""
+    pptr = setting.get("m_SpringSetting")
+    if not isinstance(pptr, dict) or not pptr.get("m_PathID"):
+        return None
+    _, spring_obj = lib.resolve_ref(bundle, pptr)
+    if spring_obj is None:
+        return None
+    try:
+        st = spring_obj.read_typetree()
+    except Exception:  # noqa: BLE001
+        return None
+    bones = []
+    for b in st.get("boneParameters") or []:
+        node = _leaf(b.get("nodeName"))
+        child = _leaf(b.get("childPath"))
+        if not node or not child:
+            continue
+        entry = {
+            "node": node,
+            "child": child,
+            "axis": _vec3_rh(b.get("boneAxis"), (-1.0, 0.0, 0.0)),
+            "radius": round(float(b.get("radius", 0.01)), 6),
+            "stiffness": round(float(b.get("stiffnessForce", 0.05)), 6),
+            "drag": round(float(b.get("dragForce", 0.4)), 6),
+            "force": _vec3_rh(b.get("externalForce"), (0.0, -0.001, 0.0)),
+        }
+        sib = _leaf(b.get("sibilingPath"))
+        if sib:
+            entry["sibling"] = sib
+        cids = [int(x) for x in (b.get("colliderIDs") or []) if int(x) > 0]
+        if cids:
+            entry["colliders"] = cids
+        if b.get("enableRotationLimit"):
+            lo = b.get("lowRotationLimit") or {}
+            hi = b.get("highRotationLimit") or {}
+            # Unity LH -> glTF RH X-mirror: X angle keeps sign; Y and Z negate
+            rlo = [
+                round(float(lo.get("x", -360.0)), 4),
+                round(-float(hi.get("y", 360.0)), 4),
+                round(-float(hi.get("z", 360.0)), 4),
+            ]
+            rhi = [
+                round(float(hi.get("x", 360.0)), 4),
+                round(-float(lo.get("y", -360.0)), 4),
+                round(-float(lo.get("z", -360.0)), 4),
+            ]
+            if any(abs(v) < 359.9 for v in (*rlo, *rhi)):
+                entry["limitLow"] = rlo
+                entry["limitHigh"] = rhi
+        bones.append(entry)
+
+    colliders = []
+    for c in st.get("colliderParameters") or []:
+        node = _leaf(c.get("nodeName"))
+        if not node:
+            continue
+        entry = {
+            "node": node,
+            "radius": round(float(c.get("radius", 0.05)), 6),
+        }
+        off = _vec3_rh(c.get("offset"), (0.0, 0.0, 0.0))
+        if any(abs(v) > 1e-6 for v in off):
+            entry["offset"] = off
+        sib = _leaf(c.get("sibilingPath"))
+        if sib:
+            entry["sibling"] = sib
+        colliders.append(entry)
+
+    if not bones and not colliders:
+        return None
+    return {"bones": bones, "colliders": colliders}
+
+
 class AvatarExporter:
     def __init__(self, lib: AssetLibrary, out_dir: Path, title: str):
         self.lib = lib
@@ -99,6 +189,8 @@ class AvatarExporter:
         self.vertex_total = 0
         self.triangle_total = 0
         self.extra_bones = 0
+        self.spring_bones: list[dict] = []
+        self.spring_colliders: list[dict] = []
 
     # ------------------------------------------------------------------
     def ensure_bone(self, key: str, trs: dict) -> int:
@@ -159,10 +251,15 @@ class AvatarExporter:
     # ------------------------------------------------------------------
     def add_part(self, asset_path: str, label: str | None = None) -> None:
         bundle, asset_name = self.lib.bundle_for_asset(asset_path)
+        setting_bundle = bundle
         setting_obj = find_avatar_setting(bundle, asset_name)
         if setting_obj is None:
             raise RuntimeError(f"AvatarSetting not found: {asset_path}")
         setting = setting_obj.read_typetree()
+        spring_data = extract_spring_setting(self.lib, setting_bundle, setting)
+        if spring_data:
+            self.spring_bones.extend(spring_data["bones"])
+            self.spring_colliders.extend(spring_data["colliders"])
         prefab_pptr = setting["m_Prefab"]
         prefab_bundle, prefab_obj = self.lib.resolve_ref(bundle, prefab_pptr)
         if prefab_obj is None:
@@ -814,6 +911,11 @@ class AvatarExporter:
             ],
             "materials": materials,
         }
+        if self.spring_bones or self.spring_colliders:
+            model_json["spring"] = {
+                "bones": self.spring_bones,
+                "colliders": self.spring_colliders,
+            }
         (self.out_dir / "model.json").write_text(
             json.dumps(model_json, ensure_ascii=False, indent=2), encoding="utf-8"
         )

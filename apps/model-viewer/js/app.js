@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CharacterModel, lightState, syncLightUniforms, setFrameUniforms } from './model.js';
 import { AnimationLibrary, AnimationPlayer, CATEGORY_LABELS } from './animation.js';
+import { SpringSystem } from './spring.js';
 
 const canvas = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -143,6 +144,7 @@ let loadToken = 0;
 
 const animLibrary = new AnimationLibrary();
 const animPlayer = new AnimationPlayer();
+const springSystem = new SpringSystem();
 let animLoading = null;
 let animCategory = 'other';
 let animQuery = '';
@@ -257,6 +259,7 @@ function clearModel() {
     syncAnimControls();
   }
   animPlayer.attach(null);
+  springSystem.attach(null);
   autoWeaponAnim = null;
   if (skeletonHelper) {
     skeletonHelper.removeFromParent();
@@ -347,6 +350,7 @@ async function loadCharacter(indexEntry) {
     buildBodyUI(character);
     applyBodyType();
     animPlayer.attach(currentModel);
+    springSystem.attach(currentModel);
     buildSlotUI(character);
     buildExpressionUI(character);
     currentExpressionId = '';
@@ -377,8 +381,9 @@ async function selectPart(slot, entry) {
     if (model !== currentModel) return;
     applyBodyType();
     if (animLibrary.bones) {
-      model.setAnimationBones(animLibrary.bones);
+      model.setAnimationBones(animPlayer._bones || animLibrary.bones);
     }
+    springSystem.rebuild();
     setStatus('');
     refreshFace();
     buildInfoUI(currentCharacter);
@@ -1213,6 +1218,30 @@ animSpeedEl.addEventListener('input', () => {
 animSeekEl.addEventListener('input', () => {
   if (!animPlayer.clip) return;
   animPlayer.seek(Number(animSeekEl.value) * animPlayer.length);
+  springSystem.reset();
+});
+
+const windStrengthEl = document.getElementById('windStrength');
+const windStrengthOut = document.getElementById('windStrengthOut');
+const windAzimuthEl = document.getElementById('windAzimuth');
+const windAzimuthOut = document.getElementById('windAzimuthOut');
+
+function syncWindUI() {
+  const s = Number(windStrengthEl?.value || 0);
+  const az = Number(windAzimuthEl?.value || 25);
+  springSystem.setWind(s, az);
+  if (windStrengthOut) windStrengthOut.textContent = `${Math.round(s * 100)}%`;
+  if (windAzimuthOut) windAzimuthOut.textContent = `${az}°`;
+}
+windStrengthEl?.addEventListener('input', syncWindUI);
+windAzimuthEl?.addEventListener('input', syncWindUI);
+syncWindUI();
+
+document.getElementById('resetPhysics')?.addEventListener('click', () => {
+  if (windStrengthEl) windStrengthEl.value = '0';
+  if (windAzimuthEl) windAzimuthEl.value = '25';
+  syncWindUI();
+  springSystem.reset();
 });
 
 document.getElementById('resetAnim').addEventListener('click', () => {
@@ -1236,6 +1265,10 @@ document.querySelectorAll('.tab').forEach((tab) => {
 document.getElementById('outlineToggle').addEventListener('change', (e) => {
   lightState.outline = e.target.checked;
   currentModel?.setOutline(e.target.checked);
+});
+
+document.getElementById('physicsToggle')?.addEventListener('change', (e) => {
+  springSystem.setEnabled(e.target.checked);
 });
 
 document.getElementById('wireframeToggle').addEventListener('change', (e) => {
@@ -1440,6 +1473,7 @@ window.__lapis = {
   get blinkInfo() { return { enabled: blinkEnabled, timer: blinkTimer, active: !!blinkState, state: blinkState }; },
   get animation() { return animPlayer; },
   get animations() { return animLibrary; },
+  get spring() { return springSystem; },
   updateFaceAnimation,
   lightState,
   renderer,
@@ -1461,6 +1495,7 @@ function animate(now) {
   }
 
   animPlayer.update(dt);
+  springSystem.update(dt);
   controls.update();
   updateFaceAnimation(now, dt);
   setFrameUniforms(now / 1000, camera.aspect);
