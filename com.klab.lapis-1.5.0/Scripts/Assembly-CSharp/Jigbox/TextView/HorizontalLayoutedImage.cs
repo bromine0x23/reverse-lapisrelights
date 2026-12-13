@@ -1,6 +1,6 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  Jigbox.TextView.HorizontalLayoutedImage
+//  Jigbox.TextView.HorizontalLayout.HorizontalLayoutedImage
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
 //  已还原：字段、自动属性、OffsetX/OffsetY、构造。
 //  未还原（当前抛 NotImplementedException）：xMin(0x18168FC)/xMax(0x18169CC)/
@@ -11,14 +11,18 @@
 using System;
 using UnityEngine;
 
-namespace Jigbox.TextView
+namespace Jigbox.TextView.HorizontalLayout
 {
     public class HorizontalLayoutedImage : IHorizontalLayoutedElement
     {
-        public GlyphPlacement GlyphPlacement { get; protected set; } // 0x10
+        // RVA: 0x18168A4 / 0x18168AC
+        public GlyphPlacement GlyphPlacement { get; private set; } // 0x10
         public readonly int ImageOffsetY;                            // 0x18
+        // RVA: 0x18168CC / 0x18168D4
         public float TextLineOffsetX { get; set; }                   // 0x1C
+        // RVA: 0x18168DC / 0x18168E4
         public float TextLineOffsetY { get; set; }                   // 0x20
+        // RVA: 0x18168EC / 0x18168F4
         public float JustifyShiftOffsetX { get; set; }               // 0x24
 
         public float OffsetX

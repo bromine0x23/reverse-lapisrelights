@@ -16,6 +16,7 @@ using System;
 using System.Collections.Generic;
 using Jigbox.Delegatable;
 using Jigbox.TextView;
+using Jigbox.TextView.HorizontalLayout;
 using UnityEngine;
 using UnityEngine.UI;
 

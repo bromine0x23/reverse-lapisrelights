@@ -1,9 +1,3 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  Jigbox.Components.ToggleInstanceDisposer
-//  来源：Il2CppDumper 元数据 + IDA 反汇编
-// =============================================================================
-
 using UnityEngine;
 
 namespace Jigbox.Components
@@ -17,8 +11,6 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1925984
-        public ToggleInstanceDisposer()
-        {
-        }
+        public ToggleInstanceDisposer() { }
     }
 }

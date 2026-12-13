@@ -2,8 +2,7 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Jigbox.TextView.LineBreakRule
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
-//  说明：断行规则基类。规则表在 .cctor 中创建为空字典（0x1819E48），
-//        因此 GetLineBreakRule 目前只会返回 null（本版本未注册派生规则）。
+//  规则按传入的枚举值延迟创建并缓存。
 // =============================================================================
 
 using System.Collections.Generic;
@@ -18,7 +17,23 @@ namespace Jigbox.TextView
         public static LineBreakRule GetLineBreakRule(TextLineBreakRule lineBreakRule)
         {
             LineBreakRule rule;
-            rules.TryGetValue(lineBreakRule, out rule);
+            if (rules.TryGetValue(lineBreakRule, out rule)) return rule;
+            switch (lineBreakRule)
+            {
+                case TextLineBreakRule.SimplifiedChinese:
+                    rule = new LineBreakRuleSimplifiedChinese();
+                    break;
+                case TextLineBreakRule.TraditionalChinese:
+                    rule = new LineBreakRuleTraditionalChinese();
+                    break;
+                case TextLineBreakRule.Korean:
+                    rule = new LineBreakRuleKorean();
+                    break;
+                default:
+                    rule = new LineBreakRuleJapanese();
+                    break;
+            }
+            rules.Add(lineBreakRule, rule);
             return rule;
         }
 

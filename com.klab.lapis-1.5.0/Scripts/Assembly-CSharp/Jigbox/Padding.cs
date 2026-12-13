@@ -1,15 +1,16 @@
 using System;
-using UnityEngine;
 
 namespace Jigbox
 {
+    [Serializable]
     public struct Padding : IEquatable<Padding>
     {
-        public static Padding zero;
-        [SerializeField] private int left;
-        [SerializeField] private int right;
-        [SerializeField] private int top;
-        [SerializeField] private int bottom;
+        public static Padding zero; // 0x0
+
+        private int left;   // 0x0
+        private int right;  // 0x4
+        private int top;    // 0x8
+        private int bottom; // 0xC
 
         // RVA: 0x1CAEFE4 / 0x1CAEFEC
         public int Left { get => left; set => left = value; }
@@ -23,14 +24,19 @@ namespace Jigbox
         // RVA: 0x1CAF024
         public Padding(int padding)
         {
-            left = right = top = bottom = padding;
+            left = padding;
+            right = padding;
+            top = padding;
+            bottom = padding;
         }
 
         // RVA: 0x1CAF030
         public Padding(int x, int y)
         {
-            left = right = x;
-            top = bottom = y;
+            left = x;
+            right = x;
+            top = y;
+            bottom = y;
         }
 
         // RVA: 0x1CAF03C
@@ -43,21 +49,28 @@ namespace Jigbox
         }
 
         // RVA: 0x1CAF048
-        public override bool Equals(object obj) => obj is Padding other && Equals(other);
+        public override bool Equals(object obj)
+            => obj is Padding other && Equals(other);
 
         // RVA: 0x1CAF100
         public bool Equals(Padding other)
-        {
-            return left == other.left && right == other.right && top == other.top && bottom == other.bottom;
-        }
+            => left == other.left && right == other.right
+            && top == other.top && bottom == other.bottom;
 
         // RVA: 0x1CAF144
-        public override int GetHashCode() => left ^ right ^ top ^ bottom;
+        public override int GetHashCode()
+            => left ^ right ^ top ^ bottom;
+
         // RVA: 0x1CAF15C
         public static bool operator ==(Padding a, Padding b) => a.Equals(b);
+
         // RVA: 0x1CAF198
-        public static bool operator !=(Padding a, Padding b) => !(a == b);
+        public static bool operator !=(Padding a, Padding b) => !a.Equals(b);
+
         // RVA: 0x1CAF24C
-        static Padding() { zero = default(Padding); }
+        static Padding()
+        {
+            zero = default;
+        }
     }
 }

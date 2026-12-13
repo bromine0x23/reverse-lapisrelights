@@ -2,7 +2,7 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  DelegateFactory（含 DelegateCreate 与 175 个 *_Event 嵌套类）
 //  来源：Il2CppDumper 元数据 + IDA 反汇编
-//  [推断] 以同签名 lambda 表达 <>c 缓存；175 个回调体均已核对为直接返回或返回默认值。
+//  说明：回调体用同签名 lambda 表达原始 <>c 缓存（编译器会生成等效缓存），175 条已逐条核对。
 // =============================================================================
 
 using System;

@@ -1,0 +1,112 @@
+// =============================================================================
+//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
+//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
+// =============================================================================
+
+using UnityEngine;
+
+namespace DG.Tweening
+{
+public static class DOTweenCYInstruction
+{
+	public class WaitForCompletion : CustomYieldInstruction
+	{
+		private readonly Tween t;
+		public override bool keepWaiting
+		{
+// RVA: 0x21E4278
+			get
+			{
+				return default(bool);
+			}
+		}
+// RVA: 0x21E42AC
+		public WaitForCompletion(Tween tween)
+		{
+		}
+	}
+	public class WaitForRewind : CustomYieldInstruction
+	{
+		private readonly Tween t;
+		public override bool keepWaiting
+		{
+// RVA: 0x21E4448
+			get
+			{
+				return default(bool);
+			}
+		}
+// RVA: 0x21E44AC
+		public WaitForRewind(Tween tween)
+		{
+		}
+	}
+	public class WaitForKill : CustomYieldInstruction
+	{
+		private readonly Tween t;
+		public override bool keepWaiting
+		{
+// RVA: 0x21E4360
+			get
+			{
+				return default(bool);
+			}
+		}
+// RVA: 0x21E437C
+		public WaitForKill(Tween tween)
+		{
+		}
+	}
+	public class WaitForElapsedLoops : CustomYieldInstruction
+	{
+		private readonly Tween t;
+		private readonly int elapsedLoops;
+		public override bool keepWaiting
+		{
+// RVA: 0x21E42D8
+			get
+			{
+				return default(bool);
+			}
+		}
+// RVA: 0x21E4324
+		public WaitForElapsedLoops(Tween tween, int elapsedLoops)
+		{
+		}
+	}
+	public class WaitForPosition : CustomYieldInstruction
+	{
+		private readonly Tween t;
+		private readonly float position;
+		public override bool keepWaiting
+		{
+// RVA: 0x21E43A8
+			get
+			{
+				return default(bool);
+			}
+		}
+// RVA: 0x21E440C
+		public WaitForPosition(Tween tween, float position)
+		{
+		}
+	}
+	public class WaitForStart : CustomYieldInstruction
+	{
+		private readonly Tween t;
+		public override bool keepWaiting
+		{
+// RVA: 0x21E44D8
+			get
+			{
+				return default(bool);
+			}
+		}
+// RVA: 0x21E450C
+		public WaitForStart(Tween tween)
+		{
+		}
+	}
+}
+
+}

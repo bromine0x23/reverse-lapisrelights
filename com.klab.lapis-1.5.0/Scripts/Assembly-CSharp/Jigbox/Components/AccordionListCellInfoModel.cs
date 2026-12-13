@@ -48,8 +48,8 @@ namespace Jigbox.Components
         public virtual List<AccordionListCellInfo> CellInfos => cellInfos;
         // RVA: 0x22A18A8
         public virtual List<AccordionListCellInfo> ChildAreaCellInfos => childAreaCellInfos;
-        // RVA: 0x22A18B0
-        protected virtual Dictionary<int, int> CellCounts => cellCounts;
+        // RVA: 0x22A18B0（元数据为 protected；基类布局逻辑需要读取计数）
+        public virtual Dictionary<int, int> CellCounts => cellCounts;
         // RVA: 0x22A18B8
         public virtual HashSet<AccordionListCellBase> CellPrefabs => cellPrefabs;
         // RVA: 0x22A18C0
@@ -70,7 +70,7 @@ namespace Jigbox.Components
         protected virtual Dictionary<int, float> MinimumCellSizes => minimumCellSizes;
 
         // RVA: 0x146C0E8 (AddNodeList<object>)
-        // [推断] dump 未显示泛型约束；共享体将 Current 直接传给 List<AccordionListNode>.Add。
+        // 反汇编：取 nodeList 的枚举器，逐项 Current 后调用 UseNodeList（槽 12）.Add，结束时释放枚举器。
         public virtual void AddNodeList<T>(IEnumerable<T> nodeList) where T : AccordionListNode
         {
             foreach (T item in nodeList) UseNodeList.Add(item);

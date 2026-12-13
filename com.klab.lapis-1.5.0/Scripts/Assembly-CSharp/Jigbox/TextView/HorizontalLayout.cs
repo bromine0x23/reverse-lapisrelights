@@ -1,12 +1,12 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  Jigbox.TextView.HorizontalLayout
+//  Jigbox.TextView.HorizontalLayout.HorizontalLayout
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
 //  说明：按 [startIndex, endIndex) 窗口聚合横向布局元素的包围盒。
 //        已还原：字段、构造、Overflow*/DisplayableElement* 属性、
 //        Height/Width/xMin/xMax/yMin/yMax、Add/GetElementAtIndex/Clear/
 //        SetOverflowText/ClearOverflowText/GetEnumerator 与嵌套 Enumerator。
-//        未还原：UpdateGlyph(0x1815FE8)（字体重建后经 GlyphCatalog 重新解析 Glyph）。
+//        UpdateGlyph(0x1815FE8)：字体重建后经 GlyphCatalog 重新解析 Glyph。
 //  取值语义：xMax = max(xMax)，xMin = min(xMin)，yMax = min(yMax)，yMin = max(yMin)，
 //        Height/Width = |max - min|（y 轴方向与屏幕相反，故 y 用 min/max 互换）。
 // =============================================================================
@@ -15,7 +15,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Jigbox.TextView
+namespace Jigbox.TextView.HorizontalLayout
 {
     public class HorizontalLayout : IEnumerable
     {
@@ -24,7 +24,9 @@ namespace Jigbox.TextView
         private int startIndex;                                // 0x20
         private int endIndex;                                  // 0x24
 
+        // RVA: 0x181501C / 0x1815024
         public int? OverflowLine { get; private set; }         // 0x28
+        // RVA: 0x181502C / 0x1815034
         public TextLine[] OverflowRemainText { get; private set; } // 0x30
 
         public int DisplayableElementStartIndex
@@ -299,7 +301,7 @@ namespace Jigbox.TextView
             }
 
             // RVA: 0x18162FC
-            public void Dispose()
+            void System.IDisposable.Dispose()
             {
             }
         }

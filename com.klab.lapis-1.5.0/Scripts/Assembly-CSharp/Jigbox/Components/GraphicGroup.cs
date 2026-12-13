@@ -12,6 +12,14 @@ namespace Jigbox.Components
 {
     public class GraphicGroup : GraphicComponentGroup
     {
+        public enum ColorStatus
+        {
+            None = 0,
+            Additive = 1,
+            Multiply = 2,
+            Through = int.MinValue,
+        }
+
         [SerializeField]
         protected bool ignoreParentGroup; // 0x18
 
