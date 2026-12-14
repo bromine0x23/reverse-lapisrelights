@@ -23,7 +23,7 @@ namespace Oz.Utility
         // RVA: 0x13E8328
         public static void SetSkinWeights(int skinWeights)
         {
-            QualitySettings.skinWeights = skinWeights;
+            QualitySettings.skinWeights = (SkinWeights)skinWeights;
         }
 
         // RVA: 0x13E8330

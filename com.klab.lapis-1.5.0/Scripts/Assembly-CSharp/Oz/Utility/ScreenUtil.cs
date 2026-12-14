@@ -20,8 +20,18 @@ namespace Oz.Utility
     public static class ScreenUtil
     {
         public static ScreenOrientation lastOrientation;
-        public static int Width { get; }
-        public static int Height { get; }
+
+        public static int Width
+        {
+            // RVA: 0x13E85D8
+            get { return Screen.width; }
+        }
+
+        public static int Height
+        {
+            // RVA: 0x13E85E0
+            get { return Screen.height; }
+        }
 
         // RVA: 0x13E855C
         public static void SetOrientation(int orientation)
@@ -34,18 +44,6 @@ namespace Oz.Utility
         public static int GetOrientation()
         {
             return (int)Screen.orientation;
-        }
-
-        // RVA: 0x13E85D8
-        public static int get_Width()
-        {
-            return Screen.width;
-        }
-
-        // RVA: 0x13E85E0
-        public static int get_Height()
-        {
-            return Screen.height;
         }
 
         // RVA: 0x13E85E8

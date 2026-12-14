@@ -84,6 +84,7 @@ namespace Jackpot.Billing
         // RVA: 0x1782B60
         private QueryError(string message)
         {
+                        Message = message;
         }
 
         // RVA: 0x1782DC0

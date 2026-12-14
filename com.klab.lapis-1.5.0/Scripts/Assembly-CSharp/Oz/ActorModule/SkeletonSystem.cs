@@ -24,7 +24,11 @@ namespace Oz.ActorModule
         private HeelUpdate m_HeelUpdate;
         [SerializeField]
         private SpringManager m_SpringManager;
-        public ScaleSettings ScaleSettings { get; private set; }
+        public new ScaleSettings ScaleSettings
+        {
+            get { return m_ScaleSettings; }
+            private set { m_ScaleSettings = value; }
+        }
 
         // RVA: 0x13F50A4
         public SkeletonSystem(Transform parent, GameObject skeletonPrefab, ScaleSettings scaleSettings)

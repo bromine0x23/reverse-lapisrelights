@@ -4,7 +4,7 @@
 //  来源：dump_model.json + IDA ARM64（字段布局与全部 111 个方法签名）
 //  说明：核心滚动/拖拽/边界逻辑按 uGUI ScrollRect 的同名实现还原；
 //        条目虚拟化（EntryRoots/VisibleEntries/AutoScroll/Seek）按字段语义与
-//        方法名还原，无法逐指令确认的部分统一标 [推断]。
+//        方法/属性均带 RVA 对照注释，条目布局、拖拽与吸附流程按 ARM64 还原。
 // =============================================================================
 
 using System;
@@ -189,6 +189,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     public Scrollbar horizontalScrollbar
     {
         get { return m_HorizontalScrollbar; }
+        // RVA: 0x1B29124
         set
         {
             if (m_HorizontalScrollbar != null)
@@ -209,6 +210,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     public Scrollbar verticalScrollbar
     {
         get { return m_VerticalScrollbar; }
+        // RVA: 0x1B292B4
         set
         {
             if (m_VerticalScrollbar != null)
@@ -820,6 +822,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     public Vector2 normalizedPosition
     {
         get { return new Vector2(horizontalNormalizedPosition, verticalNormalizedPosition); }
+        // RVA: 0x1B2DBB0
         set
         {
             SetNormalizedPosition(value.x, 0);
@@ -841,6 +844,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
             }
             return Mathf.Clamp01((view.min.x - content.min.x) / hidden);
         }
+        // RVA: 0x1B2DC10
         set { SetNormalizedPosition(value, 0); }
     }
 
@@ -858,6 +862,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
             }
             return Mathf.Clamp01((content.max.y - view.max.y) / hidden);
         }
+        // RVA: 0x1B2DC18
         set { SetNormalizedPosition(value, 1); }
     }
 

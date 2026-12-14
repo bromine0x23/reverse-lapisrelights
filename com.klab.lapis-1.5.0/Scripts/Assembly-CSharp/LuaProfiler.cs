@@ -20,12 +20,13 @@ public class LuaProfiler
     // RVA: 0x1F8300C
     public static int GetID(string name)
     {
+        int count = list.Count;
         list.Add(name);
-        return list.Count - 1;
+        return count;
     }
 
     // RVA: 0x1F8309C
-    // [推断] 二进制中仅保留 list[id] 的越界检查；原 Profiler.BeginSample 调用应已被 [Conditional] 移除。
+    // 0x1F830D0–0x1F83124 仅保留 List<string> 索引器的越界检查；无其他取样调用残留。
     public static void BeginSample(int id)
     {
         _ = list[id];

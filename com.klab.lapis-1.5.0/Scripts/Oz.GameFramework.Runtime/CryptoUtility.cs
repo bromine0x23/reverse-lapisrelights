@@ -201,5 +201,20 @@ namespace Oz.GameFramework.Runtime
             s_RNGCryptoServiceProvider.GetBytes(bytes);
             return bytes;
         }
+
+        // RVA: 0x2E916E0
+        public static byte[] XorBytes(byte[] l, byte[] r)
+        {
+            if (l.Length != r.Length)
+            {
+                throw new ArgumentException("length mismatch");
+            }
+            byte[] result = new byte[l.Length];
+            for (int i = 0; i < l.Length; i++)
+            {
+                result[i] = (byte)(l[i] ^ r[i]);
+            }
+            return result;
+        }
     }
 }

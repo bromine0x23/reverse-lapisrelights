@@ -21,7 +21,18 @@ namespace Oz.Utility
     {
         public static DateTime S_TimeSice1970;
         public static bool S_TimeHasSet;
-        public static int TimeDifference { get; }
+
+        public static int TimeDifference
+        {
+            // RVA: 0x13E2354
+            get
+            {
+                TimeSpan offset = new DateTimeOffset(
+                    new DateTime(2017, 1, 1, 0, 0, 0, DateTimeKind.Utc)).Offset;
+
+                return offset.Hours * 3600 + offset.Minutes * 60 + offset.Seconds;
+            }
+        }
 
         // RVA: 0x13E2024
         public static double GetCurrentTime()
@@ -63,15 +74,6 @@ namespace Oz.Utility
             // 原代码在此丢弃了一次 ToString("T") 的返回值
             dateTime.ToString("T");
             return dateTime.ToString("yyyy-MM-dd HH:mm:ss");
-        }
-
-        // RVA: 0x13E2354
-        public static int get_TimeDifference()
-        {
-            TimeSpan offset = new DateTimeOffset(
-                new DateTime(2017, 1, 1, 0, 0, 0, DateTimeKind.Utc)).Offset;
-
-            return offset.Hours * 3600 + offset.Minutes * 60 + offset.Seconds;
         }
 
         // RVA: 0x13E2410

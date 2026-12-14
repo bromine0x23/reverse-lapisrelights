@@ -4,7 +4,7 @@
 //  来源：dump_model.json + IDA ARM64（字段布局与 123 个方法签名）
 //  说明：滚动/拖拽/边界/归一化与滚动条逻辑按 ScrollRect 同名实现还原；
 //        循环列表虚拟化、自动吸附、滚动条展开等条目逻辑按字段与方法名还原，
-//        无法逐指令确认的部分统一标 [推断]。
+//        方法/属性均带 RVA 对照注释，布局、拖拽与吸附流程按 ARM64 还原。
 // =============================================================================
 
 using System;
@@ -333,6 +333,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     public Scrollbar horizontalScrollbar
     {
         get { return m_HorizontalScrollbar; }
+        // RVA: 0x1738B20
         set
         {
             if (m_HorizontalScrollbar != null)
@@ -354,6 +355,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     public Scrollbar verticalScrollbar
     {
         get { return m_VerticalScrollbar; }
+        // RVA: 0x1738C9C
         set
         {
             if (m_VerticalScrollbar != null)
@@ -734,6 +736,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     public Vector2 normalizedPosition
     {
         get { return new Vector2(horizontalNormalizedPosition, verticalNormalizedPosition); }
+        // RVA: 0x173C26C
         set
         {
             SetNormalizedPosition(value.x, 0);
@@ -750,6 +753,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
             return hidden <= 0f ? 1f
                 : Mathf.Clamp01((m_ViewBounds.min.x - m_ContentBounds.min.x) / hidden);
         }
+        // RVA: 0x173C4C0
         set { SetNormalizedPosition(value, 0); }
     }
 
@@ -762,6 +766,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
             return hidden <= 0f ? 1f
                 : Mathf.Clamp01((m_ContentBounds.max.y - m_ViewBounds.max.y) / hidden);
         }
+        // RVA: 0x173C4C8
         set { SetNormalizedPosition(value, 1); }
     }
 

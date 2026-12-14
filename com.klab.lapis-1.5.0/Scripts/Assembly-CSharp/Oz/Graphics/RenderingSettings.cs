@@ -6,6 +6,7 @@
 // =============================================================================
 
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Oz.Graphics
 {

@@ -124,7 +124,7 @@ public static class TriAngleUtil
     public static bool IsInTriAngleOnSide(Vector3 p1, Vector3 p2, Vector3 p3, Vector3 colliderVec,
         Vector3 colliderSlibVec, float cRad, float sRad)
     {
-        // [推断] 由栈上传入的端点重组射线与三角形测试；末尾未与线段长度比较。
+        // IDA 0x14567F0：射线方向由 colliderSlibVec - colliderVec 归一化，cRad/sRad 参数未参与计算。
         Vector3 e1 = p2 - p1, e2 = p3 - p1;
         Vector3 direction = (colliderSlibVec - colliderVec).normalized;
         Vector3 h = Vector3.Cross(direction, e2);

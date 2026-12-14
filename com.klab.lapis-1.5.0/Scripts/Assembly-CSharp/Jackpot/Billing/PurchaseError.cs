@@ -73,9 +73,7 @@ namespace Jackpot.Billing
         // RVA: 0x1780DF8
         public static PurchaseError BillingNotSupported(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsBillingNotSupported = true;
             return purchaseError;
         }
@@ -83,9 +81,7 @@ namespace Jackpot.Billing
         // RVA: 0x1780EB0
         public static PurchaseError FailedOnPrePurchase(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsFailedOnPrePurchase = true;
             return purchaseError;
         }
@@ -93,9 +89,7 @@ namespace Jackpot.Billing
         // RVA: 0x1780F30
         public static PurchaseError DeferredOnPlatformPurchase(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsDeferredOnPlatformPurchase = true;
             return purchaseError;
         }
@@ -103,9 +97,7 @@ namespace Jackpot.Billing
         // RVA: 0x1780FB0
         public static PurchaseError FailedOnPlatformPurchase(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsFailedOnPlatformPurchase = true;
             return purchaseError;
         }
@@ -119,9 +111,7 @@ namespace Jackpot.Billing
         // RVA: 0x1781038
         public static PurchaseError FailedOnPurchasedRequest(string productId, string message, PurchasedResponseKind purchasedResponseKind)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsFailedOnPurchasedRequest = true;
             purchaseError.PurchasedResponseKind = purchasedResponseKind;
             return purchaseError;
@@ -130,9 +120,7 @@ namespace Jackpot.Billing
         // RVA: 0x17810C0
         public static PurchaseError FailedOnPlatformFinishPurchase(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsFailedOnPlatformFinishPurchase = true;
             return purchaseError;
         }
@@ -140,9 +128,7 @@ namespace Jackpot.Billing
         // RVA: 0x1781140
         public static PurchaseError FailedOnReQuery(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsFailedOnReQuery = true;
             return purchaseError;
         }
@@ -158,9 +144,7 @@ namespace Jackpot.Billing
         // RVA: 0x17811F4
         public static PurchaseError Cancelled(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsCancelled = true;
             return purchaseError;
         }
@@ -168,9 +152,7 @@ namespace Jackpot.Billing
         // RVA: 0x1781274
         public static PurchaseError InvalidOperation(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsInvalidOperation = true;
             return purchaseError;
         }
@@ -178,9 +160,7 @@ namespace Jackpot.Billing
         // RVA: 0x17812F4
         public static PurchaseError MaintenaceAppServer(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsMaintenanceAppServer = true;
             return purchaseError;
         }
@@ -188,9 +168,7 @@ namespace Jackpot.Billing
         // RVA: 0x1781374
         public static PurchaseError FailedOnRefreshReceipt(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsFailedOnRefreshReceipt = true;
             return purchaseError;
         }
@@ -198,9 +176,7 @@ namespace Jackpot.Billing
         // RVA: 0x17813F4
         public static PurchaseError CanceledByAppPausing(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsCanceledByAppPausing = true;
             return purchaseError;
         }
@@ -208,9 +184,7 @@ namespace Jackpot.Billing
         // RVA: 0x1781474
         public static PurchaseError FailedIAPPromoProduct(string productId, string message)
         {
-            PurchaseError purchaseError = new PurchaseError();
-            purchaseError.ProductId = productId;
-            purchaseError.Message = message;
+            PurchaseError purchaseError = new PurchaseError(productId, message);
             purchaseError.IsFailedIAPPromoProduct = true;
             return purchaseError;
         }

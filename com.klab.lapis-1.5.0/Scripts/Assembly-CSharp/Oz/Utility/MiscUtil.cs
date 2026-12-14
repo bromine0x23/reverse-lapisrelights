@@ -9,6 +9,7 @@ using System.Collections;
 using System.Collections.Generic;
 using LuaInterface;
 using Oz.GameFramework.Runtime.Coroutines;
+using SeanLib.PostProcessV2;
 using UnityEngine.Rendering;
 using UnityEngine;
 using UnityEngine.Events;
@@ -40,7 +41,7 @@ namespace Oz.Utility
 
             mCamera.targetTexture = null;
             RenderTexture.active = null;
-            Object.Destroy(renderTexture);
+            UnityEngine.Object.Destroy(renderTexture);
 
             rawImage.texture = texture;
             return texture;
@@ -72,7 +73,7 @@ namespace Oz.Utility
             {
                 mCamera2.targetTexture = null;
             }
-            Object.Destroy(renderTexture);
+            UnityEngine.Object.Destroy(renderTexture);
 
             SeanPostProcessLayer postProcess = mCamera.GetComponent<SeanPostProcessLayer>();
             if (postProcess)
@@ -136,7 +137,7 @@ namespace Oz.Utility
                         return;
                     }
 
-                    Object.DestroyImmediate(renderTexture);
+                    UnityEngine.Object.DestroyImmediate(renderTexture);
 
                     Texture2D texture = new Texture2D(
                         request.width, request.height, TextureFormat.RGB24, false);
@@ -170,7 +171,7 @@ namespace Oz.Utility
                 texture.Apply();
 
                 RenderTexture.active = active;
-                Object.DestroyImmediate(renderTexture);
+                UnityEngine.Object.DestroyImmediate(renderTexture);
 
                 if (SystemInfo.graphicsUVStartsAtTop)
                 {

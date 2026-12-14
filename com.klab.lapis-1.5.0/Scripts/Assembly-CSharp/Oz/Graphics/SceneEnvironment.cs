@@ -143,8 +143,8 @@ namespace Oz.Graphics
             }
 
             // 阴影关闭时清空所有几何投影
-            if (!ShadowSettings.m_ForceGeometryShadow
-                && (!ShadowSettings.m_UseGeometryShadow || QualitySettingUtil.GetShadows()))
+            if (!this.ShadowSettings.ForceGeometryShadow
+                && (!this.ShadowSettings.UseGeometryShadow || QualitySettingUtil.GetShadows()))
             {
                 List<GeometricShadowCast> casts = GetGeometricShadowCastInScene();
                 for (int i = 0; i < casts.Count; i++)
@@ -162,43 +162,43 @@ namespace Oz.Graphics
             }
 
             float worldHeight;
-            if (ShadowSettings.m_UseRaycast && shadowCasts.Count >= 1 && ShadowSettings.m_RaycastOrigin != null)
+            if (this.ShadowSettings.UseRaycast && shadowCasts.Count >= 1 && this.ShadowSettings.RaycastOrigin != null)
             {
-                Ray ray = new Ray(ShadowSettings.m_RaycastOrigin.position, -Vector3.up);
+                Ray ray = new Ray(this.ShadowSettings.RaycastOrigin.position, -Vector3.up);
                 worldHeight = 0f;
 
                 RaycastHit hit;
-                if (Physics.Raycast(ray, out hit, 10f, ShadowSettings.m_CullingMask))
+                if (Physics.Raycast(ray, out hit, 10f, this.ShadowSettings.CullingMask))
                 {
                     worldHeight = hit.point.y;
                 }
             }
             else
             {
-                worldHeight = ShadowSettings.m_WorldHeight;
+                worldHeight = this.ShadowSettings.WorldHeight;
             }
 
             for (int i = 0; i < shadowCasts.Count; i++)
             {
                 GeometricShadowCast cast = shadowCasts[i];
 
-                cast.meshFilter.sharedMesh = ShadowSettings.m_ShadowMesh;
-                cast.meshRenderer.sharedMaterial = ShadowSettings.m_ShadowMaterial;
+                cast.meshFilter.sharedMesh = this.ShadowSettings.ShadowMesh;
+                cast.meshRenderer.sharedMaterial = this.ShadowSettings.ShadowMaterial;
 
                 Transform t = cast.transform;
                 Vector3 parentPosition = t.parent.position;
                 float parentY = t.parent.position.y;
 
-                float h = Mathf.Clamp01((parentY - worldHeight) / ShadowSettings.m_MaxHeight);
-                float scale = ShadowSettings.m_ScaleCurve.Evaluate(h);
-                float offset = ShadowSettings.m_OffsetCurve.Evaluate(h);
-                float alpha = ShadowSettings.m_AlphaCurve.Evaluate(h);
+                float h = Mathf.Clamp01((parentY - worldHeight) / this.ShadowSettings.MaxHeight);
+                float scale = this.ShadowSettings.ScaleCurve.Evaluate(h);
+                float offset = this.ShadowSettings.OffsetCurve.Evaluate(h);
+                float alpha = this.ShadowSettings.AlphaCurve.Evaluate(h);
 
                 MaterialPropertyBlock block = MaterialPropertyBlockHelper.GetPropertyBlock(cast.meshRenderer);
                 block.SetVector("_Value", new Vector4(scale, offset, alpha, 0f));
                 cast.meshRenderer.SetPropertyBlock(block);
 
-                t.rotation = Quaternion.Euler(ShadowSettings.m_Rotation);
+                t.rotation = Quaternion.Euler(this.ShadowSettings.Rotation);
                 t.position = new Vector3(parentPosition.x, worldHeight + 0.01f, parentPosition.z);
             }
         }
