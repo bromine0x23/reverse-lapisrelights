@@ -8,3 +8,6 @@
 
 ## 角色模型与动作
 见 [character-model.md](character-model.md)
+
+## 剧情播放处理
+见 [story.md](story.md)
