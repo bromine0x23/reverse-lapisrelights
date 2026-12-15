@@ -64,9 +64,9 @@ namespace TwitterKit.Unity
         }
 
         // RVA: 0x19C8220
-        public static TwitterSession Session()
+        public static TwitterSession Session
         {
-            return twitter?.Session();
+            get { return twitter?.Session(); }
         }
 
         // RVA: 0x19C82E0

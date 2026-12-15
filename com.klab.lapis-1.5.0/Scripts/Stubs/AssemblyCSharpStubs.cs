@@ -46,13 +46,6 @@ public static class AkSoundEngine
     public static void StopAll() { }
 }
 
-/// <summary>桩：SQLite 懒加载线程管理（Assembly-CSharp，未还原）。</summary>
-public class SqlLiteThreadMgr : MonoBehaviour
-{
-    public static SqlLiteThreadMgr Instance { get; set; }
-    public void AddLazyFunc(Func<Action> act, Action<string> failed) { }
-}
-
 /// <summary>桩：NativeGallery 相册保存（Assembly-CSharp，未还原）。</summary>
 public static class NativeGallery
 {

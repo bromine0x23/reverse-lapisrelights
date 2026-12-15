@@ -21,7 +21,7 @@ public class Sound : ScenarioClip
     // RVA: 0x17D90FC
     public override Playable CreatePlayable(PlayableGraph graph, GameObject go)
     {
-        ScriptPlayable<ScenarioBehaviour> playable = ScriptPlayable<ScenarioBehaviour>.Create(graph, go, 0);
+        ScriptPlayable<SoundBehaviour> playable = ScriptPlayable<SoundBehaviour>.Create(graph, 0);
         SetContext(playable.GetBehaviour());
         return playable;
     }
