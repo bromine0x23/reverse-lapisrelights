@@ -10,7 +10,7 @@ public class UnityEngine_UI_LayoutGroupWrap
     // RVA: 0x21A3754
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(LayoutGroup), typeof(UIBehaviour));
+        L.BeginClass(typeof(UnityEngine.UI.LayoutGroup), typeof(UIBehaviour));
         L.RegFunction("CalculateLayoutInputHorizontal", CalculateLayoutInputHorizontal);
         L.RegFunction("CalculateLayoutInputVertical", CalculateLayoutInputVertical);
         L.RegFunction("SetLayoutHorizontal", SetLayoutHorizontal);
@@ -36,7 +36,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             ToLua.CheckArgsCount(L, 1);
-            LayoutGroup obj = (LayoutGroup)ToLua.CheckObject<LayoutGroup>(L, 1);
+            UnityEngine.UI.LayoutGroup obj = (UnityEngine.UI.LayoutGroup)ToLua.CheckObject<UnityEngine.UI.LayoutGroup>(L, 1);
             obj.CalculateLayoutInputHorizontal();
             return 0;
         }
@@ -50,7 +50,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             ToLua.CheckArgsCount(L, 1);
-            LayoutGroup obj = (LayoutGroup)ToLua.CheckObject<LayoutGroup>(L, 1);
+            UnityEngine.UI.LayoutGroup obj = (UnityEngine.UI.LayoutGroup)ToLua.CheckObject<UnityEngine.UI.LayoutGroup>(L, 1);
             obj.CalculateLayoutInputVertical();
             return 0;
         }
@@ -64,7 +64,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             ToLua.CheckArgsCount(L, 1);
-            LayoutGroup obj = (LayoutGroup)ToLua.CheckObject<LayoutGroup>(L, 1);
+            UnityEngine.UI.LayoutGroup obj = (UnityEngine.UI.LayoutGroup)ToLua.CheckObject<UnityEngine.UI.LayoutGroup>(L, 1);
             obj.SetLayoutHorizontal();
             return 0;
         }
@@ -78,7 +78,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             ToLua.CheckArgsCount(L, 1);
-            LayoutGroup obj = (LayoutGroup)ToLua.CheckObject<LayoutGroup>(L, 1);
+            UnityEngine.UI.LayoutGroup obj = (UnityEngine.UI.LayoutGroup)ToLua.CheckObject<UnityEngine.UI.LayoutGroup>(L, 1);
             obj.SetLayoutVertical();
             return 0;
         }
@@ -108,7 +108,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            RectOffset ret = ((LayoutGroup)o).padding;
+            RectOffset ret = ((UnityEngine.UI.LayoutGroup)o).padding;
             ToLua.PushObject(L, ret);
             return 1;
         }
@@ -123,7 +123,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            TextAnchor ret = ((LayoutGroup)o).childAlignment;
+            TextAnchor ret = ((UnityEngine.UI.LayoutGroup)o).childAlignment;
             ToLua.Push(L, ret);
             return 1;
         }
@@ -138,7 +138,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            float ret = ((LayoutGroup)o).minWidth;
+            float ret = ((UnityEngine.UI.LayoutGroup)o).minWidth;
             LuaDLL.lua_pushnumber(L, ret);
             return 1;
         }
@@ -153,7 +153,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            float ret = ((LayoutGroup)o).preferredWidth;
+            float ret = ((UnityEngine.UI.LayoutGroup)o).preferredWidth;
             LuaDLL.lua_pushnumber(L, ret);
             return 1;
         }
@@ -168,7 +168,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            float ret = ((LayoutGroup)o).flexibleWidth;
+            float ret = ((UnityEngine.UI.LayoutGroup)o).flexibleWidth;
             LuaDLL.lua_pushnumber(L, ret);
             return 1;
         }
@@ -183,7 +183,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            float ret = ((LayoutGroup)o).minHeight;
+            float ret = ((UnityEngine.UI.LayoutGroup)o).minHeight;
             LuaDLL.lua_pushnumber(L, ret);
             return 1;
         }
@@ -198,7 +198,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            float ret = ((LayoutGroup)o).preferredHeight;
+            float ret = ((UnityEngine.UI.LayoutGroup)o).preferredHeight;
             LuaDLL.lua_pushnumber(L, ret);
             return 1;
         }
@@ -213,7 +213,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            float ret = ((LayoutGroup)o).flexibleHeight;
+            float ret = ((UnityEngine.UI.LayoutGroup)o).flexibleHeight;
             LuaDLL.lua_pushnumber(L, ret);
             return 1;
         }
@@ -228,7 +228,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            int ret = ((LayoutGroup)o).layoutPriority;
+            int ret = ((UnityEngine.UI.LayoutGroup)o).layoutPriority;
             LuaDLL.lua_pushinteger(L, ret);
             return 1;
         }
@@ -243,7 +243,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            ((LayoutGroup)o).padding = (RectOffset)ToLua.CheckObject<RectOffset>(L, 2);
+            ((UnityEngine.UI.LayoutGroup)o).padding = (RectOffset)ToLua.CheckObject<RectOffset>(L, 2);
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e, o, "attempt to index padding on a nil value"); }
@@ -257,7 +257,7 @@ public class UnityEngine_UI_LayoutGroupWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            ((LayoutGroup)o).childAlignment = (TextAnchor)ToLua.CheckObject(L, 2, typeof(TextAnchor));
+            ((UnityEngine.UI.LayoutGroup)o).childAlignment = (TextAnchor)ToLua.CheckObject(L, 2, typeof(TextAnchor));
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e, o, "attempt to index childAlignment on a nil value"); }

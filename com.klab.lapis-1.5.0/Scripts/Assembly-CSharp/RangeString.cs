@@ -5,7 +5,9 @@
 //  说明：ToString 复用 RedDotManager.CachedSb 以避免临时分配。
 // =============================================================================
 
-public class RangeString
+using System;
+
+public struct RangeString : IEquatable<RangeString>
 {
     private string m_Source;                // 0x0
     private int m_StartIndex;               // 0x8

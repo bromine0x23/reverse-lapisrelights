@@ -123,6 +123,12 @@ public class MRTPipline : Pipline
         clearColorHDR = new CommandBuffer { name = "clearColorHDR" };
     }
 
+    public enum Passes
+    {
+        blit = 0,
+        decodeDepth = 1
+    }
+
     public static class Keys
     {
         public const string KeyWords = "MRT";

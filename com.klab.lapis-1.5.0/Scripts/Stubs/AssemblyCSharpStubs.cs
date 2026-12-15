@@ -26,18 +26,6 @@ public static class AppsFlyerService
     public static void InilializeInstance() { }
 }
 
-/// <summary>桩：红点管理器。</summary>
-public static class RedDotManager
-{
-    private static System.Text.StringBuilder m_CachedSb = new System.Text.StringBuilder();
-    public static System.Text.StringBuilder CachedSb
-    {
-        get { return m_CachedSb; }
-        set { m_CachedSb = value; }
-    }
-    public static void Clear() { }
-}
-
 // ------------------------------------------------------------- 原生/音频接口
 /// <summary>桩：Wwise 低级 API。</summary>
 public static class AkSoundEngine

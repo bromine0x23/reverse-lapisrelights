@@ -47,17 +47,17 @@ namespace Jackpot
 
             public IResultMatcher<T1, TResult> When(T1 value1, TResult result)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1), (T1 a1) => result);
+                return When((T1 a1) => EqualityComparer<T1>.Default.Equals(a1, value1), (T1 a1) => result);
             }
 
             public IResultMatcher<T1, TResult> When(T1 value1, Func<TResult> callback)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1), (T1 a1) => callback());
+                return When((T1 a1) => EqualityComparer<T1>.Default.Equals(a1, value1), (T1 a1) => callback());
             }
 
             public IResultMatcher<T1, TResult> When(T1 value1, Func<T1, TResult> callback)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1), callback);
+                return When((T1 a1) => EqualityComparer<T1>.Default.Equals(a1, value1), callback);
             }
 
             public IResultMatcher<T1, TResult> When(Func<T1, bool> predicate, TResult result)
@@ -147,17 +147,17 @@ namespace Jackpot
 
             public IResultMatcher<T1, T2, TResult> When(T1 value1, T2 value2, TResult result)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2), (T1 a1, T2 a2) => result);
+                return When((T1 a1, T2 a2) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2), (T1 a1, T2 a2) => result);
             }
 
             public IResultMatcher<T1, T2, TResult> When(T1 value1, T2 value2, Func<TResult> callback)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2), (T1 a1, T2 a2) => callback());
+                return When((T1 a1, T2 a2) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2), (T1 a1, T2 a2) => callback());
             }
 
             public IResultMatcher<T1, T2, TResult> When(T1 value1, T2 value2, Func<T1, T2, TResult> callback)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2), callback);
+                return When((T1 a1, T2 a2) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2), callback);
             }
 
             public IResultMatcher<T1, T2, TResult> When(Func<T1, T2, bool> predicate, TResult result)
@@ -247,17 +247,17 @@ namespace Jackpot
 
             public IResultMatcher<T1, T2, T3, TResult> When(T1 value1, T2 value2, T3 value3, TResult result)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3), (T1 a1, T2 a2, T3 a3) => result);
+                return When((T1 a1, T2 a2, T3 a3) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3), (T1 a1, T2 a2, T3 a3) => result);
             }
 
             public IResultMatcher<T1, T2, T3, TResult> When(T1 value1, T2 value2, T3 value3, Func<TResult> callback)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3), (T1 a1, T2 a2, T3 a3) => callback());
+                return When((T1 a1, T2 a2, T3 a3) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3), (T1 a1, T2 a2, T3 a3) => callback());
             }
 
             public IResultMatcher<T1, T2, T3, TResult> When(T1 value1, T2 value2, T3 value3, Func<T1, T2, T3, TResult> callback)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3), callback);
+                return When((T1 a1, T2 a2, T3 a3) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3), callback);
             }
 
             public IResultMatcher<T1, T2, T3, TResult> When(Func<T1, T2, T3, bool> predicate, TResult result)
@@ -347,17 +347,17 @@ namespace Jackpot
 
             public IResultMatcher<T1, T2, T3, T4, TResult> When(T1 value1, T2 value2, T3 value3, T4 value4, TResult result)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3) && EqualityComparer<T4>.Default.Equals(a4, value4), (T1 a1, T2 a2, T3 a3, T4 a4) => result);
+                return When((T1 a1, T2 a2, T3 a3, T4 a4) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3) && EqualityComparer<T4>.Default.Equals(a4, value4), (T1 a1, T2 a2, T3 a3, T4 a4) => result);
             }
 
             public IResultMatcher<T1, T2, T3, T4, TResult> When(T1 value1, T2 value2, T3 value3, T4 value4, Func<TResult> callback)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3) && EqualityComparer<T4>.Default.Equals(a4, value4), (T1 a1, T2 a2, T3 a3, T4 a4) => callback());
+                return When((T1 a1, T2 a2, T3 a3, T4 a4) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3) && EqualityComparer<T4>.Default.Equals(a4, value4), (T1 a1, T2 a2, T3 a3, T4 a4) => callback());
             }
 
             public IResultMatcher<T1, T2, T3, T4, TResult> When(T1 value1, T2 value2, T3 value3, T4 value4, Func<T1, T2, T3, T4, TResult> callback)
             {
-                return When(EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3) && EqualityComparer<T4>.Default.Equals(a4, value4), callback);
+                return When((T1 a1, T2 a2, T3 a3, T4 a4) => EqualityComparer<T1>.Default.Equals(a1, value1) && EqualityComparer<T2>.Default.Equals(a2, value2) && EqualityComparer<T3>.Default.Equals(a3, value3) && EqualityComparer<T4>.Default.Equals(a4, value4), callback);
             }
 
             public IResultMatcher<T1, T2, T3, T4, TResult> When(Func<T1, T2, T3, T4, bool> predicate, TResult result)

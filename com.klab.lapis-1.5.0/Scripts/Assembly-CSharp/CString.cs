@@ -182,16 +182,19 @@ public class CString : IDisposable
 
     public int EnsureCapacity(int capacity)
     {
-        if (capacity <= _buffer.Length)
+        if (_buffer != null && capacity <= _buffer.Length)
         {
             return _buffer.Length;
         }
 
         int size = pool.NextPowerOfTwo(capacity);
         char[] buffer = pool.Alloc(size);
-        CharCopy(buffer, _buffer, length);
-        ClearBuffer(_buffer);
-        pool.Collect(_buffer);
+        if (_buffer != null)
+        {
+            CharCopy(buffer, _buffer, length);
+            ClearBuffer(_buffer);
+            pool.Collect(_buffer);
+        }
         _buffer = buffer;
         return size;
     }

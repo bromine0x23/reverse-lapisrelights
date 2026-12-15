@@ -20,7 +20,7 @@ public class ScenarioVideo : UIView
     public override void Init()
     {
         base.Init();
-        Event.Instace.OnAwait.AddEventListener(OnAwait);
+        TimeLine.Event.Instace.OnAwait.AddEventListener(OnAwait);
     }
 
     // RVA: 0x1947108
@@ -55,7 +55,7 @@ public class ScenarioVideo : UIView
     // RVA: 0x1947404
     public override void Dispose()
     {
-        Event.Instace.OnAwait.RemoveEventListener(OnAwait);
+        TimeLine.Event.Instace.OnAwait.RemoveEventListener(OnAwait);
         base.Dispose();
     }
 
@@ -79,7 +79,7 @@ public class ScenarioVideo : UIView
     // RVA: 0x19474B8
     private void loopReached(VideoPlayer source)
     {
-        Event.Instace.ResumeAll();
+        TimeLine.Event.Instace.ResumeAll();
         gameObject.SetActive(false);
         if (rt != null)
         {

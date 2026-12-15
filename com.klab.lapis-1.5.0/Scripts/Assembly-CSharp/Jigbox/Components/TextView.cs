@@ -179,6 +179,16 @@ namespace Jigbox.Components
             // RVA: 0x1914344
             // 真实实现会先查询 overflowExtensionComponent（0x188）后再回退到 fontSize。
             get { return fontSize; }
+            // RVA: 0x1914470
+            set
+            {
+                if (fontSize != value)
+                {
+                    fontSize = value;
+                    SetVerticesDirty();
+                    RequireProcessByUpdateProperty(new[] { WorkflowProcess.LogicalLinesCreate });
+                }
+            }
         }
 
         public float LineGap
