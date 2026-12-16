@@ -1,21 +1,25 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CharacterModel, lightState, syncLightUniforms, setFrameUniforms } from './model.js';
-import { AnimationLibrary, AnimationPlayer, CATEGORY_LABELS } from './animation.js';
+import { initAnimationPanel } from './animation-panel.js';
+import { attachFace, refreshFace, updateFaceAnimation, faceState } from './face.js';
 import { SpringSystem } from './spring.js';
+import { initScenes } from './scenes.js';
+import { updateShow } from './stage-show.js';
 
 const canvas = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 
-const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+// Battle sky domes extend several hundred units beyond the character.
+const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 1000);
 camera.position.set(0.42, 1.3, 3.35);
 
 const controls = new OrbitControls(camera, canvas);
@@ -33,8 +37,9 @@ keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(2048, 2048);
 keyLight.shadow.camera.left = -1.6;
 keyLight.shadow.camera.right = 1.6;
-keyLight.shadow.camera.top = 2.6;
-keyLight.shadow.camera.bottom = -0.4;
+// The shadow camera targets the torso, so it also needs room below the target.
+keyLight.shadow.camera.top = 1.5;
+keyLight.shadow.camera.bottom = -1.5;
 keyLight.shadow.camera.near = 0.1;
 keyLight.shadow.camera.far = 8;
 keyLight.shadow.bias = -0.0006;
@@ -110,7 +115,7 @@ function applyShadowMode(mode) {
   renderer.shadowMap.enabled = isRealtime;
   keyLight.castShadow = isRealtime;
   ground.receiveShadow = isRealtime;
-  geoShadow.visible = isGeometric;
+  geoShadow.visible = isGeometric && pivot.visible;
   // force shadow map clear when toggling off
   renderer.shadowMap.needsUpdate = true;
 }
@@ -138,18 +143,9 @@ let currentModel = null;
 let skeletonHelper = null;
 let turntable = true;
 let bodyScale = null;
-let currentExpressionId = '';
-let morphGroups = [];
 let loadToken = 0;
 
-const animLibrary = new AnimationLibrary();
-const animPlayer = new AnimationPlayer();
 const springSystem = new SpringSystem();
-let animLoading = null;
-let animCategory = 'other';
-let animQuery = '';
-let animUiTime = 0;
-let autoWeaponAnim = null;
 
 const loading = document.getElementById('loading');
 const loadingText = loading.querySelector('.loading-text');
@@ -158,15 +154,7 @@ const modelSubEl = document.getElementById('modelSub');
 const fpsEl = document.getElementById('fps');
 const partStatusEl = document.getElementById('partStatus');
 const slotListEl = document.getElementById('slotList');
-const animListEl = document.getElementById('animList');
-const animCategoryEl = document.getElementById('animCategory');
-const animSearchEl = document.getElementById('animSearch');
-const animPlayingEl = document.getElementById('animPlaying');
-const animLoopEl = document.getElementById('animLoop');
-const animSeekEl = document.getElementById('animSeek');
-const animSpeedEl = document.getElementById('animSpeed');
-const animSpeedOut = document.getElementById('animSpeedOut');
-const animTimeOut = document.getElementById('animTimeOut');
+const animations = initAnimationPanel(springSystem, setStatus);
 
 // ---------------------------------------------------------------- helpers
 function setLoading(visible, text = '正在载入模型…') {
@@ -174,8 +162,14 @@ function setLoading(visible, text = '正在载入模型…') {
   loading.classList.toggle('hidden', !visible);
 }
 
+let statusVersion = 0;
 function setStatus(text) {
+  const version = ++statusVersion;
   partStatusEl.textContent = text;
+  // A slower request must not overwrite a newer operation's message.
+  return (message = '') => {
+    if (version === statusVersion) partStatusEl.textContent = message;
+  };
 }
 
 function updateLight() {
@@ -250,33 +244,18 @@ function focusFaceView() {
 }
 
 function clearModel() {
-  if (
-    (autoWeaponAnim && animPlayer.entry?.file === autoWeaponAnim) ||
-    animPlayer.entry?.category === 'weapon'
-  ) {
-    animPlayer.stop(true);
-    markActiveAnim();
-    syncAnimControls();
-  }
-  animPlayer.attach(null);
+  animations.attach(null);
   springSystem.attach(null);
-  autoWeaponAnim = null;
-  if (skeletonHelper) {
-    skeletonHelper.removeFromParent();
-    skeletonHelper.dispose?.();
-    skeletonHelper = null;
-  }
   if (currentModel) {
     currentModel.dispose();
     currentModel = null;
   }
-  morphGroups = [];
-  faceEntries = [];
-  faceTransition = null;
-  blinkState = null;
-  blinkEnabled = false;
-  blinkTimer = 0;
-  slotListEl.innerHTML = '';
+}
+
+function refreshModelView() {
+  currentModel.setWireframe(document.getElementById('wireframeToggle').checked);
+  refreshSkeleton();
+  buildInfoUI(currentCharacter);
 }
 
 // slot lists store part keys; merge the metadata table for display / loading
@@ -288,39 +267,19 @@ function slotEntries(character, slot) {
   });
 }
 
-function partEntryFor(slot, key) {
-  if (!currentCharacter) return null;
-  const list = currentCharacter.slots?.[slot] || [];
-  const found = list.some((entry) => (typeof entry === 'string' ? entry : entry.key) === key);
-  if (!found) return null;
-  return { key, ...(currentCharacter.parts?.[key] || {}) };
-}
-
 // ---------------------------------------------------------------- load
 async function loadCharacter(indexEntry) {
   const token = ++loadToken;
   setLoading(true, `载入 ${indexEntry.label}…`);
-  let character = indexEntry;
-  if (!character.slots) {
-    try {
+  const model = new CharacterModel();
+  try {
+    let character = indexEntry;
+    if (!character.slots) {
       const response = await fetch(`models/${indexEntry.file}`);
       if (!response.ok) throw new Error(`character: ${response.status}`);
       character = { ...indexEntry, ...(await response.json()) };
-    } catch (error) {
-      console.error(error);
-      setLoading(false);
-      modelNameEl.textContent = '载入失败';
-      modelSubEl.textContent = String(error?.message || error);
-      return;
+      if (token !== loadToken) return;
     }
-    if (token !== loadToken) return;
-  }
-  currentCharacter = character;
-  try {
-    clearModel();
-    currentModel = new CharacterModel();
-    pivot.add(currentModel.root);
-    resetView();
 
     const order = manifest.slotOrder || Object.keys(SLOT_LABELS);
     const isAvailable = (entry) => !!entry && entry.available !== false;
@@ -336,64 +295,68 @@ async function loadCharacter(indexEntry) {
     }
 
     const results = await Promise.allSettled(
-      selections.map(({ slot, entry }) => currentModel.setPart(slot, entry))
+      selections.map(({ slot, entry }) => model.setPart(slot, entry))
     );
     if (token !== loadToken) return;
+    const failed = [];
     results.forEach((res, i) => {
       if (res.status === 'rejected') {
+        failed.push(SLOT_LABELS[selections[i].slot] || selections[i].slot);
         console.warn('part failed', selections[i].slot, res.reason);
       }
     });
 
+    if (!model.parts.size) throw new Error(`${character.label} 没有可显示的部件`);
+
+    // Keep the visible model and its controls together until the replacement is ready.
+    clearModel();
+    currentCharacter = character;
+    currentModel = model;
+    pivot.add(model.root);
+    resetView();
     modelNameEl.textContent = character.label;
-    modelSubEl.textContent = `${character.short} · ${selections.length} 部件`;
     buildBodyUI(character);
     applyBodyType();
-    animPlayer.attach(currentModel);
+    animations.attach(currentModel);
     springSystem.attach(currentModel);
     buildSlotUI(character);
-    buildExpressionUI(character);
-    currentExpressionId = '';
-    refreshFace();
-    buildInfoUI(character);
-    refreshSkeleton();
+    attachFace(currentModel, character, manifest.expressions);
+    refreshModelView();
     document.querySelectorAll('.char-item').forEach((el) => {
       el.classList.toggle('active', el.dataset.short === character.short);
     });
-    setStatus('');
+    setStatus(failed.length ? `部件载入失败：${failed.join('、')}` : '');
   } catch (error) {
     if (token !== loadToken) return;
     console.error(error);
-    modelNameEl.textContent = '载入失败';
-    modelSubEl.textContent = String(error?.message || error);
+    if (!currentModel) modelNameEl.textContent = '载入失败';
     setStatus(String(error?.message || error));
   } finally {
+    if (model !== currentModel) model.dispose();
     if (token === loadToken) setLoading(false);
   }
 }
 
-async function selectPart(slot, entry) {
+async function selectPart(slot, entry, select) {
   const model = currentModel;
   if (!model) return;
-  setStatus(`载入${SLOT_LABELS[slot] || slot}…`);
+  const finish = setStatus(`载入${SLOT_LABELS[slot] || slot}…`);
   try {
-    const part = await model.setPart(slot, entry);
-    if (model !== currentModel) return;
+    const changed = await model.setPart(slot, entry);
+    if (!changed || model !== currentModel) return;
     applyBodyType();
-    if (animLibrary.bones) {
-      model.setAnimationBones(animPlayer._bones || animLibrary.bones);
-    }
     springSystem.rebuild();
-    setStatus('');
-    refreshFace();
-    buildInfoUI(currentCharacter);
+    if (slot === 'Head') refreshFace();
+    refreshModelView();
+    finish();
     if (slot === 'Weapon') {
-      await applyWeaponPose(entry);
+      await animations.applyWeaponPose(entry);
     }
   } catch (error) {
+    if (model !== currentModel) return;
+    select.value = model.getPart(slot)?.key ?? '';
     console.error(error);
-    setStatus(`加载失败：${error?.message || error}`);
-  } finally {
+    finish(`加载失败：${error?.message || error}`);
   }
 }
 
@@ -439,414 +402,12 @@ function buildSlotUI(character) {
     select.value = loaded?.key || '';
     select.addEventListener('change', () => {
       const key = select.value;
-      selectPart(slot, key ? partEntryFor(slot, key) : null);
+      selectPart(slot, items.find(item => item.key === key) ?? null, select);
     });
 
     row.append(head, select);
     slotListEl.append(row);
   }
-}
-
-// ---------------------------------------------------------------- UI: morphs
-function prettyMorphName(name) {
-  return name
-    .replace(/^face_blendshape\./, '')
-    .replace(/^brow_blendshape\./, 'brow.')
-    .replace(/_GEO$/, '');
-}
-
-function rebuildMorphUI() {
-  const host = document.getElementById('morphList');
-  host.innerHTML = '';
-  // only the head (face) morphs belong to the expression panel; body shapes
-  // such as Breast_* are driven by the body-type panel
-  morphGroups = currentModel
-    ? headMeshes()
-        .filter((mesh) => mesh.morphTargetDictionary && Object.keys(mesh.morphTargetDictionary).length)
-        .map((mesh) => ({ mesh, names: Object.keys(mesh.morphTargetDictionary) }))
-    : [];
-  if (!morphGroups.length) {
-    host.innerHTML = '<div class="info">当前头部部件没有 Blend Shape。</div>';
-    return;
-  }
-  for (const group of morphGroups) {
-    for (const name of group.names) {
-      const index = group.mesh.morphTargetDictionary[name];
-      const current = group.mesh.morphTargetInfluences?.[index] ?? 0;
-      const row = document.createElement('div');
-      row.className = 'morph-row';
-      const head = document.createElement('div');
-      head.className = 'morph-head';
-      const label = document.createElement('span');
-      label.className = 'morph-name';
-      label.textContent = prettyMorphName(name);
-      const value = document.createElement('span');
-      value.textContent = `${Math.round(current * 100)}%`;
-      head.append(label, value);
-
-      const input = document.createElement('input');
-      input.type = 'range';
-      input.min = '0';
-      input.max = '1';
-      input.step = '0.01';
-      input.value = String(current);
-      input.addEventListener('input', () => {
-        const v = Number(input.value);
-        value.textContent = `${Math.round(v * 100)}%`;
-        // manual edits win over a running cross-fade / blink
-        faceTransition = null;
-        blinkState = null;
-        currentModel.setMorphInfluence(group.mesh, index, v);
-      });
-      row.append(head, input);
-      host.append(row);
-    }
-  }
-}
-
-// ---------------------------------------------------------------- UI: expressions
-const SHAPE_IDS = 'ABCDEFGHIJ';
-const MOUTH_PARTS = { open: 4, half: 5, close: 6 };
-const FACE_TRANSITION_DEFAULT = 0.2;
-
-// Face animation state. `faceTransition` cross-fades every blend shape plus the
-// cheek / forehead parameters over the expression's `transition` time, and
-// `blinkState` runs the auto-blink curve on top of the eye shapes.
-let faceEntries = [];
-let faceTransition = null;
-let blinkState = null;
-let blinkTimer = 0;
-let blinkEnabled = false;
-let autoBlink = true;
-
-function expressionName(id) {
-  const hit = (manifest.expressions || []).find((e) => String(e.id) === String(id));
-  return hit ? hit.name : `#${id}`;
-}
-
-function expressionSummary(character = currentCharacter) {
-  const count = (character?.expressions || []).length;
-  return count
-    ? `${count} 个表情`
-    : '该角色没有表情数据。';
-}
-
-function headMeshes() {
-  const head = currentModel?.parts.get('Head');
-  return head ? head.meshes : [];
-}
-
-function refreshFaceEntries() {
-  faceEntries = [];
-  for (const mesh of headMeshes()) {
-    const dict = mesh.morphTargetDictionary;
-    if (!dict) continue;
-    for (const [name, index] of Object.entries(dict)) {
-      const lower = name.toLowerCase();
-      faceEntries.push({
-        mesh,
-        index,
-        lower,
-        key: `${name}:${index}`,
-        eye: lower.includes('.eye'),
-        // eyeA / eyeB close the left / right eye, i.e. the pair used for blinking
-        blink: lower.includes('.eyea') || lower.includes('.eyeb'),
-      });
-    }
-  }
-  return faceEntries;
-}
-
-let currentEyeHighlight = 0;
-let currentEyeScale = 0;
-
-function setFaceUniforms(cheek, forehead, eyeHighlight, eyeScale) {
-  for (const mesh of headMeshes()) {
-    const toon = mesh.userData.toonMaterial;
-    if (!toon || toon.userData?.lapis?.kind !== 'face') continue;
-    const floats = toon.userData?.lapis?.floats || {};
-    toon.uniforms.uCheekPower.value = cheek ?? (floats._CheekPower || 0);
-    toon.uniforms.uForeheadShade.value = forehead ?? (floats._ForeheadShade || 0);
-  }
-  if (eyeHighlight !== undefined) {
-    currentEyeHighlight = eyeHighlight;
-    currentModel?.setEyeHighlight(eyeHighlight);
-  }
-  if (eyeScale !== undefined) {
-    currentEyeScale = eyeScale;
-    currentModel?.setEyeScale(eyeScale);
-  }
-}
-
-function getFaceUniforms() {
-  for (const mesh of headMeshes()) {
-    const toon = mesh.userData.toonMaterial;
-    if (!toon || toon.userData?.lapis?.kind !== 'face') continue;
-    return {
-      cheek: toon.uniforms.uCheekPower.value,
-      forehead: toon.uniforms.uForeheadShade.value,
-      eyeHighlight: currentEyeHighlight,
-      eyeScale: currentEyeScale,
-    };
-  }
-  return { cheek: 0, forehead: 0, eyeHighlight: currentEyeHighlight, eyeScale: currentEyeScale };
-}
-
-function mouthStateValue() {
-  return document.getElementById('mouthState').value || 'close';
-}
-
-function mouthPartValue() {
-  return MOUTH_PARTS[mouthStateValue()] ?? 6;
-}
-
-// the game keeps the mouth state independent of the facial expression: it
-// picks one of the three mouth sets of the active expression, and the neutral
-// expression otherwise
-function neutralExpression() {
-  const list = currentCharacter?.expressions || [];
-  return list.find((e) => String(e.id) === '1')
-    || list.find((e) => e.blends.some((b) => b[0] >= 4 && b[0] <= 6))
-    || null;
-}
-
-function expressionBlinkFlag() {
-  const entry = (currentCharacter?.expressions || []).find((e) => String(e.id) === String(currentExpressionId));
-  return !!((entry || neutralExpression()) || {}).blink;
-}
-
-// write `blends` (eFacialParts id + shape letter + 0-100 weight) into a target
-// map keyed by the face morph entries
-function blendTargets(target, blends, mouthPart) {
-  for (const [parts, shape, value] of blends) {
-    let prefix = null;
-    if (parts === 1) prefix = 'brow';
-    else if (parts === 2) prefix = 'eye';
-    else if (parts === 3 || parts === mouthPart) prefix = 'mouth';
-    if (!prefix) continue;
-    const letter = SHAPE_IDS[shape];
-    if (!letter) continue;
-    const want = `${prefix}${letter}`.toLowerCase();
-    for (const entry of faceEntries) {
-      if (entry.lower.includes(want)) target.set(entry.key, Math.min(1, value / 100));
-    }
-  }
-}
-
-function startFaceTransition(target, cheek, forehead, eyeHighlight, eyeScale, duration) {
-  refreshFaceEntries();
-  const from = new Map();
-  const to = new Map();
-  for (const entry of faceEntries) {
-    const current = entry.mesh.morphTargetInfluences?.[entry.index] || 0;
-    from.set(entry.key, current);
-    // an expression fully describes the face: any morph it does not mention
-    // fades back to 0
-    const value = target.has(entry.key) ? target.get(entry.key) : 0;
-    to.set(entry.key, Math.max(0, Math.min(1, value)));
-  }
-  const current = getFaceUniforms();
-  const cheekTo = cheek === undefined ? current.cheek : cheek;
-  const foreheadTo = forehead === undefined ? current.forehead : forehead;
-  const eyeHighlightTo = eyeHighlight === undefined ? 0 : eyeHighlight;
-  const eyeScaleTo = eyeScale === undefined ? 0 : eyeScale;
-  if (duration <= 0) {
-    for (const entry of faceEntries) currentModel.setMorphInfluence(entry.mesh, entry.index, to.get(entry.key));
-    setFaceUniforms(cheekTo, foreheadTo, eyeHighlightTo, eyeScaleTo);
-    faceTransition = null;
-    return;
-  }
-  faceTransition = {
-    entries: faceEntries.slice(),
-    from,
-    to,
-    cheekFrom: current.cheek,
-    cheekTo,
-    foreheadFrom: current.forehead,
-    foreheadTo,
-    eyeHighlightFrom: current.eyeHighlight,
-    eyeHighlightTo,
-    eyeScaleFrom: current.eyeScale,
-    eyeScaleTo,
-    start: performance.now(),
-    durationMs: Math.max(16, duration * 1000),
-  };
-}
-
-function sampleCurve(curve, u) {
-  const keys = curve && curve.length >= 2 ? curve : [[0, 1], [0.5, 0], [1, 1]];
-  if (u <= keys[0][0]) return keys[0][1];
-  for (let i = 1; i < keys.length; i++) {
-    const [t1, v1] = keys[i];
-    const [t0, v0] = keys[i - 1];
-    if (u <= t1) {
-      const k = t1 > t0 ? (u - t0) / (t1 - t0) : 0;
-      return v0 + (v1 - v0) * k;
-    }
-  }
-  return keys[keys.length - 1][1];
-}
-
-function nextBlinkDelay() {
-  const settings = currentCharacter?.blink || {};
-  const interval = settings.interval > 0 ? settings.interval : 3;
-  const threshold = Math.min(Math.max(settings.threshold ?? 0.5, 0), 0.9);
-  const jitter = 1 + (Math.random() * 2 - 1) * threshold;
-  return Math.max(0.4, interval * jitter);
-}
-
-function restoreBlinkWeights() {
-  if (!blinkState || !currentModel) return;
-  for (const entry of faceEntries) {
-    if (!entry.eye) continue;
-    const base = blinkState.base.get(entry.key);
-    if (base !== undefined) currentModel.setMorphInfluence(entry.mesh, entry.index, base);
-  }
-}
-
-function updateBlink(dt) {
-  if (!blinkEnabled || !currentModel) {
-    restoreBlinkWeights();
-    blinkState = null;
-    return;
-  }
-  const settings = currentCharacter?.blink || {};
-  if (blinkState) {
-    blinkState.elapsed += dt;
-    const u = Math.min(1, blinkState.elapsed / blinkState.duration);
-    const closed = 1 - sampleCurve(settings.curve, u);
-    for (const entry of faceEntries) {
-      if (!entry.eye) continue;
-      const base = blinkState.base.get(entry.key) ?? 0;
-      const target = entry.blink ? 1 : 0;
-      currentModel.setMorphInfluence(entry.mesh, entry.index, base + (target - base) * closed);
-    }
-    if (u >= 1) {
-      blinkState = null;
-      blinkTimer = nextBlinkDelay();
-    }
-    return;
-  }
-  if (blinkTimer <= 0) return;
-  blinkTimer -= dt;
-  if (blinkTimer > 0) return;
-  blinkState = {
-    elapsed: 0,
-    duration: Math.max(0.05, settings.duration || 0.3),
-    base: new Map(),
-  };
-  for (const entry of faceEntries) {
-    if (entry.eye) blinkState.base.set(entry.key, entry.mesh.morphTargetInfluences?.[entry.index] || 0);
-  }
-}
-
-function updateFaceAnimation(now, dt) {
-  if (!currentModel) return;
-  if (faceTransition) {
-    const t = Math.min(1, (now - faceTransition.start) / faceTransition.durationMs);
-    for (const entry of faceTransition.entries) {
-      const a = faceTransition.from.get(entry.key) ?? 0;
-      const b = faceTransition.to.get(entry.key) ?? 0;
-      currentModel.setMorphInfluence(entry.mesh, entry.index, a + (b - a) * t);
-    }
-    setFaceUniforms(
-      faceTransition.cheekFrom + (faceTransition.cheekTo - faceTransition.cheekFrom) * t,
-      faceTransition.foreheadFrom + (faceTransition.foreheadTo - faceTransition.foreheadFrom) * t,
-      faceTransition.eyeHighlightFrom + (faceTransition.eyeHighlightTo - faceTransition.eyeHighlightFrom) * t,
-      faceTransition.eyeScaleFrom + (faceTransition.eyeScaleTo - faceTransition.eyeScaleFrom) * t,
-    );
-    if (t >= 1) {
-      faceTransition = null;
-      blinkTimer = blinkEnabled ? nextBlinkDelay() : 0;
-      rebuildMorphUI();
-    }
-    return;
-  }
-  updateBlink(dt);
-}
-
-function expressionInfo(entry) {
-  const parts = [`#${entry.id} ${expressionName(entry.id)}`];
-  if (entry.cheek) parts.push(`腮红 ${entry.cheek}`);
-  if (entry.forehead) parts.push(`额头阴影 ${entry.forehead}`);
-  if (entry.eyeHighlight) parts.push(`眼部高光 ${entry.eyeHighlight}`);
-  if (entry.eyeScale) parts.push(`眼缩放 ${entry.eyeScale}`);
-  parts.push(entry.blink && autoBlink ? '自动眨眼' : '不眨眼');
-  return parts.join(' · ');
-}
-
-function applyExpression(id, { animate = true } = {}) {
-  if (!currentModel) return;
-  const entry = (currentCharacter?.expressions || []).find((e) => String(e.id) === String(id));
-  refreshFaceEntries();
-
-  const mouthPart = mouthPartValue();
-  const target = new Map();
-  if (entry) {
-    blendTargets(target, entry.blends, mouthPart);
-  } else {
-    // no preset: rest face, but keep the mouth control working with the
-    // neutral expression's mouth shapes
-    const neutral = neutralExpression();
-    if (neutral) {
-      blendTargets(
-        target,
-        neutral.blends.filter(([parts]) => parts === 3 || parts === mouthPart),
-        mouthPart,
-      );
-    }
-  }
-
-  const duration = animate ? (entry?.transition ?? FACE_TRANSITION_DEFAULT) : 0;
-  startFaceTransition(
-    target,
-    entry ? entry.cheek || 0 : 0,
-    entry ? entry.forehead || 0 : 0,
-    entry ? entry.eyeHighlight || 0 : 0,
-    entry ? entry.eyeScale || 0 : 0,
-    duration,
-  );
-
-  blinkEnabled = autoBlink && !!((entry || neutralExpression()) || {}).blink;
-  blinkState = null;
-  blinkTimer = faceTransition || !blinkEnabled ? 0 : nextBlinkDelay();
-
-  document.getElementById('expressionInfo').textContent = entry
-    ? expressionInfo(entry)
-    : expressionSummary();
-
-  if (!faceTransition) rebuildMorphUI();
-}
-
-// re-apply the current face state after the model or one of its parts changed
-function refreshFace() {
-  if (!currentModel) return;
-  applyExpression(currentExpressionId, { animate: false });
-  if (!currentExpressionId) {
-    // a freshly loaded face starts at rest; keep the panel summary visible
-    document.getElementById('expressionInfo').textContent = expressionSummary();
-  }
-}
-
-function buildExpressionUI(character) {
-  const select = document.getElementById('expressionSelect');
-  const reset = document.getElementById('resetExpression');
-  select.innerHTML = '';
-  const none = document.createElement('option');
-  none.value = '';
-  none.textContent = '— 无（默认表情）—';
-  select.append(none);
-  const list = character?.expressions || [];
-  for (const entry of list) {
-    const option = document.createElement('option');
-    option.value = String(entry.id);
-    option.textContent = `${expressionName(entry.id)} (#${entry.id})`;
-    select.append(option);
-  }
-  select.disabled = !list.length;
-  reset.disabled = !list.length;
-  select.value = '';
-  document.getElementById('expressionInfo').textContent = expressionSummary(character);
 }
 
 // ---------------------------------------------------------------- UI: body type
@@ -938,10 +499,11 @@ function buildBodyUI(character) {
 
 // ---------------------------------------------------------------- UI: info
 function buildInfoUI(character) {
-  const stats = currentModel ? currentModel.stats() : {};
-  const materials = currentModel ? currentModel.materials() : {};
+  modelSubEl.textContent = `${character.short} · ${currentModel.parts.size} 部件`;
+  const stats = currentModel.stats();
+  const materials = currentModel.materials();
   const host = document.getElementById('modelInfo');
-  const loaded = currentModel ? [...currentModel.parts.entries()] : [];
+  const loaded = [...currentModel.parts];
   const rows = [
     ['角色', `${character.short} / ${character.label}`],
     ['已载入部件', loaded.map(([slot, p]) => `${SLOT_LABELS[slot] || slot}: ${p.key}`).join('<br>')],
@@ -1044,182 +606,8 @@ function refreshSkeleton() {
   skeletonHelper.material.depthWrite = false;
   skeletonHelper.renderOrder = 10;
   scene.add(skeletonHelper);
+  skeletonHelper.visible = pivot.visible;
 }
-
-// ---------------------------------------------------------------- animations
-function animationCategoryLabel(id) {
-  return CATEGORY_LABELS[id] || id;
-}
-
-function ensureAnimations() {
-  if (!animLoading) {
-    animLoading = (async () => {
-      try {
-        await animLibrary.load();
-        animPlayer.setLibrary(animLibrary);
-        if (currentModel) currentModel.setAnimationBones(animLibrary.bones);
-        buildAnimCategories();
-        renderAnimList();
-        syncAnimControls();
-      } catch (error) {
-        console.error(error);
-        animLoading = null;
-        setStatus(`动作清单加载失败：${error?.message || error}`);
-      }
-    })();
-  }
-  return animLoading;
-}
-
-function buildAnimCategories() {
-  const preferred = ['other', 'favor', 'favor_like'];
-  const rank = (id) => {
-    const index = preferred.indexOf(id);
-    return index < 0 ? 99 : index;
-  };
-  const categories = [...animLibrary.categories].sort(
-    (a, b) => rank(a) - rank(b) || a.localeCompare(b)
-  );
-  animCategoryEl.innerHTML = '';
-  for (const id of categories) {
-    const option = document.createElement('option');
-    option.value = id;
-    const count = animLibrary.groups.get(id)?.length || 0;
-    option.textContent = `${animationCategoryLabel(id)} · ${count}`;
-    animCategoryEl.appendChild(option);
-  }
-  if (!categories.includes(animCategory)) animCategory = categories[0] || '';
-  animCategoryEl.value = animCategory;
-}
-
-function renderAnimList() {
-  if (!animLibrary.index) return;
-  animListEl.innerHTML = '';
-  const entries = (animLibrary.groups.get(animCategory) || []).filter(
-    (entry) => !animQuery || entry.name.toLowerCase().includes(animQuery)
-  );
-  if (!entries.length) {
-    const empty = document.createElement('div');
-    empty.className = 'body-note';
-    empty.textContent = '没有匹配的动作';
-    animListEl.appendChild(empty);
-    return;
-  }
-  for (const entry of entries) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'anim-item';
-    button.dataset.file = entry.file;
-    if (animPlayer.entry && animPlayer.entry.file === entry.file) button.classList.add('active');
-    const label = document.createElement('span');
-    label.textContent = entry.name;
-    const duration = document.createElement('small');
-    duration.textContent = `${entry.length.toFixed(2)}s`;
-    button.append(label, duration);
-    button.addEventListener('click', () => playAnimation(entry));
-    animListEl.appendChild(button);
-  }
-}
-
-function markActiveAnim() {
-  const file = animPlayer.entry?.file;
-  animListEl.querySelectorAll('.anim-item').forEach((item) => {
-    item.classList.toggle('active', !!file && item.dataset.file === file);
-  });
-}
-
-function syncAnimControls() {
-  animPlayingEl.checked = animPlayer.playing;
-  animLoopEl.checked = animPlayer.loop;
-  animSpeedEl.value = String(animPlayer.speed);
-  animSpeedOut.textContent = animPlayer.speed.toFixed(2);
-  const has = !!animPlayer.clip;
-  animPlayingEl.disabled = !has;
-  animSeekEl.disabled = !has;
-  if (!has) {
-    animSeekEl.value = '0';
-    animTimeOut.textContent = '—';
-  }
-}
-
-async function applyWeaponPose(entry) {
-  if (!entry || !entry.pose) {
-    if (autoWeaponAnim && animPlayer.entry?.file === autoWeaponAnim) {
-      animPlayer.stop();
-      markActiveAnim();
-      syncAnimControls();
-    }
-    autoWeaponAnim = null;
-    return;
-  }
-  await ensureAnimations();
-  if (!animLibrary.index || !currentModel) return;
-  const clip = animLibrary.index.clips.find(
-    (c) => c.name.toLowerCase() === entry.pose.toLowerCase()
-  );
-  if (!clip) return;
-  autoWeaponAnim = clip.file;
-  await playAnimation(clip, { autoWeapon: true });
-}
-
-async function playAnimation(entry, { autoWeapon = false } = {}) {
-  if (!currentModel) return;
-  if (!autoWeapon) autoWeaponAnim = null;
-  setStatus(`载入动作 ${entry.name}…`);
-  try {
-    await animPlayer.play(entry);
-    setStatus('');
-    markActiveAnim();
-    syncAnimControls();
-  } catch (error) {
-    console.error(error);
-    setStatus(`动作加载失败：${error?.message || error}`);
-  }
-}
-
-animPlayer.onTime = (time, length, playing) => {
-  // playing state changes (end of a one-shot) should show up immediately
-  animPlayingEl.checked = playing;
-  const now = performance.now();
-  if (now - animUiTime < 80) return;
-  animUiTime = now;
-  if (length > 0) {
-    animSeekEl.value = String(time / length);
-    animTimeOut.textContent = `${time.toFixed(2)} / ${length.toFixed(2)}s`;
-  }
-};
-
-animCategoryEl.addEventListener('change', () => {
-  animCategory = animCategoryEl.value;
-  renderAnimList();
-});
-
-animSearchEl.addEventListener('input', () => {
-  animQuery = animSearchEl.value.trim().toLowerCase();
-  renderAnimList();
-});
-
-animPlayingEl.addEventListener('change', () => {
-  if (animPlayingEl.checked && animPlayer.clip && animPlayer.time >= animPlayer.clip.length - 1e-3) {
-    animPlayer.time = 0;
-  }
-  animPlayer.playing = animPlayingEl.checked;
-});
-
-animLoopEl.addEventListener('change', () => {
-  animPlayer.loop = animLoopEl.checked;
-});
-
-animSpeedEl.addEventListener('input', () => {
-  animPlayer.speed = Number(animSpeedEl.value);
-  animSpeedOut.textContent = animPlayer.speed.toFixed(2);
-});
-
-animSeekEl.addEventListener('input', () => {
-  if (!animPlayer.clip) return;
-  animPlayer.seek(Number(animSeekEl.value) * animPlayer.length);
-  springSystem.reset();
-});
 
 const windStrengthEl = document.getElementById('windStrength');
 const windStrengthOut = document.getElementById('windStrengthOut');
@@ -1244,13 +632,6 @@ document.getElementById('resetPhysics')?.addEventListener('click', () => {
   springSystem.reset();
 });
 
-document.getElementById('resetAnim').addEventListener('click', () => {
-  autoWeaponAnim = null;
-  animPlayer.stop();
-  markActiveAnim();
-  syncAnimControls();
-});
-
 // ---------------------------------------------------------------- controls
 document.querySelectorAll('.tab').forEach((tab) => {
   tab.addEventListener('click', () => {
@@ -1258,7 +639,7 @@ document.querySelectorAll('.tab').forEach((tab) => {
     document.querySelectorAll('.tab-panel').forEach((panel) => {
       panel.classList.toggle('active', panel.dataset.panel === tab.dataset.tab);
     });
-    if (tab.dataset.tab === 'anim') ensureAnimations();
+    if (tab.dataset.tab === 'anim') animations.ensureAnimations();
   });
 });
 
@@ -1295,42 +676,6 @@ document.getElementById('turntableToggle').addEventListener('change', (e) => {
   turntable = e.target.checked;
 });
 
-document.getElementById('resetMorphs').addEventListener('click', () => {
-  if (!currentModel) return;
-  currentExpressionId = '';
-  document.getElementById('expressionSelect').value = '';
-  applyExpression('');
-});
-
-document.getElementById('expressionSelect').addEventListener('change', (e) => {
-  currentExpressionId = e.target.value;
-  applyExpression(currentExpressionId);
-});
-
-document.getElementById('mouthState').addEventListener('change', () => {
-  applyExpression(currentExpressionId);
-});
-
-document.getElementById('blinkToggle').addEventListener('change', (e) => {
-  autoBlink = e.target.checked;
-  blinkEnabled = autoBlink && expressionBlinkFlag();
-  if (!blinkEnabled) {
-    restoreBlinkWeights();
-    blinkState = null;
-    blinkTimer = 0;
-  } else if (!blinkState && !faceTransition) {
-    blinkTimer = nextBlinkDelay();
-  }
-  const entry = (currentCharacter?.expressions || []).find((x) => String(x.id) === String(currentExpressionId));
-  if (entry) document.getElementById('expressionInfo').textContent = expressionInfo(entry);
-});
-
-document.getElementById('resetExpression').addEventListener('click', () => {
-  currentExpressionId = '';
-  document.getElementById('expressionSelect').value = '';
-  applyExpression('');
-});
-
 const bindSlider = (id, formatter, handler) => {
   const input = document.getElementById(id);
   const out = document.getElementById(`${id}Out`);
@@ -1341,6 +686,17 @@ const bindSlider = (id, formatter, handler) => {
   input.addEventListener('input', update);
   update();
 };
+
+document.querySelector('[data-tab="scene"]').addEventListener('click', () => {
+  initScenes(scene, ground, ring, bindSlider);
+}, { once: true });
+
+document.getElementById('sceneOnly').addEventListener('change', (e) => {
+  pivot.visible = !e.target.checked;
+  if (skeletonHelper) skeletonHelper.visible = pivot.visible;
+  geoShadow.visible = pivot.visible && shadowModeEl.value === 'geometric';
+  controls.maxDistance = pivot.visible ? 7 : 35;
+});
 
 bindSlider('lightAzimuth', (v) => `${v}°`, () => setDirectionFromAngles(
   Number(document.getElementById('lightAzimuth').value),
@@ -1469,10 +825,10 @@ window.__lapis = {
   get model() { return currentModel; },
   get character() { return currentCharacter; },
   get manifest() { return manifest; },
-  get faceTransition() { return faceTransition; },
-  get blinkInfo() { return { enabled: blinkEnabled, timer: blinkTimer, active: !!blinkState, state: blinkState }; },
-  get animation() { return animPlayer; },
-  get animations() { return animLibrary; },
+  get faceTransition() { return faceState().transition; },
+  get blinkInfo() { return faceState().blink; },
+  animation: animations.player,
+  animations: animations.library,
   get spring() { return springSystem; },
   updateFaceAnimation,
   lightState,
@@ -1487,15 +843,17 @@ let fpsAccum = 0;
 
 function animate(now) {
   requestAnimationFrame(animate);
-  const dt = Math.min((now - lastTime) / 1000, 0.1);
+  const elapsed = Math.max(0, (now - lastTime) / 1000);
+  const dt = Math.min(elapsed, 0.1);
   lastTime = now;
 
   if (turntable && currentModel) {
     pivot.rotation.y += dt * 0.18;
   }
 
-  animPlayer.update(dt);
+  animations.player.update(dt);
   springSystem.update(dt);
+  updateShow(dt);
   controls.update();
   updateFaceAnimation(now, dt);
   setFrameUniforms(now / 1000, camera.aspect);
@@ -1504,7 +862,7 @@ function animate(now) {
   renderer.render(scene, camera);
 
   frames += 1;
-  fpsAccum += dt;
+  fpsAccum += elapsed;
   if (fpsAccum >= 0.5) {
     fpsEl.textContent = `${Math.round(frames / fpsAccum)} FPS`;
     frames = 0;
@@ -1527,7 +885,7 @@ async function boot() {
   buildCharacterList();
   const first = manifest.characters[0];
   if (first) await loadCharacter(first);
-  setLoading(false);
+  else setLoading(false);
   updateLight();
   requestAnimationFrame(animate);
 }

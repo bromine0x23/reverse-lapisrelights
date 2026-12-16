@@ -39,19 +39,27 @@
 
   <aside class="sidebar right">
     <nav class="tabs">
-      <button class="tab active" data-tab="look">搭配</button>
+      <button class="tab active" data-tab="look">外观</button>
       <button class="tab" data-tab="face">表情</button>
       <button class="tab" data-tab="anim">动作</button>
-      <button class="tab" data-tab="body">体型</button>
+      <button class="tab" data-tab="scene">场景</button>
       <button class="tab" data-tab="render">渲染</button>
-      <button class="tab" data-tab="info">信息</button>
     </nav>
 
     <section class="tab-panel active" data-panel="look">
-      <div class="group">
-        <div class="group-title">部件搭配 <span id="partStatus"></span></div>
+      <details open>
+        <summary>部件搭配</summary>
         <div id="slotList" class="slot-list"></div>
-      </div>
+      </details>
+      <details>
+        <summary>体型调节</summary>
+        <div id="bodyControls" class="body-controls"></div>
+        <button class="mini wide" id="resetBodyType">重置体型</button>
+      </details>
+      <details>
+        <summary>模型信息</summary>
+        <div id="modelInfo" class="info"></div>
+      </details>
     </section>
 
     <section class="tab-panel" data-panel="face">
@@ -88,9 +96,10 @@
         <div id="animList" class="anim-list"></div>
       </div>
       <div class="group">
-        <div class="group-title">播放</div>
-        <label class="switch"><input type="checkbox" id="animPlaying" /><span>播放</span></label>
-        <label class="switch"><input type="checkbox" id="animLoop" checked /><span>循环</span></label>
+        <div class="switch-grid">
+          <label class="switch"><input type="checkbox" id="animPlaying" /><span>播放</span></label>
+          <label class="switch"><input type="checkbox" id="animLoop" checked /><span>循环</span></label>
+        </div>
         <label class="slider-row">速度 <input type="range" id="animSpeed" min="0" max="2" step="0.05" value="1" /><output id="animSpeedOut"></output></label>
         <label class="slider-row anim-time">进度 <input type="range" id="animSeek" min="0" max="1" step="0.001" value="0" /><output id="animTimeOut"></output></label>
       </div>
@@ -101,10 +110,34 @@
       </div>
     </section>
 
-    <section class="tab-panel" data-panel="body">
+    <section class="tab-panel" data-panel="scene">
       <div class="group">
-        <div class="group-title">体型 <button class="mini" id="resetBodyType">重置</button></div>
-        <div id="bodyControls" class="body-controls"></div>
+        <div class="group-title"><label for="sceneSelect">场景选择</label></div>
+        <select id="sceneSelect" class="wide-select">
+          <option value="">默认展台</option>
+        </select>
+        <div class="body-note" id="sceneStatus" role="status"></div>
+      </div>
+      <div class="group" id="showControls" hidden>
+        <div class="group-title"><label for="showSong">舞台演出</label><button class="mini" id="showRestart">从头播放</button></div>
+        <select id="showSong" class="wide-select"></select>
+        <label class="slider-row anim-time">时间 <input id="showTime" type="range" min="0" max="1" step="0.01" value="0" /><output id="showTimeOut"></output></label>
+        <div class="switch-grid">
+          <label class="switch"><input id="showPlay" type="checkbox" checked /><span>播放演出</span></label>
+          <label class="switch"><input id="showLights" type="checkbox" checked /><span>舞台灯光</span></label>
+          <label class="switch"><input id="showParticles" type="checkbox" checked /><span>粒子特效</span></label>
+          <label class="switch"><input id="showProps" type="checkbox" checked /><span>道具与材质动画</span></label>
+        </div>
+        <div id="showInfo" class="body-note"></div>
+      </div>
+      <div class="group" id="sceneControls" hidden>
+        <div class="group-title">场景调整 <button class="mini" id="resetScene">重置</button></div>
+        <label class="switch"><input type="checkbox" id="sceneOnly" /><span>仅显示场景</span></label>
+        <label class="slider-row">朝向 <input type="range" id="sceneYaw" min="-180" max="180" step="1" value="0" /><output id="sceneYawOut"></output></label>
+        <label class="slider-row">左右 <input type="range" id="sceneX" min="-12" max="12" step="0.05" value="0" /><output id="sceneXOut"></output></label>
+        <label class="slider-row">前后 <input type="range" id="sceneZ" min="-12" max="12" step="0.05" value="0" /><output id="sceneZOut"></output></label>
+        <label class="slider-row">高度 <input type="range" id="sceneY" min="-2" max="2" step="0.01" value="0" /><output id="sceneYOut"></output></label>
+        <label class="slider-row">亮度 <input type="range" id="sceneBrightness" min="0.2" max="2" step="0.05" value="1" /><output id="sceneBrightnessOut"></output></label>
       </div>
     </section>
 
@@ -135,38 +168,29 @@
         </div>
       </div>
       <div class="group">
-        <div class="group-title">主光源与像素光</div>
+        <div class="group-title">光照与曝光</div>
         <label class="slider-row">方位 <input type="range" id="lightAzimuth" min="-180" max="180" step="1" value="-30" /><output id="lightAzimuthOut"></output></label>
         <label class="slider-row">高度 <input type="range" id="lightElevation" min="-10" max="89" step="1" value="38" /><output id="lightElevationOut"></output></label>
         <label class="slider-row">强度 <input type="range" id="lightIntensity" min="0" max="2" step="0.01" value="1" /><output id="lightIntensityOut"></output></label>
         <label class="slider-row">环境光 <input type="range" id="ambient" min="0" max="1" step="0.01" value="0.76" /><output id="ambientOut"></output></label>
+        <label class="slider-row">曝光 <input type="range" id="exposure" min="0.3" max="2" step="0.01" value="1" /><output id="exposureOut"></output></label>
         <label class="switch"><input type="checkbox" id="pixelLightToggle" /><span>自定义补光 (PIXELLIGHT1)</span></label>
       </div>
       <div class="group">
-        <div class="group-title">材质</div>
+        <div class="group-title">材质与描边</div>
         <label class="slider-row">明暗过渡 <input type="range" id="rampSoftness" min="0.2" max="3" step="0.05" value="1" /><output id="rampSoftnessOut"></output></label>
         <label class="slider-row">阴影色 <input type="range" id="shadeStrength" min="0" max="1.5" step="0.01" value="1" /><output id="shadeStrengthOut"></output></label>
         <label class="slider-row">局部阴影 <input type="range" id="aoStrength" min="0" max="1" step="0.01" value="1" /><output id="aoStrengthOut"></output></label>
         <label class="slider-row">边缘光 <input type="range" id="rim" min="0" max="2" step="0.01" value="1" /><output id="rimOut"></output></label>
         <label class="slider-row">场景染色 <input type="range" id="sceneRim" min="0" max="1" step="0.01" value="0" /><output id="sceneRimOut"></output></label>
-      </div>
-      <div class="group">
-        <div class="group-title">描边</div>
         <label class="slider-row">描边宽度 <input type="range" id="outlineWidth" min="0" max="3" step="0.05" value="1" /><output id="outlineWidthOut"></output></label>
       </div>
-      <div class="group">
-        <div class="group-title">画面</div>
-        <label class="slider-row">曝光 <input type="range" id="exposure" min="0.3" max="2" step="0.01" value="1" /><output id="exposureOut"></output></label>
-      </div>
     </section>
 
-    <section class="tab-panel" data-panel="info">
-      <div id="modelInfo" class="info"></div>
-    </section>
-
+    <div id="partStatus" role="status"></div>
     <div class="sidebar-footer">
       <div class="group-title">显示</div>
-      <div class="footer-switches">
+      <div class="switch-grid">
         <label class="switch"><input type="checkbox" id="outlineToggle" checked /><span>描边</span></label>
         <label class="switch"><input type="checkbox" id="physicsToggle" checked /><span>物理</span></label>
         <label class="switch"><input type="checkbox" id="wireframeToggle" /><span>线框</span></label>

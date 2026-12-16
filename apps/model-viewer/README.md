@@ -7,6 +7,8 @@
 
 ## 功能
 
+- **场景**：在默认展台与游戏 3D 场景之间切换，支持调整朝向、位置、高度和亮度；「仅显示场景」隐藏角色并扩大缩放范围。
+- **舞台演出**：按游戏曲目播放灯光、粒子和道具动画，支持暂停、拖动时间轴、从头播放和分项开关。
 - 25 位角色；**头部 / 发型 / 服装 / 武器 / 头饰 / 面部（上/下）/ 腰部 / 背部** 可按槽位自由组合
 - 每位角色约 25 套服装、3 把武器（来自 `CharacterRole.WeaponAvatarList`，共 68 件唯一武器）、35 个头饰，以及面部 / 腰部 / 背部配件
 - 槽位内容来自游戏参数数据库（`CharAvatarListData` + `AvatarData`），不依赖第三方预设组合
@@ -27,7 +29,7 @@
   自动把相机移到脸前并关闭自动旋转，不同身高与体型参数都适用
 - 描边 / 线框 / 骨骼 / 自动旋转与「重置视角」「面部视角」固定在右侧面板底部，
   切换子菜单时始终可见
-- 按角色 `SCL_*`（`ScaleSettings`）还原体型：身高比例、颈/头骨骼缩放、胸部 BlendShape；「体型」页可逐项调节（初始值取自角色），并支持重置
+- 「外观」页包含部件搭配、体型调节和模型信息，默认展开部件搭配。体型初始值来自角色 `SCL_*`（`ScaleSettings`），可调节身高比例、颈/头骨骼缩放、胸部 BlendShape，并支持重置
 - **动作**：把游戏内 Humanoid 动画离线烘焙成骨骼轨道（当前 289 条：通用 / 互动 / 好感），
   按分类与关键字选择，支持播放 / 暂停 / 循环 / 速度 / 进度拖动；切换动作与关闭时
   有 0.22 s 交叉淡入，头发、帽子等挂件会随头部骨骼一起运动
@@ -44,6 +46,66 @@ python tools/dev_server.py 8765
 
 任意静态服务器即可（例如 `python -m http.server 8765`）；`dev_server.py`
 额外提供 `POST /__shot` 截图接口，便于自动化视觉回归。
+
+## 场景预览
+
+在 `apps/model-viewer` 下使用安装了 `tools/requirements.txt` 依赖的 Python：
+
+```shell
+python tools/export_scenes.py                  # 导出主界面、舞台和战斗场景
+python tools/export_scenes.py --stages         # 仅追加或更新全部演出舞台
+python tools/export_scenes.py --battles        # 仅追加或更新全部本地战斗场景
+python tools/export_scenes.py bg202 bg302_mix  # 按预制体名追加或更新
+```
+
+刷新页面，打开右侧「场景」页。列表按主界面 → 舞台 → 战斗排列，组内按资源编号排序。
+「重置」恢复当前场景的初始站位与亮度；选「默认展台」退出场景。切换角色会保留场景。
+
+舞台覆盖 `scene_stage` 下的 8 个目录，每个目录保留一个预制体。选择器按演唱组合标注舞台：
+用时间轴 `MUSIC_####` 的编号匹配 `SongSubtitleData.Bank` 的 `MUSIC_CD_####`，
+再由 `SongSubtitleData.Team → CharacterTeam.ID` 查得组合名。
+下表中的中文布景描述仅用于辨认场景。
+
+| 目录 | 演唱组合 | 预制体 | 布景 |
+| --- | --- | --- | --- |
+| BG301 | supernova | `bg301` | 彩窗礼堂 |
+| BG302 | IV KLORE | `bg302_mix` | 水晶时钟，玻璃地板用半透明材质近似 |
+| BG303 | 未匹配 | `bg303` | `BG303_all` 未绑定贴图，使用受光白模 |
+| BG304 | この花は乙女 | `bg304` | 灯笼楼阁；`bg304_11` 是单独的装饰部件 |
+| BG305 | シュガーポケッツ | `bg305` | 旋转木马 |
+| BG306 | Sadistic★Candy | `bg306` | 糖果乐园 |
+| BG307 | Ray | `bg307` | 金色乐谱 |
+| BG2004 | LiGHTs | `bg2004` | 暮色城堡 |
+
+战斗场景按本地 `scene_battle` 目录收录，排除独立特效与道具。当前资源包共 35 个目录、
+89 个场景（约 0.96 GiB），其中 63 个可匹配 `BattleStage` 的 `SessionSceneId`、
+`MainSceneId` 或 `BossSceneId`。另有 `BG0023_01b`、`BG201` 两条引用缺少本地场景预制体。
+`BG3001` 预览启用默认隐藏的布景组，蒙皮布景按绑定姿势静态展示。
+
+导出器从 `sceneassets/scene_*/<目录>/prefab.bdl` 读取场景预制体，
+把启用的静态网格、主贴图、烘焙光照贴图和天空盒立方体贴图写入 `models/scenes/<名称>.glb`，
+并更新 `models/scenes.index.json`。浏览器按需加载场景文件。
+光照使用第二套 UV（缺失时回退到第一套）近似还原。
+部分布景仅制作了原镜头可见的区域，转到背面或拉远时可能看到空白。
+
+### 舞台演出
+
+旧版静态舞台需要重新运行 `python tools/export_scenes.py --stages` 后刷新页面。
+选中舞台后，在「舞台演出」下选择曲目。演出时钟独立于角色动作，默认循环播放。
+可暂停后拖动时间滑块查看某一帧；例如 BG304 / `MUSIC_0010` 的升降台在 50.4 秒开始上升，
+BG305 / `MUSIC_0012` 可以观察旋转木马和气球，BG306 / `MUSIC_0006` 可查看动物和糖果特效。
+
+| 数据 | 用途 |
+| --- | --- |
+| `BattleStage.MainSceneId → SceneData.Resource`、`BattleStage.LiveTimeLine → TimelineData.Path` | 从 MasterData 匹配 15 条曲目时间轴（0001–0013、0028、0029）。BG303 仅预览灯具。 |
+| `battle/song/music_*/timeline.bdl` | `Light Track` 驱动角色与场景染色；`VFX Light Track` 驱动灯组显隐、位置、角度和颜色；`Eff Track` / `Eff Light Track` 驱动舞台机关及特效。 |
+| `VolumetricLightBeam`、`SimpleProjector` | 按预制体参数绘制渐隐光锥与地面光斑。 |
+| `ParticleSystem`、`ParticleSystemRenderer` | 读取发射率、爆发、形状、寿命、速度、重力、颜色、透明度和贴图，用固定种子重建可拖动的粒子。 |
+| `AnimatorController`、场景材质 | 读取可绑定的道具动画片段、主贴图和遮罩滚动参数。 |
+
+导出器按相对路径 CRC32 绑定轨道，将关键帧与灯具、粒子参数嵌入 GLB。浏览器直接采样
+`StreamedClip` 三次曲线。灯光混合、体积光、粒子和投影为实时近似；未模拟完整的 Unity
+粒子模块、Animator 状态机、后处理、演出相机、音乐与群舞。曲目选择只控制布景演出。
 
 ## 数据来源
 
@@ -251,11 +313,12 @@ python tools/bake_animations.py --category battle --category dance --merge
 输出：
 
 ```
-models/animations/
-  index.json          # fps / bones / clips[]（name / category / file / length / frames / pos / oneshot）
-  other/*.bin         # 通用（actor/common）
-  favor/*.bin         # 互动（actor/favor）
-  favor_like/*.bin    # 好感（actor/favor/like）
+models/
+  animations.index.json  # fps / bones / clips[]，file 相对于 animations/
+  animations/
+    other/*.bin          # 通用（actor/common）
+    favor/*.bin          # 互动（actor/favor）
+    favor_like/*.bin     # 好感（actor/favor/like）
 ```
 
 每个 `.bin` 为小端：`LPAN` + `u32 version` + `u32 frames` + `u32 bones` +
@@ -294,11 +357,15 @@ models/animations/
 资产目录由 `LAPIS_ASSETS_DIR` 环境变量指定（默认
 `assets/asset-202210111325-2-9d49b56a1f`），见仓库根目录 `.env`。
 
-输出：
+索引集中在 `models/` 根目录。已有导出只需将 `animations/index.json` 和
+`scenes/index.json` 分别移至根目录并改名为 `animations.index.json` 和
+`scenes.index.json`，无需重新导出二进制资源。
 
 ```
 models/
   manifest.json          # 索引：teams / slotOrder / 表情名称表 / 角色索引（含 file）
+  animations.index.json  # 烘焙动作索引（fps / bones / clips）
+  scenes.index.json      # 场景 ID -> 分组
   parts.index.json       # 仅导出用：部件 key -> Unity 资源路径（查看器不加载）
   parts.names.csv        # 可手工编辑（Excel）：key/name/dir/bundle，重跑 build_parts_catalog 生效
   characters/
@@ -309,8 +376,9 @@ models/
         model.glb        # 单个部件的骨骼/蒙皮/BlendShape/贴图
         model.json       # 材质、Shader 参数、贴图索引、统计信息
   animations/
-    index.json           # 烘焙动作索引（fps / bones / clips）
     other/ favor/ favor_like/  # 按分类存放的 *.bin 骨骼轨道，按需加载
+  scenes/
+    <场景 ID>.glb        # 场景模型和贴图
 ```
 
 部件目录取自资源路径（`Actors/Avatars/<目录>/...`），因此共享部件都在 `all/`，
@@ -325,17 +393,26 @@ models/
 ```
 index.html          页面结构
 styles.css          UI 样式
-js/app.js           场景、相机、灯光、槽位 / 表情 / 动作 UI
+js/app.js           渲染循环、相机、灯光、角色切换与槽位 / 体型 UI
+js/resources.js     GLB 资源回收（几何、骨架、材质、纹理和位图）
+js/face.js          表情、眨眼、口型与形态滑块
+js/animation-panel.js  动作选择、播放控件与装备姿态联动
+js/spring.js        弹簧骨骼模拟与风力
+js/scenes.js        3D 场景加载、烘焙光照、站位预设与资源释放
+js/stage-show.js    演出时钟、曲线采样、灯色与道具动画
+js/stage-fx.js      体积光束、光斑和粒子渲染
 js/model.js         部件加载、材质重建、描边、表情、动作姿态与挂件跟随
 js/animation.js     动作索引、二进制轨道解码、播放 / 淡入 / 根位移
 js/shaders.js       卡通着色 / 描边 Shader
-vendor/three/       three.js r170（本地化，无 CDN 依赖）
+vendor/three/       three.js r187（本地化，无 CDN 依赖）
 tools/
   lapis_assets.py         AssetBundle 读取、CAB 索引、跨包引用解析
   lapis_gltf.py           极简 GLB 写入器
   export_avatar.py        单个部件导出（骨骼、蒙皮、BlendShape、贴图）
   build_parts_catalog.py  从 MasterData 生成槽位清单
   export_parts.py         批量导出部件
+  export_scenes.py        场景预制体导出与索引生成
+  stage_show.py           舞台曲目匹配、灯具、粒子及动画轨道导出
   bake_animations.py      调起 Unity 批量烘焙 Humanoid 动作
   unity-baker/            Unity 2019.4 烘焙工程（Assets/Editor/AnimationBaker.cs）
   dev_server.py           静态服务器 + 截图接口

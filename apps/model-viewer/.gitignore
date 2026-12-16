@@ -1,6 +1,7 @@
-# generated model exports (large binaries, regenerate with tools/build_catalog.py)
+# Keep catalogs separate from generated asset directories.
 models/*
-!models/manifest.json
+!models/*.json
+!models/*.csv
 tools/unity-baker/*
 
 # derived indexes / screenshots / logs

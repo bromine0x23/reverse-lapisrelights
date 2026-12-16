@@ -113,10 +113,11 @@ def main() -> int:
         choices=list(CATEGORY_BUNDLES),
         help="要烘焙的分类（可重复；默认 common / favor / favor-like）",
     )
-    parser.add_argument("--merge", action="store_true", help="保留 index.json 里其他分类的条目")
+    parser.add_argument("--merge", action="store_true", help="保留动作索引里其他分类的条目")
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--unity", default=None)
-    parser.add_argument("--out", default=str(APP / "models" / "animations"))
+    parser.add_argument("--out", default=str(APP / "models" / "animations"),
+                        help="轨道目录，索引写入同级的 <目录名>.index.json")
     parser.add_argument("--log", default=str(APP / ".cache" / "bake_animations.log"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -172,7 +173,7 @@ def main() -> int:
             print("  " + line, file=sys.stderr)
         return result.returncode
 
-    index_path = out / "index.json"
+    index_path = out.with_name(out.name + ".index.json")
     data = json.loads(index_path.read_text(encoding="utf-8"))
     counts: dict[str, int] = {}
     for clip in data.get("clips", []):

@@ -54,7 +54,6 @@ export class AnimationLibrary {
     this.base = base;
     this.index = null;
     this.bones = null;
-    this.boneIndex = null;
     this.groups = null;
     this.categories = null;
     this.cache = new Map();
@@ -72,12 +71,11 @@ export class AnimationLibrary {
   }
 
   async _load() {
-    const response = await fetch(`${this.base}/index.json`);
+    const response = await fetch(`${this.base}.index.json`);
     if (!response.ok) throw new Error(`animations: ${response.status}`);
     const index = await response.json();
     this.index = index;
     this.bones = index.bones.map((name) => name.toLowerCase());
-    this.boneIndex = new Map(this.bones.map((name, i) => [name, i]));
     this.groups = new Map();
     this.categories = [];
     for (const entry of index.clips) {
@@ -117,48 +115,6 @@ export class AnimationLibrary {
       throw error;
     }
   }
-
-  /** Sample a clip into a pose (bone order matches `clipBones(entry)`). */
-  async pose(entry, time = 0) {
-    const clip = await this.clip(entry);
-    const bones = this.clipBones(entry);
-    const count = bones.length;
-    const quats = bones.map(() => new THREE.Quaternion());
-    const last = clip.frames - 1;
-    const x = Math.max(0, Math.min(last, time * clip.fps));
-    const i0 = Math.floor(x);
-    const i1 = Math.min(last, i0 + 1);
-    const frac = x - i0;
-    const data = clip.quats;
-    const inv = 1 / 32767;
-    for (let i = 0; i < count; i++) {
-      const a = i0 * count * 4 + i * 4;
-      const qa = _quatA.set(data[a] * inv, data[a + 1] * inv, data[a + 2] * inv, data[a + 3] * inv);
-      const target = quats[i];
-      if (frac <= 0 || i1 === i0) {
-        target.copy(qa);
-      } else {
-        const b = i1 * count * 4 + i * 4;
-        const qb = _quatB.set(data[b] * inv, data[b + 1] * inv, data[b + 2] * inv, data[b + 3] * inv);
-        target.slerpQuaternions(qa, qb, frac);
-      }
-    }
-    let rootPos = null;
-    const slot = clip.entry.pos
-      ? clip.entry.pos.findIndex((name) => name.toLowerCase() === 'bip001')
-      : -1;
-    if (clip.pos && slot >= 0) {
-      const stride = clip.posCount * 3;
-      const p0 = i0 * stride + slot * 3;
-      const p1 = i1 * stride + slot * 3;
-      rootPos = new THREE.Vector3(
-        clip.pos[p0] + (clip.pos[p1] - clip.pos[p0]) * frac,
-        clip.pos[p0 + 1] + (clip.pos[p1 + 1] - clip.pos[p0 + 1]) * frac,
-        clip.pos[p0 + 2] + (clip.pos[p1 + 2] - clip.pos[p0 + 2]) * frac
-      );
-    }
-    return { quats, rootPos };
-  }
 }
 
 export class AnimationPlayer {
@@ -186,7 +142,12 @@ export class AnimationPlayer {
     return this.clip ? this.clip.length : 0;
   }
 
+  cancelPending() {
+    this._token++;
+  }
+
   attach(model) {
+    this.cancelPending();
     this.model = model;
     this.fadeFrom = null;
     this.fadeTime = 0;
@@ -204,8 +165,14 @@ export class AnimationPlayer {
   async play(entry) {
     if (!this.model || !this.library || !entry) return;
     const token = ++this._token;
-    const clip = await this.library.clip(entry);
-    if (token !== this._token) return;
+    let clip;
+    try {
+      clip = await this.library.clip(entry);
+    } catch (error) {
+      if (token !== this._token) return false;
+      throw error;
+    }
+    if (token !== this._token) return false;
     const bones = this.library.clipBones(entry);
     this._bones = bones;
     this.model.setAnimationBones(bones);
@@ -233,11 +200,11 @@ export class AnimationPlayer {
       this._quats = bones.map(() => new THREE.Quaternion());
     }
     this.update(0);
-    if (this.onTime) this.onTime(this.time, this.length, this.playing);
+    return true;
   }
 
   stop(immediate = false) {
-    this._token++;
+    this.cancelPending();
     this.entry = null;
     this.clip = null;
     this.time = 0;
@@ -259,12 +226,6 @@ export class AnimationPlayer {
     if (this.onTime) this.onTime(0, 0, false);
   }
 
-  /** Re-apply the model's base pose when no clip is active. */
-  refreshBase() {
-    if (this.clip || !this.model) return;
-    this.model.applyAnimationPose(null, null, null, 1);
-  }
-
   seek(time) {
     if (!this.clip) return;
     this.time = Math.max(0, Math.min(this.clip.length, time));
@@ -273,7 +234,6 @@ export class AnimationPlayer {
     this.fadeFrom = null;
     this.fadeTime = 0;
     this.update(0);
-    if (this.onTime) this.onTime(this.time, this.length, this.playing);
   }
 
   _sample(time) {
@@ -326,6 +286,7 @@ export class AnimationPlayer {
       if (this.loop) {
         if (t >= this.clip.length) {
           t = this.clip.length > 0 ? t % this.clip.length : 0;
+          this.time = t;
         }
       } else if (t >= this.clip.length) {
         t = this.clip.length;

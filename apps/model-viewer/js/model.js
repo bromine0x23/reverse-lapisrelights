@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { disposeAsset } from './resources.js';
 import { vertexShader, fragmentShader, outlineVertexShader, outlineFragmentShader } from './shaders.js';
 
 const loader = new GLTFLoader();
@@ -36,7 +37,7 @@ export const lightState = {
 
 const sharedUniforms = {
   uLightDir: { value: lightState.direction },
-  uLightColor: { value: lightState.color },
+  uLightColor: { value: lightState.color.clone() },
   uAmbientColor: { value: lightState.ambient },
   uLightPower: { value: lightState.intensity },
   uRampSoftness: { value: lightState.rampSoftness },
@@ -64,7 +65,10 @@ export function syncLightUniforms() {
   sharedUniforms.uPixelLightEnabled.value = lightState.pixelLightEnabled ? 1.0 : 0.0;
 }
 
+export const stageTint = new THREE.Color();
+
 export function setFrameUniforms(timeSec, aspect) {
+  sharedUniforms.uLightColor.value.copy(lightState.color).multiply(stageTint);
   sharedUniforms.uTime.value = timeSec;
   if (aspect > 0) sharedUniforms.uAspect.value = aspect;
 }
@@ -101,7 +105,7 @@ async function loadTexture(parser, index, colorSpace) {
   return texture;
 }
 
-async function buildToonMaterial(mesh, descriptor, textures, fallback) {
+function buildToonMaterial(mesh, descriptor, textures, fallback) {
   const { defines, kind } = materialKind(descriptor);
   const floats = (descriptor && descriptor.floats) || {};
   const colors = (descriptor && descriptor.colors) || {};
@@ -233,48 +237,67 @@ function buildOutlineMaterial(baseMaterial, mesh) {
 }
 
 /** One exported avatar part (body, hair, hat, glasses, ...). */
-export class PartModel {
+// Additional passes share geometry, skinning and morph weights with the source.
+function addMeshPass(mesh, material, suffix, order) {
+  const pass = mesh.isSkinnedMesh
+    ? new THREE.SkinnedMesh(mesh.geometry, material)
+    : new THREE.Mesh(mesh.geometry, material);
+  if (mesh.isSkinnedMesh) {
+    pass.bind(mesh.skeleton, mesh.bindMatrix);
+    pass.bindMode = mesh.bindMode;
+  }
+  pass.morphTargetInfluences = mesh.morphTargetInfluences;
+  pass.morphTargetDictionary = mesh.morphTargetDictionary;
+  pass.name = `${mesh.name}_${suffix}`;
+  pass.position.copy(mesh.position);
+  pass.quaternion.copy(mesh.quaternion);
+  pass.scale.copy(mesh.scale);
+  pass.frustumCulled = false;
+  pass.renderOrder = order;
+  mesh.parent.add(pass);
+  return pass;
+}
+
+class PartModel {
   constructor(key, gltf, descriptor, slot) {
     this.key = key;
-    this.gltf = gltf;
     this.descriptor = descriptor;
     this.slot = slot;
     this.root = gltf.scene;
     this.materials = [];
     this.outlines = [];
-    this.transparentBacks = [];
     this.meshes = [];
-    this.tmpTextures = [];
+    this.textures = new Map();
   }
 
   static async load(key, slot, dir, onProgress) {
     const base = dir ? `models/parts/${dir}/${key}` : `models/parts/${key}`;
     const [gltf, descriptor] = await Promise.all([
-      new Promise((resolve, reject) =>
-        loader.load(`${base}/model.glb`, resolve, onProgress, reject)
-      ),
+      loader.loadAsync(`${base}/model.glb`, onProgress),
       fetch(`${base}/model.json`).then((r) => {
         if (!r.ok) throw new Error(`model.json: ${r.status}`);
         return r.json();
       }),
     ]);
     const part = new PartModel(key, gltf, descriptor, slot);
-    await part.prepare();
-    return part;
+    try {
+      await part.prepare(gltf.parser);
+      return part;
+    } catch (error) {
+      part.dispose();
+      throw error;
+    }
   }
 
-  async prepare() {
-    const parser = this.gltf.parser;
+  async prepare(parser) {
     const materialDescriptors = this.descriptor.materials || {};
-    const textureCache = new Map();
 
     const textureFor = async (entry, colorSpace) => {
       if (!entry) return null;
       const cacheKey = `${entry.index}:${colorSpace}`;
-      if (textureCache.has(cacheKey)) return textureCache.get(cacheKey);
+      if (this.textures.has(cacheKey)) return this.textures.get(cacheKey);
       const tex = await loadTexture(parser, entry.index, colorSpace);
-      textureCache.set(cacheKey, tex);
-      this.tmpTextures.push(tex);
+      this.textures.set(cacheKey, tex);
       return tex;
     };
 
@@ -295,8 +318,8 @@ export class PartModel {
         specular: await textureFor(descriptor.textures?.specular, THREE.SRGBColorSpace),
         feature: await textureFor(descriptor.textures?.feature, THREE.NoColorSpace),
       };
-      const toon = await buildToonMaterial(mesh, descriptor, textures, fallback);
-      mesh.userData.gltfMaterial = fallback;
+      const toon = buildToonMaterial(mesh, descriptor, textures, fallback);
+      mesh.userData.gltfMaterial = mesh.material;
       mesh.userData.toonMaterial = toon;
       mesh.material = toon;
       this.materials.push(toon);
@@ -308,69 +331,24 @@ export class PartModel {
         backMat.side = THREE.BackSide;
         backMat.depthWrite = false;
         backMat.uniforms = toon.uniforms;
-        let backMesh;
-        if (mesh.isSkinnedMesh) {
-          backMesh = new THREE.SkinnedMesh(mesh.geometry, backMat);
-          backMesh.bind(mesh.skeleton, mesh.bindMatrix);
-          backMesh.bindMode = mesh.bindMode;
-          backMesh.morphTargetInfluences = mesh.morphTargetInfluences;
-          backMesh.morphTargetDictionary = mesh.morphTargetDictionary;
-        } else {
-          backMesh = new THREE.Mesh(mesh.geometry, backMat);
-        }
-        backMesh.name = `${mesh.name}_transBack`;
-        backMesh.position.copy(mesh.position);
-        backMesh.quaternion.copy(mesh.quaternion);
-        backMesh.scale.copy(mesh.scale);
-        backMesh.frustumCulled = false;
-        backMesh.castShadow = false;
-        backMesh.receiveShadow = false;
-        backMesh.renderOrder = 1;
+        mesh.userData.transparentBack = addMeshPass(mesh, backMat, 'transBack', 1);
         mesh.renderOrder = 2;
-        mesh.parent.add(backMesh);
-        mesh.userData.transparentBack = backMesh;
-        this.transparentBacks.push(backMesh);
         this.materials.push(backMat);
       }
 
-      let outline = null;
       if (!toon.transparent && toon.userData.hasOutlinePass) {
         const outlineMaterial = buildOutlineMaterial(toon, mesh);
-        if (mesh.isSkinnedMesh) {
-          outline = new THREE.SkinnedMesh(mesh.geometry, outlineMaterial);
-          outline.bind(mesh.skeleton, mesh.bindMatrix);
-          outline.bindMode = mesh.bindMode;
-          outline.morphTargetInfluences = mesh.morphTargetInfluences;
-          outline.morphTargetDictionary = mesh.morphTargetDictionary;
-        } else {
-          outline = new THREE.Mesh(mesh.geometry, outlineMaterial);
-        }
-        outline.name = `${mesh.name}_outline`;
-        outline.position.copy(mesh.position);
-        outline.quaternion.copy(mesh.quaternion);
-        outline.scale.copy(mesh.scale);
-        outline.frustumCulled = false;
-        outline.castShadow = false;
-        outline.receiveShadow = false;
-        outline.renderOrder = -1;
-        mesh.parent.add(outline);
+        const outline = addMeshPass(mesh, outlineMaterial, 'outline', -1);
         mesh.userData.outline = outline;
         this.outlines.push(outline);
       }
     }
 
-    this.root.traverse((obj) => {
-      if (obj.isMesh && !obj.name.endsWith('_outline') && !obj.name.endsWith('_transBack')) {
-        obj.castShadow = true;
-        obj.receiveShadow = true;
-        obj.frustumCulled = false;
-      }
-    });
-    this.setShaderLOD(lightState.shaderLOD);
-  }
-
-  setVisible(visible) {
-    this.root.visible = visible;
+    for (const mesh of this.meshes) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
+    }
     this.setShaderLOD(lightState.shaderLOD);
   }
 
@@ -412,40 +390,8 @@ export class PartModel {
     for (const material of this.materials) material.wireframe = enabled;
   }
 
-  getMorphTargets() {
-    const groups = [];
-    for (const mesh of this.meshes) {
-      if (!mesh.morphTargetDictionary) continue;
-      groups.push({ mesh, names: Object.keys(mesh.morphTargetDictionary) });
-    }
-    return groups;
-  }
-
-  setMorphInfluence(mesh, index, value) {
-    if (!mesh.morphTargetInfluences) return;
-    mesh.morphTargetInfluences[index] = value;
-    const outline = mesh.userData.outline;
-    if (outline && outline.morphTargetInfluences) outline.morphTargetInfluences[index] = value;
-    const back = mesh.userData.transparentBack;
-    if (back && back.morphTargetInfluences) back.morphTargetInfluences[index] = value;
-  }
-
   dispose() {
-    for (const mesh of this.meshes) {
-      mesh.geometry?.dispose();
-      const material = mesh.userData.toonMaterial;
-      if (material) {
-        for (const value of Object.values(material.uniforms || {})) {
-          if (value && value.value && value.value.isTexture) value.value.dispose();
-        }
-        material.dispose?.();
-      }
-      mesh.userData.outline?.material?.dispose?.();
-      mesh.userData.transparentBack?.material?.dispose?.();
-      mesh.userData.gltfMaterial?.dispose?.();
-    }
-    for (const tex of this.tmpTextures) tex.dispose?.();
-    this.root.removeFromParent();
+    disposeAsset(this.root, this.textures.values());
   }
 }
 
@@ -455,47 +401,44 @@ export class CharacterModel {
     this.root = new THREE.Group();
     this.parts = new Map();
     this._tokens = new Map();
-    this.morphGroups = [];
     // skeleton animation (see js/animation.js)
     this.animBones = null;
     this.animNodes = null;
     this._animIndex = null;
-    this._bipIndex = -1;
     this._anchored = null;
     this._anchorNodes = null;
     this._restMatrices = null;
     this._restInverse = null;
-    this._basePose = null;
-    this._baseRoot = null;
   }
 
   async setPart(slot, entry, onProgress) {
-    const token = (this._tokens.get(slot) || 0) + 1;
+    const token = Symbol(slot);
     this._tokens.set(slot, token);
-    const old = this.parts.get(slot);
-    if (old) {
-      old.dispose();
-      this.parts.delete(slot);
+    let part;
+    try {
+      if (entry) part = await PartModel.load(entry.key, slot, entry.dir, onProgress);
+    } catch (error) {
+      if (this._tokens.get(slot) !== token) return false;
+      throw error;
     }
-    if (!entry) return null;
-    const part = await PartModel.load(entry.key, slot, entry.dir, onProgress);
     if (this._tokens.get(slot) !== token) {
-      part.dispose();
-      return null;
+      part?.dispose();
+      return false;
+    }
+    this.parts.get(slot)?.dispose();
+    if (!part) {
+      this.parts.delete(slot);
+      return true;
     }
     this.parts.set(slot, part);
     this.root.add(part.root);
     part.setOutlineWidth(lightState.outlineScale);
     part.setOutline(lightState.outline && this.root.visible);
-    return part;
+    return true;
   }
 
   getPart(slot) {
     return this.parts.get(slot) || null;
-  }
-
-  setSlotVisible(slot, visible) {
-    this.parts.get(slot)?.setVisible(visible);
   }
 
   setOutline(enabled) {
@@ -542,21 +485,9 @@ export class CharacterModel {
     }
   }
 
-  getMorphTargets() {
-    const groups = [];
-    for (const part of this.parts.values()) {
-      for (const group of part.getMorphTargets()) groups.push({ ...group, part });
-    }
-    return groups;
-  }
-
   setMorphInfluence(mesh, index, value) {
     if (!mesh.morphTargetInfluences) return;
     mesh.morphTargetInfluences[index] = value;
-    const outline = mesh.userData.outline;
-    if (outline && outline.morphTargetInfluences) outline.morphTargetInfluences[index] = value;
-    const back = mesh.userData.transparentBack;
-    if (back && back.morphTargetInfluences) back.morphTargetInfluences[index] = value;
   }
 
   // ----------------------------------------------------------------
@@ -579,7 +510,6 @@ export class CharacterModel {
     }
     this.animBones = bones;
     this._animIndex = nextIndex;
-    this._bipIndex = this._animIndex.has('bip001') ? this._animIndex.get('bip001') : -1;
     this._rebuildAnimNodes();
   }
 
@@ -620,19 +550,6 @@ export class CharacterModel {
 
   /**
    * Apply a baked pose.  `quats` is an array of THREE.Quaternion in
-   * `animBones` order (or null for the bind pose); `posIndex` is the bone
-   * that carries root translation (`Bip001`) and `rootPosition` its local
-   * position.  If `fadeFrom` is given, node transforms are blended from that
-   * snapshot by `fadeT` (0..1).
-   */
-  /** Pose used when no clip is active; null restores bind. */
-  setBasePose(pose) {
-    this._basePose = pose?.quats || null;
-    this._baseRoot = pose?.rootPos || null;
-  }
-
-  /**
-   * Apply a baked pose.  `quats` is an array of THREE.Quaternion in
    * `animBones` order (or null for the bind/base pose); `posMap` maps bone
    * indices to local positions (root `Bip001` plus any animated weapon /
    * attachment-point bones).  If `fadeFrom` is given, node transforms are
@@ -642,14 +559,11 @@ export class CharacterModel {
     const lists = this.animNodes;
     if (!lists) return;
     const blend = !!fadeFrom && fadeFrom.size > 0 && fadeT < 1;
-    // with no clip, fall back to the current base pose (if any), then bind
-    const base = quats ? null : this._basePose;
-    const baseRoot = quats ? null : this._baseRoot;
     for (let i = 0; i < lists.length; i++) {
       const nodes = lists[i];
       if (!nodes) continue;
-      const targetQ = quats ? quats[i] : base ? base[i] : null;
-      const targetP = posMap ? posMap.get(i) : (i === this._bipIndex ? baseRoot : null);
+      const targetQ = quats?.[i];
+      const targetP = posMap?.get(i);
       for (const node of nodes) {
         const rest = node.userData;
         let q = targetQ || rest.__restQ;
@@ -816,7 +730,9 @@ export class CharacterModel {
     //    once while the skeleton is still in its bind pose; later calls
     //    (slot / body-type changes) may run while a clip is playing.
     let restMatrices = this._restMatrices;
-    if (!restMatrices) {
+    if (!restMatrices || this._referencePart !== refPart) {
+      this._referencePart = refPart;
+      this._anchorNodes = null;
       this.root.updateMatrixWorld(true);
       const bindInv = new THREE.Matrix4().copy(this.root.matrixWorld).invert();
       restMatrices = new Map();
@@ -939,6 +855,7 @@ export class CharacterModel {
   }
 
   dispose() {
+    this._tokens.clear();
     for (const part of this.parts.values()) part.dispose();
     this.parts.clear();
     this.root.removeFromParent();
