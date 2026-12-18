@@ -11,25 +11,17 @@ public class UniWebViewSafeBrowsing : UnityEngine.Object
 {
     public delegate void OnSafeBrowsingFinishedDelegate(UniWebViewSafeBrowsing browsing);
 
-    private OnSafeBrowsingFinishedDelegate OnSafeBrowsingFinished;   // 0x18
+    // RVA: 0x18AAF74 / 0x18AB018
+    public event OnSafeBrowsingFinishedDelegate OnSafeBrowsingFinished;   // 0x18
     private string id;                                               // 0x20
     private UniWebViewNativeListener listener;                       // 0x28
     private string url;                                              // 0x30
-
-    public void add_OnSafeBrowsingFinished(OnSafeBrowsingFinishedDelegate value)
-    {
-        OnSafeBrowsingFinished += value;
-    }
-
-    public void remove_OnSafeBrowsingFinished(OnSafeBrowsingFinishedDelegate value)
-    {
-        OnSafeBrowsingFinished -= value;
-    }
 
     // RVA: 0x18AAE70
     public static UniWebViewSafeBrowsing Create(string url)
     {
         UniWebViewSafeBrowsing browsing = new UniWebViewSafeBrowsing();
+        browsing.listener.safeBrowsing = browsing;
         browsing.Init(url);
         browsing.url = url;
         return browsing;
@@ -44,6 +36,7 @@ public class UniWebViewSafeBrowsing : UnityEngine.Object
     // RVA: 0x18AB274
     public void Dismiss()
     {
+        // Android: RET
     }
 
     // RVA: 0x18AB278
@@ -55,6 +48,7 @@ public class UniWebViewSafeBrowsing : UnityEngine.Object
     // RVA: 0x18AB31C
     public void SetToolbarItemColor(Color color)
     {
+        // Android: RET
     }
 
     // RVA: 0x18AB0BC
@@ -63,7 +57,7 @@ public class UniWebViewSafeBrowsing : UnityEngine.Object
         id = Guid.NewGuid().ToString();
         GameObject go = new GameObject(id);
         listener = go.AddComponent<UniWebViewNativeListener>();
-        listener.safeBrowsing = this;
+        UniWebViewNativeListener.AddListener(listener);
     }
 
     // RVA: 0x18AB1E8
@@ -80,11 +74,8 @@ public class UniWebViewSafeBrowsing : UnityEngine.Object
             OnSafeBrowsingFinished(this);
         }
 
-        if (listener != null)
-        {
-            UniWebViewNativeListener.RemoveListener(listener.Name);
-            UnityEngine.Object.Destroy(listener.gameObject);
-        }
+        UniWebViewNativeListener.RemoveListener(listener.Name);
+        UnityEngine.Object.Destroy(listener.gameObject);
     }
 }
 

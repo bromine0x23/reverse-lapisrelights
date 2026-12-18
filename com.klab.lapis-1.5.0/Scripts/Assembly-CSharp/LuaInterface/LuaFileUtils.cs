@@ -21,11 +21,9 @@ namespace LuaInterface
     public class LuaFileUtils
     {
         public bool beZip;
-        protected List<string> searchPaths;
-        protected Dictionary<string, AssetBundle> zipMap;
+        protected List<string> searchPaths = new List<string>();
+        protected Dictionary<string, AssetBundle> zipMap = new Dictionary<string, AssetBundle>();
         protected static LuaFileUtils instance;
-        private int count = 1;
-        private bool IsAlive = true;
         // RVA: 0x2294528 / 0x2294590
         public static LuaFileUtils Instance
         {
@@ -40,19 +38,14 @@ namespace LuaInterface
         }
 
         // RVA: 0x22946C4
-        private void Dispose(bool disposing) { }
-
         public virtual void Dispose()
         {
-                        --count;
-
-                        if (count > 0)
-                        {
-                            return;
-                        }
-
-                        IsAlive = false;
-                        Dispose(true);            
+            if (instance == null) return;
+            instance = null;
+            searchPaths.Clear();
+            foreach (var entry in zipMap)
+                entry.Value.Unload(true);
+            zipMap.Clear();
         }
 
         // RVA: 0x2294848

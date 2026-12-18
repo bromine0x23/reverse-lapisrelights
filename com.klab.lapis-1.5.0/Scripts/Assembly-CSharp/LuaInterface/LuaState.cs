@@ -23,33 +23,27 @@ namespace LuaInterface
 {
     public class LuaState : LuaStatePtr, IDisposable
     {
-        public ObjectTranslator translator;
-        public LuaReflection reflection;
-        public Action OnDestroy;
-        private Dictionary<string, WeakReference> funcMap;
-        private Dictionary<int, WeakReference> funcRefMap;
-        private Dictionary<long, WeakReference> delegateMap;
-        private List<GCRef> gcList;
-        private List<LuaBaseRef> subList;
-        private int argCount;
-        private Dictionary<Type, int> metaMap;
-        private Dictionary<Enum, object> enumMap;
-        private Dictionary<Type, LuaCSFunction> preLoadMap;
-        private Dictionary<int, Type> typeMap;
-        private HashSet<Type> genericSet;
+        public ObjectTranslator translator = new ObjectTranslator();
+        public LuaReflection reflection = new LuaReflection();
+        public Action OnDestroy = () => { }; // 0x1908FFC
+        private Dictionary<string, WeakReference> funcMap = new Dictionary<string, WeakReference>();
+        private Dictionary<int, WeakReference> funcRefMap = new Dictionary<int, WeakReference>();
+        private Dictionary<long, WeakReference> delegateMap = new Dictionary<long, WeakReference>();
+        private List<GCRef> gcList = new List<GCRef>();
+        private List<LuaBaseRef> subList = new List<LuaBaseRef>();
+        private Dictionary<Type, int> metaMap = new Dictionary<Type, int>();
+        private Dictionary<Enum, object> enumMap = new Dictionary<Enum, object>();
+        private Dictionary<Type, LuaCSFunction> preLoadMap = new Dictionary<Type, LuaCSFunction>();
+        private Dictionary<int, Type> typeMap = new Dictionary<int, Type>();
+        private HashSet<Type> genericSet = new HashSet<Type>();
         private HashSet<string> moduleSet;
         public static LuaState mainState;
         private static LuaState injectionState;
         private static Dictionary<IntPtr, LuaState> stateMap;
-        private LuaState luaState;
-        private int count = 1;
-        private bool IsAlive = true;
-        private int reference = -1;
-        private void Dispose(bool disposing) { }
         private int beginCount;
         private bool beLogGC;
         private bool bInjectionInited;
-        private HashSet<Type> missSet;
+        private HashSet<Type> missSet = new HashSet<Type>();
         public int ArrayMetatable { get; private set; }
         public int DelegateMetatable { get; private set; }
         public int TypeMetatable { get; private set; }
@@ -776,13 +770,7 @@ namespace LuaInterface
         // RVA: 0x19026AC
         public void PushArgs(object[] args)
         {
-                        if (args == null)
-                        {
-                            return;
-                        }
-
-                        argCount += args.Length;
-                        luaState.PushArgs(args);
+            for (int i = 0; i < args.Length; i++) PushVariant(args[i]);
         }
 
         // RVA: 0x19027A0
@@ -1191,219 +1179,146 @@ namespace LuaInterface
         // RVA: 0x1903E8C
         public void Push(bool b)
         {
-                        luaState.Push(b);
-                        ++argCount;
+            LuaDLL.lua_pushboolean(L, b);
         }
 
         // RVA: 0x1903F08
         public void Push(double d)
         {
-                        luaState.Push(d);
-                        ++argCount;
+            LuaDLL.lua_pushnumber(L, d);
         }
 
         // RVA: 0x1903F84
         public void Push(uint un)
         {
-                        luaState.Push(un);
-                        ++argCount;
+            LuaDLL.lua_pushnumber(L, un);
         }
 
         // RVA: 0x1904000
         public void Push(int n)
         {
-                        luaState.Push(n);
-                        ++argCount;
+            LuaDLL.lua_pushinteger(L, n);
         }
 
         // RVA: 0x190407C
         public void Push(short s)
         {
-                        LuaDLL.lua_pushnumber(L, s);
+            LuaDLL.lua_pushnumber(L, s);
         }
 
         // RVA: 0x19040FC
         public void Push(ushort us)
         {
-                        LuaDLL.lua_pushnumber(L, us);
+            LuaDLL.lua_pushnumber(L, us);
         }
 
         // RVA: 0x190417C
         public void Push(long l)
         {
-                        luaState.Push(l);
-                        ++argCount;
+            LuaDLL.tolua_pushint64(L, l);
         }
 
         // RVA: 0x19041F8
         public void Push(ulong ul)
         {
-                        luaState.Push(ul);
-                        ++argCount;
+            LuaDLL.tolua_pushuint64(L, ul);
         }
 
         // RVA: 0x1904274
         public void Push(string str)
         {
-                        luaState.Push(str);
-                        ++argCount;
+            LuaDLL.lua_pushstring(L, str);
         }
 
         // RVA: 0x19042F0
         public void Push(IntPtr p)
         {
-                        luaState.Push(p);
-                        ++argCount;
+            LuaDLL.lua_pushlightuserdata(L, p);
         }
 
         // RVA: 0x190436C
         public void Push(Vector3 v3)
         {
-                        luaState.Push(v3);
-                        ++argCount;
+            LuaDLL.tolua_pushvec3(L, v3.x, v3.y, v3.z);
         }
 
         // RVA: 0x1904400
         public void Push(Vector2 v2)
         {
-                        luaState.Push(v2);
-                        ++argCount;
+            LuaDLL.tolua_pushvec2(L, v2.x, v2.y);
         }
 
         // RVA: 0x1904484
         public void Push(Vector4 v4)
         {
-                        luaState.Push(v4);
-                        ++argCount;
+            LuaDLL.tolua_pushvec4(L, v4.x, v4.y, v4.z, v4.w);
         }
 
         // RVA: 0x1904520
         public void Push(Color clr)
         {
-                        luaState.Push(clr);
-                        ++argCount;
+            LuaDLL.tolua_pushclr(L, clr.r, clr.g, clr.b, clr.a);
         }
 
         // RVA: 0x19045BC
         public void Push(Quaternion q)
         {
-                        luaState.Push(q);
-                        ++argCount;
+            LuaDLL.tolua_pushquat(L, q.x, q.y, q.z, q.w);
         }
 
         // RVA: 0x1904658
         public void Push(Ray ray)
         {
-                        try
-                        {
-                            luaState.Push(ray);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            ToLua.Push(L, ray);
         }
 
         // RVA: 0x1904700
         public void Push(Bounds bound)
         {
-                        try
-                        {
-                            luaState.Push(bound);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            ToLua.Push(L, bound);
         }
 
         // RVA: 0x19047A8
         public void Push(RaycastHit hit)
         {
-                        try
-                        {
-                            luaState.Push(hit);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            ToLua.Push(L, hit);
         }
 
         // RVA: 0x1904850
         public void Push(Touch touch)
         {
-                        try
-                        {
-                            luaState.Push(touch);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            ToLua.Push(L, touch);
         }
 
         // RVA: 0x19048F8
         public void PushLayerMask(LayerMask mask)
         {
-                        luaState.PushLayerMask(mask);
-                        ++argCount;
+            LuaDLL.tolua_pushlayermask(L, mask.value);
         }
 
         // RVA: 0x190498C
         public void Push(LuaByteBuffer bb)
         {
-                        try
-                        {
-                            luaState.Push(bb);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            LuaDLL.lua_pushlstring(L, bb.buffer, bb.Length);
         }
 
         // RVA: 0x1904A10
         public void PushByteBuffer(byte[] buffer)
         {
-                        LuaDLL.lua_pushlstring(L, buffer, buffer.Length);
+            LuaDLL.lua_pushlstring(L, buffer, buffer.Length);
         }
 
         // RVA: 0x1904A98
         public void PushByteBuffer(byte[] buffer, int len)
         {
-                        try
-                        {
-                            if (len == -1)
-                            {
-                                len = buffer.Length;
-                            }
-
-                            luaState.PushByteBuffer(buffer, len);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            LuaDLL.lua_pushlstring(L, buffer, len);
         }
 
         // RVA: 0x19029D0
         public void Push(LuaBaseRef lbr)
         {
-                        luaState.Push(lbr);
-                        ++argCount;
+            if (lbr == null) LuaPushNil();
+            else LuaGetRef(lbr.GetReference());
         }
 
         // RVA: 0x1904C04
@@ -1428,28 +1343,22 @@ namespace LuaInterface
         // RVA: 0x1904D28
         public void Push(Array array)
         {
-                        luaState.Push(array);
-                        ++argCount;
+            if (array == null) LuaPushNil();
+            else PushUserData(array, ArrayMetatable);
         }
 
         // RVA: 0x1904D38
         public void Push(Type t)
         {
-                        luaState.Push(t);
-                        ++argCount;
+            if (t == null) LuaPushNil();
+            else PushUserData(t, TypeMetatable);
         }
 
         // RVA: 0x1904DD8
         public void Push(Delegate ev)
         {
-                        if (ev == null)
-                        {                
-                            LuaPushNil();
-                        }
-                        else
-                        {
-                            PushUserData(ev, DelegateMetatable);
-                        }
+            if (ev == null) LuaPushNil();
+            else PushUserData(ev, DelegateMetatable);
         }
 
         // RVA: 0x1904DE8
@@ -1469,18 +1378,18 @@ namespace LuaInterface
         // RVA: 0x1904E88
         public void Push(Enum e)
         {
-                        luaState.Push(e);
-                        ++argCount;
+            if (e == null) LuaPushNil();
+            else PushUserData(GetEnumObj(e), EnumMetatable);
         }
 
         // RVA: 0x1904ECC
         public void Push(IEnumerator iter)
         {
-                        ToLua.Push(L, iter);
+            ToLua.Push(L, iter);
         }
 
         // RVA: 0x1904F48
-        public void Push(object obj)
+        public void Push(UnityEngine.Object obj)
         {
             ToLua.Push(L, obj);
         }
@@ -1494,64 +1403,31 @@ namespace LuaInterface
         // RVA: 0x1902724
         public void PushVariant(object obj)
         {
-                        ToLua.Push(L, obj);
+            ToLua.Push(L, obj);
         }
 
         // RVA: 0x1905040
         public void PushObject(object obj)
         {
-                        try
-                        {
-                            luaState.PushObject(obj);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            ToLua.PushObject(L, obj);
         }
 
+        // ARM64: 0x13606F4
         public void PushSealed<T>(T o)
         {
-                        try
-                        {
-                            luaState.PushSealed(o);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            ToLua.PushSealed(L, o);
         }
 
+        // ARM64: 0x136077C, 0x1360874, 0x136095C, 0x1360A34
         public void PushValue<T>(T v)
         {
-                        try
-                        {
-                            luaState.PushValue(v);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            StackTraits<T>.Push(L, v);
         }
 
+        // ARM64: 0x13602FC, 0x13603C4, 0x136048C, 0x1360554, 0x136061C
         public void PushGeneric<T>(T o)
         {
-                        try
-                        {
-                            luaState.PushGeneric(o);
-                            ++argCount;
-                        }
-                        catch (Exception e)
-                        {
-                            EndPCall();
-                            throw e;
-                        }
+            StackTraits<T>.Push(L, o);
         }
 
         // RVA: 0x19050BC
@@ -2135,15 +2011,47 @@ namespace LuaInterface
         // RVA: 0x1907F68
         public void Dispose()
         {
-                        --count;
+            if (L != IntPtr.Zero)
+            {
+                Collect();
+                foreach (var entry in metaMap)
+                    LuaUnRef(entry.Value);
 
-                        if (count > 0)
-                        {
-                            return;
-                        }
+                var refs = new List<LuaBaseRef>();
+                foreach (var entry in funcRefMap)
+                {
+                    WeakReference weak = entry.Value;
+                    if (weak.IsAlive) refs.Add((LuaBaseRef)weak.Target);
+                }
+                for (int i = 0; i < refs.Count; ++i)
+                    refs[i].Dispose(true);
 
-                        IsAlive = false;
-                        Dispose(true);            
+                CloseBaseRef();
+                delegateMap.Clear();
+                funcRefMap.Clear();
+                funcMap.Clear();
+                metaMap.Clear();
+                typeMap.Clear();
+                enumMap.Clear();
+                preLoadMap.Clear();
+                genericSet.Clear();
+                LuaDLL.lua_close(L);
+                translator.Dispose();
+                stateMap.Remove(L);
+                translator = null;
+                L = IntPtr.Zero;
+                missSet.Clear();
+                OnDestroy();
+                Debugger.Log("LuaState destroy");
+            }
+            if (mainState == this) mainState = null;
+            if (injectionState == this)
+            {
+                injectionState = null;
+                LuaInjectionStation.Clear();
+            }
+            LuaFileUtils.Instance.Dispose();
+            GC.SuppressFinalize(this);
         }
 
         // RVA: 0x1908578

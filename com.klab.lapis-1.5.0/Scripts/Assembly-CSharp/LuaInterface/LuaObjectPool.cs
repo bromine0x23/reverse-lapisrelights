@@ -22,9 +22,8 @@ namespace LuaInterface
         private List<LuaObjectPool.PoolNode> list;
         private LuaObjectPool.PoolNode head;
         private int count;
-        private int collectStep;
-        private int collectedIndex;
-        public object Item { get; }
+        private int collectStep = 2;
+        private int collectedIndex = -1;
 
         // RVA: 0x229CCCC
         public LuaObjectPool()
@@ -37,22 +36,17 @@ namespace LuaInterface
         }
 
         // RVA: 0x229CE24
-        public object get_Item(int i)
+        public object this[int i]
         {
-            if (i < 1 || i >= count)
-            {
-                return null;
-            }
-            return list[i].obj;
+            get { return i < 1 || i >= count ? null : list[i].obj; }
         }
 
         // RVA: 0x229CEC0
         public void Clear()
         {
-                        list.Clear();
-                        head = new PoolNode(0, null);
-                        list.Add(head);
-                        count = 1;
+            list.Clear();
+            head = null;
+            count = 0;
         }
 
         // RVA: 0x229CF24

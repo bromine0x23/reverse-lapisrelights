@@ -25,11 +25,7 @@ public class UISelectorDragParent : MonoBehaviour, IBeginDragHandler, IEventSyst
         {
             mUISelector = GetComponentInParent<UISelector>();
         }
-        if (mUISelector != null && data != null)
-        {
-            mUISelector.mIsDragging = true;
-            mUISelector.mDeltaTime = mUISelector.timeInterval;
-        }
+        if (mUISelector != null) mUISelector.OnBeginDrag(data);
     }
 
     // RVA: 0x1DF3F48
@@ -46,7 +42,7 @@ public class UISelectorDragParent : MonoBehaviour, IBeginDragHandler, IEventSyst
     {
         if (mUISelector != null)
         {
-            mUISelector.mIsDragging = false;
+            mUISelector.OnEndDrag(eventData);
         }
     }
 

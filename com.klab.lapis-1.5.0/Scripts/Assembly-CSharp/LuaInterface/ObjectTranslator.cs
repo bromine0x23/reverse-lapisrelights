@@ -24,24 +24,18 @@ namespace LuaInterface
         private List<ObjectTranslator.DelayGC> gcList;
         private Action<object, int> removeInvalidObject;
         private static ObjectTranslator _translator;
-        private LuaState luaState;
-        private List<LuaBaseRef> subList;
-        private ObjectTranslator translator;
-        private int count = 1;
-        private bool IsAlive = true;
-        private int reference = -1;
-        private void Dispose(bool disposing) { }
         public bool LogGC { get; set; }
 
 
         // RVA: 0x1F6DF44
         public ObjectTranslator()
         {
-                        LogGC = false;
-            #if !MULTI_STATE
-                        _translator = this;
-            #endif
-                        removeInvalidObject = RemoveObject;
+            objectsBackMap = new Dictionary<object, int>(257, new CompareObject());
+            objects = new LuaObjectPool();
+            gcList = new List<DelayGC>();
+            LogGC = false;
+            _translator = this;
+            removeInvalidObject = RemoveObject;
         }
 
         // RVA: 0x1F6E09C
@@ -120,14 +114,12 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6E414
-        public object Destroy(int udata)
+        public void Destroy(int udata)
         {
-                        if (udata > 0)
-                        {
-                            return objects.get_Item(udata);
-                        }
-
-                        return null;
+            object o = objects.Destroy(udata);
+            if (o == null) return;
+            if (!TypeChecker.IsValueType(o.GetType())) RemoveObject(o, udata);
+            if (LogGC) Debugger.Log("destroy object {0}, id {1}", o, udata);
         }
 
         // RVA: 0x1F6E538
@@ -163,18 +155,10 @@ namespace LuaInterface
         // RVA: 0x1F6E76C
         private bool RemoveFromGCList(int id)
         {
-                        lock (gcList)
-                        {                
-                            for (int i = 0; i < gcList.Count; i++)
-                            {
-                                if (gcList[i].id == id)
-                                {
-                                    gcList.RemoveAt(i);
-                                    break;
-                                }
-                            }
-                        }
-            return false;
+            int index = gcList.FindIndex(p => p.id == id);
+            if (index < 0) return false;
+            gcList.RemoveAt(index);
+            return true;
         }
 
         // RVA: 0x1F6E868
@@ -194,55 +178,34 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F6E998
-        private void Collect(int reference, string name, bool flag) { }
-
-        public int Collect()
+        public void Collect()
         {
-                        int count = gcList.Count;
-
-                        if (count > 0)
-                        {
-                            lock (gcList)
-                            {
-                                for (int i = 0; i < gcList.Count; i++)
-                                {
-                                    int reference = gcList[i].id;
-                                    Collect(reference, null, true);
-                                }
-
-                                gcList.Clear();
-                                return count;
-                            }
-                        }
-
-                        for (int i = 0; i < subList.Count; i++)
-                        {
-                            subList[i].Dispose();
-                        }
-
-                        subList.Clear();
-                        translator.Collect();
-                        return 0;
+            if (gcList.Count == 0) return;
+            float delta = Time.deltaTime;
+            for (int i = gcList.Count - 1; i >= 0; --i)
+            {
+                float remaining = gcList[i].time - delta;
+                if (remaining <= 0f)
+                {
+                    DestroyUnityObject(gcList[i].id, gcList[i].obj);
+                    gcList.RemoveAt(i);
+                }
+                else gcList[i].time = remaining;
+            }
         }
 
         // RVA: 0x1F6EAF8
         public void StepCollect()
         {
-                        translator.StepCollect();
+            objects.StepCollect(removeInvalidObject);
         }
 
         // RVA: 0x1F6EB1C
         public void Dispose()
         {
-                        --count;
-
-                        if (count > 0)
-                        {
-                            return;
-                        }
-
-                        IsAlive = false;
-                        Dispose(true);            
+            objectsBackMap.Clear();
+            objects.Clear();
+            _translator = null;
         }
 
         // RVA: 0x1F6EBB4

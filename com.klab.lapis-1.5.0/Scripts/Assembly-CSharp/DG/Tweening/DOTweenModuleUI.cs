@@ -22,17 +22,17 @@ public static class DOTweenModuleUI
 // RVA: 0x21E7B0C
 	public static Tweener DOFade(this CanvasGroup target, float endValue, float duration)
 	{
-		return null;
+		return DOTween.To(() => target.alpha, a => target.alpha = a, endValue, duration).SetTarget(target);
 	}
 // RVA: 0x21E7C44
 	public static Tweener DOColor(this Graphic target, Color endValue, float duration)
 	{
-		return null;
+		return DOTween.To(() => target.color, c => target.color = c, endValue, duration).SetTarget(target);
 	}
 // RVA: 0x21E7DA4
 	public static Tweener DOFade(this Graphic target, float endValue, float duration)
 	{
-		return null;
+		return DOTween.ToAlpha(() => target.color, c => target.color = c, endValue, duration).SetTarget(target);
 	}
 // RVA: 0x21E7EDC
 	public static Tweener DOColor(this Image target, Color endValue, float duration)
