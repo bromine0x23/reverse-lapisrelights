@@ -2,7 +2,6 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  点云手势：PointCloudGesture / PointCloudRegognizer / GestureNormalizer
 //  来源：dump_model.json + IDA ARM64（pointcloud.json）
-//  说明：Resample/贪婪云匹配为 $P 标准算法的等价实现，细节标 [推断]。
 // =============================================================================
 
 using System;
@@ -11,8 +10,8 @@ using UnityEngine;
 
 public class PointCloudGesture : DiscreteGesture
 {
-    public List<PointCloudRegognizer.Point> RawPoints;          // 0xB8
-    public List<PointCloudRegognizer.Point> NormalizedPoints;   // 0xC0
+    public List<PointCloudRegognizer.Point> RawPoints = new List<PointCloudRegognizer.Point>(64);
+    public List<PointCloudRegognizer.Point> NormalizedPoints = new List<PointCloudRegognizer.Point>(64);
     public PointCloudGestureTemplate RecognizedTemplate;        // 0xC8
     public float MatchDistance;                                 // 0xD0
     public float MatchScore;                                    // 0xD4
@@ -88,18 +87,18 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
 
             for (int i = 1; i < pointBuffer.Count; i++)
             {
-                Point curr = pointBuffer[i];
                 Point prev = pointBuffer[i - 1];
+                Point curr = pointBuffer[i];
 
                 if (curr.StrokeId == prev.StrokeId)
                 {
                     float d = Vector2.Distance(prev.Position, curr.Position);
 
-                    if (dist + d >= interval)
+                    if (dist + d > interval)
                     {
                         float t = (interval - dist) / d;
                         Vector2 pos = Vector2.Lerp(prev.Position, curr.Position, t);
-                        Point sample = new Point(curr.StrokeId, pos);
+                        Point sample = new Point(prev.StrokeId, pos);
 
                         normalizedPoints.Add(sample);
                         pointBuffer.Insert(i, sample);
@@ -109,10 +108,6 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
                     {
                         dist += d;
                     }
-                }
-                else
-                {
-                    dist = 0f;
                 }
             }
 
@@ -195,28 +190,30 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
         base.Awake();
         normalizer = new GestureNormalizer();
         normalizedTemplates = new List<NormalizedTemplate>();
-        if (Templates == null) Templates = new List<PointCloudGestureTemplate>();
-
-        for (int i = 0; i < Templates.Count; i++) AddTemplate(Templates[i]);
+        foreach (PointCloudGestureTemplate template in Templates) AddTemplate(template);
     }
 
     // RVA: 0x153C79C
     private NormalizedTemplate FindNormalizedTemplate(PointCloudGestureTemplate template)
     {
+        // RVA: 0x153C860 / 0x153D7D0（闭包构造器和谓词）
         return normalizedTemplates.Find(t => t.Source == template);
     }
 
     // RVA: 0x153C868
     private List<Point> Normalize(List<Point> points)
     {
-        return normalizer.Apply(points, NormalizedPointCount);
+        return new List<Point>(normalizer.Apply(points, NormalizedPointCount));
     }
 
     // RVA: 0x153C5D8
     public bool AddTemplate(PointCloudGestureTemplate template)
     {
-        if (template == null) return false;
-        if (FindNormalizedTemplate(template) != null) return false;
+        if (FindNormalizedTemplate(template) != null)
+        {
+            Debug.LogWarning("The PointCloud template " + template.name + " is already present in the list");
+            return false;
+        }
 
         List<Point> points = new List<Point>();
         for (int i = 0; i < template.PointCount; i++)
@@ -232,19 +229,23 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
     // RVA: 0x153C948
     protected override void OnBegin(PointCloudGesture gesture, FingerGestures.IFingerList touches)
     {
-        gesture.RawPoints = new List<Point>();
         gesture.StartPosition = touches.GetAverageStartPosition();
         gesture.Position = touches.GetAveragePosition();
+        gesture.RawPoints.Clear();
+        gesture.RawPoints.Add(new Point(0, gesture.Position));
     }
 
-    // RVA: 0x153CAAC [推断]
+    // RVA: 0x153CAAC
     private bool RecognizePointCloud(PointCloudGesture gesture)
     {
-        gesture.NormalizedPoints = Normalize(gesture.RawPoints);
+        debugLastGesture = gesture;
+        gesture.RecognizedTemplate = null;
+        gesture.MatchDistance = gesture.MatchScore = 0f;
+        gesture.NormalizedPoints.Clear();
+        if (gesture.RawPoints.Count < 2) return false;
+        gesture.NormalizedPoints.AddRange(normalizer.Apply(gesture.RawPoints, NormalizedPointCount));
 
-        float bestDistance = float.MaxValue;
-        NormalizedTemplate best = null;
-
+        float bestDistance = float.PositiveInfinity;
         for (int i = 0; i < normalizedTemplates.Count; i++)
         {
             NormalizedTemplate t = normalizedTemplates[i];
@@ -252,30 +253,30 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
             if (d < bestDistance)
             {
                 bestDistance = d;
-                best = t;
+                gesture.RecognizedTemplate = t.Source;
+                debugLastMatchedTemplate = t;
             }
         }
 
-        gesture.MatchDistance = bestDistance;
-        gesture.MatchScore = best != null ? Mathf.Max(0f, 1f - bestDistance / MaxMatchDistance) : 0f;
-        gesture.RecognizedTemplate = best != null ? best.Source : null;
-        debugLastGesture = gesture;
-        debugLastMatchedTemplate = best;
-
-        return best != null && bestDistance < MaxMatchDistance;
+        if (gesture.RecognizedTemplate != null)
+        {
+            gesture.MatchDistance = bestDistance;
+            gesture.MatchScore = Mathf.Max((MaxMatchDistance - bestDistance) / MaxMatchDistance, 0f);
+        }
+        return gesture.MatchScore > 0f;
     }
 
     // RVA: 0x153CC7C
     private float GreedyCloudMatch(List<Point> points, List<Point> refPoints)
     {
         float minDistance = float.PositiveInfinity;
-        int step = Mathf.FloorToInt(Mathf.Sqrt(points.Count));
+        int step = Mathf.FloorToInt(Mathf.Abs(Mathf.Sqrt(points.Count)));
 
         for (int i = 0; i < points.Count; i += step)
         {
             float d1 = CloudDistance(points, refPoints, i);
             float d2 = CloudDistance(refPoints, points, i);
-            minDistance = Mathf.Min(minDistance, Mathf.Min(d1, d2));
+            minDistance = Mathf.Min(minDistance, d1, d2);
         }
 
         return minDistance;
@@ -309,7 +310,7 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
 
             matched[index] = true;
             sum += min;
-            i = (i + 1) % count;
+            i = (i + 1) % points1.Count;
         }
         while (i != startIndex);
 
@@ -319,54 +320,60 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
     // RVA: 0x153D080
     private static void ResetMatched(int count)
     {
-        if (matched == null || matched.Length < count) matched = new bool[count];
-        for (int i = 0; i < matched.Length; i++) matched[i] = false;
+        if (matched.Length < count) matched = new bool[count];
+        for (int i = 0; i < count; i++) matched[i] = false;
     }
 
     // RVA: 0x153D1B4
     protected override GestureRecognitionState OnRecognize(PointCloudGesture gesture, FingerGestures.IFingerList touches)
     {
         if (touches.Count != RequiredFingerCount)
-            return touches.Count < RequiredFingerCount
-                ? GestureRecognitionState.Ended
+            return touches.Count < RequiredFingerCount && RecognizePointCloud(gesture)
+                ? GestureRecognitionState.Recognized
                 : GestureRecognitionState.Failed;
 
-        if (touchCountChanged(gesture, touches))
-        {
-            // 追加当前采样点
-            Vector2 pos = touches.GetAveragePosition();
-            if (gesture.RawPoints.Count == 0
-                || Vector2.Distance(pos, gesture.RawPoints[gesture.RawPoints.Count - 1].Position)
-                   >= MinDistanceBetweenSamples)
-            {
-                gesture.RawPoints.Add(new Point(0, pos));
-            }
-        }
-
         gesture.Position = touches.GetAveragePosition();
+        Vector2 delta = gesture.Position - gesture.RawPoints[gesture.RawPoints.Count - 1].Position;
+        if (Vector2.SqrMagnitude(delta) > MinDistanceBetweenSamples * MinDistanceBetweenSamples)
+            gesture.RawPoints.Add(new Point(0, gesture.Position));
         return GestureRecognitionState.InProgress;
     }
 
-    private bool touchCountChanged(PointCloudGesture gesture, FingerGestures.IFingerList touches)
-    {
-        return gesture.RawPoints != null;
-    }
-
     // RVA: 0x153D45C
-    public override string GetDefaultEventMessageName() { return "OnPointCloud"; }
+    public override string GetDefaultEventMessageName() { return "OnCustomGesture"; }
 
     // RVA: 0x153D4A4
-    public void OnDrawGizmosSelected() { }
+    public void OnDrawGizmosSelected()
+    {
+        if (debugLastMatchedTemplate != null)
+        {
+            Gizmos.color = Color.yellow;
+            DrawNormalizedPointCloud(debugLastMatchedTemplate.Points, 15f);
+        }
+        if (debugLastGesture != null)
+        {
+            Gizmos.color = Color.green;
+            DrawNormalizedPointCloud(debugLastGesture.NormalizedPoints, 15f);
+        }
+    }
 
     // RVA: 0x153D524
-    private void DrawNormalizedPointCloud(List<Point> points, float scale) { }
+    private void DrawNormalizedPointCloud(List<Point> points, float scale)
+    {
+        if (points.Count == 0) return;
+        Gizmos.DrawWireSphere(scale * points[0].Position, gizmoSphereRadius);
+        for (int i = 1; i < points.Count; i++)
+        {
+            Gizmos.DrawLine(scale * points[i - 1].Position, scale * points[i].Position);
+            Gizmos.DrawWireSphere(scale * points[i].Position, gizmoSphereRadius);
+        }
+    }
 
     // RVA: 0x153D710
     public PointCloudRegognizer() : base()
     {
-        MaxMatchDistance = 0.5f;
-        MinDistanceBetweenSamples = 10f;
-        Templates = new List<PointCloudGestureTemplate>();
+        MinDistanceBetweenSamples = 5f;
+        MaxMatchDistance = 3.5f;
     }
 
     // RVA: 0x153D76C

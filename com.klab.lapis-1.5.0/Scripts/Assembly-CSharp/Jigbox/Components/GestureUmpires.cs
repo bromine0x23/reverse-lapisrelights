@@ -218,15 +218,16 @@ namespace Jigbox.Components
         // RVA: 0x1C15480
         public override void OnPress(PointerEventData pressedPointer, HashSet<PointerEventData> pressedPointers)
         {
-            ValidatePress(pressedPointer);
+            if (!ValidatePress(pressedPointer)) return;
             var primary = GetPrimaryPointer(pressedPointers);
             var secondary = GetSecondaryPointer(pressedPointers);
-            if (primary == null || secondary == null) return;
-
-            data.EventCamera = pressedPointer.pressEventCamera;
-            data.EventTarget = transform as RectTransform;
-            data.PrimaryPosition = GetPosition(primary);
-            data.SecondaryPosition = GetPosition(secondary);
+            if (primary != null)
+            {
+                data.EventCamera = primary.pressEventCamera;
+                data.EventTarget = transform as RectTransform;
+                data.PrimaryPosition = GetPosition(primary);
+            }
+            if (secondary != null) data.SecondaryPosition = GetPosition(secondary);
             data.DistanceDelta = Vector2.zero;
         }
 
@@ -327,19 +328,18 @@ namespace Jigbox.Components
 
             pressBeginTime = Time.realtimeSinceStartup;
             doubleClickBeginTimes.Insert(0, pressBeginTime);
+            elapsedLongPressTime = false;
+            movedOutOfTolerance = false;
 
             data.EventCamera = pressedPointer.pressEventCamera;
             data.EventTarget = transform as RectTransform;
             data.Position = GetPosition(pressedPointer);
             doubleClickBeginPositions.Insert(0, data.Position);
 
-            elapsedLongPressTime = false;
-            movedOutOfTolerance = false;
             Dispatch(PointingGestureType.Press);
         }
 
         // RVA: 0x1C15C10
-        // [推断] 点击/双击判定按调用序列还原
         public override void OnRelease(PointerEventData releasedPointer, HashSet<PointerEventData> pressedPointers)
         {
             if (!ValidateRelease(releasedPointer)) return;
@@ -348,48 +348,58 @@ namespace Jigbox.Components
             data.Position = GetPosition(releasedPointer);
             Dispatch(PointingGestureType.Release);
 
-            if (!IsValidPosition(begin, data.Position, tolerance)) return;
-            Dispatch(PointingGestureType.Click);
-
-            if (doubleClickBeginTimes.Count >= 2 &&
-                Time.realtimeSinceStartup - doubleClickBeginTimes[1] <= doubleClickPermissiveTime &&
-                doubleClickBeginPositions.Count >= 2 &&
-                IsValidPosition(doubleClickBeginPositions[1], data.Position, doubleClickTolerance))
+            if (!movedOutOfTolerance && IsValidPosition(begin, data.Position, tolerance))
             {
-                Dispatch(PointingGestureType.DoubleClick);
+                Dispatch(PointingGestureType.Click);
+                if (doubleClickBeginTimes.Count >= 2 &&
+                    Time.realtimeSinceStartup - doubleClickBeginTimes[1] <= doubleClickPermissiveTime &&
+                    IsValidPosition(doubleClickBeginPositions[1], data.Position, doubleClickTolerance))
+                {
+                    Dispatch(PointingGestureType.DoubleClick);
+                    doubleClickBeginTimes.Clear();
+                    doubleClickBeginPositions.Clear();
+                }
+            }
+            else
+            {
+                doubleClickBeginTimes.Clear();
+                doubleClickBeginPositions.Clear();
             }
 
-            doubleClickBeginTimes.Clear();
-            doubleClickBeginPositions.Clear();
+            if (doubleClickBeginTimes.Count >= 2)
+                doubleClickBeginTimes.RemoveAt(doubleClickBeginTimes.Count - 1);
+            if (doubleClickBeginPositions.Count >= 2)
+                doubleClickBeginPositions.RemoveAt(doubleClickBeginPositions.Count - 1);
         }
 
         // RVA: 0x1C15F04
         public override void OnUpdate(HashSet<PointerEventData> pressedPointers)
         {
-            if (elapsedLongPressTime) return;
+            if (elapsedLongPressTime && movedOutOfTolerance) return;
 
             var pointer = GetCurrentPointer(pressedPointers);
             if (pointer == null) return;
 
             Vector2 position = GetPosition(pointer);
-            if (!IsValidPosition(data.Position, position, tolerance)) return;
-            if (Time.realtimeSinceStartup - pressBeginTime < longPressTime) return;
-
-            Dispatch(PointingGestureType.LongPress);
-            elapsedLongPressTime = true;
+            bool valid = IsValidPosition(data.Position, position, tolerance);
+            if (!valid) movedOutOfTolerance = true;
+            if (!elapsedLongPressTime && Time.realtimeSinceStartup - pressBeginTime >= longPressTime)
+            {
+                if (!movedOutOfTolerance && valid) Dispatch(PointingGestureType.LongPress);
+                elapsedLongPressTime = true;
+            }
         }
 
         // RVA: 0x1C16020
         public override void OnAutoUnlock()
         {
             if (currentPointerId != DisablePointeId)
-            {
                 Dispatch(PointingGestureType.Release);
-                base.OnAutoUnlock();
-            }
+            base.OnAutoUnlock();
             pressBeginTime = 0f;
-            doubleClickBeginTimes?.Clear();
-            doubleClickBeginPositions?.Clear();
+            doubleClickBeginTimes.Clear();
+            doubleClickBeginPositions.Clear();
+            elapsedLongPressTime = false;
         }
 
         // RVA: 0x1C16108
@@ -403,7 +413,7 @@ namespace Jigbox.Components
 
         // RVA: 0x1C15E3C
         protected bool IsValidPosition(Vector2 p1, Vector2 p2, float tolerance)
-            => (p1 - p2).sqrMagnitude < tolerance * tolerance;
+            => (p1 - p2).sqrMagnitude <= tolerance * tolerance;
 
         // RVA: 0x1C16230
         protected override PointingGestureEventHandler CreateHandler(PointingGestureType type)
@@ -429,10 +439,10 @@ namespace Jigbox.Components
         // RVA: 0x1C163E8
         static PointingGestureUmpire()
         {
-            DefaultLongPressTime = 0.5f;
-            DefaultDoubleClickPermissiveTime = 0.3f;
-            DefaultTolerance = 10f;
-            DefaultDoubleClickTolerance = 50f;
+            DefaultLongPressTime = 0.35f;
+            DefaultDoubleClickPermissiveTime = 0.8f;
+            DefaultTolerance = 1f;
+            DefaultDoubleClickTolerance = 20f;
         }
     }
 
@@ -448,15 +458,16 @@ namespace Jigbox.Components
         // RVA: 0x1C1ABD8
         public override void OnPress(PointerEventData pressedPointer, HashSet<PointerEventData> pressedPointers)
         {
-            ValidatePress(pressedPointer);
+            if (!ValidatePress(pressedPointer)) return;
             var primary = GetPrimaryPointer(pressedPointers);
             var secondary = GetSecondaryPointer(pressedPointers);
-            if (primary == null || secondary == null) return;
-
-            data.EventCamera = pressedPointer.pressEventCamera;
-            data.EventTarget = transform as RectTransform;
-            data.PrimaryPosition = GetPosition(primary);
-            data.SecondaryPosition = GetPosition(secondary);
+            if (primary != null)
+            {
+                data.EventCamera = primary.pressEventCamera;
+                data.EventTarget = transform as RectTransform;
+                data.PrimaryPosition = GetPosition(primary);
+            }
+            if (secondary != null) data.SecondaryPosition = GetPosition(secondary);
             data.AngleDelta = 0f;
         }
 

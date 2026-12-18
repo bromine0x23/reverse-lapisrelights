@@ -17,6 +17,7 @@ namespace Oz.Framework
     /// 监听 PlayableDirector 的播放/暂停/停止事件，并按 <see cref="ePlayableDirectorEvent"/>
     /// 分发给 C# 或 Lua 回调。停止事件会延迟一帧（等待 Timeline 收尾）再分发。
     /// </summary>
+    [RequireComponent(typeof(PlayableDirector))]
     public class TimelineListener : MonoBehaviour
     {
         public class PlayableDirectorTriggerEvent : UnityEvent<PlayableDirector>
@@ -81,10 +82,12 @@ namespace Oz.Framework
         public class PlayableDirectorEntry
         {
             public ePlayableDirectorEvent eventID;
+            public PlayableDirectorTriggerEvent callback;
 
             // RVA: 0x2EE7EEC
             public PlayableDirectorEntry()
             {
+                callback = new PlayableDirectorTriggerEvent();
             }
         }
 
@@ -156,7 +159,8 @@ namespace Oz.Framework
             Dispatch(ePlayableDirectorEvent.OnStopped, playableDirector);
         }
 
-        // RVA: 0x2EE7D94（状态机 MoveNext: 0x2EE8548）
+        // RVA: 0x2EE7D94（.ctor: 0x2EE7E10，Dispose: 0x2EE8544，MoveNext: 0x2EE8548）
+        // Current: 0x2EE8678 / 0x2EE86E0，Reset: 0x2EE8680
         private IEnumerator _OnStopped(PlayableDirector playableDirector)
         {
             yield return new WaitForEndOfFrame();
@@ -171,7 +175,7 @@ namespace Oz.Framework
                 PlayableDirectorEntry entry = playableDirectorTriggers[i];
                 if (entry.eventID == eventID)
                 {
-                    entry.callback.Invoke(playableDirector);
+                    entry.callback?.Invoke(playableDirector);
                 }
             }
         }
@@ -185,13 +189,13 @@ namespace Oz.Framework
             playableDirectorTriggers.Add(entry);
         }
 
-        // RVA: 0x2EE7FF0（lambda: 0x2EE8350）
+        // RVA: 0x2EE7FF0（闭包 .ctor: 0x2EE80C8，lambda: 0x2EE8350）
         public void UnregisterTrigger(ePlayableDirectorEvent evenID, UnityAction<PlayableDirector> callback)
         {
             playableDirectorTriggers.RemoveAll(e =>
             {
                 CPlayableDirectorTriggerEvent triggerEvent = e.callback as CPlayableDirectorTriggerEvent;
-                return triggerEvent != null && e.eventID == evenID && triggerEvent.callback == callback;
+                return triggerEvent != null && e.eventID == evenID && triggerEvent.callback.Equals(callback);
             });
         }
 
@@ -204,24 +208,22 @@ namespace Oz.Framework
             playableDirectorTriggers.Add(entry);
         }
 
-        // RVA: 0x2EE8234（lambda: 0x2EE8428）
+        // RVA: 0x2EE8234（闭包 .ctor: 0x2EE8340，lambda: 0x2EE8428）
         public void UnregisterTriggerLua(ePlayableDirectorEvent evenID, LuaTable luaObject, LuaFunction luaFunc)
         {
             playableDirectorTriggers.RemoveAll(e =>
             {
                 LuaPlayableDirectorTriggerEvent triggerEvent = e.callback as LuaPlayableDirectorTriggerEvent;
                 if (triggerEvent != null && e.eventID == evenID
-                    && triggerEvent.luaFunc == luaFunc && triggerEvent.luaObject == luaObject)
+                    && triggerEvent.luaFunc.Equals(luaFunc) && triggerEvent.luaObject.Equals(luaObject))
                 {
-                    // 命中后释放条目内持有的 Lua 引用（RemoveAll 谓词内的两次 Dispose 虚调用已由反汇编确认）
-                    triggerEvent.luaFunc.Dispose();
+                    triggerEvent.luaFunc.DelayDispose();
                     triggerEvent.luaObject.Dispose();
                     return true;
                 }
                 return false;
             });
-            // 传入的 Lua 引用同样被释放（RemoveAll 之后对 luaFunc/luaObject 的 Dispose 已由反汇编确认）
-            luaFunc.Dispose();
+            luaFunc.DelayDispose();
             luaObject.Dispose();
         }
 

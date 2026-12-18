@@ -26,7 +26,7 @@ public class NotificationSender : MonoBehaviour
     // RVA: 0x16A1BE4
     private void OnApplicationFocus(bool hasFocus)
     {
-        if (questionCall != null && hasFocus)
+        if (questionCall != null && questionCall.GetReference() >= 1 && hasFocus)
         {
             questionCall.Call();
             questionCall.Dispose();
@@ -218,7 +218,7 @@ public class NotificationSender : MonoBehaviour
     private static void SendNotification(NotificationInfo notificationInfo)
     {
         double nowSeconds = (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0)).TotalSeconds;
-        if (nowSeconds <= (double)notificationInfo.time)
+        if (nowSeconds > notificationInfo.time)
         {
             Debug.Log(string.Concat("[Push]===============时间设置小于当前时间：", notificationInfo.time));
             return;
@@ -283,9 +283,9 @@ public class NotificationSender : MonoBehaviour
         }
         else
         {
-            Debug.Log("[Push]===============退入后台 临时列表转存");
             for (int i = 0; i < _tempNotification.Count; i++)
             {
+                Debug.Log("[Push]===============退入后台 临时列表转存");
                 SendNotification(_tempNotification[i]);
             }
 

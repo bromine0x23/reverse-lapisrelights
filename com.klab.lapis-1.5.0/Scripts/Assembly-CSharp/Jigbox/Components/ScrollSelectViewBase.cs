@@ -138,45 +138,41 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C1F9A0
-        // [推断] 复杂分支以 IDA 调用序列还原，未逐一验证
         public virtual void MoveByIndex(int index, float duration)
         {
-            if (!gameObject.activeInHierarchy) return;
-            if (VirtualCellCount < 1) return;
+            if (!gameObject.activeInHierarchy || !Model.HasManagedCells || VirtualCellCount < 1) return;
 
-            int target = Model.SetMoveToCellIndex(index);
             if (duration > 0f)
             {
                 StopAdjustTransition();
                 ScrollRect.StopMovement();
-                RelayoutMoveToCell();
-                AdjustPositionIfNeeded();
+                int offset = Model.GetNearIndexOffset(Model.SetMoveToCellIndex(index));
+                AdjustSelectedCell(CalculateChangeSelectCellDistance(offset), duration);
+                if (raycastValidator != null) raycastValidator.IsValid = false;
                 return;
             }
 
-            JumpByIndex(target);
+            JumpByIndex(index);
         }
 
         // RVA: 0x1C1FCB8
-        // [推断] 复杂分支以 IDA 调用序列还原，未逐一验证
         public virtual void MoveByOffset(int offsetIndex, float duration)
         {
-            if (!gameObject.activeInHierarchy) return;
-            if (VirtualCellCount < 1) return;
+            if (!gameObject.activeInHierarchy || !Model.HasManagedCells || VirtualCellCount < 1) return;
 
-            int offset = Model.GetMoveOffsetCount(offsetIndex);
+            int offset = Model.GetValidCellOffset(offsetIndex);
             if (offset == 0) return;
 
             if (duration > 0f)
             {
                 StopAdjustTransition();
                 ScrollRect.StopMovement();
-                RelayoutMoveToCell();
-                AdjustPositionIfNeeded();
+                AdjustSelectedCell(CalculateChangeSelectCellDistance(offset), duration);
+                if (raycastValidator != null) raycastValidator.IsValid = false;
                 return;
             }
 
-            JumpByIndex(SelectedCellIndex + offset);
+            JumpByIndex(Model.SelectedCellIndex + offset);
         }
 
         // RVA: 0x1C1FFC4
@@ -210,29 +206,26 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C2059C
-        // [推断] 分支条件按 IDA 调用序列还原，未逐一验证
         public virtual void AdjustPositionIfNeeded()
         {
-            if (Model.SelectedCellIndex < 0) return;
-            if (Model.SelectedCellDelta == 0f) return;
-            if (Mathf.Abs(Model.SelectedCellDelta) < CellSize * 0.5f) return;
-
+            if (!Model.HasManagedCells || VirtualCellCount < 1) return;
+            float velocity = Velocity;
+            if (velocity == 0f) return;
+            if (Math.Abs(velocity) * VelocityToAdjustCoefficient > CellSize)
+            {
+                if (LoopType == ScrollSelectLoopType.Loop) return;
+                if (Model.SelectedCellIndex >= 1 && Model.SelectedCellIndex < Model.VirtualCellCount - 1) return;
+            }
             AdjustPosition();
         }
 
         // RVA: 0x1C208CC
-        // [推断] 分支条件按 IDA 调用序列还原，未逐一验证
         public virtual void AdjustPosition()
         {
-            if (Model.SelectedCellIndex < 0) return;
-
-            int offset = Model.GetNearIndexOffset(SelectedCellIndex);
-            if (offset == 0) return;
-
-            IndexedRectTransform cell = Model.SetSelectedCellIndex(SelectedCellIndex + offset);
-            Model.UpdateCellIndex(cachedUpdateCell);
-            if (cell != null) OnSelectCell(cell);
-            AdjustSelectedCell(CalculateChangeSelectCellDistance(offset));
+            if (!Model.HasManagedCells || VirtualCellCount < 1) return;
+            Model.SetMoveToCellIndex(Model.SelectedCellIndex);
+            ScrollRect.StopMovement();
+            AdjustSelectedCell(Model.SelectedCellPositionDeltaForAdjust);
         }
 
         // RVA: 0x1C20BC4
@@ -243,28 +236,26 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C20CB4
-        // [推断] 选中最接近视口中心的单元，逐项比较后调用 ChangeSelectCellOrAdjust
         public virtual void ChangeSelectCellOrAdjust(Vector3 position)
         {
-            if (Model.SelectedCellIndex < 0) return;
+            if (!Model.HasManagedCells || VirtualCellCount < 1) return;
 
-            IndexedRectTransform nearest = null;
+            ScrollSelectRectTransform selected = Model.SelectedCell;
             foreach (var indexed in Model.ManagedCells)
             {
+                if (!RectTransformUtils.GetBounds(indexed.RectTransform).Contains(position)) continue;
+                if (!indexed.RectTransform.gameObject.activeInHierarchy) break;
                 var cell = indexed as ScrollSelectRectTransform;
-                if (cell == null) continue;
-                if (!cell.RectTransform.gameObject.activeInHierarchy) continue;
-                if (!RectTransformUtils.GetBounds(cell.RectTransform).Contains(position)) continue;
-
-                if (nearest == null ||
-                    (cell.RectTransform.position - position).sqrMagnitude <
-                    (nearest.RectTransform.position - position).sqrMagnitude)
-                {
-                    nearest = cell;
-                }
+                Vector3 distance = CalculateChangeSelectCellDistance(cell.PositionIndex - selected.PositionIndex);
+                if (distance.x == 0f && distance.y == 0f) return;
+                Model.SetMoveToCellIndex(cell.Index);
+                AdjustSelectedCell(distance);
+                return;
             }
 
-            if (nearest != null) OnSelectCell(nearest);
+            if (Model.SelectedCellDelta == 0f) return;
+            Model.SetMoveToCellIndex(selected.Index);
+            AdjustSelectedCell(Model.SelectedCellPositionDeltaForAdjust);
         }
 
         // RVA: 0x1C21324
@@ -285,25 +276,20 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C215BC
-        // [推断] 以 IDA 调用序列还原的重新布局流程
         protected virtual void RelayoutByIndex(int index)
         {
             StopAdjustTransition();
-            if (!Model.HasManagedCells) return;
+            ScrollRect.StopMovement();
+            if (!Model.HasManagedCells || VirtualCellCount < 1) return;
 
-            SetSelectedCellIndexInternal(index);
+            OnDeselectCell(Model.SetSelectedCellIndex(index));
             Content.localPosition = Model.MoveToSelectedCell();
             Model.UpdateCellIndex(cachedUpdateCell);
 
             foreach (var cell in Model.ManagedCells) UpdateCellTransform(cell);
 
             OnSelectCell(Model.SelectedCell);
-            if (ScrollBar != null) ScrollBar.value = Model.GetOffsetScrollPosition();
-        }
-
-        private void SetSelectedCellIndexInternal(int index)
-        {
-            Model.SetSelectedCellIndex(index);
+            OnCompleteAdjust();
         }
 
         // RVA: 0x1C21A84
@@ -312,35 +298,32 @@ namespace Jigbox.Components
         // RVA: 0x1C21A90
         protected virtual void UpdateCellIndex(IndexedRectTransform cell, int index)
         {
-            int count = VirtualCellCount;
+            bool active = index >= 0 && VirtualCellCount > index;
             cell.Index = index;
 
-            var rectTransform = cell.RectTransform;
-            if (rectTransform == null) return;
-
-            rectTransform.gameObject.SetActive(count > index);
-            if (cell is ScrollSelectRectTransform selectCell) selectCell.UpdateScrollSelectCellIndex();
-
-            if (count <= index) return;
+            GameObject go = cell.RectTransform.gameObject;
+            go.SetActive(active);
+            (cell as ScrollSelectRectTransform).UpdateScrollSelectCellIndex();
+            if (!active) return;
             if (OnUpdateCellDelegates.Count < 1) return;
-            OnUpdateCellDelegates.Execute(new object[] { rectTransform.gameObject, index });
+            OnUpdateCellDelegates.Execute(new object[] { go, index });
         }
 
         // RVA: 0x1C21C50
         protected virtual void OnSelectCell(IndexedRectTransform cell)
         {
-            if (onSelect.Count >= 1 && cell != null)
+            if (onSelect.Count >= 1)
             {
                 var go = cell.RectTransform.gameObject;
                 if (go.activeSelf) onSelect.Execute(new object[] { go, cell.Index });
             }
-            if (raycastValidator != null) raycastValidator.IsValid = false;
+            if (!IsDraggingInputProxy) AdjustPositionIfNeeded();
         }
 
         // RVA: 0x1C21DE0
         protected virtual void OnDeselectCell(IndexedRectTransform cell)
         {
-            if (onDeselect.Count < 1 || cell == null) return;
+            if (onDeselect.Count < 1) return;
             var go = cell.RectTransform.gameObject;
             if (go.activeSelf) onDeselect.Execute(new object[] { go, cell.Index });
         }
@@ -351,13 +334,10 @@ namespace Jigbox.Components
             if (onAdjustComplete.Count >= 1)
             {
                 var cell = Model.SelectedCell;
-                if (cell != null)
+                onAdjustComplete.Execute(new object[]
                 {
-                    onAdjustComplete.Execute(new object[]
-                    {
-                        cell.RectTransform.gameObject, Model.SelectedCellIndex
-                    });
-                }
+                    cell.RectTransform.gameObject, Model.SelectedCellIndex
+                });
             }
             if (raycastValidator != null) raycastValidator.IsValid = true;
         }
@@ -365,25 +345,26 @@ namespace Jigbox.Components
         // RVA: 0x1C221D4
         protected virtual void AdjustSelectedCell(Vector3 distance)
         {
-            if (transition != null) transition.Adjust(distance);
-            if (ScrollRect != null) ScrollRect.normalizedPosition = Vector2.zero;
+            if (transition == null) return;
+            transition.Adjust(distance);
+            scrollRect.velocity = Vector2.zero;
         }
 
         // RVA: 0x1C222C0
         protected virtual void AdjustSelectedCell(Vector3 distance, float duration)
         {
-            if (transition != null) transition.Adjust(distance, duration);
-            if (ScrollRect != null) ScrollRect.normalizedPosition = Vector2.zero;
+            if (transition == null) return;
+            transition.Adjust(distance, duration);
+            scrollRect.velocity = Vector2.zero;
         }
 
         // RVA: 0x1C223B4
-        // [推断] 分支以 IDA 调用序列还原，未逐一验证
         protected virtual void RelayoutMoveToCell()
         {
-            if (transition == null || !transition.IsWorkingAdjust) return;
-            int index = Model.MoveToCellIndex;
-            if (Model.SelectedCellDelta != 0f) index = Model.SelectedCellIndex;
-            RelayoutByIndex(index);
+            if (transition != null && transition.IsWorkingAdjust)
+                RelayoutByIndex(Model.MoveToCellIndex);
+            else if (Model.SelectedCellDelta != 0f)
+                RelayoutByIndex(Model.SelectedCellIndex);
         }
 
         // RVA: 0x1C225E8
@@ -423,11 +404,23 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C229EC
-        // [推断] 以 IDA 调用序列还原的 LateUpdate 流程
         protected override void LateUpdate()
         {
-            base.LateUpdate();
-            if (Model.HasManagedCells) RelayoutMoveToCell();
+            if (requestHandler != null)
+            {
+                requestHandler();
+                requestHandler = null;
+            }
+            if (Model.SyncScrollPosition(ScrollPosition))
+            {
+                IndexedRectTransform previous = Model.UpdateSelectedCellIndex();
+                if (previous != null) OnDeselectCell(previous);
+                Model.UpdateCellIndex(cachedUpdateCell);
+                foreach (var cell in Model.ManagedCells) UpdateCellTransform(cell);
+                if (previous != null) OnSelectCell(Model.SelectedCell);
+            }
+            if (!IsDraggingInputProxy && Model.HasManagedCells && VirtualCellCount > 0)
+                CorrectScrollPosition();
         }
 
         // RVA: 0x1C22EC8

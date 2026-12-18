@@ -104,6 +104,10 @@ internal static partial class AkSoundEnginePINVOKE
     [DllImport("AkSoundEngine")] internal static extern uint CSharp_PostEvent__SWIG_6(string jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5);
     [DllImport("AkSoundEngine")] internal static extern uint CSharp_PostEvent__SWIG_7(string jarg1, ulong jarg2);
     [DllImport("AkSoundEngine")] internal static extern int CSharp_ExecuteActionOnEvent__SWIG_1(uint jarg1, int jarg2, ulong jarg3, int jarg4, int jarg5);
+    // RVA: 0x2B40DF0
+    [DllImport("AkSoundEngine")] internal static extern int CSharp_ExecuteActionOnEvent__SWIG_4(uint jarg1, int jarg2);
+    // RVA: 0x2B41190
+    [DllImport("AkSoundEngine")] internal static extern int CSharp_ExecuteActionOnEvent__SWIG_9(string jarg1, int jarg2);
     [DllImport("AkSoundEngine")] internal static extern int CSharp_PostMIDIOnEvent(uint jarg1, ulong jarg2, IntPtr jarg3, ushort jarg4);
     [DllImport("AkSoundEngine")] internal static extern int CSharp_StopMIDIOnEvent__SWIG_0(uint jarg1, ulong jarg2);
     [DllImport("AkSoundEngine")] internal static extern int CSharp_StopMIDIOnEvent__SWIG_1(uint jarg1);

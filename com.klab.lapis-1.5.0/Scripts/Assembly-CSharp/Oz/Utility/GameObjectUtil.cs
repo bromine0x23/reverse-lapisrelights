@@ -4,10 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
 using Oz.GameFramework.Runtime.Resource;
 using Oz.Framework.Utility;
 using DG.Tweening;
@@ -15,10 +12,6 @@ using Spine.Unity;
 using Physical.RuntimeOpt;
 using Oz.Framework.UIModule;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
 using UnityEngine.UI;
 
 namespace Oz.Utility
@@ -30,6 +23,7 @@ namespace Oz.Utility
         // RVA: 0x13E2A54
         public static void CopyToClipBoard(string content)
         {
+            GUIUtility.systemCopyBuffer = content;
         }
 
         // RVA: 0x13E2A5C
@@ -96,7 +90,7 @@ namespace Oz.Utility
         public static GameObject InstantiateUIPrefab(AssetRef prefab, GameObject parent)
         {
             GameObject gameObject = Object.Instantiate(prefab.Asset as GameObject);
-            gameObject.transform.SetParent(parent.transform, false);
+            gameObject.transform.SetParent(parent != null ? parent.transform : null, false);
             return gameObject;
         }
 
@@ -104,7 +98,7 @@ namespace Oz.Utility
         public static GameObject InstantiateUI(GameObject prefab, GameObject parent)
         {
             GameObject gameObject = Object.Instantiate(prefab);
-            gameObject.transform.SetParent(parent.transform, false);
+            gameObject.transform.SetParent(parent != null ? parent.transform : null, false);
             return gameObject;
         }
 
@@ -122,7 +116,7 @@ namespace Oz.Utility
         // RVA: 0x13E3574
         public static void AttachUIGameObject(GameObject gameObject, GameObject parent)
         {
-            gameObject.transform.SetParent(parent.transform, false);
+            gameObject.transform.SetParent(parent != null ? parent.transform : null, false);
         }
 
         // RVA: 0x13E2C98
@@ -199,7 +193,7 @@ namespace Oz.Utility
         // RVA: 0x13E3A30
         public static void SetActive(Component component, int v)
         {
-            SetActive(component.gameObject, v != 0);
+            SetActive(component.gameObject, v);
         }
 
         // RVA: 0x13E3AC0
@@ -258,12 +252,12 @@ namespace Oz.Utility
         // RVA: 0x13E3E3C
         public static string GetGameObjectHashCode(GameObject gameObject)
         {
-            if (gameObject == null)
+            if (gameObject != null)
             {
-                return string.Empty;
+                return gameObject.GetHashCode().ToString();
             }
 
-            return gameObject.GetHashCode().ToString();
+            return string.Empty;
         }
 
         // RVA: 0x13E3EFC
@@ -288,24 +282,24 @@ namespace Oz.Utility
         public static Component FindChildComponent(GameObject gameObject, string childPath, string componentType)
         {
             Transform child = gameObject.transform.Find(childPath);
-            if (child == null)
+            if (child != null)
             {
-                return null;
+                return child.GetComponent(componentType);
             }
 
-            return child.GetComponent(componentType);
+            return null;
         }
 
         // RVA: 0x13E412C
         public static GameObject FindChildGameObject(GameObject gameObject, string childPath)
         {
             Transform child = gameObject.transform.Find(childPath);
-            if (child == null)
+            if (child != null)
             {
-                return null;
+                return child.gameObject;
             }
 
-            return child.gameObject;
+            return null;
         }
 
         // RVA: 0x13E41F8
@@ -314,7 +308,7 @@ namespace Oz.Utility
             Transform[] transforms = parent.GetComponentsInChildren<Transform>();
             for (int i = 0; i < transforms.Length; i++)
             {
-                if (name == transforms[i].name)
+                if (name.Equals(transforms[i].name))
                 {
                     return transforms[i].gameObject;
                 }
@@ -325,10 +319,14 @@ namespace Oz.Utility
         // RVA: 0x13E42E8
         public static void DestroyAllChildren(GameObject gameObject)
         {
-            Transform transform = gameObject.transform;
-            for (int i = 0; i < transform.childCount; i++)
+            if (gameObject != null)
             {
-                Object.Destroy(transform.GetChild(i).gameObject);
+                Transform transform = gameObject.transform;
+                int count = transform.childCount;
+                for (int i = 0; i < count; i++)
+                {
+                    Object.Destroy(transform.GetChild(i).gameObject);
+                }
             }
         }
 
@@ -378,20 +376,26 @@ namespace Oz.Utility
         public static void SetSpringPause(GameObject gameObject, bool pause)
         {
             SpringManager springManager = gameObject.GetComponentInChildren<SpringManager>();
-            springManager.RefreshBones();
-            springManager.Paused = pause;
+            if (springManager)
+            {
+                if (!pause)
+                {
+                    springManager.RefreshBones();
+                }
+                springManager.Paused = pause;
+            }
         }
 
         // RVA: 0x13E47DC
         public static Vector2 GetUIPosForCameraMode(Camera sceneCamera, Canvas canvas, Vector3 worldPos)
         {
-            Vector2 localPoint = Vector2.zero;
-            if (sceneCamera == null)
+            Vector2 localPoint = Vector3.zero;
+            if (sceneCamera == null || canvas == null)
             {
                 return localPoint;
             }
 
-            Vector2 screenPoint = sceneCamera.WorldToScreenPoint(worldPos);
+            Vector3 screenPoint = sceneCamera.WorldToScreenPoint(worldPos);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 canvas.transform as RectTransform, screenPoint, canvas.worldCamera, out localPoint);
             return localPoint;
@@ -478,7 +482,7 @@ namespace Oz.Utility
         // RVA: 0x13E4E14
         public static void DoFloat(Text trans, float endValue, float duration)
         {
-            DOTween.To(() => 0f, value => trans.text = Mathf.Floor(value).ToString(), endValue, duration);
+            DOTween.To(value => trans.text = Mathf.Floor(value).ToString(), 0f, endValue, duration);
         }
 
         // RVA: 0x13E4EFC
@@ -504,7 +508,7 @@ namespace Oz.Utility
         // RVA: 0x13E5020
         public static void DoComplete(Tweener tween)
         {
-            tween.Complete();
+            tween?.Complete();
         }
 
         // RVA: 0x13E5030
@@ -748,25 +752,40 @@ namespace Oz.Utility
         // RVA: 0x13E6348
         public static void SetSpriteRendererSprite(GameObject gameObject, Sprite sprite)
         {
-            gameObject.GetComponent<SpriteRenderer>().sprite = sprite;
+            SpriteRenderer renderer = gameObject.GetComponent<SpriteRenderer>();
+            if (renderer != null)
+            {
+                renderer.sprite = sprite;
+            }
         }
 
         // RVA: 0x13E640C
         public static void SetImageOverrideSprite(Image image, Sprite sprite)
         {
-            image.overrideSprite = sprite;
+            if (image != null)
+            {
+                image.overrideSprite = sprite;
+            }
         }
 
         // RVA: 0x13E64B0
         public static void SetLightColor(GameObject gameObject, float r, float g, float b)
         {
-            gameObject.GetComponent<Light>().color = new Color(r, g, b);
+            Light light = gameObject.GetComponent<Light>();
+            if (light != null)
+            {
+                light.color = new Color(r, g, b);
+            }
         }
 
         // RVA: 0x13E65A0
         public static void SetLightIntensity(GameObject gameObject, float intensity)
         {
-            gameObject.GetComponent<Light>().intensity = intensity;
+            Light light = gameObject.GetComponent<Light>();
+            if (light != null)
+            {
+                light.intensity = intensity;
+            }
         }
 
         // RVA: 0x13E6664
@@ -795,7 +814,11 @@ namespace Oz.Utility
         // RVA: 0x13E6824
         public static void SetImageColor(GameObject gameObject, float r, float g, float b)
         {
-            gameObject.GetComponent<Image>().color = new Color(r, g, b);
+            Image image = gameObject.GetComponent<Image>();
+            if (image != null)
+            {
+                image.color = new Color(r / 255f, g / 255f, b / 255f);
+            }
         }
 
         // RVA: 0x13E6924
@@ -804,15 +827,18 @@ namespace Oz.Utility
             Image image = gameObject.GetComponent<Image>();
             if (image != null)
             {
-                Color color = image.color;
-                image.color = new Color(color.r, color.g, color.b, a / 255f);
+                image.color = new Color(image.color.r, image.color.g, image.color.b, a / 255f);
             }
         }
 
         // RVA: 0x13E6A60
         public static void SetTextColor(GameObject gameObject, float r, float g, float b)
         {
-            gameObject.GetComponent<Text>().color = new Color(r, g, b);
+            Text text = gameObject.GetComponent<Text>();
+            if (text != null)
+            {
+                text.color = new Color(r / 255f, g / 255f, b / 255f);
+            }
         }
 
         // RVA: 0x13E6B60
@@ -822,7 +848,7 @@ namespace Oz.Utility
             Component outline = AddMissingComponent(gameObject, "Parallel.View.Graphic.FullOutline");
             ColorUtility.TryParseHtmlString(html, out color);
 
-            Shadow shadow = (Shadow)outline;
+            var shadow = outline as Parallel.View.Graphic.FullOutline;
             shadow.effectColor = color;
             shadow.effectDistance = new Vector2(distance, -distance);
         }
@@ -830,10 +856,18 @@ namespace Oz.Utility
         // RVA: 0x13E6C94
         public static void SetFont(Text text, string fontPath)
         {
-            if (!fontsCache.TryGetValue(fontPath, out Font font) || font == null)
+            if (fontsCache.TryGetValue(fontPath, out Font font))
             {
-                font = ResourceManager.LoadSync(fontPath, typeof(Font)).Asset as Font;
-                fontsCache[fontPath] = font;
+                if (font == null)
+                {
+                    font = (Font)ResourceManager.LoadSync(fontPath, typeof(Font)).Asset;
+                    fontsCache[fontPath] = font;
+                }
+            }
+            else
+            {
+                font = (Font)ResourceManager.LoadSync(fontPath, typeof(Font)).Asset;
+                fontsCache.Add(fontPath, font);
             }
 
             text.font = font;

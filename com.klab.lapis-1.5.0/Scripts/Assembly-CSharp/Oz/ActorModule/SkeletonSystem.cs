@@ -400,7 +400,7 @@ namespace Oz.ActorModule
 
             // 5) 在 Reference 节点上挂 SpringManager 并注入骨骼/碰撞体
             Transform reference = GetBone("Reference");
-            m_SpringManager = reference.gameObject.AddMissingComponent<SpringManager>();
+                m_SpringManager = GameFramework.Runtime.GameObjectExtentions.AddMissingComponent<SpringManager>(reference.gameObject);
             m_SpringManager.SetBoneAndCollider(springBones.Values, springColliders.Values);
             m_SpringManager.RefreshBones();
         }

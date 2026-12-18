@@ -68,15 +68,11 @@ namespace Physical.RuntimeOpt
                     if (!mgr.springBones[i].IsBreast) mgr.springBones[i].effectForce = force;
                 lastForce = force;
             }
-            catch (Exception)
+            catch
             {
-                try
-                {
-                    int count = mgr.springBones.Count;
-                    for (int i = 0; i < count; i++)
-                        if (!mgr.springBones[i].IsBreast) mgr.springBones[i].effectForce = Vector3.zero;
-                }
-                catch (Exception) { /* [推断] 清理中断后仍销毁组件。 */ }
+                int count = mgr.springBones.Count;
+                for (int i = 0; i < count; i++)
+                    if (!mgr.springBones[i].IsBreast) mgr.springBones[i].effectForce = Vector3.zero;
                 DestroyImmediate(this);
             }
         }
@@ -85,7 +81,7 @@ namespace Physical.RuntimeOpt
         public void ApplyWind(Vector3 rot, float power)
         {
             windRot = rot;
-            if (transFrame <= 0) transFrame = WAIT_FRAME;
+            transFrame = transFrame > 0 ? transFrame : WAIT_FRAME;
             windPower = Mathf.Max(0f, Mathf.Min(power / 10f, 0.1f));
             enabledWind = true;
         }
@@ -128,7 +124,7 @@ namespace Physical.RuntimeOpt
             if (frequent != 0)
             {
                 timeToDisOrder = frequent;
-                if (transFrame <= 0) transFrame = WAIT_FRAME;
+                transFrame = transFrame > 0 ? transFrame : WAIT_FRAME;
                 SetRand();
             }
             enabledDisorder = frequent != 0;

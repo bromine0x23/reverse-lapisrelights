@@ -28,7 +28,6 @@ public class MRTPipline : Pipline
         Shader.EnableKeyword("SOURCE_MRT");
         if (Application.isPlaying && QualitySettings.antiAliasing != 0)
             QualitySettings.antiAliasing = 0;
-        if (context == null) return;
 
         context.camera.allowMSAA = false;
         context.camera.allowHDR = false;
@@ -37,7 +36,7 @@ public class MRTPipline : Pipline
         Color.belongTo = "MRT";
 
         DepthZBuffer = context.renderTextureFactory.Get("_DepthTexture", context.width, context.height,
-            10, RenderTextureFormat.Depth);
+            16, RenderTextureFormat.Depth, RenderTextureReadWrite.Default, FilterMode.Point);
         DepthZBuffer.belongTo = "MRT";
         Shader.SetGlobalTexture(Shader.PropertyToID("_DepthTexture"), DepthZBuffer.texture);
 
@@ -58,20 +57,17 @@ public class MRTPipline : Pipline
     // RVA: 0x1F85084
     public override void RenderDebug()
     {
-        if (setting == null) return;
         switch (setting.debugShow)
         {
             case 1:
-                if (Color == null) return;
-                Graphics.Blit(Color.texture, (RenderTexture)null);
+                Graphics.Blit(Color.texture, context.destination.texture);
                 return;
             case 2:
-                // [推断] 元数据 DLL 缺 Blit(Texture, Material, int)，以空目标表述同一调用。
-                Graphics.Blit(context.source.texture, (RenderTexture)null, Operation, 1);
+                Graphics.Blit(null, context.destination.texture, Operation, (int)Passes.decodeDepth);
                 return;
             case 3:
                 if (ColorHDR == null) return;
-                Graphics.Blit(ColorHDR.texture, (RenderTexture)null);
+                Graphics.Blit(ColorHDR.texture, context.destination.texture);
                 return;
         }
     }
@@ -105,7 +101,7 @@ public class MRTPipline : Pipline
         if (ColorHDR != null)
         {
             context.renderTextureFactory.Release(ColorHDR, "MRT");
-            // 0x1F8521C 仍写入 0x30：保留原始重复赋值。
+            // 0x1F8526C 仍写入 0x30：保留原始重复赋值。
             Color = null;
         }
         if (DepthZBuffer != null)

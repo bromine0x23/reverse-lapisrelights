@@ -74,8 +74,7 @@ namespace Jigbox.Gesture
         public float Angle => VectorAngleUtils.GetAngle(MovementFromBegin.normalized);
 
         // RVA: 0x1CAE2C4
-        // [推断] 欧拉角按 0..360 规范化
-        public float EulerAngle => Mathf.Repeat(Angle, 360f);
+        public float EulerAngle => VectorAngleUtils.ToEuler(Angle);
 
         // RVA: 0x1CAE340
         public DragGestureEventData() { }
@@ -98,8 +97,7 @@ namespace Jigbox.Gesture
         public float Angle => VectorAngleUtils.GetAngle(Acceleration.normalized);
 
         // RVA: 0x1CAE4D4
-        // [推断] 欧拉角按 0..360 规范化
-        public float EulerAngle => Mathf.Repeat(Angle, 360f);
+        public float EulerAngle => VectorAngleUtils.ToEuler(Angle);
 
         // RVA: 0x1CAE550
         public FlickGestureEventData() { }
@@ -168,12 +166,10 @@ namespace Jigbox.Gesture
         public float Angle => VectorAngleUtils.GetAngle(Direction);
 
         // RVA: 0x1CAE9C4
-        // [推断] 欧拉角按 0..360 规范化
-        public float EulerAngle => Mathf.Repeat(Angle, 360f);
+        public float EulerAngle => VectorAngleUtils.ToEuler(Angle);
 
         // RVA: 0x1CAEA40
-        // [推断] 欧拉角增量按 0..360 规范化
-        public float EulerAngleDelta => Mathf.Repeat(AngleDelta, 360f);
+        public float EulerAngleDelta => VectorAngleUtils.ToEuler(AngleDelta);
 
         // RVA: 0x1CAEAB4
         public RotateGestureEventData() { }

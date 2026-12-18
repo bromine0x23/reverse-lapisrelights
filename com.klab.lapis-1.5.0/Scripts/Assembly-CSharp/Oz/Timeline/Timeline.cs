@@ -19,6 +19,7 @@ namespace Oz.Timeline
 {
     public class Timeline
     {
+        // RVA: 0x13DD014 / 0x13DD01C
         public GameObject gameObject { get; set; }
         private AssetRef timelinePrefab;
         public PlayableDirector playableDirector;
@@ -76,8 +77,8 @@ namespace Oz.Timeline
             DirectorWrapMode wrapMode = DirectorWrapMode.None,
             float initialTime = 0f)
         {
-            gameObject = Object.Instantiate(timelinePrefab.m_Object as GameObject);
-            playableDirector = gameObject.AddMissingComponent<PlayableDirector>();
+            gameObject = Object.Instantiate(timelinePrefab.Asset as GameObject);
+            playableDirector = GameObjectExtentions.AddMissingComponent<PlayableDirector>(gameObject);
             playableDirector.timeUpdateMode = updateMode;
             playableDirector.extrapolationMode = wrapMode;
             playableDirector.initialTime = initialTime;
@@ -139,22 +140,18 @@ namespace Oz.Timeline
         // RVA: 0x13DD674
         public Object GetGenericBinding(Object key)
         {
-            if (playableDirector == null)
-            {
-                return null;
-            }
-            return playableDirector.GetGenericBinding(key);
+            return playableDirector != null ? playableDirector.GetGenericBinding(key) : null;
         }
 
         // RVA: 0x13DD720
         public Object GetReferenceValue(PropertyName id, out bool idValid)
         {
-            if (playableDirector == null)
+            if (playableDirector != null)
             {
-                idValid = false;
-                return null;
+                return playableDirector.GetReferenceValue(id, out idValid);
             }
-            return playableDirector.GetReferenceValue(id, out idValid);
+            idValid = false;
+            return null;
         }
 
         // RVA: 0x13DD7D8
@@ -256,23 +253,17 @@ namespace Oz.Timeline
         // RVA: 0x13DDE28
         public void MuteTrackByName(string trackName, bool isMute)
         {
-            if (playableDirector == null)
+            if (playableDirector != null)
             {
-                return;
-            }
-
-            TimelineAsset asset = playableDirector.playableAsset as TimelineAsset;
-            if (asset == null)
-            {
-                return;
-            }
-
-            foreach (TrackAsset track in asset.GetOutputTracks())
-            {
-                if (track.name == trackName)
+                var asset = (TimelineAsset)playableDirector.playableAsset;
+                var tracks = asset.GetOutputTracks().GetEnumerator();
+                while (tracks.MoveNext())
                 {
-                    track.muted = isMute;
-                    return;
+                    if (tracks.Current.name == trackName)
+                    {
+                        tracks.Current.muted = isMute;
+                        return;
+                    }
                 }
             }
         }

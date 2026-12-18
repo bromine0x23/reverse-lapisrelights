@@ -21,7 +21,7 @@ public class PlaySound : MonoBehaviour
     public void LoadBanks()
     {
         foreach (string bank in Banks)
-            SoundManager.LoadBank(bank);
+            SoundManager.LoadBank(bank, false, false);
     }
 
     // RVA: 0x1535F04

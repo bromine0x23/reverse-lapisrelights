@@ -19,9 +19,6 @@ namespace Oz.GameFramework.Runtime
 {
     public interface IPackageManifest
     {
-        public abstract string get_AppVersion();
-        public abstract string get_Version();
-        public abstract ulong get_ResVersion();
         public abstract IPackageInfo[] GetAllPackageInfos();
         public abstract bool Exist(string packageName);
         public abstract bool TryGetPackageInfo(string packageName, out IPackageInfo packageInfo);

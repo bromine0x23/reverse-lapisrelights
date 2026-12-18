@@ -457,10 +457,10 @@ public partial class FingerGestures : MonoBehaviour
     {
         float dpi = ScreenDPI;
         if (fromUnit == DistanceUnit.Inches) distance *= dpi;
-        else if (fromUnit == DistanceUnit.Centimeters) distance = distance * INCHES_TO_CENTIMETERS * dpi;
+        else if (fromUnit == DistanceUnit.Centimeters) distance = distance * CENTIMETERS_TO_INCHES * dpi;
 
         if (toUnit == DistanceUnit.Inches) distance /= dpi;
-        else if (toUnit == DistanceUnit.Centimeters) distance = (distance / dpi) * CENTIMETERS_TO_INCHES;
+        else if (toUnit == DistanceUnit.Centimeters) distance = (distance / dpi) * INCHES_TO_CENTIMETERS;
 
         return distance;
     }

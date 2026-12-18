@@ -22,9 +22,8 @@ namespace Jigbox.Tween
             }
 
             // RVA: 0x16904EC
-            // [推断] 位掩码判定
             public bool IsValid(TweenState state)
-                => (validateMask & (1 << (int)state)) != 0;
+                => (validateMask & (int)state) > 0;
 
             // RVA: 0x16904FC
             public void Exit() => onExit?.Invoke();
@@ -70,23 +69,26 @@ namespace Jigbox.Tween
         }
 
         // RVA: 0x16903F8
-        // [推断] 状态切换与校验顺序按调用序列还原
         public bool Set(TweenState stateType)
         {
-            if (StateType == stateType) return false;
+            State previous = current;
             if (!states.TryGetValue((int)stateType, out State next)) return false;
+            if (StateType == stateType || !next.IsValid(StateType)) return false;
 
-            if (current != null && !current.IsValid(stateType)) return false;
-
-            current?.Exit();
+            previous?.Exit();
+            Changed = false;
             current = next;
-            current.Enter();
             StateType = stateType;
+            current.Enter();
             Changed = true;
             return true;
         }
 
         // RVA: 0x1690524
-        public void Update(float value) => current?.Update(value);
+        public void Update(float value)
+        {
+            Changed = false;
+            current?.Update(value);
+        }
     }
 }

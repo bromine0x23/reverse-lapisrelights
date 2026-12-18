@@ -68,13 +68,12 @@ namespace Jigbox.Components
         public virtual int RowIndex(int cellIndex) => Model.RowIndex(cellIndex);
 
         // RVA: 0x19222F0
-        // [推断] 按内容尺寸与 pivot 换算到模型坐标
         public override int CellIndex(Vector2 position)
         {
-            var content = Content;
-            return Model.CellIndex(new Vector2(
-                position.x + content.rect.width * content.pivot.x,
-                content.rect.height * content.pivot.y - position.y));
+            var local = new Vector2(
+                position.x + Content.rect.width * Content.pivot.x,
+                Content.rect.height * Content.pivot.y - position.y);
+            return Model.CellIndex(local);
         }
 
         // RVA: 0x19224C4
@@ -90,7 +89,7 @@ namespace Jigbox.Components
             => OffsetPosition(Model.CellPosition(rowIndex, columnIndex));
 
         // RVA: 0x19228F0
-        public virtual void JumpByIndex(int index) => JumpByRate(RateByIndex(index));
+        public virtual void JumpByIndex(int index) => JumpByRate(RateByIndex(index), false);
 
         // RVA: 0x1922930
         public virtual void JumpByRateWithHeaderFooter(float rate) => JumpByRate(rate, true);

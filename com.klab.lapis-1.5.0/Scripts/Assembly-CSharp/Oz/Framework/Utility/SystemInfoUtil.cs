@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Oz.Framework.Utility
 {
     /// <summary>设备/图形能力查询，转发 UnityEngine.SystemInfo。</summary>
-    public static class SystemInfoUtil
+    public class SystemInfoUtil
     {
         // RVA: 0x2EED314
         public static bool supportsSparseTextures
@@ -45,7 +45,7 @@ namespace Oz.Framework.Utility
         // RVA: 0x2EED33C
         public static int copyTextureSupport
         {
-            get { return SystemInfo.copyTextureSupport; }
+            get { return (int)SystemInfo.copyTextureSupport; }
         }
 
         // RVA: 0x2EED344
@@ -70,6 +70,12 @@ namespace Oz.Framework.Utility
         public static bool supports3DTextures
         {
             get { return SystemInfo.supports3DTextures; }
+        }
+
+        // RVA: 0x2EED364
+        public static bool supportsMotionVectors
+        {
+            get { return SystemInfo.supportsMotionVectors; }
         }
 
         // RVA: 0x2EED36C
@@ -153,7 +159,7 @@ namespace Oz.Framework.Utility
         // RVA: 0x2EED3D4
         public static int npotSupport
         {
-            get { return SystemInfo.npotSupport; }
+            get { return (int)SystemInfo.npotSupport; }
         }
 
         // RVA: 0x2EED3DC
@@ -201,7 +207,7 @@ namespace Oz.Framework.Utility
         // RVA: 0x2EED414
         public static int batteryStatus
         {
-            get { return SystemInfo.batteryStatus; }
+            get { return (int)SystemInfo.batteryStatus; }
         }
 
         // RVA: 0x2EED41C
@@ -213,7 +219,7 @@ namespace Oz.Framework.Utility
         // RVA: 0x2EED424
         public static int operatingSystemFamily
         {
-            get { return SystemInfo.operatingSystemFamily; }
+            get { return (int)SystemInfo.operatingSystemFamily; }
         }
 
         // RVA: 0x2EED42C
@@ -303,7 +309,7 @@ namespace Oz.Framework.Utility
         // RVA: 0x2EED49C
         public static int graphicsDeviceType
         {
-            get { return SystemInfo.graphicsDeviceType; }
+            get { return (int)SystemInfo.graphicsDeviceType; }
         }
 
         // RVA: 0x2EED4A4
@@ -339,7 +345,7 @@ namespace Oz.Framework.Utility
         // RVA: 0x2EED4CC
         public static int deviceType
         {
-            get { return SystemInfo.deviceType; }
+            get { return (int)SystemInfo.deviceType; }
         }
 
         // RVA: 0x2EED4D4

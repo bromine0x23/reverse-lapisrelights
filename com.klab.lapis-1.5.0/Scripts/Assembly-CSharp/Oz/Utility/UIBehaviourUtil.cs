@@ -4,10 +4,6 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using LuaInterface;
 using Oz.GameFramework.Runtime.Resource;
 using Oz.Framework.UIModule;
 using Oz.Framework;
@@ -18,9 +14,6 @@ using UnityEngine.Rendering;
 using UnityEngine.Video;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
 using UnityEngine.UI;
 
 namespace Oz.Utility
@@ -43,29 +36,23 @@ namespace Oz.Utility
         // RVA: 0x13E870C
         public static void SetRectTransformOffsetType(Graphic graphic, int type, int offx, int offy)
         {
-            RectTransform rectTransform = graphic.rectTransform;
-
             switch (type)
             {
                 case 1:
-                    rectTransform.anchorMin = new Vector2(1f, 1f);
-                    rectTransform.anchorMax = new Vector2(1f, 1f);
+                    graphic.rectTransform.anchorMin = new Vector2(1f, 1f);
+                    graphic.rectTransform.anchorMax = new Vector2(1f, 1f);
                     break;
                 case 2:
-                    rectTransform.anchorMin = new Vector2(0f, 1f);
-                    rectTransform.anchorMax = new Vector2(0f, 1f);
-                    break;
-                case 3:
-                    rectTransform.anchorMin = new Vector2(0f, 0.5f);
-                    rectTransform.anchorMax = new Vector2(0f, 0.5f);
+                    graphic.rectTransform.anchorMin = new Vector2(0f, 1f);
+                    graphic.rectTransform.anchorMax = new Vector2(0f, 1f);
                     break;
                 default:
-                    rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-                    rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                    graphic.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+                    graphic.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
                     break;
             }
 
-            rectTransform.anchoredPosition = new Vector2(offx, offy);
+            graphic.rectTransform.anchoredPosition = new Vector2(offx, offy);
         }
 
         // RVA: 0x13E88BC
@@ -146,19 +133,16 @@ namespace Oz.Utility
         public static void SetOutlineColorRGBA(GameObject go, float r, float g, float b, float a)
         {
             Outline outline = go.GetComponent<Outline>();
-            if (outline == null)
+            if (outline != null)
             {
-                return;
+                if (r == -1f)
+                {
+                    outline.enabled = false;
+                    return;
+                }
+                outline.enabled = true;
+                outline.effectColor = new Color(r, g, b, a);
             }
-
-            if (r == -1f)
-            {
-                outline.enabled = false;
-                return;
-            }
-
-            outline.enabled = true;
-            outline.effectColor = new Color(r, g, b, a);
         }
 
         // RVA: 0x13E8DEC
@@ -463,33 +447,31 @@ namespace Oz.Utility
             RectTransform layerRect = tipsLayer.transform as RectTransform;
             RectTransform tipsRect = tips.transform as RectTransform;
 
-            float scaleFactor = UIManager.RootCanvas.scaleFactor;
-            Vector2 pos = screenClickPoint + Vector2.up * offset * scaleFactor;
-
-            float w = tipsRect.sizeDelta.x * scaleFactor;
-            float h = tipsRect.sizeDelta.y * scaleFactor;
-            Vector2 pivot = tipsRect.pivot;
+            Vector2 pos = screenClickPoint + Vector2.up * offset * UIManager.RootCanvas.scaleFactor;
+            float w = tipsRect.sizeDelta.x * UIManager.RootCanvas.scaleFactor;
+            float h = tipsRect.sizeDelta.y * UIManager.RootCanvas.scaleFactor;
 
             float x = pos.x;
             float y = pos.y;
 
-            Rect safeArea = Screen.safeArea;
-            if (x - w * pivot.x < safeArea.x)
+            float left = x - w * tipsRect.pivot.x;
+            float top = y + h * (1f - tipsRect.pivot.y);
+            if (left < Screen.safeArea.x)
             {
-                x = safeArea.x + w * pivot.x;
+                x = Screen.safeArea.x + w * tipsRect.pivot.x;
             }
-            else if (x - w * pivot.x + w > safeArea.x + safeArea.width)
+            else if (w + left > Screen.safeArea.width + Screen.safeArea.x)
             {
-                x = safeArea.x + safeArea.width - w + w * pivot.x;
+                x = Screen.safeArea.width + Screen.safeArea.x - w + w * tipsRect.pivot.x;
             }
 
-            if (y + h * (1f - pivot.y) - h < safeArea.y)
+            if (top - h < Screen.safeArea.y)
             {
-                y = safeArea.y + h * pivot.y;
+                y = Screen.safeArea.y + h * tipsRect.pivot.y;
             }
-            else if (y + h * (1f - pivot.y) > safeArea.y + safeArea.height)
+            else if (top > Screen.safeArea.height + Screen.safeArea.y)
             {
-                y = safeArea.y + safeArea.height - h + h * pivot.y;
+                y = Screen.safeArea.height + Screen.safeArea.y - h + h * tipsRect.pivot.y;
             }
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
@@ -500,7 +482,10 @@ namespace Oz.Utility
         // RVA: 0x13EA46C
         public static void ForceRebuildLayoutImmediate(GameObject go)
         {
-            LayoutRebuilder.ForceRebuildLayoutImmediate(go.transform as RectTransform);
+            if (go.GetComponent<ContentSizeFitter>() != null)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(go.transform as RectTransform);
+            }
         }
 
         // RVA: 0x13EA570
@@ -527,27 +512,23 @@ namespace Oz.Utility
         // RVA: 0x13EA6F0
         public static void SetVideoPlayerClip(VideoPlayer player, AssetRef clip)
         {
-            if (player == null)
+            if (player != null)
             {
-                return;
+                player.clip = clip.Asset as VideoClip;
+                if (player.targetTexture != null)
+                {
+                    RenderBuffer colorBuffer = UnityEngine.Graphics.activeColorBuffer;
+                    RenderBuffer depthBuffer = UnityEngine.Graphics.activeDepthBuffer;
+                    UnityEngine.Graphics.SetRenderTarget(player.targetTexture);
+
+                    CommandBuffer commandBuffer = new CommandBuffer();
+                    commandBuffer.SetRenderTarget(player.targetTexture);
+                    commandBuffer.ClearRenderTarget(false, true, Color.black);
+                    commandBuffer.SetRenderTarget(colorBuffer, depthBuffer);
+                    UnityEngine.Graphics.ExecuteCommandBuffer(commandBuffer);
+                    commandBuffer.Release();
+                }
             }
-
-            player.clip = clip.Asset as VideoClip;
-            if (player.targetTexture == null)
-            {
-                return;
-            }
-
-            RenderBuffer colorBuffer = Graphics.activeColorBuffer;
-            RenderBuffer depthBuffer = Graphics.activeDepthBuffer;
-            Graphics.SetRenderTarget(player.targetTexture);
-
-            CommandBuffer commandBuffer = new CommandBuffer();
-            commandBuffer.SetRenderTarget(player.targetTexture);
-            commandBuffer.ClearRenderTarget(false, true, Color.black);
-            commandBuffer.SetRenderTarget(colorBuffer, depthBuffer);
-            Graphics.ExecuteCommandBuffer(commandBuffer);
-            commandBuffer.Release();
         }
 
         // RVA: 0x13EA948
@@ -662,46 +643,32 @@ namespace Oz.Utility
             GameObject go, AssetRef skeletonDataAssetRef, AssetRef materialRef)
         {
             SkeletonGraphic skeleton = go.GetComponent<SkeletonGraphic>();
-            if (materialRef == null || skeletonDataAssetRef == null || skeleton == null)
+            if (skeleton != null && materialRef != null && skeletonDataAssetRef != null)
             {
-                return;
+                skeleton.skeletonDataAsset = skeletonDataAssetRef.Asset as SkeletonDataAsset;
+                skeleton.material = materialRef.Asset as Material;
+                skeleton.Initialize(true);
             }
-
-            skeleton.skeletonDataAsset = skeletonDataAssetRef.Asset as SkeletonDataAsset;
-            skeleton.material = materialRef.Asset as Material;
-            skeleton.Initialize(true);
         }
 
         // RVA: 0x13EB50C
         public static void SetSpineAnimationState(GameObject go, string animName, bool playFirst, bool loop)
         {
             SkeletonGraphic skeleton = go.GetComponent<SkeletonGraphic>();
-            if (skeleton == null || skeleton.skeletonDataAsset == null)
+            if (skeleton != null && skeleton.skeletonDataAsset != null)
             {
-                return;
-            }
-
-            SkeletonData skeletonData = skeleton.skeletonDataAsset.GetSkeletonData(false);
-            if (skeletonData == null)
-            {
-                return;
-            }
-
-            Animation animation = skeletonData.FindAnimation(animName);
-            if (animation != null)
-            {
+                Spine.Animation animation = skeleton.skeletonDataAsset.GetSkeletonData(false).FindAnimation(animName);
+                if (animation == null)
+                {
+                    if (!playFirst)
+                    {
+                        skeleton.AnimationState.SetEmptyAnimation(0, 0f);
+                        return;
+                    }
+                    animation = skeleton.skeletonDataAsset.GetSkeletonData(false).Animations.First();
+                    if (animation == null) return;
+                }
                 skeleton.AnimationState.SetAnimation(0, animation, loop);
-                return;
-            }
-
-            if (playFirst)
-            {
-                skeleton.AnimationState.SetAnimation(
-                    0, skeleton.skeletonDataAsset.GetSkeletonData(false).animations.First(), loop);
-            }
-            else
-            {
-                skeleton.AnimationState.SetEmptyAnimation(0, 0f);
             }
         }
 
@@ -763,7 +730,7 @@ namespace Oz.Utility
                 TrackEntry current = skeleton.AnimationState.GetCurrent(0);
                 if (current != null)
                 {
-                    current.trackTime = current.animationStart;
+                    current.TrackTime = current.AnimationStart;
                 }
             }
         }

@@ -6,15 +6,6 @@
 
 using System;
 using System.Runtime.CompilerServices;
-using System.Collections;
-using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace LuaInterface
 {
@@ -39,6 +30,7 @@ namespace LuaInterface
         // RVA: 0x2288890
         ~LuaBaseRef()
         {
+            IsAlive = false;
             Dispose(false);
         }
 
@@ -130,7 +122,7 @@ namespace LuaInterface
             }
 
             LuaBaseRef lbr = o as LuaBaseRef;
-            if (lbr == null)
+            if (ReferenceEquals(lbr, null))
             {
                 return false;
             }
@@ -141,17 +133,17 @@ namespace LuaInterface
         // RVA: 0x2288B78
         private static bool CompareRef(LuaBaseRef a, LuaBaseRef b)
         {
-            if (a == b)
+            if (ReferenceEquals(a, b))
             {
                 return true;
             }
 
-            if (a == null)
+            if (ReferenceEquals(a, null))
             {
                 return b.reference < 1;
             }
 
-            if (b == null)
+            if (ReferenceEquals(b, null))
             {
                 return a.reference < 1;
             }
@@ -160,13 +152,13 @@ namespace LuaInterface
         }
 
         // RVA: 0x2285894
-        public static bool op_Equality(LuaBaseRef a, LuaBaseRef b)
+        public static bool operator ==(LuaBaseRef a, LuaBaseRef b)
         {
             return CompareRef(a, b);
         }
 
         // RVA: 0x22852D8
-        public static bool op_Inequality(LuaBaseRef a, LuaBaseRef b)
+        public static bool operator !=(LuaBaseRef a, LuaBaseRef b)
         {
             return !CompareRef(a, b);
         }

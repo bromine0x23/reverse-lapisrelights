@@ -185,8 +185,9 @@ public class LuaClient : MonoBehaviour
     // RVA: 0x22851EC
     private void OnLevelLoaded(int level)
     {
-        if (levelLoaded != null && levelLoaded.reference >= 1)
+        if (levelLoaded != null && levelLoaded.GetReference() >= 1)
         {
+            levelLoaded.BeginPCall();
             levelLoaded.Push(level);
             levelLoaded.PCall();
             levelLoaded.EndPCall();
@@ -216,7 +217,7 @@ public class LuaClient : MonoBehaviour
             LuaState state = luaState;
             luaState = null;
 
-            if (levelLoaded != null && levelLoaded.reference >= 1)
+            if (levelLoaded != null && levelLoaded.GetReference() >= 1)
             {
                 levelLoaded.Dispose();
                 levelLoaded = null;
@@ -260,7 +261,7 @@ public class LuaClient : MonoBehaviour
     // RVA: 0x22857E8
     public void AttachProfiler()
     {
-        if (profiler != null && profiler.reference >= 1)
+        if (profiler != null && profiler.GetReference() >= 1)
         {
             return;
         }
@@ -272,7 +273,7 @@ public class LuaClient : MonoBehaviour
     // RVA: 0x22856B0
     public void DetachProfiler()
     {
-        if (profiler != null && profiler.reference >= 1)
+        if (profiler != null && profiler.GetReference() >= 1)
         {
             profiler.Call<LuaTable>("stop", profiler);
             profiler.Dispose();

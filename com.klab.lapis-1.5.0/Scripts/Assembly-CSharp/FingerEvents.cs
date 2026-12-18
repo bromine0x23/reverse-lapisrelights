@@ -150,8 +150,8 @@ public abstract class FingerEventDetector : MonoBehaviour
     // RVA: 0x1A2D50C
     protected virtual void Awake()
     {
-        if (Raycaster == null) Raycaster = GetComponent<ScreenRaycaster>();
-        if (MessageTarget == null) MessageTarget = gameObject;
+        if (!Raycaster) Raycaster = GetComponent<ScreenRaycaster>();
+        if (!MessageTarget) MessageTarget = gameObject;
     }
 
     // RVA: 0x1A2D5DC
@@ -163,15 +163,14 @@ public abstract class FingerEventDetector : MonoBehaviour
     // RVA: 0x1A2D5EC
     protected virtual void ProcessFingers()
     {
-        if (FingerIndexFilter >= 0)
+        if (FingerIndexFilter >= 0 && FingerIndexFilter < FingerGestures.Instance.MaxFingers)
         {
-            if (FingerIndexFilter < FingerGestures.Instance.MaxFingers)
-                ProcessFinger(FingerGestures.GetFinger(FingerIndexFilter));
+            ProcessFinger(FingerGestures.GetFinger(FingerIndexFilter));
         }
         else
         {
-            int count = FingerGestures.Instance.MaxFingers;
-            for (int i = 0; i < count; i++) ProcessFinger(FingerGestures.GetFinger(i));
+            for (int i = 0; i < FingerGestures.Instance.MaxFingers; i++)
+                ProcessFinger(FingerGestures.GetFinger(i));
         }
     }
 
@@ -214,7 +213,12 @@ public abstract class FingerEventDetector : MonoBehaviour
     }
 
     // RVA: 0x1A2D988
-    protected FingerEventDetector() : base() { }
+    protected FingerEventDetector() : base()
+    {
+        FingerIndexFilter = -1;
+        UseSendMessage = true;
+        SendMessageToSelection = true;
+    }
 }
 
 public abstract class FingerEventDetector<T> : FingerEventDetector
@@ -292,15 +296,9 @@ public abstract class FingerEventDetector<T> : FingerEventDetector
 
 public class FingerDownDetector : FingerEventDetector<FingerDownEvent>
 {
-    private FingerEventDetector.FingerEventHandler<FingerDownEvent> onFingerDown;   // 0xA0
-    public string MessageName;   // 0xA8
-
     // RVA: 0x1A2CC80 / 0x1A2CD24
-    public event FingerEventDetector.FingerEventHandler<FingerDownEvent> OnFingerDown
-    {
-        add { onFingerDown += value; }
-        remove { onFingerDown -= value; }
-    }
+    public event FingerEventDetector.FingerEventHandler<FingerDownEvent> OnFingerDown;
+    public string MessageName;   // 0xA8
 
     // RVA: 0x1A2CDC8
     protected override void ProcessFinger(FingerGestures.Finger finger)
@@ -311,7 +309,7 @@ public class FingerDownDetector : FingerEventDetector<FingerDownEvent>
         FingerDownEvent e = GetEvent(finger.Index);
         e.Name = MessageName;
         UpdateSelection(e);
-        if (onFingerDown != null) onFingerDown(e);
+        if (OnFingerDown != null) OnFingerDown(e);
         TrySendMessage(e);
     }
 
@@ -324,15 +322,9 @@ public class FingerDownDetector : FingerEventDetector<FingerDownEvent>
 
 public class FingerUpDetector : FingerEventDetector<FingerUpEvent>
 {
-    private FingerEventDetector.FingerEventHandler<FingerUpEvent> onFingerUp;   // 0xA0
-    public string MessageName;   // 0xA8
-
     // RVA: 0x1A3557C / 0x1A35620
-    public event FingerEventDetector.FingerEventHandler<FingerUpEvent> OnFingerUp
-    {
-        add { onFingerUp += value; }
-        remove { onFingerUp -= value; }
-    }
+    public event FingerEventDetector.FingerEventHandler<FingerUpEvent> OnFingerUp;
+    public string MessageName;   // 0xA8
 
     // RVA: 0x1A356C4
     protected override void ProcessFinger(FingerGestures.Finger finger)
@@ -344,7 +336,7 @@ public class FingerUpDetector : FingerEventDetector<FingerUpEvent>
         e.Name = MessageName;
         e.TimeHeldDown = Mathf.Max(0f, Time.time - finger.StarTime);
         UpdateSelection(e);
-        if (onFingerUp != null) onFingerUp(e);
+        if (OnFingerUp != null) OnFingerUp(e);
         TrySendMessage(e);
     }
 
@@ -357,15 +349,9 @@ public class FingerUpDetector : FingerEventDetector<FingerUpEvent>
 
 public class FingerHoverDetector : FingerEventDetector<FingerHoverEvent>
 {
-    private FingerEventDetector.FingerEventHandler<FingerHoverEvent> onFingerHover;   // 0xA0
-    public string MessageName;   // 0xA8
-
     // RVA: 0x1A33B20 / 0x1A33BC4
-    public event FingerEventDetector.FingerEventHandler<FingerHoverEvent> OnFingerHover
-    {
-        add { onFingerHover += value; }
-        remove { onFingerHover -= value; }
-    }
+    public event FingerEventDetector.FingerEventHandler<FingerHoverEvent> OnFingerHover;
+    public string MessageName;   // 0xA8
 
     // RVA: 0x1A33C68
     protected override void Start()
@@ -381,7 +367,7 @@ public class FingerHoverDetector : FingerEventDetector<FingerHoverEvent>
     {
         e.Phase = phase;
         e.Name = MessageName;
-        if (onFingerHover != null) onFingerHover(e);
+        if (OnFingerHover != null) OnFingerHover(e);
         TrySendMessage(e);
         return true;
     }
@@ -425,26 +411,14 @@ public class FingerMotionDetector : FingerEventDetector<FingerMotionEvent>
         Stationary = 1,
     }
 
-    private FingerEventDetector.FingerEventHandler<FingerMotionEvent> onFingerMove;         // 0xA0
-    private FingerEventDetector.FingerEventHandler<FingerMotionEvent> onFingerStationary;   // 0xA8
+    // RVA: 0x1A344C8 / 0x1A3456C
+    public event FingerEventDetector.FingerEventHandler<FingerMotionEvent> OnFingerMove;
+    // RVA: 0x1A34610 / 0x1A346B4
+    public event FingerEventDetector.FingerEventHandler<FingerMotionEvent> OnFingerStationary;
     public string MoveMessageName;        // 0xB0
     public string StationaryMessageName;  // 0xB8
     public bool TrackMove;                // 0xC0
     public bool TrackStationary;          // 0xC1
-
-    // RVA: 0x1A344C8 / 0x1A3456C
-    public event FingerEventDetector.FingerEventHandler<FingerMotionEvent> OnFingerMove
-    {
-        add { onFingerMove += value; }
-        remove { onFingerMove -= value; }
-    }
-
-    // RVA: 0x1A34610 / 0x1A346B4
-    public event FingerEventDetector.FingerEventHandler<FingerMotionEvent> OnFingerStationary
-    {
-        add { onFingerStationary += value; }
-        remove { onFingerStationary -= value; }
-    }
 
     // RVA: 0x1A34758
     private bool FireEvent(FingerMotionEvent e, EventType eventType, FingerMotionPhase phase,
@@ -463,13 +437,13 @@ public class FingerMotionDetector : FingerEventDetector<FingerMotionEvent>
         {
             case EventType.Move:
                 e.Name = MoveMessageName;
-                if (onFingerMove != null) onFingerMove(e);
+                if (OnFingerMove != null) OnFingerMove(e);
                 TrySendMessage(e);
                 return true;
 
             case EventType.Stationary:
                 e.Name = StationaryMessageName;
-                if (onFingerStationary != null) onFingerStationary(e);
+                if (OnFingerStationary != null) OnFingerStationary(e);
                 TrySendMessage(e);
                 return true;
 
@@ -502,26 +476,20 @@ public class FingerMotionDetector : FingerEventDetector<FingerMotionEvent>
             return;
         }
 
-        if (prevPhase == FingerGestures.FingerPhase.Stationary)
-        {
-            FireEvent(e, EventType.Stationary, FingerMotionPhase.Ended, finger.PreviousPosition, true);
-            return;
-        }
-        if (prevPhase == FingerGestures.FingerPhase.Moving)
-        {
-            FireEvent(e, EventType.Move, FingerMotionPhase.Ended, finger.Position, true);
-            return;
-        }
-
         bool done = false;
-        if (phase == FingerGestures.FingerPhase.Stationary)
+        if (prevPhase == FingerGestures.FingerPhase.Stationary)
+            done = FireEvent(e, EventType.Stationary, FingerMotionPhase.Ended, finger.PreviousPosition, true);
+        else if (prevPhase == FingerGestures.FingerPhase.Moving)
+            done = FireEvent(e, EventType.Move, FingerMotionPhase.Ended, finger.Position, true);
+
+        if (finger.Phase == FingerGestures.FingerPhase.Stationary)
         {
-            done = FireEvent(e, EventType.Stationary, FingerMotionPhase.Started, finger.Position, true);
+            done |= FireEvent(e, EventType.Stationary, FingerMotionPhase.Started, finger.Position, !done);
             FireEvent(e, EventType.Stationary, FingerMotionPhase.Updated, finger.Position, !done);
         }
-        else if (phase == FingerGestures.FingerPhase.Moving)
+        else if (finger.Phase == FingerGestures.FingerPhase.Moving)
         {
-            done = FireEvent(e, EventType.Move, FingerMotionPhase.Started, finger.PreviousPosition, true);
+            done |= FireEvent(e, EventType.Move, FingerMotionPhase.Started, finger.PreviousPosition, !done);
             FireEvent(e, EventType.Move, FingerMotionPhase.Updated, finger.Position, !done);
         }
     }

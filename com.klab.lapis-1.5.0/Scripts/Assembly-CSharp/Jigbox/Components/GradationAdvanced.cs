@@ -10,10 +10,10 @@ namespace Jigbox.Components
         protected static float rangeMin;                     // 0x8
         protected static float rangeMax;                     // 0xC
 
-        protected GradationEffectDirection direction; // 0x20
-        protected GradationTargetType targetType;     // 0x24
-        protected bool rangeByVertices;               // 0x28
-        private Gradient gradient;                    // 0x30
+        [SerializeField] protected GradationEffectDirection direction; // 0x20
+        [SerializeField] protected GradationTargetType targetType;     // 0x24
+        [SerializeField] protected bool rangeByVertices;               // 0x28
+        [SerializeField] private Gradient gradient;                    // 0x30
         protected GradationQuadCreator QuadCreator;   // 0x38
         protected List<float> gradientPoints;         // 0x40
         protected List<UIVertex> cachedQuads;         // 0x48
@@ -61,27 +61,29 @@ namespace Jigbox.Components
         public virtual Gradient Gradient
         {
             get => gradient;
-            set
-            {
-                if (gradient == value) return;
-                gradient = value;
-                SetGraphicDirty();
-            }
+            set => gradient = value;
         }
 
         // RVA: 0x1E19E5C
-        // [推断] 需要补点时按渐变关键帧数量判断
         protected virtual bool IsNeededAddVertices
-            => gradient == null || gradient.colorKeys.Length > 2;
+        {
+            get
+            {
+                if (gradient.colorKeys.Length > 2) return true;
+                if (gradient.colorKeys.Length < 2) return false;
+                return !Mathf.Approximately(gradient.colorKeys[0].time, 0f) ||
+                       !Mathf.Approximately(gradient.colorKeys[gradient.colorKeys.Length - 1].time, 1f);
+            }
+        }
 
         // RVA: 0x1E19FD8
         public virtual void RefreshQuadCreator()
         {
-            if (targetType == GradationTargetType.TextView)
+            if (TargetType == GradationTargetType.TextView)
                 QuadCreator = new GradationTextViewQuadCreator();
-            else
+            if (TargetType == GradationTargetType.UGUI)
                 QuadCreator = new GradationUGUIQuadCreator();
-            QuadCreator.Direction = direction;
+            QuadCreator.Direction = Direction;
         }
 
         // RVA: 0x1E1A0B4
@@ -89,73 +91,83 @@ namespace Jigbox.Components
         {
             if (!IsActive()) return;
 
-            cachedVerticesStream.Clear();
+            if (QuadCreator == null) RefreshQuadCreator();
             vertexHelper.GetUIVertexStream(cachedVerticesStream);
+            CalculateRange();
             ModifyVertices();
             vertexHelper.Clear();
             vertexHelper.AddUIVertexTriangleStream(cachedVerticesStream);
+            cachedVerticesStream.Clear();
         }
 
         // RVA: 0x1E1A1E8
-        // [推断] 顶点着色流程按调用序列还原
         protected virtual void ModifyVertices()
         {
-            if (cachedVerticesStream == null || cachedVerticesStream.Count == 0) return;
-
-            CalculateRange();
-            CalculateGradientPoints();
-
-            for (int i = 0; i + 3 < cachedVerticesStream.Count; i += 4)
+            if (IsNeededAddVertices) AddVertices();
+            for (int i = 0; i < cachedVerticesStream.Count; i++)
             {
-                var quad = cachedVerticesStream.GetRange(i, 4);
-                cachedQuads = ModifyVertexQuad(quad);
-                for (int j = 0; j < cachedQuads.Count && i + j < cachedVerticesStream.Count; j++)
-                    cachedVerticesStream[i + j] = cachedQuads[j];
+                UIVertex vertex = cachedVerticesStream[i];
+                vertex.color = gradient.Evaluate(GetRate(vertex.position));
+                cachedVerticesStream[i] = vertex;
             }
         }
 
         // RVA: 0x1E1A404
-        // [推断] 补点逻辑按四边形缓存结构还原
         protected virtual void AddVertices()
         {
-            if (cachedVerticesInfo == null) return;
-            cachedVerticesInfo.Clear();
-            cachedVerticesInfo.CalculateInfo(cachedVerticesStream);
+            var stream = new List<UIVertex>();
+            CalculateGradientPoints();
+            for (int i = 0; i < cachedVerticesStream.Count / 6; i++)
+                stream.AddRange(ModifyVertexQuad(cachedVerticesStream.GetRange(i * 6, 6)));
+            cachedVerticesStream = stream;
         }
 
         // RVA: 0x1E1A598
         protected virtual void CalculateGradientPoints()
         {
-            if (gradientPoints == null) gradientPoints = new List<float>();
-            gradientPoints.Clear();
-            if (gradient == null) return;
+            GradientColorKey[] keys = gradient.colorKeys;
+            if (direction == GradationEffectDirection.Up || direction == GradationEffectDirection.Left)
+            {
+                var reversed = new GradientColorKey[keys.Length];
+                for (int i = 0; i < keys.Length; i++)
+                    reversed[i] = new GradientColorKey(keys[i].color, 1f - keys[i].time);
+                System.Array.Reverse(reversed);
+                keys = reversed;
+            }
 
-            foreach (var key in gradient.colorKeys) gradientPoints.Add(key.time);
+            gradientPoints.Clear();
+            int first = Mathf.Approximately(keys[0].time, 0f) ? 1 : 0;
+            int end = keys.Length;
+            if (Mathf.Approximately(keys[end - 1].time, 1f)) end--;
+            for (int i = first; i < end; i++)
+            {
+                if (direction == GradationEffectDirection.Up || direction == GradationEffectDirection.Down)
+                    gradientPoints.Add(rangeMax + keys[i].time * (rangeMin - rangeMax));
+                else
+                    gradientPoints.Add(rangeMin + keys[i].time * (rangeMax - rangeMin));
+            }
         }
 
         // RVA: 0x1E1A884
-        // [推断] 范围计算与 Gradation 一致
         protected virtual void CalculateRange()
         {
             if (rangeByVertices)
             {
-                float min = float.MaxValue;
-                float max = float.MinValue;
+                float minX = float.MaxValue, minY = float.MaxValue;
+                float maxX = float.MinValue, maxY = float.MinValue;
                 foreach (var vertex in cachedVerticesStream)
                 {
-                    float value = direction == GradationEffectDirection.Up ||
-                                  direction == GradationEffectDirection.Down
-                        ? vertex.position.y
-                        : vertex.position.x;
-                    min = Mathf.Min(min, value);
-                    max = Mathf.Max(max, value);
+                    minX = Mathf.Min(minX, vertex.position.x);
+                    minY = Mathf.Min(minY, vertex.position.y);
+                    maxX = Mathf.Max(maxX, vertex.position.x);
+                    maxY = Mathf.Max(maxY, vertex.position.y);
                 }
-                rangeMin = min;
-                rangeMax = max;
+                bool vertical = direction == GradationEffectDirection.Up || direction == GradationEffectDirection.Down;
+                rangeMin = vertical ? minY : minX;
+                rangeMax = vertical ? maxY : maxX;
                 return;
             }
 
-            if (graphic == null) return;
             Rect rect = graphic.rectTransform.rect;
             if (direction == GradationEffectDirection.Up || direction == GradationEffectDirection.Down)
             {
@@ -173,7 +185,6 @@ namespace Jigbox.Components
         protected virtual float GetRate(Vector3 position)
         {
             float length = rangeMax - rangeMin;
-            if (Mathf.Approximately(length, 0f)) return 0f;
 
             switch (direction)
             {
@@ -182,30 +193,47 @@ namespace Jigbox.Components
                 case GradationEffectDirection.Down:
                     return 1f - (position.y - rangeMin) / length;
                 case GradationEffectDirection.Left:
-                    return (position.x - rangeMin) / length;
-                case GradationEffectDirection.Right:
                     return 1f - (position.x - rangeMin) / length;
+                case GradationEffectDirection.Right:
+                    return (position.x - rangeMin) / length;
                 default:
                     return 0f;
             }
         }
 
         // RVA: 0x1E1AD24
-        // [推断] 四边形顶点按渐变采样着色
         protected virtual List<UIVertex> ModifyVertexQuad(List<UIVertex> vertexUnit)
         {
-            if (gradient == null) return vertexUnit;
-
-            for (int i = 0; i < vertexUnit.Count; i++)
+            float? beforePoint = null;
+            cachedVerticesInfo.Clear();
+            cachedVerticesInfo.CalculateInfo(vertexUnit);
+            cachedQuads.Clear();
+            for (int i = 0; i < gradientPoints.Count; i++)
             {
-                UIVertex vertex = vertexUnit[i];
-                float rate = Mathf.Clamp01(GetRate(vertex.position));
-                Color color = gradient.Evaluate(rate);
-                color.a *= vertex.color.a / 255f;
-                vertex.color = color;
-                vertexUnit[i] = vertex;
+                float point = gradientPoints[i];
+                bool last = i == gradientPoints.Count - 1;
+                bool outside = false;
+                if (direction == GradationEffectDirection.Left || direction == GradationEffectDirection.Right)
+                    outside = point > cachedVerticesInfo.VertexUnitRangeMaxX || point < cachedVerticesInfo.VertexUnitRangeMinX;
+                else if (direction == GradationEffectDirection.Up || direction == GradationEffectDirection.Down)
+                    outside = point > cachedVerticesInfo.VertexUnitRangeMaxY || point < cachedVerticesInfo.VertexUnitRangeMinY;
+
+                if (outside)
+                {
+                    if (last && cachedQuads.Count != 0)
+                        cachedQuads.AddRange(QuadCreator.CreateBottomQuad(cachedVerticesInfo, beforePoint.Value));
+                    continue;
+                }
+
+                if (!beforePoint.HasValue)
+                    cachedQuads.AddRange(QuadCreator.CreateTopQuad(cachedVerticesInfo, point));
+                if (beforePoint.HasValue)
+                    cachedQuads.AddRange(QuadCreator.CreateMarginQuad(cachedVerticesInfo, point, beforePoint.Value));
+                if (last)
+                    cachedQuads.AddRange(QuadCreator.CreateBottomQuad(cachedVerticesInfo, point));
+                beforePoint = point;
             }
-            return vertexUnit;
+            return cachedQuads.Count == 0 ? vertexUnit : cachedQuads;
         }
 
         // RVA: 0x1E1B3A0
@@ -223,7 +251,6 @@ namespace Jigbox.Components
             gradientPoints = new List<float>();
             cachedQuads = new List<UIVertex>();
             cachedVerticesInfo = new GradationVerticesInfo();
-            RefreshQuadCreator();
         }
 
         // RVA: 0x1E1B5AC

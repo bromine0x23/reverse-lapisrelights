@@ -4,19 +4,12 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using LuaInterface;
 using Oz.GameFramework.Runtime.Resource;
 using Oz.GameFramework.Runtime;
-using Oz.Utility;
+using GameObjectUtil = Oz.Utility.GameObjectUtil;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Oz.Framework.SoundModule
 {
@@ -24,7 +17,8 @@ namespace Oz.Framework.SoundModule
     {
         private static AssetRef s_WwiseGlobalPrefab;
         private static GameObject s_WwiseGlobal;
-        public static SoundManager Instance { get; set; }
+        // RVA: 0x2EE5D40 / 0x2EE5D90
+        public static SoundManager Instance { get; private set; }
 
 
         // RVA: 0x2EE5DE4
@@ -79,7 +73,7 @@ namespace Oz.Framework.SoundModule
                 s_WwiseGlobalPrefab.DontDisposeOnUnloadAll = true;
             }
 
-            if (s_WwiseGlobal == null)
+            if (s_WwiseGlobalPrefab != null && s_WwiseGlobal == null)
             {
                 s_WwiseGlobal = GameObjectUtil.InstantiatePrefab(s_WwiseGlobalPrefab);
                 AkCallbackManager.SetMonitoringCallback(
@@ -88,8 +82,8 @@ namespace Oz.Framework.SoundModule
 
             if (listenerRoot != null)
             {
-                listenerRoot.AddMissingComponent<AkGameObj>().isEnvironmentAware = false;
-                listenerRoot.AddMissingComponent<AkAudioListener>();
+                GameObjectExtentions.AddMissingComponent<AkGameObj>(listenerRoot).isEnvironmentAware = false;
+                GameObjectExtentions.AddMissingComponent<AkAudioListener>(listenerRoot);
             }
         }
 
@@ -117,9 +111,8 @@ namespace Oz.Framework.SoundModule
             if (!string.IsNullOrEmpty(name))
             {
                 AkBankManager.UnloadBank(name);
+                AkBankManager.DoUnloadBanks();
             }
-
-            AkBankManager.DoUnloadBanks();
         }
 
         // RVA: 0x2EE64C8
@@ -132,6 +125,8 @@ namespace Oz.Framework.SoundModule
         }
 
         // RVA: 0x2EE65E8
+        // d__14: .ctor 0x2EE6668, Dispose 0x2EE75A4, MoveNext 0x2EE75A8,
+        // Current 0x2EE7678 / 0x2EE76E0, Reset 0x2EE7680
         private static IEnumerator DelayUnloadBankInternal(string name, float delay)
         {
             yield return new WaitForSeconds(delay);
@@ -154,6 +149,7 @@ namespace Oz.Framework.SoundModule
         public static void SetMusicVolume(float volume)
         {
             AKRESULT result = SetRTPCValue("VOL_MUSIC_MASTER", volume);
+            AudioListener.volume = volume / 100f;
 
             if (result == AKRESULT.AK_Success)
             {
@@ -290,6 +286,7 @@ namespace Oz.Framework.SoundModule
         }
 
         // RVA: 0x2EE70C0
+        [NoToLua]
         public static AKRESULT ExecuteActionOnEvent(string eventName, AkActionOnEventType actionType)
         {
             if (string.IsNullOrEmpty(eventName))
@@ -301,12 +298,14 @@ namespace Oz.Framework.SoundModule
         }
 
         // RVA: 0x2EE715C
+        [NoToLua]
         public static AKRESULT ExecuteActionOnEvent(uint eventID, AkActionOnEventType actionType)
         {
             return AkSoundEngine.ExecuteActionOnEvent(eventID, actionType);
         }
 
         // RVA: 0x2EE71D4
+        [NoToLua]
         public static AKRESULT GetSourcePlayPosition(uint playingID, out int position)
         {
             return AkSoundEngine.GetSourcePlayPosition(playingID, out position);
@@ -315,6 +314,7 @@ namespace Oz.Framework.SoundModule
         // RVA: 0x2EE672C
         public static AKRESULT SetRTPCValue(string rtpcName, float value)
         {
+            if (string.IsNullOrEmpty(rtpcName)) return AKRESULT.AK_Fail;
             return AkSoundEngine.SetRTPCValue(rtpcName, value);
         }
 
@@ -325,6 +325,7 @@ namespace Oz.Framework.SoundModule
         }
 
         // RVA: 0x2EE72C4
+        [NoToLua]
         public static AKRESULT SetSwitch(
             uint in_switchGroup, uint in_switchState, GameObject in_gameObjectID)
         {

@@ -63,7 +63,6 @@ namespace LuaInterface
         public int PackRaycastHit { get; private set; }
         public int PackTouch { get; private set; }
         public bool LogGC { get; set; }
-        public object Item { get; set; }
 
         // RVA: 0x18F8F58
         public LuaState()
@@ -1936,57 +1935,57 @@ namespace LuaInterface
                         }
         }
 
-        // RVA: 0x19070E4
-        public object get_Item(string fullPath)
+        public object this[string fullPath]
         {
-            int oldTop = LuaGetTop();
-            int pos = fullPath.LastIndexOf('.');
-            object obj = null;
-            if (pos > 0)
+            // RVA: 0x19070E4
+            get
             {
-                string table = fullPath.Substring(0, pos);
-                if (!PushLuaTable(table, true))
+                int oldTop = LuaGetTop();
+                int pos = fullPath.LastIndexOf('.');
+                if (pos > 0)
                 {
-                    LuaSetTop(oldTop);
-                    return null;
+                    if (!PushLuaTable(fullPath.Substring(0, pos), true))
+                    {
+                        LuaSetTop(oldTop);
+                        return null;
+                    }
+                    LuaPushString(fullPath.Substring(pos + 1));
+                    LuaRawGet(-2);
                 }
-                LuaPushString(fullPath.Substring(pos + 1));
-                LuaRawGet(-2);
-                obj = ToVariant(-1);
+                else
+                {
+                    LuaGetGlobal(fullPath);
+                }
+                object obj = ToVariant(-1);
+                LuaSetTop(oldTop);
+                return obj;
             }
-            else
-            {
-                LuaGetGlobal(fullPath);
-                obj = ToVariant(-1);
-            }
-            LuaSetTop(oldTop);
-            return obj;
-        }
 
-        // RVA: 0x1907248
-        public void set_Item(string fullPath, object value)
-        {
-            int oldTop = LuaGetTop();
-            int pos = fullPath.LastIndexOf('.');
-            if (pos > 0)
+            // RVA: 0x1907248
+            set
             {
-                string table = fullPath.Substring(0, pos);
-                IntPtr p = LuaFindTable(LuaIndexes.LUA_GLOBALSINDEX, table, 1);
-                if (p == IntPtr.Zero)
+                int oldTop = LuaGetTop();
+                int pos = fullPath.LastIndexOf('.');
+                if (pos > 0)
                 {
-                    LuaSetTop(oldTop);
-                    throw new LuaException(string.Format("{0} not a Lua table", LuaDLL.lua_ptrtostring(p, LuaDLL.tolua_strlen(p))));
+                    string table = fullPath.Substring(0, pos);
+                    IntPtr p = LuaFindTable(LuaIndexes.LUA_GLOBALSINDEX, table, 1);
+                    if (p != IntPtr.Zero)
+                    {
+                        LuaSetTop(oldTop);
+                        throw new LuaException(string.Format("{0} not a Lua table", LuaDLL.lua_ptrtostring(p, LuaDLL.tolua_strlen(p))));
+                    }
+                    LuaPushString(fullPath.Substring(pos + 1));
+                    PushVariant(value);
+                    LuaSetTable(-3);
                 }
-                LuaPushString(fullPath.Substring(pos + 1));
-                PushVariant(value);
-                LuaSetTable(-3);
+                else
+                {
+                    PushVariant(value);
+                    LuaSetGlobal(fullPath);
+                }
+                LuaSetTop(oldTop);
             }
-            else
-            {
-                PushVariant(value);
-                LuaSetGlobal(fullPath);
-            }
-            LuaSetTop(oldTop);
         }
 
         // RVA: 0x19075D0
@@ -2156,29 +2155,24 @@ namespace LuaInterface
         // RVA: 0x1908580
         public override bool Equals(object o)
         {
-                        if (o == null) return reference <= 0;
-                        LuaBaseRef lr = o as LuaBaseRef;      
-
-                        if (lr == null || lr.reference != reference)
-                        {
-                            return false;
-                        }
-
-                        return reference > 0;
+            if (o == null) return L == IntPtr.Zero;
+            LuaState other = o as LuaState;
+            if (other == null || other.L != L) return false;
+            return L != IntPtr.Zero;
         }
 
         // RVA: 0x18F9430
-        public static bool op_Equality(LuaState a, LuaState b)
+        public static bool operator ==(LuaState a, LuaState b)
         {
-            if (a == b)
+            if (ReferenceEquals(a, b))
             {
                 return true;
             }
-            if (a == null)
+            if (ReferenceEquals(a, null))
             {
                 return b.L == IntPtr.Zero;
             }
-            if (b == null)
+            if (ReferenceEquals(b, null))
             {
                 return a.L == IntPtr.Zero;
             }
@@ -2190,7 +2184,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1900B60
-        public static bool op_Inequality(LuaState a, LuaState b)
+        public static bool operator !=(LuaState a, LuaState b)
         {
             return !(a == b);
         }

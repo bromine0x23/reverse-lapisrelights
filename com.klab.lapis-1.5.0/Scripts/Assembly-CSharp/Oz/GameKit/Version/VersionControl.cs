@@ -8,6 +8,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using LuaInterface;
+using Oz.GameFramework.Runtime;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -17,9 +18,29 @@ using UnityEngine.UI;
 
 namespace Oz.GameKit.Version
 {
-    public class VersionControl
+    public partial class VersionControl
     {
-        public static bool hasVerUpdate;
+        internal List<IPackageInfo> ExtractList
+        {
+            // RVA: 0x1891E14
+            get;
+            // RVA: 0x1891E1C
+            private set;
+        }
+        internal List<IPackageInfo> UpdateList
+        {
+            // RVA: 0x1891E24
+            get;
+            // RVA: 0x1891E2C
+            private set;
+        }
+        internal List<IPackageInfo> DeleteList
+        {
+            // RVA: 0x1891E34
+            get;
+            // RVA: 0x1891E3C
+            private set;
+        }
         private Action onFetchVersionBegin;
         private Action onFetchVersionSuccess;
         private Action onFetchVersionFailed;
@@ -48,45 +69,6 @@ namespace Oz.GameKit.Version
         private Action onCleanSuccess;
         private Action onComplete;
         private StateMachine<eProcedure, eCommand> m_Procedure;
-        public static List<string> CdnDomains { get; set; }
-        public static List<string> ServerListURLs { get; set; }
-        public static string ResVersion { get; set; }
-        public static string StrVersion { get; }
-        public static string NoticeKey { get; set; }
-        public static PatchInfo PatchInfo { get; set; }
-        public static IPackageManifest Manifest { get; set; }
-        internal List<IPackageInfo> ExtractList { get; private set; }
-        internal List<IPackageInfo> UpdateList { get; private set; }
-        internal List<IPackageInfo> DeleteList { get; private set; }
-
-
-
-
-
-
-        // RVA: 0x1891A48
-        public static string get_StrVersion()
-        {
-            // 伪代码中类型判定符号被 Hex-Rays 误标为 PackageManifest，
-            // 但实际读取的是 0x20 偏移（VersionManifestKc.resVersion）
-            if (Manifest != null && Manifest is VersionManifestKc version)
-            {
-                return version.resVersion;
-            }
-            return "0";
-        }
-
-
-
-
-
-
-
-
-
-
-
-
 
         // RVA: 0x188C970
         public void add_onFetchVersionBegin(Action value)

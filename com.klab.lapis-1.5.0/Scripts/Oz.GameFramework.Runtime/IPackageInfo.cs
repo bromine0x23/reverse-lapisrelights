@@ -19,10 +19,6 @@ namespace Oz.GameFramework.Runtime
 {
     public interface IPackageInfo
     {
-        public abstract string get_Name();
-        public abstract ulong get_Size();
-        public abstract string get_Hash();
-        public abstract int get_Flags();
         public abstract bool HasFlag(ePackageFlag flag);
         public abstract void AddFlag(ePackageFlag flag);
         public abstract void RemoveFlag(ePackageFlag flag);

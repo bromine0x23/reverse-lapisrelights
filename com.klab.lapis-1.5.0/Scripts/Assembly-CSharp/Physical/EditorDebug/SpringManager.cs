@@ -4,6 +4,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Collections;
+using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine.Jobs;
 
 namespace Physical.EditorDebug
@@ -98,6 +99,7 @@ namespace Physical.EditorDebug
         private void Initialize()
         {
             GetComponentsInChildren(true, originSpringBones);
+            // RVA: 0x19C1794（<>c .cctor） / 0x19C17F8（<>c .ctor）
             // RVA: 0x19C1800
             originSpringBones = originSpringBones.Where(b => !b.isDestroyed && b.child != null).ToList();
             // RVA: 0x19C1890
@@ -144,26 +146,29 @@ namespace Physical.EditorDebug
         // RVA: 0x19BFCDC
         private void UpdateSpring()
         {
-            // [推断] 合并重置与位移检查的分支。
-            if (updateBone)
-            {
-                updateBone = false;
-                RelevantBone();
-                return;
-            }
-            if (paused)
-            {
-                if (autoPaused) Paused = false;
-                return;
-            }
-            bool reset = Vector3.Distance(transform.position, prevPos) > lengthLimitMax ||
-                Vector3.Distance(rootTrs.position, prevRBPos) > lengthLimitMax;
-            if (reset) RelevantBone();
-            prevPos = transform.position;
-            prevRBPos = rootTrs.position;
-            if (reset) return;
             try
             {
+                if (updateBone)
+                {
+                    updateBone = false;
+                    RelevantBone();
+                    return;
+                }
+                if (paused)
+                {
+                    if (autoPaused && paused) Paused = false;
+                    return;
+                }
+                if (Vector3.Distance(transform.position, prevPos) > lengthLimitMax ||
+                    Vector3.Distance(rootTrs.position, prevRBPos) > lengthLimitMax)
+                {
+                    RelevantBone();
+                    prevPos = transform.position;
+                    prevRBPos = rootTrs.position;
+                    return;
+                }
+                prevPos = transform.position;
+                prevRBPos = rootTrs.position;
                 foreach (var bone in springBones) bone.UpdateSpringEx();
                 if (enableLod)
                     foreach (var bone in springBonesLod1) bone.UpdateSpringEx();
@@ -177,18 +182,14 @@ namespace Physical.EditorDebug
         // RVA: 0x19C029C
         private void UpdateJobSys()
         {
-            // [推断] 按完成句柄、重置标志及调度重载重组。
             if (paused)
             {
                 if (autoPaused) Paused = false;
                 return;
             }
             var handle = SpringJobMgr.GetHandlerByIndex(index);
-            if (handle.HasValue)
-            {
-                if (!handle.Value.IsCompleted) return;
-                handle.Value.Complete();
-            }
+            if (handle.HasValue && !handle.Value.IsCompleted) return;
+            if (handle.HasValue) handle.Value.Complete();
             bool reset = Vector3.Distance(transform.position, prevPos) > lengthLimitMax ||
                 Vector3.Distance(rootTrs.position, prevRBPos) > lengthLimitMax;
             if (reset) RelevantBoneJob();
@@ -375,54 +376,74 @@ namespace Physical.EditorDebug
         }
 
         // RVA: 0x19C073C
-        private void ApplyTransform()
+        private unsafe void ApplyTransform()
         {
-            // [推断] 两段 LOD 循环合并；通过局部副本回写 NativeArray。
-            var data = BoneData;
-            var buffers = BoneTransforms;
-            int count = springBones.Count + (enableLod ? springBonesLod1.Count : 0);
+            var data = (SpringBoneData*)NativeArrayUnsafeUtility.GetUnsafePtr(BoneData);
+            var buffers = (SpringBoneTransformBuffer*)NativeArrayUnsafeUtility.GetUnsafePtr(BoneTransforms);
+            int count = springBones.Count;
             for (int i = 0; i < count; i++)
             {
-                var bone = i < springBones.Count ? springBones[i] : springBonesLod1[i - springBones.Count];
+                var bone = springBones[i];
                 var tr = bone.TransformCache;
                 var parent = tr.parent;
-                var buffer = buffers[i];
-                buffer.ParentPosition = parent.position / parentScale;
-                buffer.ParentRotation = parent.rotation;
-                buffer.LocalRotation = tr.localRotation;
-                buffer.Rotation = tr.rotation;
-                buffer.Position = tr.position / parentScale;
-                buffers[i] = buffer;
-                var item = data[i];
-                item.ExternalForce = bone.externalForce;
-                item.EffectForce = bone.effectForce;
-                data[i] = item;
+                buffers[i].ParentPosition = parent.position / parentScale;
+                buffers[i].ParentRotation = parent.rotation;
+                buffers[i].LocalRotation = tr.localRotation;
+                buffers[i].Rotation = tr.rotation;
+                buffers[i].Position = tr.position / parentScale;
+                data[i].ExternalForce = bone.externalForce;
+                data[i].EffectForce = bone.effectForce;
             }
-            var colliderBuffers = ColliderTransforms;
-            for (int i = 0; i < springColliders.Length; i++)
+            if (enableLod)
+            {
+                for (int j = 0; j < springBonesLod1.Count; j++)
+                {
+                    int i = springBones.Count + j;
+                    var bone = springBonesLod1[j];
+                    var tr = bone.TransformCache;
+                    var parent = tr.parent;
+                    buffers[i].ParentPosition = parent.position / parentScale;
+                    buffers[i].ParentRotation = parent.rotation;
+                    buffers[i].LocalRotation = tr.localRotation;
+                    buffers[i].Rotation = tr.rotation;
+                    buffers[i].Position = tr.position / parentScale;
+                    data[i].ExternalForce = bone.externalForce;
+                    data[i].EffectForce = bone.effectForce;
+                }
+            }
+            var colliderBuffers = (SpringColliderTransformBuffer*)NativeArrayUnsafeUtility.GetUnsafePtr(ColliderTransforms);
+            int colliderCount = springColliders.Length;
+            for (int i = 0; i < colliderCount; i++)
             {
                 var tr = springColliders[i].TransformCache;
-                if (tr == null) continue;
-                colliderBuffers[i] = new SpringColliderTransformBuffer
-                {
-                    GlobalMatrix = Matrix4x4.Scale(Vector3.one / parentScale) * tr.localToWorldMatrix
-                };
+                float scale = 1f / parentScale;
+                colliderBuffers[i].GlobalMatrix = Matrix4x4.Scale(new Vector3(scale, scale, scale)) * tr.localToWorldMatrix;
             }
         }
 
         // RVA: 0x19BDD50
         public void SetSpringBonesIndex()
         {
-            // [推断] 编辑版按主列表和 LOD 列表顺序建立候选集合。
-            foreach (var b in springBones.Concat(springBonesLod1))
+            var groups = new Dictionary<int, SpringBone[]>
             {
-                b.ParentIndex = b.ChildIndex = b.SiblingIndex = -1;
-                for (short i = 0; i < springBones.Count; i++)
+                [0] = springBones.ToArray(),
+                [1] = springBonesLod1.ToArray()
+            };
+            for (int level = 0; level < 2; level++)
+            {
+                foreach (var b in groups[level])
                 {
-                    string candidate = springBones[i].name;
-                    if (b.transform.parent && b.transform.parent.name.Equals(candidate)) b.ParentIndex = i;
-                    if (b.child && b.child.name.Equals(candidate)) b.ChildIndex = i;
-                    if (b.sibling != null && b.sibling.name.Equals(candidate)) b.SiblingIndex = i;
+                    b.ParentIndex = b.ChildIndex = b.SiblingIndex = -1;
+                    _ = b.child == null; // 0x19BDEA8：Unity 等号的返回值未参与分支。
+                    for (short i = 0; i < springBones.Count; i++)
+                    {
+                        if (b.transform.parent && b.transform.parent.name.Equals(springBones[i].name) && b.ParentIndex != i)
+                            b.ParentIndex = i;
+                        if (b.child && b.child.name.Equals(springBones[i].name) && b.ChildIndex != i)
+                            b.ChildIndex = i;
+                        if (b.sibling != null && b.sibling.name.Equals(springBones[i].name) && b.SiblingIndex != i)
+                            b.SiblingIndex = i;
+                    }
                 }
             }
         }
@@ -456,39 +477,67 @@ namespace Physical.EditorDebug
         }
 
         // RVA: 0x19BE998
-        private void SetSpringBones(List<SpringBone> bones, List<SpringBone> lodBones)
+        private unsafe void SetSpringBones(List<SpringBone> bones, List<SpringBone> lodBones)
         {
-            // [推断] 用局部结构体代替直接写入 NativeArray 的指针。
-            if (lodBones == null) enableLod = false;
-            int count = bones.Count + (enableLod ? lodBones.Count : 0);
-            var data = BoneData = new NativeArray<SpringBoneData>(count, Allocator.Persistent);
-            var buffers = BoneTransforms = new NativeArray<SpringBoneTransformBuffer>(count, Allocator.Persistent);
-            transforms = new Transform[count];
-            for (int i = 0; i < count; i++)
+            int count = bones.Count;
+            if (enableLod)
             {
-                var b = i < bones.Count ? bones[i] : lodBones[i - bones.Count];
-                var buffer = new SpringBoneTransformBuffer();
+                if (lodBones == null) enableLod = false;
+                else count += lodBones.Count;
+            }
+            BoneData = new NativeArray<SpringBoneData>(count, Allocator.Persistent, NativeArrayOptions.ClearMemory);
+            BoneTransforms = new NativeArray<SpringBoneTransformBuffer>(count, Allocator.Persistent, NativeArrayOptions.ClearMemory);
+            transforms = new Transform[count];
+            // 0x19BEA8C / 0x19BEAA8：初始化通过只读取址入口取得两个缓冲区。
+            var data = (SpringBoneData*)NativeArrayUnsafeUtility.GetUnsafeReadOnlyPtr(BoneData);
+            var buffers = (SpringBoneTransformBuffer*)NativeArrayUnsafeUtility.GetUnsafeReadOnlyPtr(BoneTransforms);
+            for (int i = 0; i < bones.Count; i++)
+            {
+                var b = bones[i];
                 if (b.child != null)
                 {
-                    buffer.PreviousTipPosition = b.child.position;
-                    buffer.CurrentTipPosition = b.child.position;
+                    buffers[i].PreviousTipPosition = b.child.position;
+                    buffers[i].CurrentTipPosition = b.child.position;
                 }
                 b.SetTransformCache();
                 b.SetBoneColliderBits();
                 var tr = b.TransformCache;
-                buffer.ParentPosition = tr.parent.position;
-                buffer.ParentRotation = tr.parent.rotation;
-                buffer.Position = tr.position;
-                buffer.Rotation = tr.rotation;
-                buffer.LocalRotation = tr.localRotation;
-                buffers[i] = buffer;
-                var item = new SpringBoneData
+                buffers[i].ParentPosition = tr.parent.position;
+                buffers[i].ParentRotation = tr.parent.rotation;
+                buffers[i].Position = tr.position;
+                buffers[i].Rotation = tr.rotation;
+                buffers[i].LocalRotation = tr.localRotation;
+                data[i].LocalPosition = tr.localPosition;
+                data[i].BaseLocalRotation = b.LocalRotation;
+                data[i].BaseGlobalRotation = b.GlobalRotation;
+                SetSpringBoneData(data + i, b);
+                transforms[i] = b.TransformCache;
+            }
+            if (enableLod)
+            {
+                for (int j = 0; j < lodBones.Count; j++)
                 {
-                    LocalPosition = tr.localPosition, BaseLocalRotation = b.LocalRotation, BaseGlobalRotation = b.GlobalRotation
-                };
-                unsafe { SetSpringBoneData(&item, b); }
-                data[i] = item;
-                transforms[i] = tr;
+                    int i = bones.Count + j;
+                    var b = lodBones[j];
+                    if (b.child != null)
+                    {
+                        buffers[i].PreviousTipPosition = b.child.position;
+                        buffers[i].CurrentTipPosition = b.child.position;
+                    }
+                    b.SetTransformCache();
+                    b.SetBoneColliderBits();
+                    var tr = b.TransformCache;
+                    buffers[i].ParentPosition = tr.parent.position;
+                    buffers[i].ParentRotation = tr.parent.rotation;
+                    buffers[i].Position = tr.position;
+                    buffers[i].Rotation = tr.rotation;
+                    buffers[i].LocalRotation = tr.localRotation;
+                    data[i].LocalPosition = tr.localPosition;
+                    data[i].BaseLocalRotation = b.LocalRotation;
+                    data[i].BaseGlobalRotation = b.GlobalRotation;
+                    SetSpringBoneData(data + i, b);
+                    transforms[bones.Count + j] = b.TransformCache;
+                }
             }
             transformArray = new TransformAccessArray(transforms);
         }
@@ -513,7 +562,7 @@ namespace Physical.EditorDebug
             dest->IsSkirt = src.IsSkirt;
             dest->IsBreast = src.IsBreast;
             dest->CollisionRes = src.currentResult;
-            if (src.colliderIDs != null) dest->ColliderCount = (ushort)src.colliderIDs.Length;
+            dest->ColliderCount = (ushort)(src.colliderIDs?.Length ?? 0);
         }
 
         // RVA: 0x19BF28C

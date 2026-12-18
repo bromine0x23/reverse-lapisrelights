@@ -14,12 +14,6 @@ using UnityEngine;
 /// <summary>桩：通知初始化组件。</summary>
 public class NofiticationInit : MonoBehaviour { }
 
-/// <summary>桩：计费初始化。</summary>
-public static class OzBillingJackPot
-{
-    public static void Initialize() { }
-}
-
 /// <summary>桩：AppsFlyer 初始化。</summary>
 public static class AppsFlyerService
 {

@@ -22,12 +22,8 @@ namespace Jackpot
         private static int serial;
         private readonly int id;
         public abstract void Execute();
-        public int Id { get { return id; } }
         // RVA: 0x178A7E8
-        public int get_Id()
-        {
-            return id;
-        }
+        public int Id { get { return id; } }
 
         // RVA: 0x17807C4
         protected Context()

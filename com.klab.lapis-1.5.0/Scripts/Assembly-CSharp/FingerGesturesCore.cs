@@ -1,15 +1,12 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Gesture / GestureRecognizer / GestureRecognizerDelegate /
-//  FingerClusterManager / FingerEvent / FingerEventDetector / FGInputProvider
+//  FingerClusterManager / FGInputProvider
 //  来源：dump_model.json + IDA ARM64（gesture.json / finger-core.json）
-//  说明：输入源与探测器细节尚未逐一反编译，标记 [推断]。
 // =============================================================================
 
 using System.Collections.Generic;
 using UnityEngine;
-
-public delegate void FingerGestureEventHandler(FingerEvent eventData);
 
 public abstract class Gesture
 {
@@ -119,7 +116,7 @@ public abstract class Gesture
     // RVA: 0x192EAC0
     internal void PickStartSelection(ScreenRaycaster raycaster)
     {
-        startSelection = PickObject(raycaster, startPosition);
+        startSelection = selection = PickObject(raycaster, startPosition);
     }
 
     // RVA: 0x192EAE8
@@ -129,12 +126,20 @@ public abstract class Gesture
     }
 
     // RVA: 0x192EB10
-    protected Gesture() : base() { }
+    protected Gesture() : base()
+    {
+        startPosition = Vector2.zero;
+        position = Vector2.zero;
+        fingers = new FingerGestures.FingerList();
+    }
 }
 
 public abstract class GestureRecognizerDelegate : MonoBehaviour
 {
     public abstract bool CanBegin(Gesture gesture, FingerGestures.IFingerList touches);
+
+    // RVA: 0x192F430
+    protected GestureRecognizerDelegate() { }
 }
 
 public abstract class GestureRecognizer : MonoBehaviour
@@ -148,7 +153,7 @@ public abstract class GestureRecognizer : MonoBehaviour
     }
 
     protected static readonly FingerGestures.IFingerList EmptyFingerList;
-    private int requiredFingerCount;
+    [SerializeField] private int requiredFingerCount;
     public DistanceUnit DistanceUnit;
     public int MaxSimultaneousGestures;
     public GestureResetMode ResetMode;
@@ -180,45 +185,58 @@ public abstract class GestureRecognizer : MonoBehaviour
     // RVA: 0x192EC10
     protected virtual void Awake()
     {
-        if (ClusterManager == null) ClusterManager = FingerGestures.DefaultClusterManager;
-        if (Raycaster == null) Raycaster = GetComponent<ScreenRaycaster>();
+        if (string.IsNullOrEmpty(EventMessageName)) EventMessageName = GetDefaultEventMessageName();
+        if (ResetMode == GestureResetMode.Default) ResetMode = GetDefaultResetMode();
+        if (!EventMessageTarget) EventMessageTarget = gameObject;
+        if (!Raycaster) Raycaster = GetComponent<ScreenRaycaster>();
     }
 
     // RVA: 0x192ED20
     protected virtual void OnEnable()
     {
-        FingerGestures.Register(this);
+        if (FingerGestures.Instance) FingerGestures.Register(this);
+        else Debug.LogError("Failed to register gesture recognizer " + this + " - FingerGestures instance is not available.");
     }
 
     // RVA: 0x192EE88
     protected virtual void OnDisable()
     {
-        FingerGestures.Unregister(this);
+        if (FingerGestures.Instance) FingerGestures.Unregister(this);
     }
 
     // RVA: 0x192EF9C
     protected void Acquire(FingerGestures.Finger finger)
     {
-        if (finger == null) return;
         if (!finger.GestureRecognizers.Contains(this)) finger.GestureRecognizers.Add(this);
     }
 
     // RVA: 0x192F038
     protected bool Release(FingerGestures.Finger finger)
     {
-        if (finger == null) return false;
         return finger.GestureRecognizers.Remove(this);
     }
 
     // RVA: 0x192F0A4
-    protected virtual void Start() { }
+    protected virtual void Start()
+    {
+        if (!FingerGestures.Instance)
+        {
+            Debug.LogWarning("FingerGestures instance not found in current scene. Disabling recognizer: " + this);
+            enabled = false;
+            return;
+        }
+        if (!ClusterManager && SupportFingerClustering)
+        {
+            ClusterManager = GetComponent<FingerClusterManager>();
+            if (!ClusterManager) ClusterManager = FingerGestures.DefaultClusterManager;
+        }
+    }
 
     // RVA: 0x192F298
     protected bool Young(FingerGestures.IFingerList touches)
     {
         FingerGestures.Finger oldest = touches.GetOldest();
-        if (oldest == null) return true;
-        return Time.time - oldest.StarTime < 0.1f;
+        return oldest != null && Time.time - oldest.StarTime < 0.25f;
     }
 
     // RVA: 0x192F370
@@ -235,7 +253,13 @@ public abstract class GestureRecognizer : MonoBehaviour
     }
 
     // RVA: 0x192F3A4
-    protected GestureRecognizer() : base() { }
+    protected GestureRecognizer() : base()
+    {
+        requiredFingerCount = 1;
+        DistanceUnit = DistanceUnit.Centimeters;
+        MaxSimultaneousGestures = 1;
+        UseSendMessage = true;
+    }
 
     // RVA: 0x192F3C4
     static GestureRecognizer()
@@ -255,8 +279,6 @@ public class FingerClusterManager : MonoBehaviour
         // RVA: 0x1A2CAE4
         public void Reset()
         {
-            Id = 0;
-            StartTime = 0f;
             Fingers.Clear();
         }
 
@@ -304,8 +326,7 @@ public class FingerClusterManager : MonoBehaviour
         fingersAdded.Clear();
         fingersRemoved.Clear();
 
-        int count = FingerGestures.Instance == null ? 0 : FingerGestures.Instance.MaxFingers;
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < FingerGestures.Instance.MaxFingers; i++)
         {
             FingerGestures.Finger finger = FingerGestures.GetFinger(i);
             if (finger.Phase != FingerGestures.FingerPhase.None)
@@ -326,8 +347,8 @@ public class FingerClusterManager : MonoBehaviour
                 Cluster cluster = clusters[j];
                 if (cluster.Fingers.Remove(finger) && cluster.Fingers.Count == 0)
                 {
-                    clusterPool.Add(cluster);
                     clusters.RemoveAt(j);
+                    clusterPool.Add(cluster);
                 }
             }
         }
@@ -336,7 +357,11 @@ public class FingerClusterManager : MonoBehaviour
         {
             FingerGestures.Finger finger = fingersAdded[i];
             Cluster cluster = FindExistingCluster(finger);
-            if (cluster == null) cluster = NewCluster();
+            if (cluster == null)
+            {
+                cluster = NewCluster();
+                cluster.StartTime = finger.StarTime;
+            }
             cluster.Fingers.Add(finger);
         }
     }
@@ -344,11 +369,8 @@ public class FingerClusterManager : MonoBehaviour
     // RVA: 0x1A2C9B4
     public Cluster FindClusterById(int clusterId)
     {
-        for (int i = 0; i < clusters.Count; i++)
-        {
-            if (clusters[i].Id == clusterId) return clusters[i];
-        }
-        return null;
+        // RVA: 0x1A2CA78 / 0x1A2CC5C（闭包构造器和谓词）
+        return clusters.Find(c => c.Id == clusterId);
     }
 
     // RVA: 0x1A2C8C0
@@ -358,12 +380,11 @@ public class FingerClusterManager : MonoBehaviour
         if (clusterPool.Count > 0)
         {
             cluster = clusterPool[clusterPool.Count - 1];
-            clusterPool.RemoveAt(clusterPool.Count - 1);
             cluster.Reset();
+            clusterPool.RemoveAt(clusterPool.Count - 1);
         }
         else cluster = new Cluster();
         cluster.Id = nextClusterId++;
-        cluster.StartTime = Time.time;
         clusters.Add(cluster);
         return cluster;
     }
@@ -371,22 +392,30 @@ public class FingerClusterManager : MonoBehaviour
     // RVA: 0x1A2C730
     private Cluster FindExistingCluster(FingerGestures.Finger finger)
     {
+        float limit = FingerGestures.Convert(ClusterRadius * ClusterRadius, DistanceUnit, DistanceUnit.Pixels);
+        float nearest = float.MaxValue;
+        Cluster best = null;
         for (int i = 0; i < clusters.Count; i++)
         {
             Cluster cluster = clusters[i];
-            if (cluster.Fingers.Contains(finger)) return cluster;
-            if (cluster.Fingers.Count == 0) continue;
-            float dist = Vector2.Distance(finger.Position, cluster.Fingers[0].Position);
-            if (dist <= ClusterRadius && Time.time - cluster.StartTime <= TimeTolerance) return cluster;
+            if (finger.StarTime - cluster.StartTime > TimeTolerance) continue;
+            float distance = Vector2.SqrMagnitude(finger.Position - cluster.Fingers.GetAveragePosition());
+            if (distance < nearest && distance < limit)
+            {
+                nearest = distance;
+                best = cluster;
+            }
         }
-        return null;
+        return best;
     }
 
     // RVA: 0x1A2CC3C
     public FingerClusterManager() : base()
     {
-        ClusterRadius = 100f;
-        TimeTolerance = 1f;
+        ClusterRadius = 250f;
+        TimeTolerance = 0.5f;
+        lastUpdateFrame = -1;
+        nextClusterId = 1;
     }
 }
 
@@ -394,4 +423,7 @@ public abstract class FGInputProvider : MonoBehaviour
 {
     public abstract int MaxSimultaneousFingers { get; }
     public abstract void GetInputState(int fingerIndex, out bool down, out Vector2 position);
+
+    // RVA: 0x1753278
+    protected FGInputProvider() { }
 }

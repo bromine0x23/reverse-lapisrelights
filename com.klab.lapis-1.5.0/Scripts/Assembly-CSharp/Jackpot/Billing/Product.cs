@@ -55,7 +55,8 @@ namespace Jackpot.Billing
         // RVA: 0x17804D0
         public override string ToString()
         {
-                        return string.Format("[Product: Id={0}, Type={1}, Title={2}, Description={3}, Price={4}, FormattedPrice={5}, CurrencyCode={6}, CurrencySymbol={7}]", Id, Type, Title, Description, Price, FormattedPrice, Currency.Code, Currency.Symbol);
+            return string.Format("[Product: Id={0}, Type={1}, Title={2}, Description={3}, Price={4}, FormattedPrice={5}, CurrencyCode={6}, CurrencySymbol={7}]",
+                Id, Type, Title, Description, Price, FormattedPrice, currency.Code, currency.Symbol);
         }
     }
 }

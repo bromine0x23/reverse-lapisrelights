@@ -7,13 +7,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
 using Oz.Utility;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
 using UnityEngine.UI;
 
 namespace Oz.Framework.UIModule
@@ -33,93 +29,29 @@ namespace Oz.Framework.UIModule
         public Action screenOrientationAction;
         private ScreenOrientation screenOrientationType;
         public Action<bool> focusChangeAction;
+        // RVA: 0x2EEA5CC / 0x2EEA61C
         private static UIManager Instance { get; set; }
-        public static RectTransform RootCanvasTransform { get; }
-        public static Canvas RootCanvas { get; }
-        public static CanvasScaler RootCanvasScaler { get; }
-        public static GraphicRaycaster RootGraphicRaycaster { get; }
-        public static EventSystem UIEvetSystem { get; }
-        public static StandaloneInputModule InputModule { get; }
-        public static Camera UICamera { get; }
-
-
 
         // RVA: 0x2EEA670
-        public static RectTransform get_RootCanvasTransform()
-        {
-            if (Instance == null)
-            {
-                return null;
-            }
-
-            return Instance.m_RootCanvasTransform;
-        }
+        public static RectTransform RootCanvasTransform => Instance != null ? Instance.m_RootCanvasTransform : null;
 
         // RVA: 0x2EEA760
-        public static Canvas get_RootCanvas()
-        {
-            if (Instance == null)
-            {
-                return null;
-            }
-
-            return Instance.m_RootCanvas;
-        }
+        public static Canvas RootCanvas => Instance != null ? Instance.m_RootCanvas : null;
 
         // RVA: 0x2EEA850
-        public static CanvasScaler get_RootCanvasScaler()
-        {
-            if (Instance == null)
-            {
-                return null;
-            }
-
-            return Instance.m_RootCanvasScaler;
-        }
+        public static CanvasScaler RootCanvasScaler => Instance != null ? Instance.m_RootCanvasScaler : null;
 
         // RVA: 0x2EEA940
-        public static GraphicRaycaster get_RootGraphicRaycaster()
-        {
-            if (Instance == null)
-            {
-                return null;
-            }
-
-            return Instance.m_RootGraphicRaycaster;
-        }
+        public static GraphicRaycaster RootGraphicRaycaster => Instance != null ? Instance.m_RootGraphicRaycaster : null;
 
         // RVA: 0x2EEAA30
-        public static EventSystem get_UIEvetSystem()
-        {
-            if (Instance == null)
-            {
-                return null;
-            }
-
-            return Instance.m_UIEvetSystem;
-        }
+        public static EventSystem UIEvetSystem => Instance != null ? Instance.m_UIEvetSystem : null;
 
         // RVA: 0x2EEAB20
-        public static StandaloneInputModule get_InputModule()
-        {
-            if (Instance == null)
-            {
-                return null;
-            }
-
-            return Instance.m_InputModule;
-        }
+        public static StandaloneInputModule InputModule => Instance != null ? Instance.m_InputModule : null;
 
         // RVA: 0x2EEAC10
-        public static Camera get_UICamera()
-        {
-            if (Instance == null)
-            {
-                return null;
-            }
-
-            return Instance.m_UICamera;
-        }
+        public static Camera UICamera => Instance != null ? Instance.m_UICamera : null;
 
         // RVA: 0x2EEAD00
         private void Awake()
@@ -197,7 +129,7 @@ namespace Oz.Framework.UIModule
         {
             AddLayer(string.Empty).gameObject.SetActive(false);
 
-            if (m_UISettings != null)
+            if (m_UISettings != null && m_UISettings.layers != null)
             {
                 for (int i = 0; i < m_UISettings.layers.Count; i++)
                 {
@@ -228,9 +160,11 @@ namespace Oz.Framework.UIModule
         }
 
         // RVA: 0x2EEB608
+        // <SetOrientation>d__37: ctor 0x2EEB678, Dispose 0x2EEBD88, MoveNext 0x2EEBD8C,
+        // Current 0x2EEBE5C / 0x2EEBEC4, Reset 0x2EEBE64
         private IEnumerator SetOrientation()
         {
-            if (Screen.orientation == ScreenOrientation.Portrait)
+            while (Screen.orientation == ScreenOrientation.Portrait)
             {
                 Screen.orientation = ScreenOrientation.LandscapeLeft;
                 yield return null;
@@ -264,7 +198,7 @@ namespace Oz.Framework.UIModule
         // RVA: 0x2EEB74C
         private void OnDestroy()
         {
-            if (m_UISettings != null)
+            if (m_UISettings != null && m_UISettings.layers != null)
             {
                 for (int i = m_UISettings.layers.Count - 1; i >= 0; i--)
                 {
@@ -294,17 +228,15 @@ namespace Oz.Framework.UIModule
         // RVA: 0x2EEB3A8
         public static RectTransform AddLayer(string layerName)
         {
-            if (Instance == null)
+            RectTransform layer = null;
+            if (Instance != null)
             {
-                return null;
-            }
-
-            RectTransform layer = CreateLayer(layerName);
-            layer.SetParent(RootCanvasTransform, false);
-
-            if (!Instance.m_LayeredNodes.ContainsKey(layerName))
-            {
-                Instance.m_LayeredNodes.Add(layerName, layer);
+                layer = CreateLayer(layerName);
+                layer.SetParent(RootCanvasTransform, false);
+                if (!Instance.m_LayeredNodes.ContainsKey(layerName))
+                {
+                    Instance.m_LayeredNodes.Add(layerName, layer);
+                }
             }
 
             return layer;
@@ -330,7 +262,7 @@ namespace Oz.Framework.UIModule
                 && Instance.m_LayeredNodes.TryGetValue(layerName, out RectTransform layer)
                 && layer != null)
             {
-                Object.Destroy(layer.gameObject);
+                UnityEngine.Object.Destroy(layer.gameObject);
             }
         }
 

@@ -2,7 +2,6 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  手势识别器泛型基类链
 //  来源：dump_model.json + IDA ARM64（gesture-recognizer-base.json）
-//  说明：UpdateGesture 的 FailAndRetry 分支按反汇编近似还原，标记 [推断]。
 // =============================================================================
 
 using System;
@@ -131,7 +130,7 @@ public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gestu
     private void UpdateExclusive()
     {
         T gesture = gestures[0];
-        FingerGestures.IFingerList touches = GetTouches(gesture);
+        FingerGestures.IFingerList touches = FingerGestures.Touches;
 
         if (gesture.State == GestureRecognitionState.Ready && CanBegin(gesture, touches))
             Begin(gesture, 0, touches);
@@ -142,7 +141,7 @@ public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gestu
     // RVA: 0x257DD50
     private void UpdatePerFinger()
     {
-        for (int i = 0; i < FingerGestures.Instance.MaxFingers; i++)
+        for (int i = 0; i < FingerGestures.Instance.MaxFingers && i < MaxSimultaneousGestures; i++)
         {
             FingerGestures.Finger finger = FingerGestures.GetFinger(i);
             T gesture = gestures[i];
@@ -183,11 +182,7 @@ public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gestu
     {
         T gesture = FindGestureByCluster(cluster);
 
-        if (gesture != null)
-        {
-            UpdateGesture(gesture, cluster.Fingers);
-            return;
-        }
+        if (gesture != null) return;
 
         if (cluster.Fingers.Count != RequiredFingerCount) return;
 
@@ -217,8 +212,6 @@ public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gestu
     {
         gesture.ClusterId = clusterId;
         gesture.StartTime = Time.time;
-        gesture.Fingers.Clear();
-
         for (int i = 0; i < touches.Count; i++)
         {
             FingerGestures.Finger finger = touches[i];
@@ -226,7 +219,7 @@ public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gestu
             Acquire(finger);
         }
 
-        UpdateGesture(gesture, touches);
+        OnBegin(gesture, touches);
         gesture.PickStartSelection(Raycaster);
         gesture.State = GestureRecognitionState.Started;
     }
@@ -253,74 +246,55 @@ public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gestu
         {
             GestureRecognitionState newState = OnRecognize(gesture, touches);
 
-            if (newState == GestureRecognitionState.InProgress)
+            if (newState == GestureRecognitionState.FailAndRetry)
             {
-                gesture.PickSelection(Raycaster);
-                gesture.State = GestureRecognitionState.InProgress;
-            }
-            else if (newState == GestureRecognitionState.FailAndRetry)
-            {
-                // [推断] 反汇编显示先置 Failed，再（可重试时）重新 Begin
                 gesture.State = GestureRecognitionState.Failed;
+                int clusterId = gesture.ClusterId;
+                Reset(gesture);
                 if (CanBegin(gesture, touches))
-                    Begin(gesture, gesture.ClusterId, touches);
+                    Begin(gesture, clusterId, touches);
             }
             else
             {
-                gesture.PickSelection(Raycaster);
+                if (newState == GestureRecognitionState.InProgress)
+                    gesture.PickSelection(Raycaster);
                 gesture.State = newState;
             }
             return;
         }
 
-        int state = (int)gesture.State;
-        if (state == 3 || state == 4)
+        if (gesture.State == GestureRecognitionState.Failed || gesture.State == GestureRecognitionState.Ended)
         {
-            if (gesture.PreviousState != gesture.State) RaiseEvent(gesture);
-
-            if (ResetMode == GestureResetMode.NextFrame)
-            {
+            if (gesture.PreviousState != gesture.State) ReleaseFingers(gesture);
+            if (ResetMode == GestureResetMode.NextFrame ||
+                (ResetMode == GestureResetMode.EndOfTouchSequence && touches.Count == 0))
                 Reset(gesture);
-            }
-            else if (ResetMode == GestureResetMode.EndOfTouchSequence)
-            {
-                bool anyDown = false;
-                for (int i = 0; i < touches.Count; i++)
-                {
-                    if (touches[i].IsDown) { anyDown = true; break; }
-                }
-                if (!anyDown) Reset(gesture);
-            }
             return;
         }
 
-        Debug.LogError(gesture + " - Unhandled state: " + gesture.State + ". Failing gesture.");
+        Debug.LogError(this + " - Unhandled state: " + gesture.State + ". Failing gesture.");
         gesture.State = GestureRecognitionState.Failed;
     }
 
     // RVA: 0x257E988
     protected void RaiseEvent(T gesture)
     {
-        T e = gesture;
-        e.Selection = GetDefaultSelectionForSendMessage(e) ?? e.Selection;
+        if (OnGesture != null) OnGesture(gesture);
+        FingerGestures.FireEvent(gesture);
+        if (!UseSendMessage || string.IsNullOrEmpty(EventMessageName)) return;
+        if (EventMessageTarget)
+            EventMessageTarget.SendMessage(EventMessageName, gesture, SendMessageOptions.DontRequireReceiver);
 
-        if (OnGesture != null) OnGesture(e);
-        FingerGestures.FireEvent(e);
-
-        if (UseSendMessage)
+        GameObject selection;
+        switch (SendMessageToSelection)
         {
-            GameObject target = EventMessageTarget;
-            if (target == null)
-            {
-                switch (SendMessageToSelection)
-                {
-                    case SelectionType.StartSelection: target = e.StartSelection; break;
-                    case SelectionType.CurrentSelection: target = e.Selection; break;
-                }
-            }
-
-            if (target != null) target.SendMessage(EventMessageName, e, SendMessageOptions.DontRequireReceiver);
+            case SelectionType.Default: selection = GetDefaultSelectionForSendMessage(gesture); break;
+            case SelectionType.StartSelection: selection = gesture.StartSelection; break;
+            case SelectionType.CurrentSelection: selection = gesture.Selection; break;
+            default: return;
         }
+        if (selection && selection != EventMessageTarget)
+            selection.SendMessage(EventMessageName, gesture, SendMessageOptions.DontRequireReceiver);
     }
 
     // RVA: 0x257EB6C
@@ -339,13 +313,16 @@ public abstract class ContinuousGestureRecognizer<T> : GestureRecognizerTS<T> wh
     protected override void Reset(T gesture)
     {
         base.Reset(gesture);
-        gesture.State = GestureRecognitionState.Ready;
     }
 
     // RVA: 0x28D0AB4
     protected override void OnStateChanged(Gesture sender)
     {
         base.OnStateChanged(sender);
+        T gesture = (T)sender;
+        if (gesture.State == GestureRecognitionState.Started || gesture.State == GestureRecognitionState.Ended ||
+            (gesture.State == GestureRecognitionState.Failed && gesture.PreviousState != GestureRecognitionState.Ready))
+            RaiseEvent(gesture);
     }
 
     // RVA: 0x28D0B84
@@ -358,6 +335,8 @@ public abstract class DiscreteGestureRecognizer<T> : GestureRecognizerTS<T> wher
     protected override void OnStateChanged(Gesture sender)
     {
         base.OnStateChanged(sender);
+        T gesture = (T)sender;
+        if (gesture.State == GestureRecognitionState.Recognized) RaiseEvent(gesture);
     }
 
     // RVA: 0x257A600

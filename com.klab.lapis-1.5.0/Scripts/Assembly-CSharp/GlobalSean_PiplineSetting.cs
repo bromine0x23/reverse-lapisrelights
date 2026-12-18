@@ -69,33 +69,25 @@ public class PiplineSetting : EffectSetting<PiplineSetting>
 	public override PiplineSetting Clone()
 	{
 		PiplineSetting copy = base.Clone();
-		// 0x1531DFC/0x1531E30 写回 0x38/0x40（this 而非 copy），保留原始赋值目标。
-		if (AllowHDR != null) AllowHDR = AllowHDR.Clone<InterpBool>();
-		if (AllowMSAA != null) AllowMSAA = AllowMSAA.Clone<InterpBool>();
+		// 0x1531E00 / 0x1531E30 写回 this，副本仍持有原来的布尔插值对象。
+		AllowHDR = AllowHDR.Clone<InterpBool>();
+		AllowMSAA = AllowMSAA.Clone<InterpBool>();
 		return copy;
 	}
 // RVA: 0x1531E4C
 	internal override void Interp(PiplineSetting from, PiplineSetting to, float t)
 	{
 		base.Interp(from, to, t);
-		if (from == null || to == null) return;
-		if (resolutionScale == null) return;
 		if (resolutionScale.Interp(from.resolutionScale, to.resolutionScale, t)) Changed = true;
 		if (_piplineType != to._piplineType)
 		{
 			_piplineType = to._piplineType;
 			Changed = true;
 		}
-		if (CameraClipping == null) return;
 		CameraClipping.Interp(from.CameraClipping, to.CameraClipping, t);
-		if (AllowHDR == null) return;
-		if (AllowHDR.Interp(from.AllowHDR, to.AllowHDR, t))
-		{
-			Changed = true;
-			// [推断] 0x1531F00 处对同一组参数再次调用 Interp，按原样保留第二次调用。
-			AllowHDR.Interp(from.AllowHDR, to.AllowHDR, t);
-		}
-		if (AllowMSAA == null) return;
+		if (AllowHDR.Interp(from.AllowHDR, to.AllowHDR, t)) Changed = true;
+		// 0x1531F44 两条分支都到达 0x1531F50，再次读取 0x38 并调用 Interp。
+		AllowHDR.Interp(from.AllowHDR, to.AllowHDR, t);
 		AllowMSAA.Interp(from.AllowMSAA, to.AllowMSAA, t);
 		_AntiAilas = to._AntiAilas;
 		depthTextureMode = to.depthTextureMode;

@@ -31,8 +31,7 @@ public class ActorStateBehaviour : TimeLine.Behaviour
             return;
         }
 
-        // [推断] 原生代码连续两次读取 gameObject.activeSelf，此处等价为单次读取。
-        bool active = actor.gameObject.activeSelf;
+        bool wasActive = actor.gameObject.activeSelf;
 
         if (clip.EquipAvatar >= 1 && !actor.param.avatas.Contains(clip.EquipAvatar))
         {
@@ -56,6 +55,7 @@ public class ActorStateBehaviour : TimeLine.Behaviour
         }
 
         actor.MoveTo(clip.Postion.GUID, clip.MoveTime);
+        bool active = actor.gameObject.activeSelf;
 
         Animator animator = actor.GetComponentInChildren<Animator>();
         if (animator != null)
@@ -79,7 +79,7 @@ public class ActorStateBehaviour : TimeLine.Behaviour
 
             if (ik != null)
             {
-                if (active)
+                if (wasActive && active)
                 {
                     ik.SetLookAtTarget(target, clip.LookWeight);
                 }
@@ -100,11 +100,8 @@ public class ActorStateBehaviour : TimeLine.Behaviour
             ExpressionAnimator expression = actor.GetComponentInChildren<ExpressionAnimator>();
             if (expression != null)
             {
-                if (expression.LipSyncVoice != null)
-                {
-                    // 原生侧对 LipSyncVoice 再次判空，无附加行为。
-                    _ = expression.LipSyncVoice;
-                }
+                if (expression.LipSyncVoice != null && expression.LipSyncVoice == null)
+                    throw new System.NullReferenceException();
 
                 expression.CrossFade(clip.expression, clip.expressionMouth, (float)playable.GetDuration());
             }

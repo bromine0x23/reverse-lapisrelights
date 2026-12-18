@@ -90,39 +90,34 @@ namespace Jigbox.Components
         // RVA: 0x192454C
         public override void JumpByRate(float rate)
         {
-            float contentHeight = Content.rect.height;
-            float header = 0f;
-            float size = 0f;
             if (headerFooter != null)
-            {
-                header = headerFooter.HeaderSize;
-                size = headerFooter.Size;
-            }
-            JumpByRate(((contentHeight - size) * rate + header) / contentHeight, false);
+                rate = ((Content.rect.height - headerFooter.Size) * rate + headerFooter.HeaderSize) / Content.rect.height;
+            JumpByRate(rate, false);
         }
 
         // RVA: 0x19246B4
         protected override void JumpByRate(float rate, bool withHeaderFooter)
         {
-            if (Content.rect.height <= Viewport.rect.height + float.Epsilon) return;
+            if (Content.rect.height <= Viewport.rect.height) return;
+            ScrollRect.StopMovement();
             Content.localPosition = CalculateJumpPositionByRate(rate, withHeaderFooter);
         }
 
         // RVA: 0x19247D4
-        // [推断]
         protected virtual Vector3 CalculateJumpPositionByRate(float rate, bool withHeaderFooter)
         {
-            float contentHeight = Content.rect.height;
-            float header = 0f;
-            float footer = 0f;
-            if (withHeaderFooter && headerFooter != null)
+            float height = Content.rect.height;
+            float pivot = Content.pivot.y;
+            float viewport = Viewport.rect.height;
+            rate = Mathf.Clamp01(rate);
+            float min = height * (1f - pivot) - (1f - pivot) * viewport;
+            float max = height * pivot - pivot * viewport;
+            if (headerFooter != null && !withHeaderFooter)
             {
-                header = headerFooter.HeaderSize;
-                footer = headerFooter.FooterSize;
+                min += headerFooter.HeaderSize;
+                max -= headerFooter.FooterSize;
             }
-
-            float y = rate * (contentHeight - header - footer) - header;
-            return new Vector3(Content.localPosition.x, y, Content.localPosition.z);
+            return new Vector2(ScrollOriginPoint.x, Mathf.Clamp(height * rate - viewport * 0.5f, min, max));
         }
 
         // RVA: 0x1924A3C

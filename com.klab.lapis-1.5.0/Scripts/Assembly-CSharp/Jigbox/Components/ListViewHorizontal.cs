@@ -112,7 +112,7 @@ namespace Jigbox.Components
 
             return new Vector2(
                 position - contentWidth * pivotX,
-                (1f - CellPivot.y) * Padding.Bottom - CellPivot.y * index);
+                Padding.Bottom * (1f - CellPivot.y) - Padding.Top * CellPivot.y);
         }
 
         // RVA: 0x1C0DCF4
@@ -128,42 +128,36 @@ namespace Jigbox.Components
         // RVA: 0x1C0DE48
         public override void JumpByRate(float rate)
         {
-            float contentWidth = Content.rect.width;
-            float header = 0f;
-            float size = 0f;
             if (headerFooter != null)
-            {
-                header = headerFooter.HeaderSize;
-                size = headerFooter.Size;
-            }
-            float position = (contentWidth - size) * rate + header;
-            JumpByRate(position / contentWidth, false);
+                rate = ((Content.rect.width - headerFooter.Size) * rate + headerFooter.HeaderSize) / Content.rect.width;
+            JumpByRate(rate, false);
         }
 
         // RVA: 0x1C0DFB0
         protected override void JumpByRate(float rate, bool withHeaderFooter)
         {
-            if (Content.rect.width <= Viewport.rect.width + float.Epsilon) return;
+            if (Content.rect.width <= Viewport.rect.width) return;
+            ScrollRect.StopMovement();
             Content.localPosition = CalculateJumpPositionByRate(rate, withHeaderFooter);
         }
 
         // RVA: 0x1C0E0D0
-        // [推断]
         protected virtual Vector3 CalculateJumpPositionByRate(float rate, bool withHeaderFooter)
         {
-            float contentWidth = Content.rect.width;
-            float viewportWidth = Viewport.rect.width;
-            float header = 0f;
-            float footer = 0f;
-            if (withHeaderFooter && headerFooter != null)
+            float width = Content.rect.width;
+            float pivot = Content.pivot.x;
+            float viewport = Viewport.rect.width;
+            rate = Mathf.Clamp01(rate);
+            float max = -(width * pivot - pivot * viewport);
+            float footer = -0f;
+            if (headerFooter != null && !withHeaderFooter)
             {
-                header = headerFooter.HeaderSize;
                 footer = headerFooter.FooterSize;
+                max -= headerFooter.HeaderSize;
             }
-
-            float x = -(rate * (contentWidth - header - footer)) + header;
-            float y = Content.localPosition.y;
-            return new Vector3(x, y, Content.localPosition.z);
+            float min = footer - (width * (1f - pivot) - (1f - pivot) * viewport);
+            float x = Mathf.Clamp(-(width * rate - viewport * 0.5f), min, max);
+            return new Vector2(x, ScrollOriginPoint.y);
         }
 
         // RVA: 0x1C0E340

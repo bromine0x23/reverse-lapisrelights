@@ -480,6 +480,18 @@ public class AkSoundEngine
             in_eventID, (int)in_ActionType, id, in_uTransitionDuration, (int)in_eFadeCurve);   // 0x15A4EF4
     }
 
+    // RVA: 0x15A5078
+    public static AKRESULT ExecuteActionOnEvent(uint in_eventID, AkActionOnEventType in_ActionType)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_4(in_eventID, (int)in_ActionType);
+    }
+
+    // RVA: 0x15A5420
+    public static AKRESULT ExecuteActionOnEvent(string in_pszEventName, AkActionOnEventType in_ActionType)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_9(in_pszEventName, (int)in_ActionType);
+    }
+
     // RVA: 0x15A5498
     public static AKRESULT PostMIDIOnEvent(uint in_eventID, GameObject in_gameObjectID,
         AkMIDIPostArray in_pPosts, ushort in_uNumPosts)

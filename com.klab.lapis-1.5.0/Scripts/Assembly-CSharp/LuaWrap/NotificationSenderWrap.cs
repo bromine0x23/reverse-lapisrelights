@@ -449,7 +449,7 @@ public class NotificationSenderWrap
         try
         {
             ToLua.CheckArgsCount(L, 1);
-            NotificationInfo notificationInfo = ToLua.CheckObject<NotificationInfo>(L, 1);
+            NotificationInfo notificationInfo = (NotificationInfo)ToLua.CheckObject<NotificationInfo>(L, 1);
             DateTime result = NotificationSender.GetNotificationTime(notificationInfo);
             ToLua.PushValue<DateTime>(L, result);
             return 1;

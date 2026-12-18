@@ -43,8 +43,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C0CC8C
-        // [推断] 按索引换算为滚动比率
-        public virtual void JumpByIndex(int index) => JumpByRate(RateByIndex(index));
+        public virtual void JumpByIndex(int index) => JumpByRate(RateByIndex(index), false);
 
         // RVA: 0x1C0CCCC
         public virtual void JumpByRateWithHeaderFooter(float rate) => JumpByRate(rate, true);

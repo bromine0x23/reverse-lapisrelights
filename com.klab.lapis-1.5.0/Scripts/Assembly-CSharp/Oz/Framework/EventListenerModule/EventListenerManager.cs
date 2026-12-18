@@ -4,17 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using LuaInterface;
 using Oz.GameFramework.Runtime;
+using Oz.Timeline;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Oz.Framework.EventListenerModule
 {
@@ -26,16 +22,13 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
-            Oz.Framework.EventTrigger trigger = UIEventTriggerHelper.AddMissingTrigger(go, type);
-            LuaUIEvent uiEvent = new LuaUIEvent();
-            uiEvent.luaFunc = luafunc;
-            uiEvent.luaObject = luaObject;
-            trigger.Add(uiEvent);
+            EventTrigger trigger = UIEventTriggerHelper.AddMissingTrigger(go, (UIEventID)type);
+            trigger.Add(new LuaUIEvent(luafunc, luaObject));
         }
 
         // RVA: 0x13FCEB0
@@ -43,55 +36,59 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
-            Oz.Framework.EventTrigger trigger = UIEventTriggerHelper.GetTrigger(go, type);
+            EventTrigger trigger = UIEventTriggerHelper.GetTrigger(go, (UIEventID)type);
             if (trigger != null)
             {
+                // RVA: 0x13FD078 / 0x13FF470 (DisplayClass1_0 .ctor / predicate)
                 trigger.RemoveAll(e =>
                 {
                     if (e is LuaUIEvent luaEvent
-                        && luaEvent.luaFunc == luafunc
-                        && luaEvent.luaObject == luaObject)
+                        && luaEvent.luaFunc.Equals(luafunc)
+                        && luaEvent.luaObject.Equals(luaObject))
                     {
-                        luaEvent.luaFunc.Dispose();
+                        luaEvent.luaFunc.DelayDispose();
                         luaEvent.luaObject.Dispose();
                         return true;
                     }
                     return false;
                 });
             }
+            luafunc.Dispose();
+            luaObject.Dispose();
         }
 
         // RVA: 0x13FD0F4
+        [NoToLua]
         public static void AddUIListener(GameObject go, UnityAction<BaseEventData> callback, UIEventID type)
         {
-            if (callback == null || go == null)
+            if (go == null || callback == null)
             {
                 return;
             }
 
-            Oz.Framework.EventTrigger trigger = UIEventTriggerHelper.AddMissingTrigger(go, (int)type);
-            ActionUIEvent uiEvent = new ActionUIEvent();
-            uiEvent.callback = callback;
-            trigger.Add(uiEvent);
+            EventTrigger trigger = UIEventTriggerHelper.AddMissingTrigger(go, type);
+            trigger.Add(new ActionUIEvent(callback));
         }
 
         // RVA: 0x13FD1D4
+        [NoToLua]
         public static void RemoveUIListener(GameObject go, UnityAction<BaseEventData> callback, UIEventID type)
         {
-            if (callback == null || go == null)
+            if (go == null || callback == null)
             {
                 return;
             }
 
-            Oz.Framework.EventTrigger trigger = UIEventTriggerHelper.GetTrigger(go, (int)type);
+            EventTrigger trigger = UIEventTriggerHelper.GetTrigger(go, type);
             if (trigger != null)
             {
-                trigger.RemoveAll(e => e is ActionUIEvent actionEvent && actionEvent.callback == callback);
+                // RVA: 0x13FD31C / 0x13FF56C (DisplayClass3_0 .ctor / predicate)
+                trigger.RemoveAll(e => e is ActionUIEvent actionEvent && actionEvent.callback.Equals(callback));
             }
         }
 
@@ -100,8 +97,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -113,8 +110,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -126,30 +123,25 @@ namespace Oz.Framework.EventListenerModule
             else
             {
                 luafunc.Dispose();
-                luaObject?.Dispose();
+                luaObject.Dispose();
             }
         }
 
         // RVA: 0x13FD5D4
+        [NoToLua]
         public static void AddToggleListener(GameObject go, UnityAction<bool> callback)
         {
-            if (callback != null && go != null)
-            {
-                go.AddMissingComponent<ToggleListener>().RegisterTrigger(callback);
-            }
+            if (go == null || callback == null) return;
+            go.AddMissingComponent<ToggleListener>().RegisterTrigger(callback);
         }
 
         // RVA: 0x13FD68C
+        [NoToLua]
         public static void RemoveToggleListener(GameObject go, UnityAction<bool> callback)
         {
-            if (callback != null && go != null)
-            {
-                ToggleListener listener = go.GetComponent<ToggleListener>();
-                if (listener != null)
-                {
-                    listener.UnregisterTrigger(callback);
-                }
-            }
+            if (go == null || callback == null) return;
+            ToggleListener listener = go.GetComponent<ToggleListener>();
+            if (listener != null) listener.UnregisterTrigger(callback);
         }
 
         // RVA: 0x13FD780
@@ -170,8 +162,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -184,8 +176,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -202,8 +194,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -217,8 +209,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -230,25 +222,20 @@ namespace Oz.Framework.EventListenerModule
         }
 
         // RVA: 0x13FDE34
+        [NoToLua]
         public static void AddAnimListener(GameObject go, UnityAction callback, eAnimEventType type)
         {
-            if (callback != null && go != null)
-            {
-                go.AddMissingComponent<AnimationEventListener>().RegisterTrigger(type, callback);
-            }
+            if (go == null || callback == null) return;
+            go.AddMissingComponent<AnimationEventListener>().RegisterTrigger(type, callback);
         }
 
         // RVA: 0x13FDEF0
+        [NoToLua]
         public static void RemoveAnimListener(GameObject go, UnityAction callback, eAnimEventType type)
         {
-            if (callback != null && go != null)
-            {
-                AnimationEventListener listener = go.GetComponent<AnimationEventListener>();
-                if (listener != null)
-                {
-                    listener.UnregisterTrigger(type, callback);
-                }
-            }
+            if (go == null || callback == null) return;
+            AnimationEventListener listener = go.GetComponent<AnimationEventListener>();
+            if (listener != null) listener.UnregisterTrigger(type, callback);
         }
 
         // RVA: 0x13FDFE8
@@ -256,12 +243,12 @@ namespace Oz.Framework.EventListenerModule
         {
             if (luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
-            FingerGestures.instance.gameObject
+            FingerGestures.Instance.gameObject
                 .AddMissingComponent<FingerGesturesListener>()
                 .RegisterTriggerLua((eFingerGesturesType)type, luaObject, luafunc);
         }
@@ -271,13 +258,13 @@ namespace Oz.Framework.EventListenerModule
         {
             if (luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
             FingerGesturesListener listener =
-                FingerGestures.instance.gameObject.GetComponent<FingerGesturesListener>();
+                FingerGestures.Instance.gameObject.GetComponent<FingerGesturesListener>();
             if (listener != null)
             {
                 listener.UnregisterTriggerLua((eFingerGesturesType)type, luaObject, luafunc);
@@ -285,26 +272,26 @@ namespace Oz.Framework.EventListenerModule
         }
 
         // RVA: 0x13FE324
+        [NoToLua]
         public static void AddFingerGestureListener(UnityAction<Gesture> callback, eFingerGesturesType type)
         {
-            if (callback != null && FingerGestures.instance != null)
-            {
-                FingerGestures.instance.gameObject
-                    .AddMissingComponent<FingerGesturesListener>()
-                    .RegisterTrigger(type, callback);
-            }
+            if (callback == null || FingerGestures.Instance == null) return;
+            FingerGestures.Instance.gameObject
+                .AddMissingComponent<FingerGesturesListener>()
+                .RegisterTrigger(type, callback);
         }
 
         // RVA: 0x13FE4BC
+        [NoToLua]
         public static void RemoveFingerGestureListener(UnityAction<Gesture> callback, eFingerGesturesType type)
         {
-            if (callback == null || FingerGestures.instance == null)
+            if (callback == null || FingerGestures.Instance == null)
             {
                 return;
             }
 
             FingerGesturesListener listener =
-                FingerGestures.instance.gameObject.GetComponent<FingerGesturesListener>();
+                FingerGestures.Instance.gameObject.GetComponent<FingerGesturesListener>();
             if (listener != null)
             {
                 listener.UnregisterTrigger(type, callback);
@@ -316,12 +303,12 @@ namespace Oz.Framework.EventListenerModule
         {
             if (luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
-            FingerGestures.instance.gameObject
+            FingerGestures.Instance.gameObject
                 .AddMissingComponent<FingerEventListener>()
                 .RegisterTriggerLua((eFingerEventType)type, luaObject, luafunc);
         }
@@ -329,15 +316,8 @@ namespace Oz.Framework.EventListenerModule
         // RVA: 0x13FE80C
         public static void RemoveFingerListener(LuaFunction luaFunction, LuaTable luaObject, int type)
         {
-            if (luaFunction == null)
-            {
-                luaFunction?.Dispose();
-                luaObject?.Dispose();
-                return;
-            }
-
             FingerEventListener listener =
-                FingerGestures.instance.gameObject.GetComponent<FingerEventListener>();
+                FingerGestures.Instance.gameObject.GetComponent<FingerEventListener>();
             if (listener != null)
             {
                 listener.UnregisterTriggerLua((eFingerEventType)type, luaObject, luaFunction);
@@ -345,26 +325,20 @@ namespace Oz.Framework.EventListenerModule
         }
 
         // RVA: 0x13FE958
+        [NoToLua]
         public static void AddFingerListener(UnityAction<FingerEvent> callback, eFingerEventType type)
         {
-            if (callback != null && FingerGestures.instance != null)
-            {
-                FingerGestures.instance.gameObject
-                    .AddMissingComponent<FingerEventListener>()
-                    .RegisterTrigger(type, callback);
-            }
+            FingerGestures.Instance.gameObject
+                .AddMissingComponent<FingerEventListener>()
+                .RegisterTrigger(type, callback);
         }
 
         // RVA: 0x13FEA3C
+        [NoToLua]
         public static void RemoveFingerListener(UnityAction<FingerEvent> callback, eFingerEventType type)
         {
-            if (callback == null || FingerGestures.instance == null)
-            {
-                return;
-            }
-
             FingerEventListener listener =
-                FingerGestures.instance.gameObject.GetComponent<FingerEventListener>();
+                FingerGestures.Instance.gameObject.GetComponent<FingerEventListener>();
             if (listener != null)
             {
                 listener.UnregisterTrigger(type, callback);
@@ -377,8 +351,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -390,13 +364,6 @@ namespace Oz.Framework.EventListenerModule
         public static void RemovePlayableDirectorListener(
             GameObject go, LuaFunction luaFunction, LuaTable luaObject, int type)
         {
-            if (go == null || luaFunction == null)
-            {
-                luaFunction?.Dispose();
-                luaObject?.Dispose();
-                return;
-            }
-
             TimelineListener listener = go.GetComponent<TimelineListener>();
             if (listener != null)
             {
@@ -405,27 +372,20 @@ namespace Oz.Framework.EventListenerModule
         }
 
         // RVA: 0x13FED98
+        [NoToLua]
         public static void AddPlayableDirectorListener(
             GameObject go, UnityAction<PlayableDirector> callback, ePlayableDirectorEvent type)
         {
-            if (callback != null && go != null)
-            {
-                go.AddMissingComponent<TimelineListener>().RegisterTrigger(type, callback);
-            }
+            go.AddMissingComponent<TimelineListener>().RegisterTrigger(type, callback);
         }
 
         // RVA: 0x13FEE10
+        [NoToLua]
         public static void RemovePlayableDirectorListener(
             GameObject go, UnityAction<PlayableDirector> callback, ePlayableDirectorEvent type)
         {
-            if (callback != null && go != null)
-            {
-                TimelineListener listener = go.GetComponent<TimelineListener>();
-                if (listener != null)
-                {
-                    listener.UnregisterTrigger(type, callback);
-                }
-            }
+            TimelineListener listener = go.GetComponent<TimelineListener>();
+            if (listener != null) listener.UnregisterTrigger(type, callback);
         }
 
         // RVA: 0x13FEEDC
@@ -434,8 +394,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -447,13 +407,6 @@ namespace Oz.Framework.EventListenerModule
         public static void RemoveTimelineMarkerListener(
             GameObject go, LuaFunction luaFunction, LuaTable luaObject, string eventName)
         {
-            if (go == null || luaFunction == null)
-            {
-                luaFunction?.Dispose();
-                luaObject?.Dispose();
-                return;
-            }
-
             TimelineMarkerListener listener = go.GetComponent<TimelineMarkerListener>();
             if (listener != null)
             {
@@ -462,27 +415,20 @@ namespace Oz.Framework.EventListenerModule
         }
 
         // RVA: 0x13FF100
+        [NoToLua]
         public static void AddTimelineMarkerListener(
             GameObject go, UnityAction<Playable, EventData> callback, string eventName)
         {
-            if (callback != null && go != null)
-            {
-                go.AddMissingComponent<TimelineMarkerListener>().RegisterTrigger(eventName, callback);
-            }
+            go.AddMissingComponent<TimelineMarkerListener>().RegisterTrigger(eventName, callback);
         }
 
         // RVA: 0x13FF178
+        [NoToLua]
         public static void RemoveTimelineMarkerListener(
             GameObject go, UnityAction<Playable, EventData> callback, string eventName)
         {
-            if (callback != null && go != null)
-            {
-                TimelineMarkerListener listener = go.GetComponent<TimelineMarkerListener>();
-                if (listener != null)
-                {
-                    listener.UnregisterTrigger(eventName, callback);
-                }
-            }
+            TimelineMarkerListener listener = go.GetComponent<TimelineMarkerListener>();
+            if (listener != null) listener.UnregisterTrigger(eventName, callback);
         }
 
         // RVA: 0x13FF244
@@ -491,8 +437,8 @@ namespace Oz.Framework.EventListenerModule
         {
             if (go == null || luafunc == null)
             {
-                luafunc?.Dispose();
-                luaObject?.Dispose();
+                if (luafunc != null) luafunc.Dispose();
+                if (luaObject != null) luaObject.Dispose();
                 return;
             }
 
@@ -504,13 +450,6 @@ namespace Oz.Framework.EventListenerModule
         public static void RemoveCinemachineEventListener(
             GameObject g, LuaFunction luaFunction, LuaTable luaObject, int type)
         {
-            if (g == null || luaFunction == null)
-            {
-                luaFunction?.Dispose();
-                luaObject?.Dispose();
-                return;
-            }
-
             CinemachineEventListener listener = g.GetComponent<CinemachineEventListener>();
             if (listener != null)
             {

@@ -24,7 +24,6 @@ public class ZBufferPipline : Pipline
         Shader.EnableKeyword("SOURCE_ZBUFFER");
         if (Application.isPlaying && QualitySettings.antiAliasing != 0)
             QualitySettings.antiAliasing = 0;
-        if (context == null) return;
 
         context.camera.allowMSAA = false;
         context.camera.allowHDR = CurrentHDR;
@@ -32,7 +31,7 @@ public class ZBufferPipline : Pipline
         Color = context.renderTextureFactory.Get("_ColorTexture", context.width, context.height, 0,
             CurrentHDR ? context.GetHDRFormat() : RenderTextureFormat.Default);
         DepthZBuffer = context.renderTextureFactory.Get("_DepthTexture", context.width, context.height,
-            18, RenderTextureFormat.Depth);
+            24, RenderTextureFormat.Depth, RenderTextureReadWrite.Default, FilterMode.Point);
         Color.belongTo = "ZBuffer";
         DepthZBuffer.belongTo = "ZBuffer";
         context.camera.SetTargetBuffers(Color.texture.colorBuffer, DepthZBuffer.texture.depthBuffer);
@@ -42,7 +41,7 @@ public class ZBufferPipline : Pipline
     public override void Prepare(PiplineSetting setting, SeanPostProcessContext context)
     {
         base.Prepare(setting, context);
-        if (DepthZBuffer != null && DepthZBuffer.texture != null)
+        if (DepthZBuffer.texture)
             Shader.SetGlobalTexture(Shader.PropertyToID("_DepthTexture"), DepthZBuffer.texture);
     }
 
@@ -73,16 +72,13 @@ public class ZBufferPipline : Pipline
     // RVA: 0x2C779F4
     public override void RenderDebug()
     {
-        if (setting == null) return;
         switch (setting.debugShow)
         {
             case 1:
-                if (Color == null) return;
-                Graphics.Blit(Color.texture, (RenderTexture)null);
+                Graphics.Blit(Color.texture, context.destination.texture);
                 return;
             case 2:
-                // [推断] 元数据 DLL 缺 Blit(Texture, Material, int)，以空目标表述同一调用。
-                Graphics.Blit(context.source.texture, (RenderTexture)null, Operation, 2);
+                Graphics.Blit(null, context.destination.texture, Operation, (int)Passes.decodeDepth);
                 return;
         }
     }

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using LuaInterface;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace Oz.Framework
 {
@@ -79,25 +80,33 @@ namespace Oz.Framework
         public class EntryEnum
         {
             public eAnimEventType eventID;
+            public TriggerEvent callback;
 
             // RVA: 0x13F74B8
             public EntryEnum()
             {
+                eventID = eAnimEventType.OnAnimationEnd;
+                callback = new TriggerEvent();
             }
         }
 
         public class EntryString
         {
+            public string eventID;
+            public TriggerEvent callback;
 
             // RVA: 0x13F766C
             public EntryString()
             {
+                eventID = string.Empty;
+                callback = new TriggerEvent();
             }
         }
 
-        // 元数据中另有 [FormerlySerializedAs]，其原字段名保存在特性 blob 中，无法从 libil2cpp.so 还原
+        [FormerlySerializedAs("delegates for enum")]
         [SerializeField]
         private List<EntryEnum> m_DelegatesForEnum;
+        [FormerlySerializedAs("delegates for string")]
         [SerializeField]
         private List<EntryString> m_DelegatesForString;
 
@@ -151,7 +160,7 @@ namespace Oz.Framework
                 EntryEnum entry = triggersForEnum[i];
                 if (entry.eventID == id)
                 {
-                    entry.callback.Invoke();
+                    entry.callback?.Invoke();
                 }
             }
         }
@@ -166,7 +175,7 @@ namespace Oz.Framework
                 EntryString entry = triggersForString[i];
                 if (entry.eventID == id)
                 {
-                    entry.callback.Invoke();
+                    entry.callback?.Invoke();
                 }
             }
         }
@@ -189,23 +198,23 @@ namespace Oz.Framework
             triggersForString.Add(entry);
         }
 
-        // RVA: 0x13F76EC（lambda: 0x13F7CF0）
+        // RVA: 0x13F76EC（闭包 .ctor: 0x13F77C4，lambda: 0x13F7CF0）
         public void UnregisterTrigger(eAnimEventType evenID, UnityAction callback)
         {
             triggersForEnum.RemoveAll(e =>
             {
                 CTriggerEvent triggerEvent = e.callback as CTriggerEvent;
-                return triggerEvent != null && e.eventID == evenID && triggerEvent.callback == callback;
+                return triggerEvent != null && e.eventID == evenID && triggerEvent.callback.Equals(callback);
             });
         }
 
-        // RVA: 0x13F77CC（lambda: 0x13F7DC8）
+        // RVA: 0x13F77CC（闭包 .ctor: 0x13F78A0，lambda: 0x13F7DC8）
         public void UnregisterTrigger(string evenID, UnityAction callback)
         {
             triggersForString.RemoveAll(e =>
             {
                 CTriggerEvent triggerEvent = e.callback as CTriggerEvent;
-                return triggerEvent != null && e.eventID == evenID && triggerEvent.callback == callback;
+                return triggerEvent != null && e.eventID == evenID && triggerEvent.callback.Equals(callback);
             });
         }
 
@@ -227,45 +236,41 @@ namespace Oz.Framework
             triggersForString.Add(entry);
         }
 
-        // RVA: 0x13F7AC0（lambda: 0x13F7EA0）
+        // RVA: 0x13F7AC0（闭包 .ctor: 0x13F7BCC，lambda: 0x13F7EA0）
         public void UnregisterTriggerLua(eAnimEventType evenID, LuaTable luaObject, LuaFunction luaFunc)
         {
             triggersForEnum.RemoveAll(e =>
             {
                 LuaTriggerEvent triggerEvent = e.callback as LuaTriggerEvent;
                 if (triggerEvent != null && e.eventID == evenID
-                    && triggerEvent.luaFunc == luaFunc && triggerEvent.luaObject == luaObject)
+                    && triggerEvent.luaFunc.Equals(luaFunc) && triggerEvent.luaObject.Equals(luaObject))
                 {
-                    // 命中后释放条目内持有的 Lua 引用（RemoveAll 谓词内的两次 Dispose 虚调用已由反汇编确认）
-                    triggerEvent.luaFunc.Dispose();
+                    triggerEvent.luaFunc.DelayDispose();
                     triggerEvent.luaObject.Dispose();
                     return true;
                 }
                 return false;
             });
-            // 传入的 Lua 引用同样被释放（RemoveAll 之后对 luaFunc/luaObject 的 Dispose 已由反汇编确认）
-            luaFunc.Dispose();
+            luaFunc.DelayDispose();
             luaObject.Dispose();
         }
 
-        // RVA: 0x13F7BD4（lambda: 0x13F7FBC）
+        // RVA: 0x13F7BD4（闭包 .ctor: 0x13F7CE0，lambda: 0x13F7FBC）
         public void UnregisterTriggerLua(string evenID, LuaTable luaObject, LuaFunction luaFunc)
         {
             triggersForString.RemoveAll(e =>
             {
                 LuaTriggerEvent triggerEvent = e.callback as LuaTriggerEvent;
                 if (triggerEvent != null && e.eventID == evenID
-                    && triggerEvent.luaFunc == luaFunc && triggerEvent.luaObject == luaObject)
+                    && triggerEvent.luaFunc.Equals(luaFunc) && triggerEvent.luaObject.Equals(luaObject))
                 {
-                    // 命中后释放条目内持有的 Lua 引用（RemoveAll 谓词内的两次 Dispose 虚调用已由反汇编确认）
-                    triggerEvent.luaFunc.Dispose();
+                    triggerEvent.luaFunc.DelayDispose();
                     triggerEvent.luaObject.Dispose();
                     return true;
                 }
                 return false;
             });
-            // 传入的 Lua 引用同样被释放（RemoveAll 之后对 luaFunc/luaObject 的 Dispose 已由反汇编确认）
-            luaFunc.Dispose();
+            luaFunc.DelayDispose();
             luaObject.Dispose();
         }
 

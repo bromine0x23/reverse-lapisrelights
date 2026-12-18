@@ -35,6 +35,7 @@ namespace Jigbox.Tween
         // RVA: 0x168D4FC
         public TweenOrder(float duration)
         {
+            easingType = EasingType.EaseInOut;
             this.duration = duration;
             followTimeScale = true;
         }
@@ -81,15 +82,26 @@ namespace Jigbox.Tween
         { x = vector.x; y = vector.y; z = vector.z; }
 
         // RVA: 0x16905E0
-        public Vector3 GetToValue() => new Vector3(x ?? 0f, y ?? 0f, z ?? 0f);
+        public Vector3 GetToValue()
+        {
+            Vector3 value = Vector3.zero;
+            if (x.HasValue) value.x = x.Value;
+            if (y.HasValue) value.y = y.Value;
+            if (z.HasValue) value.z = z.Value;
+            return value;
+        }
 
         // RVA: 0x16906CC
-        // [推断] 缺省分量以 0 起算
-        public Vector3 GetFromValue() => Vector3.zero;
+        public Vector3 GetFromValue() => GetToValue();
 
         // RVA: 0x16907B8
         public Vector3 GetByValue(Vector3 baseValue)
-            => baseValue + new Vector3(x ?? 0f, y ?? 0f, z ?? 0f);
+        {
+            if (x.HasValue) baseValue.x += x.Value;
+            if (y.HasValue) baseValue.y += y.Value;
+            if (z.HasValue) baseValue.z += z.Value;
+            return baseValue;
+        }
 
         // RVA: 0x168F2C0
         protected abstract class UpdateCallback
@@ -243,25 +255,37 @@ namespace Jigbox.Tween
         { this.r = r; this.g = g; this.b = b; this.a = a; }
         // RVA: 0x168E054
         public TweenColorOrder(float duration, int r, int g, int b) : base(duration)
-        { this.r = r; this.g = g; this.b = b; }
+        { this.r = r / 255f; this.g = g / 255f; this.b = b / 255f; }
         // RVA: 0x168E158
         public TweenColorOrder(float duration, int r, int g, int b, int a) : base(duration)
-        { this.r = r; this.g = g; this.b = b; this.a = a; }
+        { this.r = r / 255f; this.g = g / 255f; this.b = b / 255f; this.a = a / 255f; }
         // RVA: 0x168E280
         public TweenColorOrder(float duration, Color color) : base(duration)
         { r = color.r; g = color.g; b = color.b; a = color.a; }
 
         // RVA: 0x168E390
-        public Color GetToValue() => new Color(r ?? 0f, g ?? 0f, b ?? 0f, a ?? 1f);
+        public Color GetToValue()
+        {
+            Color value = Color.white;
+            if (r.HasValue) value.r = r.Value;
+            if (g.HasValue) value.g = g.Value;
+            if (b.HasValue) value.b = b.Value;
+            if (a.HasValue) value.a = a.Value;
+            return value;
+        }
 
         // RVA: 0x168E484
-        // [推断] 缺省起点为白色
-        public Color GetFromValue() => Color.white;
+        public Color GetFromValue() => GetToValue();
 
         // RVA: 0x168E578
         public Color GetByValue(Color baseColor)
-            => new Color(baseColor.r + (r ?? 0f), baseColor.g + (g ?? 0f),
-                baseColor.b + (b ?? 0f), baseColor.a + (a ?? 0f));
+        {
+            if (r.HasValue) baseColor.r += r.Value;
+            if (g.HasValue) baseColor.g += g.Value;
+            if (b.HasValue) baseColor.b += b.Value;
+            if (a.HasValue) baseColor.a += a.Value;
+            return baseColor;
+        }
 
         // RVA: 0x168E668
         public Action<ITween<Color>> CreateOnUpdate(Graphic graphic)
@@ -313,16 +337,16 @@ namespace Jigbox.Tween
         public TweenAlphaOrder(float duration, float alpha) : base(duration) { this.alpha = alpha; }
 
         // RVA: 0x168D5E4
-        public float GetToValue() => alpha ?? 1f;
+        public float GetToValue() => alpha ?? 0f;
 
         // RVA: 0x168D64C
-        // [推断] 缺省起点为 1
-        public float GetFromValue() => 1f;
+        public float GetFromValue() => alpha ?? 0f;
 
         // RVA: 0x168D6B4
         public float GetByValue(float baseAlpha) => baseAlpha + (alpha ?? 0f);
 
         // RVA: 0x168D728
+        // DisplayClass9_0: ctor 0x168D7C8, callback 0x168D944
         public Action<ITween<float>> CreateOnUpdate(Graphic graphic)
             => tween =>
             {
@@ -332,6 +356,7 @@ namespace Jigbox.Tween
             };
 
         // RVA: 0x168D7D0
+        // DisplayClass10_0: ctor 0x168D870, callback 0x168D878
         public Action<ITween<float>> CreateOnUpdate(CanvasGroup canvasGroup)
             => tween => canvasGroup.alpha = tween.Value;
     }

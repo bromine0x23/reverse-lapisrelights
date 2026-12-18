@@ -203,14 +203,13 @@ namespace Physical.EditorDebug
         // RVA: 0x19B9258
         public void UpdateSpringEx()
         {
-            // [推断] 按 ARM64 的向量运算顺序重组积分与角度约束。
             tipPos = prevTipPos;
             prevTipPos = currTipPos;
             trs.localRotation = localRotation;
             Vector3 force = trs.rotation * boneAxis * stiffnessForce
                 + (tipPos - currTipPos) * dragForce + externalForce + effectForce;
             currTipPos = 2f * currTipPos - tipPos + force;
-            currTipPos = trs.position + (currTipPos - trs.position).normalized * springLength;
+            currTipPos = (currTipPos - trs.position).normalized * springLength + trs.position;
 
             if (IsSkirt && mgr.SupportZLimit)
             {
@@ -229,10 +228,11 @@ namespace Physical.EditorDebug
                 }
             }
 
-            foreach (SpringCollider c in colliders)
+            for (int i = 0; i < colliders.Length; i++)
             {
-                if (c == null) return;
-                Vector3 point = c.Point;
+                if (colliders[i] == null) return;
+                Vector3 point = colliders[i].Point;
+                SpringCollider c = colliders[i];
                 if (sibling == null)
                 {
                     if (c.sibling == null) CollideSphereSphere(c, point);
@@ -287,50 +287,49 @@ namespace Physical.EditorDebug
         private void CollideSphereSphere(SpringCollider collider, Vector3 colliderPosition)
         {
             float distance = Vector3.Distance(currTipPos, colliderPosition);
-            float sum = radius + collider.GetRadius();
-            if (distance > sum) return;
+            float sum = radius + collider.radius;
+            if (!(distance <= sum)) return;
             currTipPos = colliderPosition + (currTipPos - colliderPosition).normalized * sum;
-            currTipPos = trs.position + (currTipPos - trs.position).normalized * springLength;
+            currTipPos = (currTipPos - trs.position).normalized * springLength + trs.position;
         }
 
         // RVA: 0x19BA168
         private void CollidesSphereCapsule(SpringCollider colliderA, SpringCollider colliderB, Vector3 colliderAPosition, Vector3 colliderBPosition)
         {
-            // [推断] 原生投影先加回目标点，再减相对向量。
             Vector3 relative = currTipPos - colliderAPosition;
             Vector3 axis = colliderBPosition - colliderAPosition;
-            float ratio = Mathf.Clamp01(Vector3.Dot(axis.normalized, relative) / Vector3.Distance(colliderAPosition, colliderBPosition));
+            float length = Vector3.Distance(colliderAPosition, colliderBPosition);
+            float ratio = Mathf.Clamp01(Vector3.Dot(axis.normalized, relative) / length);
             Vector3 center = currTipPos + ratio * axis - relative;
             float distance = Vector3.Distance(currTipPos, center);
             float sum = radius + colliderA.GetRadius(ratio);
-            if (distance > sum) return;
+            if (!(distance <= sum)) return;
             currTipPos = center + (currTipPos - center).normalized * sum;
-            currTipPos = trs.position + (currTipPos - trs.position).normalized * springLength;
+            currTipPos = (currTipPos - trs.position).normalized * springLength + trs.position;
         }
 
         // RVA: 0x19BA4F8
         private void CollideCapsuleSphere(SpringCollider collider, Vector3 colliderPosition)
         {
-            // [推断] 两个端点使用同一个穿透深度。
             Vector3 relative = colliderPosition - currTipPos;
             Vector3 axis = sibling.currTipPos - currTipPos;
-            float ratio = Mathf.Clamp01(Vector3.Dot(axis.normalized, relative) / Vector3.Distance(currTipPos, sibling.currTipPos));
+            float length = Vector3.Distance(currTipPos, sibling.currTipPos);
+            float ratio = Mathf.Clamp01(Vector3.Dot(axis.normalized, relative) / length);
             Vector3 point = colliderPosition + ratio * axis - relative;
             float distance = Vector3.Distance(colliderPosition, point);
-            float sum = GetRadius(ratio) + collider.GetRadius();
-            if (distance > sum) return;
+            float sum = GetRadius(ratio) + collider.radius;
+            if (!(distance <= sum)) return;
             float depth = sum - distance;
             Vector3 normal = (point - colliderPosition).normalized;
             currTipPos += normal * depth;
-            currTipPos = trs.position + (currTipPos - trs.position).normalized * springLength;
+            currTipPos = (currTipPos - trs.position).normalized * springLength + trs.position;
             sibling.currTipPos += normal * depth;
-            sibling.currTipPos = sibling.trs.position + (sibling.currTipPos - sibling.trs.position).normalized * sibling.springLength;
+            sibling.currTipPos = (sibling.currTipPos - sibling.trs.position).normalized * sibling.springLength + sibling.trs.position;
         }
 
         // RVA: 0x19BA994
         private void CollideCapsuleCapsule(SpringCollider colliderA, SpringCollider colliderB, Vector3 colliderAPosition, Vector3 colliderBPosition)
         {
-            // [推断] 由寄存器与栈槽还原线段投影、半径参数和三角面修正。
             Vector3 u = sibling.currTipPos - currTipPos;
             Vector3 v = colliderBPosition - colliderAPosition;
             float uv = Vector3.Dot(u, v);
@@ -341,20 +340,20 @@ namespace Physical.EditorDebug
             float s = Mathf.Clamp01(Vector3.Dot(v, a - colliderAPosition) / vv);
             Vector3 b = colliderAPosition + v * s;
             float distance = Vector3.Distance(b, a);
+            // 0x19BACF0 / 0x19BAD04 分别取 s / t，0x19BAD10 的 B.HI 排除 NaN。
             float sum = GetRadius(s) + colliderA.GetRadius(t);
-            if (distance > sum) return;
+            if (!(distance <= sum)) return;
             testP1 = a;
             testP2 = b;
             float depth = sum - distance;
             Vector3 normal = (a - b).normalized;
             if (!IsHair && !IsAcc)
             {
-                Vector3 root = transform.position;
-                normal = Vector3.Cross(sibling.transform.position - root, currTipPos - root).normalized;
-                if (!TriAngleUtil.IsInTriAngleOnSide(root, currTipPos, sibling.currTipPos,
+                normal = Vector3.Cross(sibling.transform.position - transform.position, currTipPos - transform.position).normalized;
+                if (!TriAngleUtil.IsInTriAngleOnSide(transform.position, currTipPos, sibling.currTipPos,
                     colliderAPosition, colliderBPosition, radius, sibling.radius))
                 {
-                    var result = TriAngleUtil.CheckForRadiusEx(currentResult, root, currTipPos, sibling.currTipPos,
+                    var result = TriAngleUtil.CheckForRadiusEx(currentResult, transform.position, currTipPos, sibling.currTipPos,
                         colliderAPosition, colliderBPosition, colliderA.radius, colliderB.radius, radius);
                     if (result.HasValue)
                     {
@@ -364,9 +363,9 @@ namespace Physical.EditorDebug
                 }
             }
             currTipPos += normal * depth;
-            currTipPos = trs.position + (currTipPos - trs.position).normalized * springLength;
+            currTipPos = (currTipPos - trs.position).normalized * springLength + trs.position;
             sibling.currTipPos += normal * depth;
-            sibling.currTipPos = sibling.trs.position + (sibling.currTipPos - sibling.trs.position).normalized * sibling.springLength;
+            sibling.currTipPos = (sibling.currTipPos - sibling.trs.position).normalized * sibling.springLength + sibling.trs.position;
         }
 
         // RVA: 0x19BB8FC

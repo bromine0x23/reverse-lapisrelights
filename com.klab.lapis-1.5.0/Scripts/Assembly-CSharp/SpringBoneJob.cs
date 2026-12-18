@@ -1,5 +1,6 @@
 // Lapis Re:Lights 1.5.0 | Assembly-CSharp.dll | IDA ARM64: spring-jobs.json
 using Unity.Collections;
+using Unity.Collections.LowLevel.Unsafe;
 using Unity.Jobs;
 using UnityEngine;
 
@@ -14,28 +15,33 @@ public struct SpringBoneJob : IJob
     public bool SupportZLimit;
 
     // RVA: 0x1D6D3B0
-    void IJob.Execute()
+    unsafe void IJob.Execute()
     {
-        // [推断] 原生代码按 0xC0 / 0x64 字节步长取数据与变换，改用 NativeArray 下标回写。
+        var data = (SpringBoneData*)NativeArrayUnsafeUtility.GetUnsafeReadOnlyPtr(BoneData);
+        var buffers = (SpringBoneTransformBuffer*)NativeArrayUnsafeUtility.GetUnsafePtr(BoneTransforms);
+        float step = td;
+        int count = BoneTransforms.Length;
         int iterations = IsRevant ? 40 : 1;
         for (int pass = 0; pass < iterations; pass++)
         {
-            for (int i = 0; i < BoneTransforms.Length; i++)
+            for (int i = 0; i < count; i++)
             {
-                SpringBoneData bone = BoneData[i];
-                SpringBoneTransformBuffer buffer = BoneTransforms[i];
+                ref SpringBoneData bone = ref data[i];
+                ref SpringBoneTransformBuffer buffer = ref buffers[i];
+                Quaternion baseLocal = bone.BaseLocalRotation;
+                Quaternion baseGlobal = bone.BaseGlobalRotation;
                 Vector3 position;
                 Quaternion rotation;
                 if (bone.ParentIndex >= 0)
                 {
                     var parent = BoneTransforms[bone.ParentIndex];
                     position = parent.Position + parent.Rotation * bone.LocalPosition;
-                    rotation = parent.Rotation * bone.BaseLocalRotation;
+                    rotation = BoneTransforms[bone.ParentIndex].Rotation * baseLocal;
                 }
                 else
                 {
                     position = buffer.Position;
-                    rotation = buffer.ParentRotation * bone.BaseLocalRotation;
+                    rotation = buffer.ParentRotation * baseLocal;
                 }
 
                 // 0x1D6D69C：td 不作用于阻尼。
@@ -43,15 +49,15 @@ public struct SpringBoneJob : IJob
                 Vector3 tip = buffer.CurrentTipPosition;
                 buffer.PreviousTipPosition = tip;
                 Vector3 force = (rotation * bone.BoneAxis * bone.StiffnessForce
-                    + bone.ExternalForce + bone.EffectForce) * td + (previous - tip) * bone.DragForce;
+                    + bone.ExternalForce + bone.EffectForce) * step + (previous - tip) * bone.DragForce;
                 tip = 2f * tip - previous + force;
-                tip = position + (tip - position).normalized * bone.BoneLength;
+                tip = (tip - position).normalized * bone.BoneLength + position;
 
                 if (bone.IsSkirt && SupportZLimit)
                 {
                     Quaternion q = Quaternion.FromToRotation(rotation * bone.BoneAxis, tip - position) * rotation;
                     float z = q.eulerAngles.z;
-                    float limited = TriAngleUtil.TruncateAngle(z, bone.BaseGlobalRotation.eulerAngles.z,
+                    float limited = TriAngleUtil.TruncateAngle(z, baseGlobal.eulerAngles.z,
                         -bone.SkirtZLimit, bone.SkirtZLimit);
                     if (limited != z)
                     {
@@ -64,8 +70,11 @@ public struct SpringBoneJob : IJob
                 }
 
                 // 0x1D6DAC0：仅掩码命中才占用 ColliderCount，不要求实际穿透。
+                int limit = bone.ColliderCount;
+                int colliderCount = ColliderData.Length;
+                _ = NativeArrayUnsafeUtility.GetUnsafeReadOnlyPtr(ColliderData);
                 int matched = 0;
-                for (int j = 0; j < ColliderData.Length && matched < bone.ColliderCount; j++)
+                for (int j = 0; j < colliderCount && matched < limit; j++)
                 {
                     SpringColliderData collider = ColliderData[j];
                     if ((bone.ColliderIndexBit & collider.CompareBit) == 0) continue;
@@ -85,14 +94,14 @@ public struct SpringBoneJob : IJob
                             radius = collider.GetRadius(ratio);
                         }
                         float sum = bone.Radius + radius;
-                        if (Vector3.Distance(tip, center) > sum) continue;
+                        if (!(Vector3.Distance(tip, center) <= sum)) continue;
                         tip = center + (tip - center).normalized * sum;
-                        tip = position + (tip - position).normalized * bone.BoneLength;
+                        tip = (tip - position).normalized * bone.BoneLength + position;
                         continue;
                     }
 
-                    SpringBoneTransformBuffer sibling = BoneTransforms[bone.SiblingIndex];
-                    SpringBoneData siblingData = BoneData[bone.SiblingIndex];
+                    ref SpringBoneTransformBuffer sibling = ref buffers[bone.SiblingIndex];
+                    ref SpringBoneData siblingData = ref data[bone.SiblingIndex];
                     Vector3 u = sibling.CurrentTipPosition - tip;
                     Vector3 normal;
                     float depth;
@@ -104,13 +113,12 @@ public struct SpringBoneJob : IJob
                         Vector3 point = center + ratio * u - relative;
                         float distance = Vector3.Distance(center, point);
                         float sum = GetRadius(bone.Radius, siblingData.Radius, ratio) + collider.Radius;
-                        if (distance > sum) continue;
+                        if (!(distance <= sum)) continue;
                         normal = (point - center).normalized;
                         depth = sum - distance;
                     }
                     else
                     {
-                        // [推断] 0x1D6DB00–0x1D6DEAC：按寄存器传参保留两段半径的交叉取样。
                         var other = ColliderData[next];
                         Vector3 end = ColliderTransforms[next].Point(other.Offset);
                         Vector3 v = end - center;
@@ -122,8 +130,9 @@ public struct SpringBoneJob : IJob
                         float s = Mathf.Clamp01(Vector3.Dot(v, a - center) / vv);
                         Vector3 b = center + v * s;
                         float distance = Vector3.Distance(b, a);
+                        // 0x1D6DE6C：S2 = s；0x1D6DE94：S0 = t（SP+0xAC）。
                         float sum = GetRadius(bone.Radius, siblingData.Radius, s) + collider.GetRadius(t);
-                        if (distance > sum) continue;
+                        if (!(distance <= sum)) continue;
                         depth = sum - distance;
                         normal = (a - b).normalized;
                         if (!bone.IsHair)
@@ -141,12 +150,12 @@ public struct SpringBoneJob : IJob
                         }
                     }
 
-                    Vector3 push = normal * depth;
                     // 0x1D6E440：只有胶囊对球分支加回 buffer.Position。
-                    tip = (next < 0 ? buffer.Position : position) + (tip + push - position).normalized * bone.BoneLength;
-                    sibling.CurrentTipPosition = sibling.Position
-                        + (sibling.CurrentTipPosition + push - sibling.Position).normalized * siblingData.BoneLength;
-                    BoneTransforms[bone.SiblingIndex] = sibling;
+                    tip = (tip + normal * depth - position).normalized * bone.BoneLength
+                        + (next < 0 ? buffer.Position : position);
+                    sibling.CurrentTipPosition += normal * depth;
+                    sibling.CurrentTipPosition = (sibling.CurrentTipPosition - sibling.Position).normalized
+                        * siblingData.BoneLength + sibling.Position;
                 }
 
                 buffer.Rotation = Quaternion.FromToRotation(rotation * bone.BoneAxis, tip - position) * rotation;
@@ -154,10 +163,10 @@ public struct SpringBoneJob : IJob
                 buffer.CurrentTipPosition = tip;
                 if (bone.enableRotationLimit && bone.IsHair)
                 {
-                    buffer.LocalRotation = bone.BaseLocalRotation;
+                    buffer.LocalRotation = baseLocal;
                     Quaternion local = Quaternion.Inverse(buffer.ParentRotation) * buffer.Rotation;
                     Vector3 angles = local.eulerAngles;
-                    Vector3 baseAngles = bone.BaseLocalRotation.eulerAngles;
+                    Vector3 baseAngles = baseLocal.eulerAngles;
                     TriAngleUtil.ConstraintAngle(out Vector3 constrained, ref angles, ref baseAngles,
                         ref bone.LowRotationLimit, ref bone.HighRotationLimit);
                     if (local.eulerAngles != constrained)
@@ -167,7 +176,6 @@ public struct SpringBoneJob : IJob
                         buffer.CurrentTipPosition = position + buffer.Rotation * bone.BoneAxis * Vector3.Distance(position, tip);
                     }
                 }
-                BoneTransforms[i] = buffer;
             }
         }
     }

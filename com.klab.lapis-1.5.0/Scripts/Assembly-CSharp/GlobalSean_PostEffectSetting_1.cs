@@ -13,8 +13,8 @@ public abstract class PostEffectSetting<T> : PostEffectSetting where T : PostEff
 // RVA: 0x1E44B74
 	public virtual T Clone()
 	{
-		// [推断] 共享泛型间接调用后按 T 检查返回类型。
-		return Instantiate(this) as T;
+		// RGCTX[1] = Object.Instantiate<PostEffectSetting<T>>，再按 RGCTX[0] 检查 T。
+		return Instantiate<PostEffectSetting<T>>(this) as T;
 	}
 // RVA: 0x1E44C68
 	protected PostEffectSetting()

@@ -11,11 +11,11 @@ namespace Jigbox.Components
         protected static float rangeMin;                     // 0x8
         protected static float rangeMax;                     // 0xC
 
-        protected GradationEffectDirection direction; // 0x20
-        protected ColorEffectType type;               // 0x24
-        protected bool rangeByVertices;               // 0x28
-        protected Color startColor;                   // 0x2C
-        protected Color endColor;                     // 0x3C
+        [SerializeField] protected GradationEffectDirection direction; // 0x20
+        [SerializeField] protected ColorEffectType type;               // 0x24
+        [SerializeField] protected bool rangeByVertices;               // 0x28
+        [SerializeField] protected Color startColor;                   // 0x2C
+        [SerializeField] protected Color endColor;                     // 0x3C
 
         // RVA: 0x1E1910C / 0x1E19114
         public GradationEffectDirection Direction
@@ -82,24 +82,21 @@ namespace Jigbox.Components
         {
             if (!IsActive()) return;
 
-            cachedVerticesStream.Clear();
             vertexHelper.GetUIVertexStream(cachedVerticesStream);
+            CalculateRange();
             ModifyVertices();
             vertexHelper.Clear();
             vertexHelper.AddUIVertexTriangleStream(cachedVerticesStream);
+            cachedVerticesStream.Clear();
         }
 
         // RVA: 0x1E193EC
         protected virtual void ModifyVertices()
         {
-            if (cachedVerticesStream == null || cachedVerticesStream.Count == 0) return;
-
-            CalculateRange();
-
             for (int i = 0; i < cachedVerticesStream.Count; i++)
             {
                 UIVertex vertex = cachedVerticesStream[i];
-                float rate = Mathf.Clamp01(GetRate(vertex.position));
+                float rate = GetRate(vertex.position);
                 Color composition = Color.Lerp(startColor, endColor, rate);
                 vertex.color = GetColor(vertex.color, composition);
                 cachedVerticesStream[i] = vertex;
@@ -107,28 +104,25 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E19654
-        // [推断] rangeByVertices 分支按字段语义还原
         protected virtual void CalculateRange()
         {
             if (rangeByVertices)
             {
-                float min = float.MaxValue;
-                float max = float.MinValue;
+                float minX = float.MaxValue, minY = float.MaxValue;
+                float maxX = float.MinValue, maxY = float.MinValue;
                 foreach (var vertex in cachedVerticesStream)
                 {
-                    float value = direction == GradationEffectDirection.Up ||
-                                  direction == GradationEffectDirection.Down
-                        ? vertex.position.y
-                        : vertex.position.x;
-                    min = Mathf.Min(min, value);
-                    max = Mathf.Max(max, value);
+                    minX = Mathf.Min(minX, vertex.position.x);
+                    minY = Mathf.Min(minY, vertex.position.y);
+                    maxX = Mathf.Max(maxX, vertex.position.x);
+                    maxY = Mathf.Max(maxY, vertex.position.y);
                 }
-                rangeMin = min;
-                rangeMax = max;
+                bool vertical = direction == GradationEffectDirection.Up || direction == GradationEffectDirection.Down;
+                rangeMin = vertical ? minY : minX;
+                rangeMax = vertical ? maxY : maxX;
                 return;
             }
 
-            if (graphic == null) return;
             Rect rect = graphic.rectTransform.rect;
             if (direction == GradationEffectDirection.Up || direction == GradationEffectDirection.Down)
             {
@@ -146,7 +140,6 @@ namespace Jigbox.Components
         protected virtual float GetRate(Vector3 position)
         {
             float length = rangeMax - rangeMin;
-            if (Mathf.Approximately(length, 0f)) return 0f;
 
             switch (direction)
             {
@@ -155,9 +148,9 @@ namespace Jigbox.Components
                 case GradationEffectDirection.Down:
                     return 1f - (position.y - rangeMin) / length;
                 case GradationEffectDirection.Left:
-                    return (position.x - rangeMin) / length;
-                case GradationEffectDirection.Right:
                     return 1f - (position.x - rangeMin) / length;
+                case GradationEffectDirection.Right:
+                    return (position.x - rangeMin) / length;
                 default:
                     return 0f;
             }

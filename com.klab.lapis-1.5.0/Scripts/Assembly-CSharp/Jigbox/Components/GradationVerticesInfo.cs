@@ -22,14 +22,10 @@ namespace Jigbox.Components
         // RVA: 0x1E1AFDC
         public void Clear()
         {
-            VertexUnitRangeMinX = 0f;
-            VertexUnitRangeMaxX = 0f;
-            VertexUnitRangeMinY = 0f;
-            VertexUnitRangeMaxY = 0f;
-            VertexUVRangeMinX = 0f;
-            VertexUVRangeMaxX = 0f;
-            VertexUVRangeMinY = 0f;
-            VertexUVRangeMaxY = 0f;
+            VertexUnitRangeMinX = VertexUnitRangeMinY = float.MaxValue;
+            VertexUnitRangeMaxX = VertexUnitRangeMaxY = float.MinValue;
+            VertexUVRangeMinX = VertexUVRangeMinY = float.MaxValue;
+            VertexUVRangeMaxX = VertexUVRangeMaxY = float.MinValue;
             PolySizeX = 0f;
             PolySizeY = 0f;
         }
@@ -37,46 +33,38 @@ namespace Jigbox.Components
         // RVA: 0x1E1AFF0
         public void CalculateInfo(List<UIVertex> vertexUnit)
         {
-            if (vertexUnit == null || vertexUnit.Count == 0) return;
-
-            VertexUnitRangeMinX = float.MaxValue;
-            VertexUnitRangeMaxX = float.MinValue;
-            VertexUnitRangeMinY = float.MaxValue;
-            VertexUnitRangeMaxY = float.MinValue;
-            VertexUVRangeMinX = float.MaxValue;
-            VertexUVRangeMaxX = float.MinValue;
-            VertexUVRangeMinY = float.MaxValue;
-            VertexUVRangeMaxY = float.MinValue;
-
             foreach (var vertex in vertexUnit)
             {
-                VertexUnitRangeMinX = Mathf.Min(VertexUnitRangeMinX, vertex.position.x);
-                VertexUnitRangeMaxX = Mathf.Max(VertexUnitRangeMaxX, vertex.position.x);
-                VertexUnitRangeMinY = Mathf.Min(VertexUnitRangeMinY, vertex.position.y);
-                VertexUnitRangeMaxY = Mathf.Max(VertexUnitRangeMaxY, vertex.position.y);
-                VertexUVRangeMinX = Mathf.Min(VertexUVRangeMinX, vertex.uv0.x);
-                VertexUVRangeMaxX = Mathf.Max(VertexUVRangeMaxX, vertex.uv0.x);
-                VertexUVRangeMinY = Mathf.Min(VertexUVRangeMinY, vertex.uv0.y);
-                VertexUVRangeMaxY = Mathf.Max(VertexUVRangeMaxY, vertex.uv0.y);
+                if (VertexUnitRangeMinX > vertex.position.x) VertexUnitRangeMinX = vertex.position.x;
+                if (VertexUnitRangeMaxX < vertex.position.x) VertexUnitRangeMaxX = vertex.position.x;
+                if (VertexUnitRangeMinY > vertex.position.y) VertexUnitRangeMinY = vertex.position.y;
+                if (VertexUnitRangeMaxY < vertex.position.y) VertexUnitRangeMaxY = vertex.position.y;
+                if (VertexUVRangeMinX > vertex.uv0.x) VertexUVRangeMinX = vertex.uv0.x;
+                if (VertexUVRangeMaxX < vertex.uv0.x) VertexUVRangeMaxX = vertex.uv0.x;
+                if (VertexUVRangeMinY > vertex.uv0.y) VertexUVRangeMinY = vertex.uv0.y;
+                if (VertexUVRangeMaxY < vertex.uv0.y) VertexUVRangeMaxY = vertex.uv0.y;
             }
 
-            if (position == null) position = new Vector2[4];
-            if (uv == null) uv = new Vector2[4];
-            for (int i = 0; i < 4; i++)
-            {
-                int index = i == 3 ? 4 : i;
-                if (index >= vertexUnit.Count) break;
-                position[i] = vertexUnit[index].position;
-                uv[i] = vertexUnit[index].uv0;
-            }
+            position[0] = vertexUnit[0].position;
+            position[1] = vertexUnit[1].position;
+            position[2] = vertexUnit[2].position;
+            position[3] = vertexUnit[4].position;
+            uv[0] = vertexUnit[0].uv0;
+            uv[1] = vertexUnit[1].uv0;
+            uv[2] = vertexUnit[2].uv0;
+            uv[3] = vertexUnit[4].uv0;
 
             PolySizeX = VertexUnitRangeMaxX - VertexUnitRangeMinX;
-            PolySizeY = VertexUnitRangeMaxY - VertexUnitRangeMinY;
+            PolySizeY = VertexUnitRangeMinY - VertexUnitRangeMaxY;
         }
 
         // RVA: 0x1E1B530
         public GradationVerticesInfo()
         {
+            VertexUnitRangeMinX = VertexUnitRangeMinY = float.MaxValue;
+            VertexUnitRangeMaxX = VertexUnitRangeMaxY = float.MinValue;
+            VertexUVRangeMinX = VertexUVRangeMinY = float.MaxValue;
+            VertexUVRangeMaxX = VertexUVRangeMaxY = float.MinValue;
             position = new Vector2[4];
             uv = new Vector2[4];
         }

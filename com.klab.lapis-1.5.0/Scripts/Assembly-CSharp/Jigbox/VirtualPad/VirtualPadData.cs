@@ -1,4 +1,5 @@
 using Jigbox.Gesture;
+using Jigbox.UIControl;
 using UnityEngine;
 
 namespace Jigbox.VirtualPad
@@ -26,18 +27,13 @@ namespace Jigbox.VirtualPad
         public Vector2 Direction => (Position - BeginPosition).normalized;
 
         // RVA: 0x1ED46C8
-        public float Angle
-            => Mathf.Atan2(Direction.y, Direction.x) * (180f / (float)System.Math.PI);
+        public float Angle => VectorAngleUtils.GetAngle(Direction);
 
         // RVA: 0x1ED47A0
-        // [推断] 欧拉角按 0..360 规范化
-        public float EulerAngle
-            => Mathf.Repeat(Angle, 360f);
+        public float EulerAngle => VectorAngleUtils.ToEuler(Angle);
 
         // RVA: 0x1ED482C
-        // [推断] 欧拉角增量按 0..360 规范化
-        public float EulerAngleDelta
-            => Mathf.Repeat(AngleDelta, 360f);
+        public float EulerAngleDelta => VectorAngleUtils.ToEuler(AngleDelta);
 
         // RVA: 0x1ED48B0
         public VirtualPadData() { }

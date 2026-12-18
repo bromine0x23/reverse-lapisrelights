@@ -90,6 +90,8 @@ namespace Oz.Framework
             // RVA: 0x2EE8B08
             public EventMarkerEntry()
             {
+                eventID = string.Empty;
+                callback = new MarkerTriggerEvent();
             }
         }
 
@@ -143,13 +145,13 @@ namespace Oz.Framework
             eventMarkerTriggers.Add(entry);
         }
 
-        // RVA: 0x2EE8C24（lambda: 0x2EE8F80）
+        // RVA: 0x2EE8C24（闭包 .ctor: 0x2EE8CF8，lambda: 0x2EE8F80）
         public void UnregisterTrigger(string evenName, UnityAction<Playable, EventData> callback)
         {
             eventMarkerTriggers.RemoveAll(e =>
             {
                 CMarkerTriggerEvent markerEvent = e.callback as CMarkerTriggerEvent;
-                return markerEvent != null && e.eventID == evenName && markerEvent.callback == callback;
+                return markerEvent != null && e.eventID == evenName && markerEvent.callback.Equals(callback);
             });
         }
 
@@ -162,24 +164,22 @@ namespace Oz.Framework
             eventMarkerTriggers.Add(entry);
         }
 
-        // RVA: 0x2EE8E64（lambda: 0x2EE9058）
+        // RVA: 0x2EE8E64（闭包 .ctor: 0x2EE8F70，lambda: 0x2EE9058）
         public void UnregisterTriggerLua(string evenName, LuaTable luaObject, LuaFunction luaFunc)
         {
             eventMarkerTriggers.RemoveAll(e =>
             {
                 LuaMarkerTriggerEvent markerEvent = e.callback as LuaMarkerTriggerEvent;
                 if (markerEvent != null && e.eventID == evenName
-                    && markerEvent.luaFunc == luaFunc && markerEvent.luaObject == luaObject)
+                    && markerEvent.luaFunc.Equals(luaFunc) && markerEvent.luaObject.Equals(luaObject))
                 {
-                    // 命中后释放条目内持有的 Lua 引用（RemoveAll 谓词内的两次 Dispose 虚调用已由反汇编确认）
-                    markerEvent.luaFunc.Dispose();
+                    markerEvent.luaFunc.DelayDispose();
                     markerEvent.luaObject.Dispose();
                     return true;
                 }
                 return false;
             });
-            // 传入的 Lua 引用同样被释放（RemoveAll 之后对 luaFunc/luaObject 的 Dispose 已由反汇编确认）
-            luaFunc.Dispose();
+            luaFunc.DelayDispose();
             luaObject.Dispose();
         }
 

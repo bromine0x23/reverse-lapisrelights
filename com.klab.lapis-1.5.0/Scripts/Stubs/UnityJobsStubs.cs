@@ -22,18 +22,21 @@ namespace Unity.Collections
         Persistent = 4,
     }
 
-    public struct NativeArray<T> where T : struct
-    {
-        public T[] array;
+    public enum NativeArrayOptions { UninitializedMemory = 0, ClearMemory = 1 }
 
-        public NativeArray(T[] data)
+    public struct NativeArray<T> where T : unmanaged
+    {
+        internal T[] array;
+
+        public NativeArray(T[] data) : this(data.Length, Allocator.Persistent)
         {
-            array = data;
+            data.CopyTo(array, 0);
         }
 
-        public NativeArray(int length, Allocator allocator)
+        public NativeArray(int length, Allocator allocator, NativeArrayOptions options = NativeArrayOptions.ClearMemory)
         {
-            array = new T[length];
+            // 指针由持有 NativeArray 的管理器/作业使用，整个数组生命周期内地址固定。
+            array = GC.AllocateArray<T>(length, pinned: true);
         }
 
         public int Length
@@ -55,6 +58,19 @@ namespace Unity.Collections
         {
             array = null;
         }
+    }
+}
+
+namespace Unity.Collections.LowLevel.Unsafe
+{
+    public static unsafe class NativeArrayUnsafeUtility
+    {
+        public static void* GetUnsafePtr<T>(NativeArray<T> data) where T : unmanaged
+        {
+            fixed (T* ptr = data.array) return ptr;
+        }
+
+        public static void* GetUnsafeReadOnlyPtr<T>(NativeArray<T> data) where T : unmanaged => GetUnsafePtr(data);
     }
 }
 

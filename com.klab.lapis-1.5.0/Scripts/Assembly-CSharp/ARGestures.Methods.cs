@@ -2,7 +2,6 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  ARGestures（AR 手势模块）— 方法体
 //  来源：dump_model.json + IDA ARM64（argestures.json）
-//  说明：Module 依赖 ScenarioKit 闭包，本批以 Module 桩验证；行为标 [推断]。
 // =============================================================================
 
 using AR;
@@ -30,16 +29,9 @@ public partial class ARGestures : Module
     {
         base.RegistEvent();
 
-        if (arActor == null) return;
-
-        DragRecognizer drag = GetComponent<DragRecognizer>();
-        if (drag != null) drag.OnGesture += OnDrag;
-
-        PinchRecognizer pinch = GetComponent<PinchRecognizer>();
-        if (pinch != null) pinch.OnGesture += OnPinch;
-
-        TapRecognizer tap = GetComponent<TapRecognizer>();
-        if (tap != null) tap.OnGesture += OnTap;
+        GetComponent<DragRecognizer>().Raycaster = FingerGestures.Instance.GetComponent<ScreenRaycaster>();
+        GetComponent<PinchRecognizer>().Raycaster = FingerGestures.Instance.GetComponent<ScreenRaycaster>();
+        GetComponent<TapRecognizer>().Raycaster = FingerGestures.Instance.GetComponent<ScreenRaycaster>();
     }
 
     // RVA: 0x162CDA8
@@ -48,27 +40,30 @@ public partial class ARGestures : Module
         base.UnRegistEvent();
     }
 
-    // RVA: 0x162CDB0 [推断]
+    // RVA: 0x162CDB0
     private void OnDrag(DragGesture gesture)
     {
-        if (arActor == null) return;
+        if (FingerGestures.Touches.Count == 0)
+            Operation = oper.none;
 
-        switch (gesture.State)
+        if (FingerGestures.Touches.Count == 1)
         {
-            case GestureRecognitionState.Started:
-                arActor.MoveStart(GetWorldPos(gesture.Position));
+            if (Operation == oper.move) return;
+            if (gesture.State == GestureRecognitionState.Started)
+                Operation = oper.rotate;
+            else
+                arActor.Rotate(gesture.DeltaMove);
+        }
+        else if (FingerGestures.Touches.Count == 2)
+        {
+            if (Operation == oper.rotate || Operation == oper.scale) return;
+            if (gesture.State == GestureRecognitionState.Started)
+            {
                 Operation = oper.move;
-                break;
-
-            case GestureRecognitionState.InProgress:
-                if (Operation == oper.move)
-                    arActor.Move(GetWorldPos(gesture.Position));
-                break;
-
-            case GestureRecognitionState.Ended:
-            case GestureRecognitionState.Failed:
-                Operation = oper.none;
-                break;
+                arActor.MoveStart(GetWorldPos(gesture.Position));
+            }
+            else if (RectTransformUtility.RectangleContainsScreenPoint(rect, gesture.Position, UICamera))
+                arActor.Move(GetWorldPos(gesture.Position));
         }
     }
 
@@ -76,7 +71,7 @@ public partial class ARGestures : Module
     public Vector3 GetWorldPos(Vector2 screenPos)
     {
         Ray ray = WorldCamera.ScreenPointToRay(screenPos);
-        Vector3 pos = ray.GetPoint(-ray.origin.y / ray.direction.y);
+        Vector3 pos = ray.GetPoint(-ray.origin.z / ray.direction.z);
         pos.y -= 1f;
         return pos;
     }
@@ -88,34 +83,31 @@ public partial class ARGestures : Module
             Operation = oper.none;
     }
 
-    // RVA: 0x162D2D0 [推断]
+    // RVA: 0x162D2D0
     private void OnPinch(PinchGesture gesture)
     {
-        if (arActor == null) return;
+        if (FingerGestures.Touches.Count == 0)
+            Operation = oper.none;
+        else if (Operation == oper.rotate)
+            return;
 
         if (gesture.State == GestureRecognitionState.Started)
             Operation = oper.scale;
-        else if (gesture.State == GestureRecognitionState.InProgress && Operation == oper.scale)
-            arActor.Scale(gesture.Delta);
-        else if (gesture.State == GestureRecognitionState.Ended
-                 || gesture.State == GestureRecognitionState.Failed)
+        if (gesture.State == GestureRecognitionState.Ended)
             Operation = oper.none;
+        if (gesture.State == GestureRecognitionState.InProgress)
+            arActor.Scale(gesture.Delta);
     }
 
-    // RVA: 0x162D424 [推断]
+    // RVA: 0x162D424
     private void OnTap(TapGesture gesture)
     {
-        if (gesture.State != GestureRecognitionState.Recognized) return;
-        if (arActor == null) return;
-
-        if (rect != null && UICamera != null
-            && RectTransformUtility.RectangleContainsScreenPoint(rect, gesture.Position, UICamera))
+        if (PlaceOnPlane && PlaceOnPlane.spawnedObject && PlaceOnPlane.spawnedObject.activeSelf)
             return;
-
-        if (PlaceOnPlane != null && PlaceOnPlane.gameObject != null
-            && PlaceOnPlane.gameObject.activeSelf)
-        {
-            arActor.Move(GetWorldPos(gesture.Position));
-        }
+        if (gesture.Fingers.Count == 2 && PlaceOnPlane)
+            PlaceOnPlane.DoPut(gesture.Position);
     }
+
+    // RVA: 0x162D560
+    public ARGestures() : base() { }
 }

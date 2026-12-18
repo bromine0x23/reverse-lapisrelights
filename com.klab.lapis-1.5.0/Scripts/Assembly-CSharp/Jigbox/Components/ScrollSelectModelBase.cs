@@ -96,7 +96,7 @@ namespace Jigbox.Components
                 foreach (var indexed in ManagedCells)
                 {
                     var cell = indexed as ScrollSelectRectTransform;
-                    if (cell == null || !cell.IsSelected) continue;
+                    if (!cell.IsSelected) continue;
                     cachedScrollSelectCell = cell;
                     return cell;
                 }
@@ -124,19 +124,18 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C1BE84
-        public float CellInterval => CellSize + Spacing;
+        public float CellInterval => CellSize + spacing;
 
         // RVA: 0x1C1BEB8
         protected virtual float CellSpaceCenterPosition
-            => (CellSize + Spacing) * NecessaryCellCount * 0.5f;
+            => CellInterval * NecessaryCellCount * 0.5f;
 
         // RVA: 0x1C1BF18
         protected virtual int NecessaryCellCount
         {
             get
             {
-                float interval = CellSize + Spacing;
-                return Mathf.CeilToInt((ViewportLength + interval) / interval) + 2;
+                return Mathf.CeilToInt((ViewportLength + CellInterval) / CellInterval) + 2;
             }
         }
 
@@ -182,7 +181,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C1C424
-        public virtual float CellPosition(int index) => (CellSize + Spacing) * index;
+        public virtual float CellPosition(int index) => CellInterval * index;
 
         // RVA: 0x1C1C468
         public virtual int VisibleCellCount(bool extendable) => NecessaryCellCount;
@@ -190,18 +189,15 @@ namespace Jigbox.Components
         // RVA: 0x1C1C478
         public virtual int CellIndex(float span)
         {
-            float interval = CellSize + Spacing;
-            if (interval > span) return 0;
-            return (int)(span / interval);
+            if (CellInterval > span) return 0;
+            return Mathf.FloorToInt(span / CellInterval);
         }
 
         // RVA: 0x1C1C534
         protected int GetIndexOffsetByDelta()
         {
-            float delta = SelectedCellDelta;
-            float interval = CellSize + Spacing;
-            int count = Mathf.FloorToInt(Mathf.Abs(delta) / interval + 0.5f);
-            return delta < 0f ? -count : count;
+            int count = Mathf.FloorToInt(Mathf.Abs(SelectedCellDelta) / CellInterval + 0.5f);
+            return SelectedCellDelta < 0f ? -count : count;
         }
 
         // RVA: 0x1C1C608
@@ -213,16 +209,19 @@ namespace Jigbox.Components
 
         // RVA: 0x1C1C6B8
         public virtual float GetOffsetForShiftToCenter()
-            => 0.5f * ViewportLength
-               - CellPosition(GetSelectedCellPositionIndex())
-               + SelectedCellOffsetFromCenter
-               + CellSize * CellPositionOffsetRate;
+        {
+            float center = CellSpaceCenterPosition;
+            float halfViewport = ViewportLength * 0.5f;
+            float selected = CellPosition(GetSelectedCellPositionIndex());
+            return (halfViewport - center) + (CellSpaceCenterPosition - selected)
+                + SelectedCellOffsetFromCenter + CellSize * CellPositionOffsetRate;
+        }
 
         // RVA: 0x1C1C7CC
         public virtual float GetSelectedSpacingOffset(int index)
         {
             int selectedIndex = GetSelectedCellPositionIndex();
-            float rate = SelectedCellDelta / (CellSize + Spacing);
+            float rate = SelectedCellDelta / CellInterval;
             int offset = index - selectedIndex;
 
             if (offset == -1)
@@ -242,11 +241,13 @@ namespace Jigbox.Components
         // RVA: 0x1C1CA68
         public virtual int GetNearIndexOffset(int toIndex)
         {
-            if (VirtualCellCount < 1) return 0;
-            int offset = toIndex - SelectedCellIndex;
+            int selected = SelectedCellIndex;
+            int count = VirtualCellCount;
+            if (count < 1) return 0;
+            int offset = toIndex - selected;
             if (LoopType != ScrollSelectViewBase.ScrollSelectLoopType.Loop) return offset;
-            if (VirtualCellCount * 0.5f >= Mathf.Abs(offset)) return offset;
-            return offset - VirtualCellCount;
+            if (count * 0.5f >= Math.Abs(offset)) return offset;
+            return offset < 0 ? offset + count : offset - count;
         }
 
         // RVA: 0x1C1CB58
@@ -256,7 +257,7 @@ namespace Jigbox.Components
         // RVA: 0x1C1CC04
         public virtual int GetValidCellOffset(int offsetIndex)
         {
-            if (LoopType != ScrollSelectViewBase.ScrollSelectLoopType.Loop) return offsetIndex;
+            if (LoopType == ScrollSelectViewBase.ScrollSelectLoopType.Loop) return offsetIndex;
             return GetValidCellIndex(SelectedCellIndex + offsetIndex) - SelectedCellIndex;
         }
 
@@ -289,7 +290,7 @@ namespace Jigbox.Components
             if (offset == 0) return null;
 
             IndexedRectTransform cell = SetSelectedCellIndex(SelectedCellIndex - offset);
-            SelectedCellDelta = SelectedCellDelta - (CellSize + Spacing) * offset;
+            SelectedCellDelta = SelectedCellDelta - CellInterval * offset;
             return cell;
         }
 
@@ -298,7 +299,7 @@ namespace Jigbox.Components
         {
             if (!HasManagedCells) return false;
             if (VirtualCellCount < 1) return false;
-            if (ScrollPosition == position) return false;
+            if (ScrollPosition.x == position.x && ScrollPosition.y == position.y) return false;
 
             selectedCellPositionDelta += ScrollPosition - position;
             ScrollPosition = position;
@@ -321,12 +322,9 @@ namespace Jigbox.Components
             foreach (var indexed in ManagedCells)
             {
                 var cell = indexed as ScrollSelectRectTransform;
-                if (cell == null) continue;
-
-                int count = ManagedCells.Count;
                 int positionIndex = cell.PositionIndex + offset;
-                int remainder = positionIndex % count;
-                if (remainder < 0) remainder += count;
+                int remainder = positionIndex % ManagedCells.Count;
+                if (remainder < 0) remainder += ManagedCells.Count;
                 cell.PositionIndex = remainder;
             }
         }
@@ -338,11 +336,9 @@ namespace Jigbox.Components
             foreach (var indexed in ManagedCells)
             {
                 var cell = indexed as ScrollSelectRectTransform;
-                if (cell == null) continue;
-
-                int index = LoopTypeLogic.GetCellIndexByOffset(SelectedCellIndex,
-                    cell.PositionIndex - selectedPositionIndex);
-                if (cell.Index != index || forceUpdate) onUpdateCellIndex?.Invoke(cell, index);
+                int offset = cell.PositionIndex - selectedPositionIndex;
+                int index = LoopTypeLogic.GetCellIndexByOffset(SelectedCellIndex, offset);
+                if (cell.Index != index || forceUpdate) onUpdateCellIndex(cell, index);
                 if (cell.PositionIndex == selectedPositionIndex) cell.IsSelected = true;
             }
         }

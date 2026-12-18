@@ -5,7 +5,12 @@
 // =============================================================================
 
 using System;
+using System.IO;
+using System.Linq;
 using System.Text;
+using System.Xml;
+using Oz.GameFramework.Runtime;
+using Oz.GameFramework.Runtime.Resource;
 using System.Collections;
 using System.Collections.Generic;
 using LuaInterface;
@@ -20,18 +25,35 @@ namespace Oz.GameKit.Version
 {
     public partial class PackageManifest : IPackageManifest
     {
+        public string AppVersion
+        {
+            // RVA: 0x187F950
+            get;
+            // RVA: 0x187F958
+            private set;
+        }
+        public ulong ResVersion
+        {
+            // RVA: 0x187F960
+            get;
+            // RVA: 0x187F968
+            private set;
+        }
+        private string m_Version;
         private Dictionary<string, int> m_PackageName2Index;
         private List<IPackageInfo> m_PackageInfos;
         private Queue<int> m_EmptyIndexQueue;
-        public string AppVersion { get; private set; }
-        public ulong ResVersion { get; private set; }
-        public string Version { get; set; }
 
-        // RVA: 0x187F978
-        private void set_Version(string value)
+        public string Version
         {
-            m__Version = value;
-            ResVersion = ulong.Parse(value.Split('-')[0]);
+            // RVA: 0x187F970
+            get => m_Version;
+            // RVA: 0x187F978
+            private set
+            {
+                m_Version = value;
+                ResVersion = ulong.Parse(value.Split('-')[0]);
+            }
         }
 
         // RVA: 0x187FA30
@@ -235,7 +257,7 @@ namespace Oz.GameKit.Version
             StringBuilder builder = new StringBuilder();
             for (int i = 0; i < 10; i++)
             {
-                int index = Random.Range(0, hash.Length);
+                int index = UnityEngine.Random.Range(0, hash.Length);
                 builder.Append(hash.Substring(index, 1));
             }
             return builder.ToString();

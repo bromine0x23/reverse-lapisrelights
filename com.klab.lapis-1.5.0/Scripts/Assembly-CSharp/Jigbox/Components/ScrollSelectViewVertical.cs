@@ -28,20 +28,19 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1911B84
-        // [推断] 以 IDA 调用序列还原，几何项未逐一验证
         public override Vector2 CellPosition(int index)
         {
-            Vector2 origin = Model.ScrollOriginPoint;
-            float position = Model.CellPosition(index);
-            return new Vector2(origin.x + Padding.Left, origin.y - position);
+            float pivotOffset = Content.rect.height * (1f - Content.pivot.y);
+            float position = Model.CellPosition(index) + Model.GetOffsetScrollPosition()
+                + Model.GetOffsetForShiftToCenter() + Model.GetSelectedSpacingOffset(index);
+            float x = Padding.Left * (1f - CellPivot.x) - Padding.Right * CellPivot.x;
+            return new Vector2(x, pivotOffset - position);
         }
 
         // RVA: 0x1911EF4
-        // [推断] 以 IDA 调用序列还原，尺寸项未逐一验证
         protected override void UpdateCellTransform(IndexedRectTransform cell)
         {
-            if (!(cell is ScrollSelectRectTransform selectCell)) return;
-
+            var selectCell = cell as ScrollSelectRectTransform;
             Vector2 position = CellPosition(selectCell.PositionIndex);
             Vector2 size = new Vector2(-(Padding.Left + Padding.Right), CellSize);
             cell.SetCellTransform(position, size, CellPivot, CellAnchorMin, CellAnchorMax);
@@ -51,16 +50,18 @@ namespace Jigbox.Components
         protected override void UpdateScrollingEnabled() => ScrollRect.vertical = true;
 
         // RVA: 0x19120AC
-        // [推断] 以 IDA 调用序列还原
         protected override void CorrectScrollPosition()
         {
-            if (ScrollOriginPoint.y - ScrollPosition.y > Viewport.rect.height) SlideContent();
+            if (Math.Abs(ScrollOriginPoint.y - ScrollPosition.y) > Viewport.rect.size.y) SlideContent();
         }
 
         // RVA: 0x19121A4
-        // [推断] 位移方向按轴与索引偏移还原
         protected override Vector3 CalculateChangeSelectCellDistance(int indexOffset)
-            => new Vector3(0f, -(CellSize + Spacing) * Model.SelectedCellDelta * indexOffset, 0f);
+        {
+            Vector3 distance = Vector3.zero;
+            distance.y = Model.CellInterval * indexOffset + Model.SelectedCellDelta;
+            return distance;
+        }
 
         // RVA: 0x191234C
         public ScrollSelectViewVertical() { }
