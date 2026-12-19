@@ -192,3 +192,81 @@ flowchart LR
 | `9220` | 炎炎星仔EN0238 | フレイムスター | 12 | Intelligence | 7 | `171001`~`971014` |
 | `9221` | 火山壮壮鹰EN0239 | ボルケノホーク | 11 | Speed | 3 | `179001`~`979011` |
 | `9222` | 精英茶杯仔EN0240 | エレガントカップ | 10 | Assistance | 5 | `161001`~`161015` |
+
+## 三、怪物技能体系与机制分析
+
+### 1. 技能规模与来源分布
+1,460 条 `Monster` 共引用 **1,040** 个唯一技能 ID（1,038 条位于 `AllSkills`，占全表 53.5%；另 2 条缺失），按 ID 段与槽位分布如下：
+
+| 维度 | 分布明细 |
+| --- | --- |
+| **ID 段归属** | `200000000` 段魔兽原生技能 **735** 条；`400000000` 段镜像/人形魔女复刻技能 **203** 条（含 173 条 `BattleSkillType=9`）；`<10000` 段复用玩家 25 角色轻/重攻 **100** 条（50+50） |
+| **槽位分布** | `StageSkillId` (771) / `Skills` (698) / `AppearSkills` (111) / `StageOfAngryBuff` (104) / `AttackId` (2) / `OthersSkills` (1，仅 `211210000` 自爆) |
+
+### 2. 高频与怪物独占动作机制（`BattleSkillData.ActionKey`）
+
+| 机制类别 | `ActionKey` | 出现次数 | 说明 |
+| --- | --- | --- | --- |
+| **基础伤害** | `ADD_PHY_MAG_DMG_MUL` / `ADD_PHY_DMG_MUL` / `ADD_MAG_DMG_MUL` | 399 / 166 / 124 | 混合 / 物理 / 魔法倍率伤害（魔兽以混合伤害为主） |
+| **状态与异常** | `ADD_BUFF` / `ADD_BUFF_PR` / `ADD_BUFF_STACK` | 579 / 111 / 56 | 施加、概率施加或叠层状态；配合 `DMG_DEBUFF_POWER`(37) / `DOT_OUTBREAK`(18) 增伤或引爆 |
+| **回复与驱散** | `ADD_HP_PER` / `ADD_HP_ATTRI` / `CLEAR_BUFF_*` / `ADD_SHIELD_PER` | 25 / 14 / 30 / 6 | 百分比或属性回血、驱散玩家增益、护盾与回合回血 `REFRESH_ROUND_HP_CUSTOM`(10) |
+| **怪物独占机制** | `SELF_DESTRUCT`(1) / `SUMMON`(3) / `REDUCE_MP`(3) / `REDUCE_SHIELD_PER`(3) / `NO_ORDER_ATK`(3) / `DEATH_NOTE`(2) / `COPY_BUFFS`(1) | 16 | 宝箱怪自爆、召唤小怪、削减玩家 MP、削减护盾、无视站位攻击、即死判定、复制玩家 Buff |
+
+### 3. 典型入场被动（`AppearSkills`）与怒气强化（`StageOfAngryBuff`）
+- **通用魔兽入场**：`210000000`（魔獣登場，基础属性 +5%）被 946 条魔兽通用挂载。
+- **宝箱拟态怪自爆**：`211210003`~`211610003`（入场挂 `Self_Destruct` 状态）联动 `OthersSkills = 211210000`（81 条ミミック挂载）。
+- **Boss 免控与魔兽领域**：多数大型 Boss 入场自带 `Ignore_Buff_Type_Boss` 控制免疫；部分精英杂兵带专属领域，如 `214710003`（フレアテリトリー，75% 法伤反伤盾）、`215110003`（水晶テリトリー，1 血锁血盾）、`215910003`（ロストフォッグ，20% 闪避）。
+- **怒气两档强化**：Boss 进入中/高怒气阶段时，常见增益为增伤 `+7% / +15%`（`Add_Dmg_Inc_AngryBuff`）、加攻 `+5% / +10%`（`Add_Attack_Per_Skill`）或加防 `+15% / +35%`（`Add_Amor_Per_Skill`）。
+
+### 4. 大型魔兽 Boss 原型核心技能一览（46 种）
+
+选取每个 Boss `ActorID` 下技能最完整的代表实例，展示其入场被动、怒气阶段 Buff 与主要行动技能：
+
+| `ActorID` / 原型 | 日文名 | 入场被动 (`AppearSkills`) | 怒气强化 (`StageOfAngryBuff`) | 主要行动技能（机制） |
+| --- | --- | --- | --- | --- |
+| `9501`<br>角尾巴 | ホーンテイル | 魔獣登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Amor_Per_Skill`(0.25)] | テイルワイプ<br>ポイズンジェット(混伤/Buff)<br>サンダーホーン(混伤) |
+| `9502`<br>恐怖布丁 | ホラープディング | ダメージ増加・大<br>ボス登場 | - | アースクエイク(混伤/Buff)<br>ハイパースタンプ(混伤)<br>アフタークエイク(混伤/Buff)<br>ヘヴィクラッシュ(混伤/Buff)<br>...共5技 |
+| `9503`<br>巨大熊 | ジャイアントベア | 魔獣登場[`Ignore_Buff_Type_Boss`] | - | モータルスタンプ(混伤)<br>フェイタルダンス(混伤/Buff)<br>ベアーダンス(Buff)<br>リーサルラッシュ<br>...共5技 |
+| `9504`<br>黑鲸 | ブラックホエール | 魔獣登場[`Ignore_Buff_Type_Boss`] | - | タイダルジェット(混伤/Buff)<br>タイダルウェーブ(混伤/Buff)<br>タイダルジェット(混伤/Buff)<br>タイダルアクション |
+| `9505`<br>恶魔乌鸦 | デーモンクロウ | 吹雪の前の静けさ[`Add_More_Buffs_frozen`、`Add_Atk_EveryRound`(0.05)] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | スティックワイプ(混伤)<br>やさしい紳士(混伤)<br>凍える冬(混伤/Buff)<br>来訪(混伤) |
+| `9506`<br>刚羽兽 | ディスペル第二形態 | 魔獣登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_CriticalRatio_Skill`(0.15)]<br>ダメージ増加・大[`Add_CriticalRatio_Skill`(0.35)] | 鋭牙炎爪(混伤/Buff)<br>邪炎放射<br>地獄の業火(混伤/引爆) |
+| `9507`<br>枪虎 | スピアタイガー | 水晶テリトリー[`1HP_Shield`(5)、`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | タイラントブロー(混伤)<br>タイガーシャウト(混伤/Buff)<br>タイラントブロー(混伤)<br>クォーツバスター(混伤/Buff) |
+| `9508`<br>假面舞会 | マスカレイド | 仮面テリトリー[`Ignore_Buff_Type_Boss`] | フェイタルマスク[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | デッドリーダンス(混伤)<br>ランペイジマスク(混伤/Buff)<br>イリュージョン(混伤/Buff)<br>フェイタルマスク(混伤/Buff)<br>...共5技 |
+| `9509`<br>角尾巴 | ホーンテイル | 魔獣登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | テイルワイプ(混伤/Buff)<br>ポイズンジェット(混伤/Buff)<br>サンダーホーン |
+| `9510`<br>矿晶虎 | スピアタイガー | カイゼルタックル[`1HP_Shield`(5)、`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | タイラントブロー(混伤)<br>タイガーシャウト(混伤/Buff)<br>クォーツバスター(混伤/Buff) |
+| `9511`<br>刚羽兽 | ディスペル第二形態 | 魔獣登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | 鋭牙炎爪(混伤/Buff)<br>邪炎放射<br>地獄の業火 |
+| `9512`<br>真・提丰 | ディスペル第三形態 | ボス登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | 鋭牙咬撃(混伤/Buff)<br>邪獣咆哮撃(混伤/Buff)<br>凶星落とし |
+| `9513`<br>迪斯佩鲁 | ディスペル | 魔獣登場[`Ignore_Buff_Type_Boss`] | - | 祟りの爪(魔伤)<br>憑依(魔伤/Buff)<br>祟りの爪(混伤/Buff)<br>呪怨の影(混伤/Buff)<br>...共5技 |
+| `9514`<br>宝石魅影龟 | ブラックトータス | 魔獣登場[`Ignore_Buff_Type_Boss`] | - | スパインキャノン(混伤)<br>チャージタックル(混伤/Buff)<br>チャージタックル(Buff)<br>バルーンアサルト(Buff)<br>...共5技 |
+| `9515`<br>大肚荷叶蛙0051 | ジャイアントフロッグ | ボス登場[`Ignore_Buff_Type_Boss`]<br>ダメージ増加・大 | - | `260110001`<br>ポイズンストーム(Buff)<br>フロッグプレス(混伤/引爆)<br>ロータスキュア(混伤/驱散)<br>...共5技 |
+| `9516`<br>水晶暴石花0053 | ロッキーフラワー | ボス登場[`Ignore_Buff_Type_Boss`]<br>ロッククラッシュ | - | ロッククラッシュ(混伤/Buff)<br>ロックキュア(混伤/驱散)<br>マッドスライダー<br>ロックアバランチ(混伤/Buff)<br>...共5技 |
+| `9517`<br>紫晶幽灵王0052 | ホラースペクター | ボス登場[`Ignore_Buff_Type_Boss`]<br>ダメージ増加・大 | - | クォーツバースト(Buff/混伤)<br>スターブラスター(混伤/Buff)<br>紫水晶テリトリー(混伤/Buff)<br>紫水晶テリトリー(混伤/Buff)<br>...共5技 |
+| `9518`<br>迷雾幽灵王0054 | ホラーシャドウ | ダメージ増加・大<br>ボス登場 | - | スモークブレス(魔伤)<br>スケアフェイス(魔伤/Buff)<br>ダークネスミスト(魔伤)<br>ダークネスミスト(魔伤/Buff)<br>...共5技 |
+| `9519`<br>深蜗寄居灵0055 | ジャイアントシェル | ボス登場[`Ignore_Buff_Type_Boss`] | - | テンタクルブロー<br>シェルハイド<br>シェルハイド<br>サンダーシェル<br>...共5技 |
+| `9520`<br>迷幻蝎子精0056 | キングスコーピオ | 魔獣登場[`Ignore_Buff_Type_Boss`、`Add_Attri_Val_Guild_PhyDef`(0.15)] | - | ブロッサム・テイル(混伤/Buff)<br>ブロッサム・ブレス(混伤/Buff)<br>ブロッサム・トラップ(混伤)<br>ブロッサム・ポイズン(混伤/引爆) |
+| `9521`<br>浮游晶龙鱼0057 | ランブルフィッシュ | ボス登場[`Ignore_Buff_Type_Boss`] | - | バブルラッシュ(混伤/Buff)<br>ヘドロバスター(混伤/Buff)<br>ヘドロバスター(Buff)<br>スラッジボンバー(混伤)<br>...共5技 |
+| `9522`<br>寒晶辉光星0058 | ヘキサゴンスター | ボス登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Attack_Per_Skill`(0.18)]<br>ダメージ増加・大[`Add_Amor_Per_Skill`(0.3)] | アイスフォール(混伤)<br>イレイザーライト(混伤/Buff)<br>イビルブリザード(混伤/Buff) |
+| `9523`<br>宝石猫鹰王0059 | キングオウル | ダメージ増加・大<br>ボス登場 | - | リーサルフォール(物伤/Buff)<br>ジェムシューター(物伤)<br>グリッタービーム(Buff/物伤)<br>ダメージ増加・中(物伤/Buff)<br>...共5技 |
+| `9524`<br>黑暗料理瓦罐0060 | デーモンカップ | ボス登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Attack_Per_Skill`(0.05)]<br>ダメージ増加・大[`Add_Attack_Per_Skill`(0.1)] | ボイルオーバー(混伤)<br>スイートミスト(混伤/Buff)<br>グルメスプレッド(混伤/Buff) |
+| `9525`<br>浮游晶龙鱼0057 | ビビッドランブル | ボス登場[`Ignore_Buff_Type_Boss`] | - | バブルラッシュ(物伤/Buff)<br>ヘドロバスター(物伤)<br>スラッジボンバー(物伤) |
+| `9526`<br>宝石魅影鲸0016 | アクアホエール | 魔獣登場[`Ignore_Buff_Type_Boss`] | - | タイダルジェット(混伤/Buff)<br>タイダルウェーブ(混伤/Buff)<br>タイダルアクション |
+| `9527`<br>宝石魅影鲸0016 | アイスホエール | 強襲[`Ignore_Buff_Type_Boss`、`Ignore_Buff_Type_Ex_AddBuff_noheal`] | - | アイススプラッシュ(混伤/Buff)<br>ビッグウェーブ(混伤/Buff)<br>コールドウェーブ(混伤) |
+| `9528`<br>紫晶幽灵王0052 | アメジストスペクター | ボス登場[`Ignore_Buff_Type_Boss`] | - | クォーツバースト(魔伤)<br>スターブラスター(魔伤)<br>紫水晶テリトリー(Buff) |
+| `9529`<br>紫晶幽灵王0052 | カーススペクター | トラップ[`Ignore_Buff_Type_Boss`、`Ignore_Buff_Type_Ex_AddBuff_noheal`] | - | プリズムビーム(魔伤/Buff)<br>デスライン(魔伤/Buff)<br>マルチアタック(魔伤)<br>ミラージュ(魔伤/Buff) |
+| `9530`<br>巨大水晶熊0011 | ジャイアントブラスベア | 自己防衛[`Ignore_Buff_Type_Boss`、`Ignore_Buff_Type_Ex_AddBuff_noheal`] | - | ハートブレイク(物伤/Buff)<br>アングリーベア(物伤/Buff)<br>クマクマスピン(物伤)<br>ベアースタンプ(物伤) |
+| `9531`<br>奥菲尔斯 | ヘルハウンド | 魔獣登場[`Ignore_Buff_Type_Boss`] | - | 闇の咆哮(混伤/Buff)<br>インパルス(混伤)<br>フレイムフィールド(混伤)<br>ウィークンバイト(混伤/Buff)<br>...共7技 |
+| `9532`<br>奥菲尔斯 | マッドハウンド | 魔獣登場[`Ignore_Buff_Type_Boss`] | - | インパルス(魔伤/Buff)<br>フレイムフィールド(魔伤/引爆)<br>ウィークンバイト(魔伤/引爆) |
+| `9533`<br>奥菲尔斯 | ダークハウンド | 魔獣登場[`Add_CriticalRatio_Center`(0.15)]<br>魔獣登場[`Ignore_Buff_Type_Boss`] | - | 強襲(混伤)<br>フューリークロー(混伤/Buff)<br>狩りの本能(Buff)<br>ワイルド・バイタリティ(混伤) |
+| `9534`<br>奥菲尔斯 | クリムゾンハウンド | ヘルフレイム[`Ignore_Buff_Type_Boss`、`Ignore_Buff_Type_Ex_AddBuff_noheal`] | - | ヘルハント(魔伤)<br>サモンファイア(魔伤/Buff)<br>ダークフレイム(Buff)<br>灼熱(引爆/Buff)<br>...共5技 |
+| `9535`<br>假面舞会 | クリスマスマスカレイド | 吹雪の前の静けさ[`Add_More_Buffs_frozen`、`Add_Atk_EveryRound`(0.05)] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | 幻影の一撃(混伤/Buff)<br>シャドウ・マジック(混伤/Buff)<br>プレゼント(混伤)<br>もっとプレゼント(混伤)<br>...共5技 |
+| `9536`<br>恶魔乌鸦 | クリスマスクロウ | 吹雪の前の静けさ[`Add_More_Buffs_frozen`、`Add_Atk_EveryRound`(0.05)] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | スティックワイプ(混伤)<br>やさしい紳士(混伤)<br>凍える冬(混伤/Buff)<br>来訪(混伤) |
+| `9537`<br>宝石魅影龟 | クリスマストータス | 吹雪の前の静けさ[`Add_More_Buffs_frozen`、`Add_Atk_EveryRound`(0.05)] | - | 刺撃(混伤)<br>雪華乱舞(混伤)<br>宝石化(Buff)<br>ジェムリフレクション(混伤) |
+| `9538`<br>恶魔绅巫鸦 | デーモンクロウ | 魔獣登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Dmg_Inc_AngryBuff`(0.15)] | 灼熱(Buff)<br>ハンティング(混伤)<br>サモンフレイム(混伤/Buff)<br>フレイムシフト(Buff)<br>...共7技 |
+| `9539`<br>角尾巴 | ホーンテイル | 魔獣登場[`Ignore_Buff_Type_Boss`] | ダメージ増加・中[`Add_Dmg_Inc_AngryBuff`(0.07)]<br>ダメージ増加・大[`Add_Amor_Per_Skill`(0.25)] | ポイズンワインド(混伤/Buff)<br>ポイズンニードル(混伤)<br>ポイズンバイト(混伤)<br>ポイズンインベイド(Buff)<br>...共7技 |
+| `9540`<br>寒晶辉光星 | ブリザードヘキサスター | 魔獣登場[`Ignore_Buff_Type_Boss`] | - | アイスエッジ(魔伤/Buff)<br>ふぶき(魔伤)<br>大寒波(魔伤/Buff)<br>スノースマッシュ(Buff)<br>...共6技 |
+| `9801`<br>大肚荷叶蛙 | バレンタインフロッグ | 魔獣登場[`Hot_AddAttri_eventboss`(0.05)、`Ignore_Buff_Type_Boss_event2`] | - | ペロリ(混伤)<br>マッドウインド(Buff)<br>フロッグアタック(混伤/Buff)<br>マッドトルネード(混伤)<br>...共5技 |
+| `9802`<br>迷幻蝎子精 | バレンタインスコーピオ | 魔獣登場[`Hot_AddAttri_eventboss`(0.05)、`Ignore_Buff_Type_Boss_event2`] | - | テイルワイプ(混伤/Buff)<br>イリュージョンブレス(混伤/Buff)<br>ミルキーストーム(混伤)<br>ビターインパクト(混伤)<br>...共5技 |
+| `9803`<br>黑暗料理瓦罐 | デーモンチョコカップ | 魔獣登場[`Hot_AddAttri_eventboss`(0.05)、`Ignore_Buff_Type_Boss_event2`] | - | ジャムショット(混伤)<br>シュガーポット(混伤/Buff)<br>ケーキアタック(混伤)<br>スイートストライク(混伤)<br>...共5技 |
+| `9901`<br>枝角凝角尾 | チェリーホーンテイル | 魔獣登場[`Ignore_Buff_Type_Boss`、`Add_Attri_Val_Guild_PhyDef`(0.15)] | - | ブロッサム・テイル(混伤/Buff)<br>ブロッサム・ブレス(混伤/Buff)<br>ブロッサム・トラップ(混伤)<br>ブロッサム・ポイズン(混伤/引爆) |
+| `9902`<br>迷雾幽灵王 | サクラシャドウ | 魔獣登場[`Ignore_Buff_Type_Boss`、`Add_Attri_Val_Guild_PhyDef`(0.15)] | - | ブロッサム・ストライク(魔伤/Buff/即死)<br>ブロッサム・シード(魔伤/Buff)<br>ポイズンダスト(魔伤/Buff)<br>ポイズンボム(魔伤/引爆) |
+| `9903`<br>水晶暴石花 | ロッキーブロッサム | 魔獣登場[`Ignore_Buff_Type_Boss`、`Add_Attri_Val_Guild_PhyDef`(0.15)] | - | ポイズンストライク(物伤/Buff)<br>ポイズンロック(物伤/Buff)<br>ポイズンマーカー(物伤)<br>ポイズンフォッグ(物伤/Buff)<br>...共5技 |

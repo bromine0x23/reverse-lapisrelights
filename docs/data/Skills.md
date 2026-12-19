@@ -1,6 +1,7 @@
 # 卡牌技能数据
 
 > 数据来源：`assets/MasterData/master_data.sqlite3`（核心表 `AllSkills`、`BattleSkillData`、`BattleBuffData`、`BulletData`、`SkillBuff` 及 `CharacterCard`）、`assets/MasterData/JP/master_data_lang.sqlite3`（`Language`），类型枚举核验自反编译脚本 `InfoTalent.lua`、`EnumFight.lua`、`InfoRoleCard.lua`。
+> 注：怪物与敌人技能（`AllSkills` 中 1,038 条）详见 [Enemies.md](Enemies.md#三怪物技能体系与机制分析)。
 
 ## 概览与技能体系
 
