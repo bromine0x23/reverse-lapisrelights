@@ -20,3 +20,6 @@
 
 ## 卡牌技能
 [Skills.md](Skills.md)
+
+## 背景音乐
+[BGMs.md](BGMs.md)
