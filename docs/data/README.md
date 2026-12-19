@@ -23,3 +23,6 @@
 
 ## 背景音乐
 [BGMs.md](BGMs.md)
+
+## 角色系统通用语音
+[Vocals.md](Vocals.md)
