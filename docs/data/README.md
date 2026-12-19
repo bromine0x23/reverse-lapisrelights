@@ -29,3 +29,6 @@
 
 ## 敌人
 [Enemies.md](Enemies.md)
+
+## 成就
+[Achievements.md](Achievements.md)
