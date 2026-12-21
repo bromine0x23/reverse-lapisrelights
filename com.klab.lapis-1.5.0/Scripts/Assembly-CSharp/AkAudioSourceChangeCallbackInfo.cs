@@ -1,66 +1,64 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  AkAudioSourceChangeCallbackInfo（Wwise SWIG 回调信息包装器，全局命名空间）
-//  来源：Il2CppDumper 元数据 + libil2cpp.so
-//  说明：仅还原 AkCallbackManager 使用的构造/setCPtr/getter 成员；
-//        SWIG 对基类指针的 upcast 以同一 cPtr 简化。
-// =============================================================================
-
+// Wwise SWIG — Assembly-CSharp 1.5.0, ARM64
 using System;
 
-public class AkAudioSourceChangeCallbackInfo : AkCallbackInfo
+public class AkAudioSourceChangeCallbackInfo : IDisposable
 {
-    private IntPtr swigCPtr;      // 0x10
-    protected bool swigCMemOwn;   // 0x18
+    private IntPtr swigCPtr; // 0x10
+    protected bool swigCMemOwn; // 0x18
 
-    internal AkAudioSourceChangeCallbackInfo(IntPtr cPtr, bool cMemoryOwn) : base(cPtr, cMemoryOwn)
+    // RVA: 0x1640CD8
+    internal AkAudioSourceChangeCallbackInfo(IntPtr cPtr, bool cMemoryOwn)
     {
-        swigCPtr = cPtr;
         swigCMemOwn = cMemoryOwn;
+        swigCPtr = cPtr;
     }
 
-    public AkAudioSourceChangeCallbackInfo() : this(AkSoundEnginePINVOKE.CSharp_new_AkAudioSourceChangeCallbackInfo(), true)
-    {
-    }
-
+    // RVA: 0x1640D18
     internal static IntPtr getCPtr(AkAudioSourceChangeCallbackInfo obj)
     {
         return obj == null ? IntPtr.Zero : obj.swigCPtr;
     }
 
-    internal override void setCPtr(IntPtr cPtr)
+    // RVA: 0x1640D68
+    internal virtual void setCPtr(IntPtr cPtr)
     {
-        base.setCPtr(cPtr);
+        Dispose();
         swigCPtr = cPtr;
     }
 
-    public bool get_bOtherAudioPlaying()
-    {
-        return AkSoundEnginePINVOKE.CSharp_AkAudioSourceChangeCallbackInfo_bOtherAudioPlaying_get(getCPtr(this));
-    }
-
+    // RVA: 0x1640D9C
     ~AkAudioSourceChangeCallbackInfo()
     {
-        Dispose(false);
+        Dispose();
     }
 
+    // RVA: 0x1640E0C
     public virtual void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
+        lock (this)
+        {
+            if (swigCPtr != IntPtr.Zero)
+            {
+                if (swigCMemOwn)
+                {
+                    swigCMemOwn = false;
+                    AkSoundEnginePINVOKE.CSharp_delete_AkAudioSourceChangeCallbackInfo(swigCPtr);
+                }
+                swigCPtr = IntPtr.Zero;
+            }
+            GC.SuppressFinalize(this);
+        }
     }
 
-    protected override void Dispose(bool disposing)
+    // RVA: 0x1640F38
+    public bool bOtherAudioPlaying
     {
-        if (swigCPtr != IntPtr.Zero)
-        {
-            if (swigCMemOwn)
-            {
-                swigCMemOwn = false;
-                AkSoundEnginePINVOKE.CSharp_delete_AkAudioSourceChangeCallbackInfo(swigCPtr);
-            }
-            swigCPtr = IntPtr.Zero;
-        }
-        base.Dispose(disposing);
+        get { return AkSoundEnginePINVOKE.CSharp_AkAudioSourceChangeCallbackInfo_bOtherAudioPlaying_get(swigCPtr); }
+    }
+
+    // RVA: 0x1640FA4
+    public AkAudioSourceChangeCallbackInfo()
+        : this(AkSoundEnginePINVOKE.CSharp_new_AkAudioSourceChangeCallbackInfo(), true)
+    {
     }
 }

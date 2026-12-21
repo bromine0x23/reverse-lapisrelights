@@ -2,10 +2,7 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Jigbox.TextView.HorizontalLayout.HorizontalLayoutedImage
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
-//  已还原：字段、自动属性、OffsetX/OffsetY、构造。
-//  未还原（当前抛 NotImplementedException）：xMin(0x18168FC)/xMax(0x18169CC)/
-//  yMin(0x1816A9C)/yMax(0x1816B70)/yMinOffsetSpecialAdjusted(0x1816C44)/
-//  OffsetYSpecialAdjusted(0x1816D20)/yMaxOffsetSpecialAdjusted(0x1816D3C)。
+//  特殊纵向边界只扣除非正的图片偏移（0x1816D30–0x1816D34）。
 // =============================================================================
 
 using System;
@@ -40,13 +37,13 @@ namespace Jigbox.TextView.HorizontalLayout
         public float xMin
         {
             // RVA: 0x18168FC
-            get { return GlyphPlacement.Glyph.xMin + TextLineOffsetX + JustifyShiftOffsetX; }
+            get { return GlyphPlacement.Glyph.xMin + OffsetX; }
         }
 
         public float xMax
         {
             // RVA: 0x18169CC
-            get { return GlyphPlacement.Glyph.xMax + TextLineOffsetX + JustifyShiftOffsetX; }
+            get { return GlyphPlacement.Glyph.xMax + OffsetX; }
         }
 
         public float yMin
@@ -70,7 +67,7 @@ namespace Jigbox.TextView.HorizontalLayout
         protected float OffsetYSpecialAdjusted
         {
             // RVA: 0x1816D20
-            get { return ImageOffsetY < 1 ? TextLineOffsetY : TextLineOffsetY - ImageOffsetY; }
+            get { return ImageOffsetY < 1 ? TextLineOffsetY - ImageOffsetY : TextLineOffsetY; }
         }
 
         public float yMaxOffsetSpecialAdjusted

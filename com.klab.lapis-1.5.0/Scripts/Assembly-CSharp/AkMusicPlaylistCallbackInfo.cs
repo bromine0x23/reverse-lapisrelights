@@ -1,61 +1,82 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  AkMusicPlaylistCallbackInfo（Wwise SWIG 回调信息包装器，全局命名空间）
-//  来源：Il2CppDumper 元数据 + libil2cpp.so
-//  说明：仅还原 AkCallbackManager 使用的构造/setCPtr/getter 成员；
-//        SWIG 对基类指针的 upcast 以同一 cPtr 简化。
-// =============================================================================
-
+// Wwise SWIG — Assembly-CSharp 1.5.0, ARM64
 using System;
 
-public class AkMusicPlaylistCallbackInfo : AkCallbackInfo
+public class AkMusicPlaylistCallbackInfo : AkEventCallbackInfo
 {
-    private IntPtr swigCPtr;      // 0x10
-    protected bool swigCMemOwn;   // 0x18
+    private IntPtr swigCPtr; // 0x28
 
-    internal AkMusicPlaylistCallbackInfo(IntPtr cPtr, bool cMemoryOwn) : base(cPtr, cMemoryOwn)
+    // RVA: 0x1592D7C
+    internal AkMusicPlaylistCallbackInfo(IntPtr cPtr, bool cMemoryOwn)
+        : base(AkSoundEnginePINVOKE.CSharp_AkMusicPlaylistCallbackInfo_SWIGUpcast(cPtr), cMemoryOwn)
     {
         swigCPtr = cPtr;
-        swigCMemOwn = cMemoryOwn;
     }
 
-    public AkMusicPlaylistCallbackInfo() : this(AkSoundEnginePINVOKE.CSharp_new_AkMusicPlaylistCallbackInfo(), true)
-    {
-    }
-
+    // RVA: 0x1592E10
     internal static IntPtr getCPtr(AkMusicPlaylistCallbackInfo obj)
     {
         return obj == null ? IntPtr.Zero : obj.swigCPtr;
     }
 
+    // RVA: 0x1592E60
     internal override void setCPtr(IntPtr cPtr)
     {
-        base.setCPtr(cPtr);
+        base.setCPtr(AkSoundEnginePINVOKE.CSharp_AkMusicPlaylistCallbackInfo_SWIGUpcast(cPtr));
         swigCPtr = cPtr;
     }
 
+    // RVA: 0x1592EEC
     ~AkMusicPlaylistCallbackInfo()
     {
-        Dispose(false);
+        Dispose();
     }
 
-    public virtual void Dispose()
+    // RVA: 0x1592F5C
+    public override void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (swigCPtr != IntPtr.Zero)
+        lock (this)
         {
-            if (swigCMemOwn)
+            if (swigCPtr != IntPtr.Zero)
             {
-                swigCMemOwn = false;
-                AkSoundEnginePINVOKE.CSharp_delete_AkMusicPlaylistCallbackInfo(swigCPtr);
+                if (swigCMemOwn)
+                {
+                    swigCMemOwn = false;
+                    AkSoundEnginePINVOKE.CSharp_delete_AkMusicPlaylistCallbackInfo(swigCPtr);
+                }
+                swigCPtr = IntPtr.Zero;
             }
-            swigCPtr = IntPtr.Zero;
+            GC.SuppressFinalize(this);
+            base.Dispose();
         }
-        base.Dispose(disposing);
+    }
+
+    // RVA: 0x1593094
+    public uint playlistID
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicPlaylistCallbackInfo_playlistID_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593100
+    public uint uNumPlaylistItems
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicPlaylistCallbackInfo_uNumPlaylistItems_get(swigCPtr); }
+    }
+
+    // RVA: 0x159316C
+    public uint uPlaylistSelection
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicPlaylistCallbackInfo_uPlaylistSelection_get(swigCPtr); }
+    }
+
+    // RVA: 0x15931D8
+    public uint uPlaylistItemDone
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicPlaylistCallbackInfo_uPlaylistItemDone_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593244
+    public AkMusicPlaylistCallbackInfo()
+        : this(AkSoundEnginePINVOKE.CSharp_new_AkMusicPlaylistCallbackInfo(), true)
+    {
     }
 }

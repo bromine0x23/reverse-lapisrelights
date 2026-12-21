@@ -6,12 +6,6 @@
 //        已还原：AssembleOption / Spacing / TemporarySubRenderingFontElement /
 //        TemporaryMainRenderingElement / TemporaryElementOption /
 //        TemporaryFontElementOption / TemporaryImageElementOption。
-//        未还原：Assemble(0x181A778) 尾部、CalculateSpacing(0x181B8D8)、
-//        CreateTemporaryMainRenderingElement(0x181ADAC)、
-//        CreateTemporarySubRenderingFontElement(0x181BAB0)、
-//        CreateMainRenderingElementFromTemporary(0x181C584)、
-//        GetMainTextWidth(0x181CA4C)、GetRubyTextWidth(0x181D00C)、
-//        TemporaryImageElementOption.CreateImmutable(0x181D6CC)。
 // =============================================================================
 
 using System.Collections.Generic;
@@ -81,8 +75,6 @@ namespace Jigbox.TextView
         }
 
         // RVA: 0x181ADAC
-        // 未完整还原：ImageGlyphSpec 分支依赖 InlineImageSizeExtension.CalculatePixel（未还原），
-        // 该分支抛 NotImplementedException；FontGlyphSpec（含 ThaiFontGlyphSpec）路径已完整实现。
         protected static void CreateTemporaryMainRenderingElement(
             IGlyphSpecGroup group,
             GlyphCatalog catalog,
@@ -207,8 +199,6 @@ namespace Jigbox.TextView
         }
 
         // RVA: 0x181BAB0
-        // 未完整还原：主字形为 ImageGlyphSpec 时依赖 InlineImageSizeExtension.CalculatePixel（未还原），
-        // 该分支抛 NotImplementedException；FontGlyphSpec 路径已完整实现。
         protected static void CreateTemporarySubRenderingFontElement(
             IGlyphSpecGroup group,
             GlyphCatalog catalog,
@@ -411,8 +401,6 @@ namespace Jigbox.TextView
         }
 
         // RVA: 0x181CA4C
-        // 未完整还原：ImageGlyphSpec 分支需要 InlineImageSizeExtension.CalculatePixel（未还原），
-        // 该分支会抛 NotImplementedException；纯文本（FontGlyphSpec）路径已按反汇编实现。
         protected static float GetMainTextWidth(IGlyphSpecGroup group, GlyphCatalog catalog, AssembleOption option)
         {
             float total = 0f;
@@ -608,8 +596,7 @@ namespace Jigbox.TextView
             }
 
             // RVA: 0x181D6CC
-            // 推断：0x234 条未逐指令解读，参数顺序按 MainRenderingImageElement..ctor 签名与
-            // TemporaryImageElementOption 字段布局对应。
+            // 0x181D730–0x181D794：s0–s4 传尺寸与间距，x6 为注音，w7 为索引，栈上传 option。
             public override MainRenderingElement CreateImmutable(
                 TemporaryMainRenderingElement element,
                 IEnumerable<SubRenderingFontElement> pairedRubies)

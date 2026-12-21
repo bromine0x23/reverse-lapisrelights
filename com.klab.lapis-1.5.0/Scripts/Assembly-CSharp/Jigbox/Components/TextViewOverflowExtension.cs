@@ -2,10 +2,6 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Jigbox.Components.TextViewOverflowExtension
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
-//  说明：已还原字段、基础属性、Ellipsis 判定、Squeeze/Shrink 判定与构造。
-//        CreateFontGlyphSpec/GetEllipsisGlyph/EllipsisOffsetWidth/
-//        SetEllipsisParameter/CalculateSqueezedSize/CalculateShrinkedFontSize/
-//        RequireCalculate/Unnecessary*/参数类仍待还原。
 // =============================================================================
 
 using Jigbox.TextView;
@@ -21,8 +17,6 @@ namespace Jigbox.Components
             AllLineHeight = 1
         }
 
-        // 说明：构造 (TextViewOverflowExtension overflowExtension, int currentAllTextLineSize)
-        //       位于 0x191A130，尚未还原；当前仅声明字段布局。
         public struct AutoLineEllipsisParameter
         {
             public readonly int EllipsisLine;  // 0x0

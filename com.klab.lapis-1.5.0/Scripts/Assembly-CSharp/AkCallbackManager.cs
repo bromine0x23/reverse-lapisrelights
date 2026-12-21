@@ -275,7 +275,7 @@ public static class AkCallbackManager
                 {
                     AkAudioSourceChangeCallbackInfo.setCPtr(pData);       // 0x1FCAEC4
                     ms_sourceChangeCallbackPkg.m_Callback(
-                        AkAudioSourceChangeCallbackInfo.get_bOtherAudioPlaying(),   // 0x1FCAEF0
+                        AkAudioSourceChangeCallbackInfo.bOtherAudioPlaying,   // 0x1FCAEF0
                         ms_sourceChangeCallbackPkg.m_Cookie);                       // 0x1FCAF14
                 }
             }
@@ -295,9 +295,9 @@ public static class AkCallbackManager
                 {
                     AkBankCallbackInfo.setCPtr(pData);                    // 0x1FCB0E0
                     pkg.m_Callback(
-                        AkBankCallbackInfo.get_bankID(),                  // 0x1FCB108
-                        AkBankCallbackInfo.get_inMemoryBankPtr(),         // 0x1FCB120
-                        AkBankCallbackInfo.get_loadResult(),              // 0x1FCB138
+                        AkBankCallbackInfo.bankID,                       // 0x1FCB108
+                        AkBankCallbackInfo.inMemoryBankPtr,              // 0x1FCB120
+                        AkBankCallbackInfo.loadResult,                   // 0x1FCB138
                         pkg.m_Cookie);                                    // 0x1FCB15C
                 }
             }
@@ -307,11 +307,11 @@ public static class AkCallbackManager
                 {
                     AkMonitoringCallbackInfo.setCPtr(pData);              // 0x1FCB1B4
                     m_MonitoringCB(
-                        AkMonitoringCallbackInfo.get_errorCode(),         // 0x1FCB1D8
-                        AkMonitoringCallbackInfo.get_errorLevel(),        // 0x1FCB1F4
-                        AkMonitoringCallbackInfo.get_playingID(),         // 0x1FCB210
-                        AkMonitoringCallbackInfo.get_gameObjID(),         // 0x1FCB22C
-                        AkMonitoringCallbackInfo.get_message());          // 0x1FCB248
+                        AkMonitoringCallbackInfo.errorCode,              // 0x1FCB1D8
+                        AkMonitoringCallbackInfo.errorLevel,             // 0x1FCB1F4
+                        AkMonitoringCallbackInfo.playingID,              // 0x1FCB210
+                        AkMonitoringCallbackInfo.gameObjID,              // 0x1FCB22C
+                        AkMonitoringCallbackInfo.message);               // 0x1FCB248
                 }
             }
             else if (eType == AkCallbackType.AK_AudioInterruption)         // 0x1FCAF20

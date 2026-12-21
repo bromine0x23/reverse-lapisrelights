@@ -28,7 +28,7 @@ namespace Jigbox.Components
         [CompilerGenerated]
         private Func<BasicToggle, bool, bool> valueChangeValidator; // 0x30（<ValueChangeValidator>k__BackingField）
 
-        // dump 中标注 [AuthorizedAccess]；该特性类型尚未还原，此处省略。
+        [AuthorizedAccess]
         public virtual bool IsOn
         {
             // RVA: 0x22B3F28
@@ -78,8 +78,8 @@ namespace Jigbox.Components
             onValueChangedDelegates.Add(new ToggleDelegate(callback));
         }
 
-        // dump 中标注 [AuthorizedAccess]；该特性类型尚未还原，此处省略。
         // RVA: 0x22B4140
+        [AuthorizedAccess]
         protected virtual void OnClick()
         {
             IsOn = !IsOn;

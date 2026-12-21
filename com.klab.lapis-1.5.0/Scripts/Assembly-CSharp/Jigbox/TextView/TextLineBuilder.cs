@@ -7,7 +7,6 @@
 //        Width、LastElement、MoveNext/PreviousMainRenderingElement、
 //        MoveNext/PreviousSplitDenyZone、UpdateMainRenderingElementsCount、
 //        嵌套 MutableLineRenderingElementsPointer。
-//        未还原：Result 的 MainRenderingImageElement（行内图片）分支。
 // =============================================================================
 
 using System.Collections.Generic;
@@ -122,9 +121,6 @@ namespace Jigbox.TextView
         }
 
         // RVA: 0x1685DFC
-        // 未完整还原：`MainRenderingImageElement` 分支（行内图片）缺失，
-        // 该类型尚未还原（其字段 0x18 Glyph / 0x3C RubySpacingLeft / 0x44 MarginLeft / 0x4C OffsetY）。
-        // 图片元素当前只会按 fallback 累加宽度、不产出 GlyphPlacement。
         public TextLine Result
         {
             get
@@ -189,6 +185,14 @@ namespace Jigbox.TextView
                                 true,
                                 null));
                         }
+                    }
+
+                    else if (element is MainRenderingImageElement image)
+                    {
+                        // 0x168600C–0x168603C 与无注音的字体分支共用构造调用。
+                        placements.Add(new GlyphPlacement(
+                            image.Glyph, image.RubySpacingLeft + (offsetX + image.MarginLeft),
+                            image.OffsetY, index, true, null));
                     }
 
                     offsetX += element.Width(position);

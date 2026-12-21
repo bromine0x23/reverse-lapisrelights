@@ -1,61 +1,130 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  AkMusicSyncCallbackInfo（Wwise SWIG 回调信息包装器，全局命名空间）
-//  来源：Il2CppDumper 元数据 + libil2cpp.so
-//  说明：仅还原 AkCallbackManager 使用的构造/setCPtr/getter 成员；
-//        SWIG 对基类指针的 upcast 以同一 cPtr 简化。
-// =============================================================================
-
+// Wwise SWIG — Assembly-CSharp 1.5.0, ARM64
 using System;
 
 public class AkMusicSyncCallbackInfo : AkCallbackInfo
 {
-    private IntPtr swigCPtr;      // 0x10
-    protected bool swigCMemOwn;   // 0x18
+    private IntPtr swigCPtr; // 0x20
 
-    internal AkMusicSyncCallbackInfo(IntPtr cPtr, bool cMemoryOwn) : base(cPtr, cMemoryOwn)
+    // RVA: 0x1593600
+    internal AkMusicSyncCallbackInfo(IntPtr cPtr, bool cMemoryOwn)
+        : base(AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_SWIGUpcast(cPtr), cMemoryOwn)
     {
         swigCPtr = cPtr;
-        swigCMemOwn = cMemoryOwn;
     }
 
-    public AkMusicSyncCallbackInfo() : this(AkSoundEnginePINVOKE.CSharp_new_AkMusicSyncCallbackInfo(), true)
-    {
-    }
-
+    // RVA: 0x1593694
     internal static IntPtr getCPtr(AkMusicSyncCallbackInfo obj)
     {
         return obj == null ? IntPtr.Zero : obj.swigCPtr;
     }
 
+    // RVA: 0x15936E4
     internal override void setCPtr(IntPtr cPtr)
     {
-        base.setCPtr(cPtr);
+        base.setCPtr(AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_SWIGUpcast(cPtr));
         swigCPtr = cPtr;
     }
 
+    // RVA: 0x1593770
     ~AkMusicSyncCallbackInfo()
     {
-        Dispose(false);
+        Dispose();
     }
 
-    public virtual void Dispose()
+    // RVA: 0x15937E0
+    public override void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (swigCPtr != IntPtr.Zero)
+        lock (this)
         {
-            if (swigCMemOwn)
+            if (swigCPtr != IntPtr.Zero)
             {
-                swigCMemOwn = false;
-                AkSoundEnginePINVOKE.CSharp_delete_AkMusicSyncCallbackInfo(swigCPtr);
+                if (swigCMemOwn)
+                {
+                    swigCMemOwn = false;
+                    AkSoundEnginePINVOKE.CSharp_delete_AkMusicSyncCallbackInfo(swigCPtr);
+                }
+                swigCPtr = IntPtr.Zero;
             }
-            swigCPtr = IntPtr.Zero;
+            GC.SuppressFinalize(this);
+            base.Dispose();
         }
-        base.Dispose(disposing);
+    }
+
+    // RVA: 0x1593918
+    public uint playingID
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_playingID_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593984
+    public int segmentInfo_iCurrentPosition
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_iCurrentPosition_get(swigCPtr); }
+    }
+
+    // RVA: 0x15939F0
+    public int segmentInfo_iPreEntryDuration
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_iPreEntryDuration_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593A5C
+    public int segmentInfo_iActiveDuration
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_iActiveDuration_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593AC8
+    public int segmentInfo_iPostExitDuration
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_iPostExitDuration_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593B34
+    public int segmentInfo_iRemainingLookAheadTime
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_iRemainingLookAheadTime_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593BA0
+    public float segmentInfo_fBeatDuration
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_fBeatDuration_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593C0C
+    public float segmentInfo_fBarDuration
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_fBarDuration_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593C78
+    public float segmentInfo_fGridDuration
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_fGridDuration_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593CE4
+    public float segmentInfo_fGridOffset
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_segmentInfo_fGridOffset_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593D50
+    public AkCallbackType musicSyncType
+    {
+        get { return (AkCallbackType)AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_musicSyncType_get(swigCPtr); }
+    }
+
+    // RVA: 0x1593DBC
+    public string userCueName
+    {
+        get { return AkSoundEngine.StringFromIntPtrString(AkSoundEnginePINVOKE.CSharp_AkMusicSyncCallbackInfo_userCueName_get(swigCPtr)); }
+    }
+
+    // RVA: 0x1593E58
+    public AkMusicSyncCallbackInfo()
+        : this(AkSoundEnginePINVOKE.CSharp_new_AkMusicSyncCallbackInfo(), true)
+    {
     }
 }

@@ -2,14 +2,10 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  AkBasePathGetter（Wwise SoundBank 路径计算，全局命名空间）
 //  来源：Il2CppDumper 元数据 + IDA 反汇编
-//  已还原：字段、全部属性访问器、GetPlatformName(0x1FC85C0)、
-//          ctor(0x1FC8EB8)、cctor(0x1FC8EC0)。
-//  尚未还原：GetPlatformBasePath(0x1FC8708)、EvaluateGamePaths(0x1FC87FC)
-//              （依赖 AkWwiseInitializationSettings / AkUtilities / Application）。
 // =============================================================================
 
-using System;
 using System.IO;
+using UnityEngine;
 
 public class AkBasePathGetter
 {
@@ -60,13 +56,35 @@ public class AkBasePathGetter
     // RVA: 0x1FC8708
     public static string GetPlatformBasePath()
     {
-        throw new NotImplementedException("AkBasePathGetter.GetPlatformBasePath 尚未还原（依赖 AkWwiseInitializationSettings/AkUtilities）");
+        string path = Path.Combine(AkWwiseInitializationSettings.ActivePlatformSettings.SoundbankPath, string.Empty);
+        AkUtilities.FixSlashes(ref path);
+        return path;
     }
 
     // RVA: 0x1FC87FC
     public static void EvaluateGamePaths()
     {
-        throw new NotImplementedException("AkBasePathGetter.EvaluateGamePaths 尚未还原（依赖 Application/AkWwiseInitializationSettings/AkUtilities）");
+        string root = Application.persistentDataPath;
+        PersistentDataPath = root;
+        string path = AkWwiseInitializationSettings.ActivePlatformSettings.SoundBankPersistentDataPath;
+        if (string.IsNullOrEmpty(root) || string.IsNullOrEmpty(path))
+        {
+            path = GetPlatformBasePath();
+            if (string.IsNullOrEmpty(path) && LogWarnings)
+            {
+                Debug.LogErrorFormat("WwiseUnity: Could not locate the SoundBanks in {0}. Did you make sure to copy them to the StreamingAssets folder?", path);
+            }
+        }
+        else
+        {
+            path = Path.GetFullPath(Path.Combine(root, path));
+            if (LogWarnings)
+            {
+                Debug.LogFormat("WwiseUnity: Using persistentDataPath. SoundBanks base path set to <{0}>.", path);
+            }
+        }
+        SoundBankBasePath = path;
+        DecodedBankFullPath = Path.Combine(root, DecodedBankFolder);
     }
 
     // RVA: 0x1FC8EB8

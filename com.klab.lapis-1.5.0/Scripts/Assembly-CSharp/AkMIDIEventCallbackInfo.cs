@@ -1,61 +1,142 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  AkMIDIEventCallbackInfo（Wwise SWIG 回调信息包装器，全局命名空间）
-//  来源：Il2CppDumper 元数据 + libil2cpp.so
-//  说明：仅还原 AkCallbackManager 使用的构造/setCPtr/getter 成员；
-//        SWIG 对基类指针的 upcast 以同一 cPtr 简化。
-// =============================================================================
-
+// Wwise SWIG — Assembly-CSharp 1.5.0, ARM64
 using System;
 
-public class AkMIDIEventCallbackInfo : AkCallbackInfo
+public class AkMIDIEventCallbackInfo : AkEventCallbackInfo
 {
-    private IntPtr swigCPtr;      // 0x10
-    protected bool swigCMemOwn;   // 0x18
+    private IntPtr swigCPtr; // 0x28
 
-    internal AkMIDIEventCallbackInfo(IntPtr cPtr, bool cMemoryOwn) : base(cPtr, cMemoryOwn)
+    // RVA: 0x15901B8
+    internal AkMIDIEventCallbackInfo(IntPtr cPtr, bool cMemoryOwn)
+        : base(AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_SWIGUpcast(cPtr), cMemoryOwn)
     {
         swigCPtr = cPtr;
-        swigCMemOwn = cMemoryOwn;
     }
 
-    public AkMIDIEventCallbackInfo() : this(AkSoundEnginePINVOKE.CSharp_new_AkMIDIEventCallbackInfo(), true)
-    {
-    }
-
+    // RVA: 0x159024C
     internal static IntPtr getCPtr(AkMIDIEventCallbackInfo obj)
     {
         return obj == null ? IntPtr.Zero : obj.swigCPtr;
     }
 
+    // RVA: 0x159029C
     internal override void setCPtr(IntPtr cPtr)
     {
-        base.setCPtr(cPtr);
+        base.setCPtr(AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_SWIGUpcast(cPtr));
         swigCPtr = cPtr;
     }
 
+    // RVA: 0x1590328
     ~AkMIDIEventCallbackInfo()
     {
-        Dispose(false);
+        Dispose();
     }
 
-    public virtual void Dispose()
+    // RVA: 0x1590398
+    public override void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (swigCPtr != IntPtr.Zero)
+        lock (this)
         {
-            if (swigCMemOwn)
+            if (swigCPtr != IntPtr.Zero)
             {
-                swigCMemOwn = false;
-                AkSoundEnginePINVOKE.CSharp_delete_AkMIDIEventCallbackInfo(swigCPtr);
+                if (swigCMemOwn)
+                {
+                    swigCMemOwn = false;
+                    AkSoundEnginePINVOKE.CSharp_delete_AkMIDIEventCallbackInfo(swigCPtr);
+                }
+                swigCPtr = IntPtr.Zero;
             }
-            swigCPtr = IntPtr.Zero;
+            GC.SuppressFinalize(this);
+            base.Dispose();
         }
-        base.Dispose(disposing);
+    }
+
+    // RVA: 0x15904D0
+    public byte byChan
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byChan_get(swigCPtr); }
+    }
+
+    // RVA: 0x159053C
+    public byte byParam1
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byParam1_get(swigCPtr); }
+    }
+
+    // RVA: 0x15905A8
+    public byte byParam2
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byParam2_get(swigCPtr); }
+    }
+
+    // RVA: 0x1590614
+    public AkMIDIEventTypes byType
+    {
+        get { return (AkMIDIEventTypes)AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byType_get(swigCPtr); }
+    }
+
+    // RVA: 0x1590680
+    public byte byOnOffNote
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byOnOffNote_get(swigCPtr); }
+    }
+
+    // RVA: 0x15906EC
+    public byte byVelocity
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byVelocity_get(swigCPtr); }
+    }
+
+    // RVA: 0x1590758
+    public AkMIDICcTypes byCc
+    {
+        get { return (AkMIDICcTypes)AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byCc_get(swigCPtr); }
+    }
+
+    // RVA: 0x15907C4
+    public byte byCcValue
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byCcValue_get(swigCPtr); }
+    }
+
+    // RVA: 0x1590830
+    public byte byValueLsb
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byValueLsb_get(swigCPtr); }
+    }
+
+    // RVA: 0x159089C
+    public byte byValueMsb
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byValueMsb_get(swigCPtr); }
+    }
+
+    // RVA: 0x1590908
+    public byte byAftertouchNote
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byAftertouchNote_get(swigCPtr); }
+    }
+
+    // RVA: 0x1590974
+    public byte byNoteAftertouchValue
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byNoteAftertouchValue_get(swigCPtr); }
+    }
+
+    // RVA: 0x15909E0
+    public byte byChanAftertouchValue
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byChanAftertouchValue_get(swigCPtr); }
+    }
+
+    // RVA: 0x1590A4C
+    public byte byProgramNum
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkMIDIEventCallbackInfo_byProgramNum_get(swigCPtr); }
+    }
+
+    // RVA: 0x1590AB8
+    public AkMIDIEventCallbackInfo()
+        : this(AkSoundEnginePINVOKE.CSharp_new_AkMIDIEventCallbackInfo(), true)
+    {
     }
 }

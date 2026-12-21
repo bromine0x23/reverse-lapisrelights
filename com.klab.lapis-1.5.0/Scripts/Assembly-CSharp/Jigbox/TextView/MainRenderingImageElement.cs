@@ -4,8 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
 //  说明：行内图片的主渲染元素。
 //        已还原：字段、自动属性、IGlyph、Width(position)、Subs、.cctor。
-//        推断（构造 0x181D7CC 的 0xEE8 条未逐指令解读，字段映射依据 dump 字段表与
-//        属性赋值模式）：ctor 逐字段赋值并构造 InlineImageGlyph。
+//        0x181D85C–0x181D8D4：复制尺寸、来源、间距和偏移，构造 InlineImageGlyph。
 // =============================================================================
 
 using System.Collections.Generic;
@@ -39,10 +38,7 @@ namespace Jigbox.TextView
         // RVA: 0x181E6CC
         public override float Width(MainRenderingElementPosition position)
         {
-            float widthValue = Glyph.Width
-                + RubySpacingLeft
-                + (float)MarginLeft
-                + RubySpacingRight;
+            float widthValue = RubySpacingRight + (Glyph.Width + (RubySpacingLeft + MarginLeft));
 
             if ((int)(position | MainRenderingElementPosition.LineMiddle) != (int)MainRenderingElementPosition.LineHeadTail
                 || !Option.TrimLineTailSpacing)

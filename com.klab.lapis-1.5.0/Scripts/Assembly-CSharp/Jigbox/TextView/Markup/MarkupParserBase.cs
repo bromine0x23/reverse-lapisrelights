@@ -2,9 +2,7 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Jigbox.TextView.Markup.MarkupParserBase
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
-//  说明：ConvertNodeToTextSource 的 Thai/Arabic 文本整形分支尚未还原，
-//        它依赖 ThaiTable / ThaiTextConverter / ArabicLetter /
-//        ArabicTextConverter（均未还原），当前 Default 语言路径完整。
+//  说明：按语言转换文本段，保留非文本节点和解析错误。
 // =============================================================================
 
 using System.Collections.Generic;
@@ -127,8 +125,35 @@ namespace Jigbox.TextView.Markup
         {
             TextRun[] runs = VisitMarkupNode(rootNode);
 
-            // 未还原：languageType == Thai / Arabic 的文本整形分支，
-            // 依赖 ThaiTable / ThaiTextConverter / ArabicLetter / ArabicTextConverter。
+            if (languageType == TextLanguageType.Thai)
+            {
+                for (int i = 0; i < runs.Length; i++)
+                {
+                    if (runs[i] is TextCharacters text && ThaiUtils.ThaiTable.IsLayoutNeeded(text.RawCharacters))
+                        runs[i] = new ThaiTextCharacters(text.RawCharacters);
+                }
+            }
+            else if (languageType == TextLanguageType.Arabic)
+            {
+                // 0x1821CC0：任一段含阿拉伯文时，才从首段开始处理整组方向。
+                foreach (TextRun run in runs)
+                {
+                    if (!(run is TextCharacters text) || !ArabicUtils.ArabicLetter.IsExistArabic(text.RawCharacters))
+                        continue;
+
+                    bool forceLTR = false;
+                    for (int i = 0; i < runs.Length; i++)
+                    {
+                        if (runs[i] is TextBiDirectionOverride direction)
+                            forceLTR = direction.ForceLTR;
+                        else if (runs[i] is TextCharacters characters)
+                            runs[i] = forceLTR
+                                ? new TextCharacters(ArabicUtils.ArabicTextConverter.ConvertMirrorLTR(characters.RawCharacters))
+                                : new ArabicTextCharacters(characters.RawCharacters);
+                    }
+                    break;
+                }
+            }
             return new TextSource(runs, errorMessage);
         }
 

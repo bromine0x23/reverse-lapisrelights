@@ -2,10 +2,7 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  AkSoundEngine（Wwise 托管包装层，全局命名空间）
 //  来源：Il2CppDumper 元数据 + IDA 反汇编
-//  说明：本文件为**按需子集**，目前包含 AkBankManager / AkBankHandle /
-//        AkAudioListener / AkGameObj 所依赖的方法（Bank、默认听者、
-//        GameObj 注册与听者绑定、位置更新）；
-//        其余方法仍待后续按同一模式补齐。
+//  主类 373 个方法 RVA（含属性访问器和构造函数），按元数据签名核对。
 // =============================================================================
 
 using System;
@@ -20,6 +17,496 @@ public class AkSoundEngine
     private static GameObjectHashFunction gameObjectHash;                       // 0x0
     private static readonly HashSet<ulong> RegisteredGameObjects;               // 0x8
 
+    // ARM64: Wwise settings, queries and monitoring
+    // RVA: 0x15A29E8
+    public static uint AK_SOUNDBANK_VERSION
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_SOUNDBANK_VERSION_get(); }
+    }
+
+    // RVA: 0x15A2A48
+    public static ushort AK_INT
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_INT_get(); }
+    }
+
+    // RVA: 0x15A2AA8
+    public static ushort AK_FLOAT
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_FLOAT_get(); }
+    }
+
+    // RVA: 0x15A2B08
+    public static byte AK_INTERLEAVED
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_INTERLEAVED_get(); }
+    }
+
+    // RVA: 0x15A2B68
+    public static byte AK_NONINTERLEAVED
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_NONINTERLEAVED_get(); }
+    }
+
+    // RVA: 0x15A2BC8
+    public static uint AK_LE_NATIVE_BITSPERSAMPLE
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_LE_NATIVE_BITSPERSAMPLE_get(); }
+    }
+
+    // RVA: 0x15A2C28
+    public static uint AK_LE_NATIVE_SAMPLETYPE
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_LE_NATIVE_SAMPLETYPE_get(); }
+    }
+
+    // RVA: 0x15A2C88
+    public static uint AK_LE_NATIVE_INTERLEAVE
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_LE_NATIVE_INTERLEAVE_get(); }
+    }
+
+    // RVA: 0x15A39D4
+    public static AKRESULT GetAudioSettings(AkAudioSettings out_audioSettings)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetAudioSettings(AkAudioSettings.getCPtr(out_audioSettings));
+    }
+
+    // RVA: 0x15A3A50
+    public static AkChannelConfig GetSpeakerConfiguration(ulong in_idOutput)
+    {
+        return new AkChannelConfig(AkSoundEnginePINVOKE.CSharp_GetSpeakerConfiguration__SWIG_0(in_idOutput), true);
+    }
+
+    // RVA: 0x15A3AEC
+    public static AkChannelConfig GetSpeakerConfiguration()
+    {
+        return new AkChannelConfig(AkSoundEnginePINVOKE.CSharp_GetSpeakerConfiguration__SWIG_1(), true);
+    }
+
+    // RVA: 0x15A3B80
+    public static AKRESULT GetPanningRule(out int out_ePanningRule, ulong in_idOutput)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetPanningRule__SWIG_0(out out_ePanningRule, in_idOutput);
+    }
+
+    // RVA: 0x15A3BF8
+    public static AKRESULT GetPanningRule(out int out_ePanningRule)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetPanningRule__SWIG_1(out out_ePanningRule);
+    }
+
+    // RVA: 0x15A3C60
+    public static AKRESULT SetPanningRule(AkPanningRule in_ePanningRule, ulong in_idOutput)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetPanningRule__SWIG_0((int)in_ePanningRule, in_idOutput);
+    }
+
+    // RVA: 0x15A3CD8
+    public static AKRESULT SetPanningRule(AkPanningRule in_ePanningRule)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetPanningRule__SWIG_1((int)in_ePanningRule);
+    }
+
+    // RVA: 0x15A3D40
+    public static AKRESULT GetSpeakerAngles(float[] io_pfSpeakerAngles, ref uint io_uNumAngles, out float out_fHeightAngle, ulong in_idOutput)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetSpeakerAngles__SWIG_0(io_pfSpeakerAngles, ref io_uNumAngles, out out_fHeightAngle, in_idOutput);
+    }
+
+    // RVA: 0x15A3DD0
+    public static AKRESULT GetSpeakerAngles(float[] io_pfSpeakerAngles, ref uint io_uNumAngles, out float out_fHeightAngle)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetSpeakerAngles__SWIG_1(io_pfSpeakerAngles, ref io_uNumAngles, out out_fHeightAngle);
+    }
+
+    // RVA: 0x15A3E50
+    public static AKRESULT SetSpeakerAngles(float[] in_pfSpeakerAngles, uint in_uNumAngles, float in_fHeightAngle, ulong in_idOutput)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetSpeakerAngles__SWIG_0(in_pfSpeakerAngles, in_uNumAngles, in_fHeightAngle, in_idOutput);
+    }
+
+    // RVA: 0x15A3EE0
+    public static AKRESULT SetSpeakerAngles(float[] in_pfSpeakerAngles, uint in_uNumAngles, float in_fHeightAngle)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetSpeakerAngles__SWIG_1(in_pfSpeakerAngles, in_uNumAngles, in_fHeightAngle);
+    }
+
+    // RVA: 0x15A3F68
+    public static AKRESULT SetVolumeThreshold(float in_fVolumeThresholdDB)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetVolumeThreshold(in_fVolumeThresholdDB);
+    }
+
+    // RVA: 0x15A3FD8
+    public static AKRESULT SetMaxNumVoicesLimit(ushort in_maxNumberVoices)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetMaxNumVoicesLimit(in_maxNumberVoices);
+    }
+
+    // RVA: 0x15A4108
+    public static AKRESULT RegisterPluginDLL(string in_DllName, string in_DllPath)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_RegisterPluginDLL__SWIG_0(in_DllName, in_DllPath);
+    }
+
+    // RVA: 0x15A4180
+    public static AKRESULT RegisterPluginDLL(string in_DllName)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_RegisterPluginDLL__SWIG_1(in_DllName);
+    }
+
+    // RVA: 0x15A5684
+    public static AKRESULT StopMIDIOnEvent()
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_StopMIDIOnEvent__SWIG_2();
+    }
+
+    // RVA: 0x15A56E4
+    public static AKRESULT PinEventInStreamCache(uint in_eventID, sbyte in_uActivePriority, sbyte in_uInactivePriority)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_PinEventInStreamCache__SWIG_0(in_eventID, in_uActivePriority, in_uInactivePriority);
+    }
+
+    // RVA: 0x15A5764
+    public static AKRESULT PinEventInStreamCache(string in_pszEventName, sbyte in_uActivePriority, sbyte in_uInactivePriority)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_PinEventInStreamCache__SWIG_1(in_pszEventName, in_uActivePriority, in_uInactivePriority);
+    }
+
+    // RVA: 0x15A57E4
+    public static AKRESULT UnpinEventInStreamCache(uint in_eventID)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_UnpinEventInStreamCache__SWIG_0(in_eventID);
+    }
+
+    // RVA: 0x15A584C
+    public static AKRESULT UnpinEventInStreamCache(string in_pszEventName)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_UnpinEventInStreamCache__SWIG_1(in_pszEventName);
+    }
+
+    // RVA: 0x15A58B4
+    public static AKRESULT GetBufferStatusForPinnedEvent(uint in_eventID, out float out_fPercentBuffered, out int out_bCachePinnedMemoryFull)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetBufferStatusForPinnedEvent__SWIG_0(in_eventID, out out_fPercentBuffered, out out_bCachePinnedMemoryFull);
+    }
+
+    // RVA: 0x15A5934
+    public static AKRESULT GetBufferStatusForPinnedEvent(string in_pszEventName, out float out_fPercentBuffered, out int out_bCachePinnedMemoryFull)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetBufferStatusForPinnedEvent__SWIG_1(in_pszEventName, out out_fPercentBuffered, out out_bCachePinnedMemoryFull);
+    }
+
+    // RVA: 0x15A6314
+    public static void CancelEventCallbackCookie(object in_pCookie)
+    {
+        AkCallbackManager.RemoveEventCallbackCookie(in_pCookie);
+    }
+
+    // RVA: 0x15A641C
+    public static void CancelEventCallback(uint in_playingID)
+    {
+        AkCallbackManager.RemoveEventCallback(in_playingID);
+    }
+
+    // RVA: 0x15AB954
+    public static byte AK_INVALID_MIDI_CHANNEL
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_INVALID_MIDI_CHANNEL_get(); }
+    }
+
+    // RVA: 0x15AB9B4
+    public static byte AK_INVALID_MIDI_NOTE
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AK_INVALID_MIDI_NOTE_get(); }
+    }
+
+    // RVA: 0x15AC374
+    public static uint GetNumNonZeroBits(uint in_uWord)
+    {
+        return AkSoundEnginePINVOKE.CSharp_GetNumNonZeroBits(in_uWord);
+    }
+
+    // RVA: 0x15AC3DC
+    public static void AkGetDefaultHighPriorityThreadProperties(AkThreadProperties out_threadProperties)
+    {
+        AkSoundEnginePINVOKE.CSharp_AkGetDefaultHighPriorityThreadProperties(AkThreadProperties.getCPtr(out_threadProperties));
+    }
+
+    // RVA: 0x15AC458
+    public static uint ResolveDialogueEvent(uint in_eventID, uint[] in_aArgumentValues, uint in_uNumArguments, uint in_idSequence)
+    {
+        return AkSoundEnginePINVOKE.CSharp_ResolveDialogueEvent__SWIG_0(in_eventID, in_aArgumentValues, in_uNumArguments, in_idSequence);
+    }
+
+    // RVA: 0x15AC4E8
+    public static uint ResolveDialogueEvent(uint in_eventID, uint[] in_aArgumentValues, uint in_uNumArguments)
+    {
+        return AkSoundEnginePINVOKE.CSharp_ResolveDialogueEvent__SWIG_1(in_eventID, in_aArgumentValues, in_uNumArguments);
+    }
+
+    // RVA: 0x15AC568
+    public static AKRESULT GetDialogueEventCustomPropertyValue(uint in_eventID, uint in_uPropID, out int out_iValue)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetDialogueEventCustomPropertyValue__SWIG_0(in_eventID, in_uPropID, out out_iValue);
+    }
+
+    // RVA: 0x15AC5E8
+    public static AKRESULT GetDialogueEventCustomPropertyValue(uint in_eventID, uint in_uPropID, out float out_fValue)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetDialogueEventCustomPropertyValue__SWIG_1(in_eventID, in_uPropID, out out_fValue);
+    }
+
+    // RVA: 0x15AD2D4
+    public static AKRESULT GetCustomPropertyValue(uint in_ObjectID, uint in_uPropID, out int out_iValue)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetCustomPropertyValue__SWIG_0(in_ObjectID, in_uPropID, out out_iValue);
+    }
+
+    // RVA: 0x15AD354
+    public static AKRESULT GetCustomPropertyValue(uint in_ObjectID, uint in_uPropID, out float out_fValue)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetCustomPropertyValue__SWIG_1(in_ObjectID, in_uPropID, out out_fValue);
+    }
+
+    // RVA: 0x15AD3D4
+    public static void AK_SPEAKER_SETUP_FIX_LEFT_TO_CENTER(ref uint io_uChannelMask)
+    {
+        AkSoundEnginePINVOKE.CSharp_AK_SPEAKER_SETUP_FIX_LEFT_TO_CENTER(ref io_uChannelMask);
+    }
+
+    // RVA: 0x15AD43C
+    public static void AK_SPEAKER_SETUP_FIX_REAR_TO_SIDE(ref uint io_uChannelMask)
+    {
+        AkSoundEnginePINVOKE.CSharp_AK_SPEAKER_SETUP_FIX_REAR_TO_SIDE(ref io_uChannelMask);
+    }
+
+    // RVA: 0x15AD4A4
+    public static void AK_SPEAKER_SETUP_CONVERT_TO_SUPPORTED(ref uint io_uChannelMask)
+    {
+        AkSoundEnginePINVOKE.CSharp_AK_SPEAKER_SETUP_CONVERT_TO_SUPPORTED(ref io_uChannelMask);
+    }
+
+    // RVA: 0x15AD50C
+    public static byte ChannelMaskToNumChannels(uint in_uChannelMask)
+    {
+        return AkSoundEnginePINVOKE.CSharp_ChannelMaskToNumChannels(in_uChannelMask);
+    }
+
+    // RVA: 0x15AD574
+    public static uint ChannelMaskFromNumChannels(uint in_uNumChannels)
+    {
+        return AkSoundEnginePINVOKE.CSharp_ChannelMaskFromNumChannels(in_uNumChannels);
+    }
+
+    // RVA: 0x15AD5DC
+    public static byte ChannelBitToIndex(uint in_uChannelBit, uint in_uChannelMask)
+    {
+        return AkSoundEnginePINVOKE.CSharp_ChannelBitToIndex(in_uChannelBit, in_uChannelMask);
+    }
+
+    // RVA: 0x15AD654
+    public static bool HasSurroundChannels(uint in_uChannelMask)
+    {
+        return AkSoundEnginePINVOKE.CSharp_HasSurroundChannels(in_uChannelMask);
+    }
+
+    // RVA: 0x15AD6BC
+    public static bool HasStrictlyOnePairOfSurroundChannels(uint in_uChannelMask)
+    {
+        return AkSoundEnginePINVOKE.CSharp_HasStrictlyOnePairOfSurroundChannels(in_uChannelMask);
+    }
+
+    // RVA: 0x15AD724
+    public static bool HasSideAndRearChannels(uint in_uChannelMask)
+    {
+        return AkSoundEnginePINVOKE.CSharp_HasSideAndRearChannels(in_uChannelMask);
+    }
+
+    // RVA: 0x15AD78C
+    public static bool HasHeightChannels(uint in_uChannelMask)
+    {
+        return AkSoundEnginePINVOKE.CSharp_HasHeightChannels(in_uChannelMask);
+    }
+
+    // RVA: 0x15AD7F4
+    public static uint BackToSideChannels(uint in_uChannelMask)
+    {
+        return AkSoundEnginePINVOKE.CSharp_BackToSideChannels(in_uChannelMask);
+    }
+
+    // RVA: 0x15AD85C
+    public static uint StdChannelIndexToDisplayIndex(AkChannelOrdering in_eOrdering, uint in_uChannelMask, uint in_uChannelIdx)
+    {
+        return AkSoundEnginePINVOKE.CSharp_StdChannelIndexToDisplayIndex((int)in_eOrdering, in_uChannelMask, in_uChannelIdx);
+    }
+
+    // RVA: 0x15AD8DC
+    public static float kDefaultMaxPathLength
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_kDefaultMaxPathLength_get(); }
+    }
+
+    // RVA: 0x15AD93C
+    public static uint kDefaultDiffractionMaxEdges
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_kDefaultDiffractionMaxEdges_get(); }
+    }
+
+    // RVA: 0x15AD99C
+    public static uint kDefaultDiffractionMaxPaths
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_kDefaultDiffractionMaxPaths_get(); }
+    }
+
+    // RVA: 0x15AD9FC
+    public static float kMaxDiffraction
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_kMaxDiffraction_get(); }
+    }
+
+    // RVA: 0x15ADA5C
+    public static uint kDiffractionMaxEdges
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_kDiffractionMaxEdges_get(); }
+    }
+
+    // RVA: 0x15ADABC
+    public static uint kDiffractionMaxPaths
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_kDiffractionMaxPaths_get(); }
+    }
+
+    // RVA: 0x15ADB1C
+    public static uint kPortalToPortalDiffractionMaxPaths
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_kPortalToPortalDiffractionMaxPaths_get(); }
+    }
+
+    // RVA: 0x15ADFD4
+    public static AKRESULT SetReflectionsOrder(uint in_uReflectionsOrder, bool in_bUpdatePaths)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetReflectionsOrder(in_uReflectionsOrder, in_bUpdatePaths);
+    }
+
+    // RVA: 0x15AE04C
+    public static AKRESULT SetNumberOfPrimaryRays(uint in_uNbPrimaryRays)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetNumberOfPrimaryRays(in_uNbPrimaryRays);
+    }
+
+    // RVA: 0x15AE214
+    public static AKRESULT QueryWetDiffraction(ulong in_portal, out float out_wetDiffraction)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_QueryWetDiffraction(in_portal, out out_wetDiffraction);
+    }
+
+    // RVA: 0x15AE368
+    public static AKRESULT GetFastPathSettings(AkInitSettings in_settings, AkPlatformInitSettings in_pfSettings)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetFastPathSettings(AkInitSettings.getCPtr(in_settings), AkPlatformInitSettings.getCPtr(in_pfSettings));
+    }
+
+    // RVA: 0x15AE9D8
+    public static AKRESULT LoadFilePackage(string in_pszFilePackageName, out uint out_uPackageID)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_LoadFilePackage(in_pszFilePackageName, out out_uPackageID);
+    }
+
+    // RVA: 0x15AEAB8
+    public static AKRESULT SetGameName(string in_GameName)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetGameName(in_GameName);
+    }
+
+    // RVA: 0x15AEC08
+    public static AKRESULT LoadAndDecodeBankFromMemory(IntPtr in_BankData, uint in_BankDataSize, bool in_bSaveDecodedBank, string in_DecodedBankName, bool in_bIsLanguageSpecific, out uint out_bankID)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_LoadAndDecodeBankFromMemory(in_BankData, in_BankDataSize, in_bSaveDecodedBank, in_DecodedBankName, in_bIsLanguageSpecific, out out_bankID);
+    }
+
+    // RVA: 0x15AF14C
+    public static AKRESULT UnloadFilePackage(uint in_uPackageID)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_UnloadFilePackage(in_uPackageID);
+    }
+
+    // RVA: 0x15AF1B4
+    public static AKRESULT UnloadAllFilePackages()
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_UnloadAllFilePackages();
+    }
+
+    // RVA: 0x15AF314
+    public static AKRESULT GetSourceMultiplePlayPositions(uint in_PlayingID, uint[] out_audioNodeID, uint[] out_mediaID, int[] out_msTime, ref uint io_pcPositions, bool in_bExtrapolate)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetSourceMultiplePlayPositions__SWIG_0(in_PlayingID, out_audioNodeID, out_mediaID, out_msTime, ref io_pcPositions, in_bExtrapolate);
+    }
+
+    // RVA: 0x15AF3BC
+    public static AKRESULT GetSourceMultiplePlayPositions(uint in_PlayingID, uint[] out_audioNodeID, uint[] out_mediaID, int[] out_msTime, ref uint io_pcPositions)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetSourceMultiplePlayPositions__SWIG_1(in_PlayingID, out_audioNodeID, out_mediaID, out_msTime, ref io_pcPositions);
+    }
+
+    // RVA: 0x15AF50C
+    public static AKRESULT SetDefaultListeners(ulong[] in_pListenerObjs, uint in_uNumListeners)
+    {
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetDefaultListeners(in_pListenerObjs, in_uNumListeners);
+    }
+
+    // RVA: 0x15AF824
+    public static void GetDefaultStreamSettings(AkStreamMgrSettings out_settings)
+    {
+        AkSoundEnginePINVOKE.CSharp_GetDefaultStreamSettings(AkStreamMgrSettings.getCPtr(out_settings));
+    }
+
+    // RVA: 0x15AF8A0
+    public static void GetDefaultDeviceSettings(AkDeviceSettings out_settings)
+    {
+        AkSoundEnginePINVOKE.CSharp_GetDefaultDeviceSettings(AkDeviceSettings.getCPtr(out_settings));
+    }
+
+    // RVA: 0x15AF91C
+    public static void GetDefaultMusicSettings(AkMusicSettings out_settings)
+    {
+        AkSoundEnginePINVOKE.CSharp_GetDefaultMusicSettings(AkMusicSettings.getCPtr(out_settings));
+    }
+
+    // RVA: 0x15AF9B0
+    public static void GetDefaultInitSettings(AkInitSettings out_settings)
+    {
+        AkSoundEnginePINVOKE.CSharp_GetDefaultInitSettings(AkInitSettings.getCPtr(out_settings));
+    }
+
+    // RVA: 0x15AFA2C
+    public static void GetDefaultPlatformInitSettings(AkPlatformInitSettings out_settings)
+    {
+        AkSoundEnginePINVOKE.CSharp_GetDefaultPlatformInitSettings(AkPlatformInitSettings.getCPtr(out_settings));
+    }
+
+    // RVA: 0x15AFB80
+    public static void StartResourceMonitoring()
+    {
+        AkSoundEnginePINVOKE.CSharp_StartResourceMonitoring();
+    }
+
+    // RVA: 0x15AFBE0
+    public static void StopResourceMonitoring()
+    {
+        AkSoundEnginePINVOKE.CSharp_StopResourceMonitoring();
+    }
+
+    // RVA: 0x15AFC40
+    public static void GetResourceMonitorDataSummary(AkResourceMonitorDataSummary resourceMonitorDataSummary)
+    {
+        AkSoundEnginePINVOKE.CSharp_GetResourceMonitorDataSummary(AkResourceMonitorDataSummary.getCPtr(resourceMonitorDataSummary));
+    }
+
+    // RVA: 0x15B0F84
+    public AkSoundEngine() { }
+
     // RVA: 0x15B0F8C
     static AkSoundEngine()
     {
@@ -27,10 +514,10 @@ public class AkSoundEngine
         RegisteredGameObjects = new HashSet<ulong>();                          // 0x15B1028
     }
 
-    // RVA: 0x15A8D44
+    // RVA: 0x15B042C
     public static GameObjectHashFunction GameObjectHash
     {
-        set { gameObjectHash = value; }
+        set { gameObjectHash = value ?? new GameObjectHashFunction(InternalGameObjectHash); }
     }
 
     // RVA: 0x15B0398
@@ -51,9 +538,213 @@ public class AkSoundEngine
     }
 
     // RVA: 0x1591078
-    // 反汇编尾调 PreGameObjectAPICallUserHook（调试/注册检查）；该钩子尚未还原。
     public static void PreGameObjectAPICall(GameObject gameObject, ulong id)
     {
+        PreGameObjectAPICallUserHook(gameObject, id);
+    }
+
+    // RVA: 0x15B0CC0
+    private static void PreGameObjectAPICallUserHook(GameObject gameObject, ulong id)
+    {
+        if (!IsInRegisteredList(id) && IsInitialized())
+            AutoRegister(gameObject, id);
+    }
+
+    // RVA: 0x15B0D84
+    private static bool IsInRegisteredList(ulong id)
+    {
+        return RegisteredGameObjects.Contains(id);
+    }
+
+    // RVA: 0x15B0E08
+    private static void AutoRegister(GameObject gameObject, ulong id)
+    {
+        if (gameObject == null || !gameObject.activeInHierarchy)
+            new AutoObject(gameObject);
+        else if (gameObject.GetComponent<AkGameObj>() == null)
+            gameObject.AddComponent<AkGameObj>();
+    }
+
+    // RVA: 0x15B0F1C
+    public static bool IsGameObjectRegistered(GameObject in_gameObject)
+    {
+        return IsInRegisteredList(GetAkGameObjectID(in_gameObject));
+    }
+
+    // RVA: 0x15B04C8
+    public static AKRESULT RegisterGameObj(GameObject gameObject)
+    {
+        ulong id = GetAkGameObjectID(gameObject);
+        AKRESULT result = (AKRESULT)AkSoundEnginePINVOKE.CSharp_RegisterGameObjInternal(id);
+        PostRegisterGameObjUserHook(result, gameObject, id);
+        return result;
+    }
+
+    // RVA: 0x15B0A04
+    public static AKRESULT SetObjectPosition(GameObject gameObject, Transform transform)
+    {
+        ulong id = GetAkGameObjectID(gameObject);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetObjectPosition(
+            id, transform.position, transform.forward, transform.up);
+    }
+
+    // RVA: 0x15B0B40
+    public static AKRESULT SetObjectPosition(GameObject gameObject, float posX, float posY, float posZ,
+        float frontX, float frontY, float frontZ, float topX, float topY, float topZ)
+    {
+        ulong id = GetAkGameObjectID(gameObject);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetObjectPosition(id,
+            new Vector3(posX, posY, posZ), new Vector3(frontX, frontY, frontZ), new Vector3(topX, topY, topZ));
+    }
+
+    // RVA: 0x15A4D48
+    public static AKRESULT ExecuteActionOnEvent(uint in_eventID, AkActionOnEventType in_ActionType, GameObject in_gameObjectID, int in_uTransitionDuration, AkCurveInterpolation in_eFadeCurve, uint in_PlayingID)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_0(
+            in_eventID, (int)in_ActionType, id, in_uTransitionDuration, (int)in_eFadeCurve, in_PlayingID);
+    }
+
+    // RVA: 0x15A4EF8
+    public static AKRESULT ExecuteActionOnEvent(uint in_eventID, AkActionOnEventType in_ActionType, GameObject in_gameObjectID, int in_uTransitionDuration)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_2(
+            in_eventID, (int)in_ActionType, id, in_uTransitionDuration);
+    }
+
+    // RVA: 0x15A4FC0
+    public static AKRESULT ExecuteActionOnEvent(uint in_eventID, AkActionOnEventType in_ActionType, GameObject in_gameObjectID)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_3(
+            in_eventID, (int)in_ActionType, id);
+    }
+
+    // RVA: 0x15A50F0
+    public static AKRESULT ExecuteActionOnEvent(string in_pszEventName, AkActionOnEventType in_ActionType, GameObject in_gameObjectID, int in_uTransitionDuration, AkCurveInterpolation in_eFadeCurve, uint in_PlayingID)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_5(
+            in_pszEventName, (int)in_ActionType, id, in_uTransitionDuration, (int)in_eFadeCurve, in_PlayingID);
+    }
+
+    // RVA: 0x15A51D0
+    public static AKRESULT ExecuteActionOnEvent(string in_pszEventName, AkActionOnEventType in_ActionType, GameObject in_gameObjectID, int in_uTransitionDuration, AkCurveInterpolation in_eFadeCurve)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_6(
+            in_pszEventName, (int)in_ActionType, id, in_uTransitionDuration, (int)in_eFadeCurve);
+    }
+
+    // RVA: 0x15A52A0
+    public static AKRESULT ExecuteActionOnEvent(string in_pszEventName, AkActionOnEventType in_ActionType, GameObject in_gameObjectID, int in_uTransitionDuration)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_7(
+            in_pszEventName, (int)in_ActionType, id, in_uTransitionDuration);
+    }
+
+    // RVA: 0x15A5368
+    public static AKRESULT ExecuteActionOnEvent(string in_pszEventName, AkActionOnEventType in_ActionType, GameObject in_gameObjectID)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ExecuteActionOnEvent__SWIG_8(
+            in_pszEventName, (int)in_ActionType, id);
+    }
+
+    // RVA: 0x15A637C
+    public static void CancelEventCallbackGameObject(GameObject in_gameObjectID)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        AkSoundEnginePINVOKE.CSharp_CancelEventCallbackGameObject(
+            id);
+    }
+
+    // RVA: 0x15A6B14
+    public static AKRESULT SendPluginCustomGameData(uint in_busID, GameObject in_busObjectID, AkPluginType in_eType, uint in_uCompanyID, uint in_uPluginID, IntPtr in_pData, uint in_uSizeInBytes)
+    {
+        ulong id = GetAkGameObjectID(in_busObjectID);
+        PreGameObjectAPICall(in_busObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SendPluginCustomGameData(
+            in_busID, id, (int)in_eType, in_uCompanyID, in_uPluginID, in_pData, in_uSizeInBytes);
+    }
+
+    // RVA: 0x15A90DC
+    public static AKRESULT SetListenerSpatialization(GameObject in_uListenerID, bool in_bSpatialized, AkChannelConfig in_channelConfig, float[] in_pVolumeOffsets)
+    {
+        ulong id = GetAkGameObjectID(in_uListenerID);
+        PreGameObjectAPICall(in_uListenerID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetListenerSpatialization__SWIG_0(
+            id, in_bSpatialized, AkChannelConfig.getCPtr(in_channelConfig), in_pVolumeOffsets);
+    }
+
+    // RVA: 0x15A91B8
+    public static AKRESULT SetListenerSpatialization(GameObject in_uListenerID, bool in_bSpatialized, AkChannelConfig in_channelConfig)
+    {
+        ulong id = GetAkGameObjectID(in_uListenerID);
+        PreGameObjectAPICall(in_uListenerID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_SetListenerSpatialization__SWIG_1(
+            id, in_bSpatialized, AkChannelConfig.getCPtr(in_channelConfig));
+    }
+
+    // RVA: 0x15ABB64
+    public static void LocalOutput(AkMonitorErrorCode in_eErrorCode, string in_pszError, AkMonitorErrorLevel in_eErrorLevel, uint in_playingID, GameObject in_gameObjID)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjID);
+        PreGameObjectAPICall(in_gameObjID, id);
+        AkSoundEnginePINVOKE.CSharp_LocalOutput(
+            (int)in_eErrorCode, in_pszError, (int)in_eErrorLevel, in_playingID, id);
+    }
+
+    // RVA: 0x15ADEF8
+    public static AKRESULT QueryReflectionPaths(GameObject in_gameObjectID, ref Vector3 out_listenerPos, ref Vector3 out_emitterPos, AkReflectionPathInfoArray out_aPaths, out uint io_uArraySize)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_QueryReflectionPaths(
+            id, ref out_listenerPos, ref out_emitterPos, out_aPaths.GetBuffer(), out io_uArraySize);
+    }
+
+    // RVA: 0x15AE28C
+    public static AKRESULT QueryDiffractionPaths(GameObject in_gameObjectID, ref Vector3 out_listenerPos, ref Vector3 out_emitterPos, AkDiffractionPathInfoArray out_aPaths, out uint io_uArraySize)
+    {
+        ulong id = GetAkGameObjectID(in_gameObjectID);
+        PreGameObjectAPICall(in_gameObjectID, id);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_QueryDiffractionPaths(
+            id, ref out_listenerPos, ref out_emitterPos, out_aPaths.GetBuffer(), out io_uArraySize);
+    }
+
+    // RVA: 0x15AE730
+    public static AKRESULT RegisterGameObjInternal(GameObject in_GameObj)
+    {
+        ulong id = GetAkGameObjectID(in_GameObj);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_RegisterGameObjInternal(
+            id);
+    }
+
+    // RVA: 0x15AE7C8
+    public static AKRESULT UnregisterGameObjInternal(GameObject in_GameObj)
+    {
+        ulong id = GetAkGameObjectID(in_GameObj);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_UnregisterGameObjInternal(
+            id);
+    }
+
+    // RVA: 0x15AE860
+    public static AKRESULT RegisterGameObjInternal_WithName(GameObject in_GameObj, string in_pszObjName)
+    {
+        ulong id = GetAkGameObjectID(in_GameObj);
+        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_RegisterGameObjInternal_WithName(
+            id, in_pszObjName);
     }
 
     // RVA: 0x15A8EFC
@@ -296,11 +987,13 @@ public class AkSoundEngine
         return (AKRESULT)AkSoundEnginePINVOKE.CSharp_ClearBanks();
     }
 
+    // RVA: 0x15AFAC0
     public static uint GetMajorMinorVersion()
     {
         return AkSoundEnginePINVOKE.CSharp_GetMajorMinorVersion();
     }
 
+    // RVA: 0x15AFB20
     public static uint GetSubminorBuildVersion()
     {
         return AkSoundEnginePINVOKE.CSharp_GetSubminorBuildVersion();
@@ -1252,7 +1945,7 @@ public class AkSoundEngine
             in_eventID, id, in_fPercent, in_bSeekToNearestMarker);
     }
 
-    // RVA: 0x15A618C
+    // RVA: 0x15A60B4
     public static AKRESULT SeekOnEvent(string in_pszEventName, GameObject in_gameObjectID, float in_fPercent, bool in_bSeekToNearestMarker, uint in_PlayingID)
     {
         ulong id = GetAkGameObjectID(in_gameObjectID);
@@ -1262,7 +1955,7 @@ public class AkSoundEngine
             in_pszEventName, id, in_fPercent, in_bSeekToNearestMarker, in_PlayingID);
     }
 
-    // RVA: 0x15A6254
+    // RVA: 0x15A618C
     public static AKRESULT SeekOnEvent(string in_pszEventName, GameObject in_gameObjectID, float in_fPercent, bool in_bSeekToNearestMarker)
     {
         ulong id = GetAkGameObjectID(in_gameObjectID);
@@ -1272,7 +1965,7 @@ public class AkSoundEngine
             in_pszEventName, id, in_fPercent, in_bSeekToNearestMarker);
     }
 
-    // RVA: 0x15A6314
+    // RVA: 0x15A6254
     public static AKRESULT SeekOnEvent(string in_pszEventName, GameObject in_gameObjectID, float in_fPercent)
     {
         ulong id = GetAkGameObjectID(in_gameObjectID);
@@ -2073,7 +2766,6 @@ public class AkSoundEngine
     public static AKRESULT GetSwitch(string in_pstrSwitchGroupName, GameObject in_GameObj, out uint out_rSwitchState)
     {
         ulong id = GetAkGameObjectID(in_GameObj);
-        PreGameObjectAPICall(in_GameObj, id);
 
         return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetSwitch__SWIG_1(
             in_pstrSwitchGroupName, id, out out_rSwitchState);
@@ -2103,6 +2795,7 @@ public class AkSoundEngine
     public static AKRESULT GetListenerPosition(GameObject in_uIndex, AkTransform out_rPosition)
     {
         ulong id = GetAkGameObjectID(in_uIndex);
+        PreGameObjectAPICall(in_uIndex, id);
 
         return (AKRESULT)AkSoundEnginePINVOKE.CSharp_GetListenerPosition(id, AkTransform.getCPtr(out_rPosition));
     }
@@ -2170,13 +2863,17 @@ public class AkSoundEngine
     // RVA: 0x15AD00C
     public static bool GetIsGameObjectActive(GameObject in_GameObjId)
     {
-        return AkSoundEnginePINVOKE.CSharp_GetIsGameObjectActive(GetAkGameObjectID(in_GameObjId));
+        ulong id = GetAkGameObjectID(in_GameObjId);
+        PreGameObjectAPICall(in_GameObjId, id);
+        return AkSoundEnginePINVOKE.CSharp_GetIsGameObjectActive(id);
     }
 
     // RVA: 0x15AD0AC
     public static float GetMaxRadius(GameObject in_GameObjId)
     {
-        return AkSoundEnginePINVOKE.CSharp_GetMaxRadius(GetAkGameObjectID(in_GameObjId));
+        ulong id = GetAkGameObjectID(in_GameObjId);
+        PreGameObjectAPICall(in_GameObjId, id);
+        return AkSoundEnginePINVOKE.CSharp_GetMaxRadius(id);
     }
 
     // RVA: 0x15AD14C
@@ -2346,8 +3043,6 @@ public class AkSoundEngine
             in_pszRtpcName, in_value, in_playingID);
     }
 
-
-    // RVA: 0x15AE0B4 (SetEarlyReflectionsAuxSend already added earlier)
 
     // RVA: 0x15AAAE0
     public static AKRESULT SetActorMixerEffect(uint in_audioNodeID, uint in_uFXIndex, uint in_shareSetID)

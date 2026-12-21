@@ -1,62 +1,53 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  AkDurationCallbackInfo（Wwise SWIG 回调信息包装器，全局命名空间）
-//  来源：Il2CppDumper 元数据 + libil2cpp.so
-//  说明：仅还原 AkCallbackManager 使用的构造/setCPtr/getter 成员；
-//        SWIG 对基类指针的 upcast 以同一 cPtr 简化。
-// =============================================================================
-
+// Wwise SWIG — Assembly-CSharp 1.5.0, ARM64
 using System;
 
 public class AkDurationCallbackInfo : AkEventCallbackInfo
 {
-    private IntPtr swigCPtr;      // 0x10
-    protected bool swigCMemOwn;   // 0x18
+    private IntPtr swigCPtr; // 0x28
 
-    internal AkDurationCallbackInfo(IntPtr cPtr, bool cMemoryOwn) : base(cPtr, cMemoryOwn)
+    // RVA: 0x1FCC704
+    internal AkDurationCallbackInfo(IntPtr cPtr, bool cMemoryOwn)
+        : base(AkSoundEnginePINVOKE.CSharp_AkDurationCallbackInfo_SWIGUpcast(cPtr), cMemoryOwn)
     {
         swigCPtr = cPtr;
-        swigCMemOwn = cMemoryOwn;
     }
 
-    public AkDurationCallbackInfo() : this(AkSoundEnginePINVOKE.CSharp_new_AkDurationCallbackInfo(), true)
-    {
-    }
-
+    // RVA: 0x1FD2AD0
     internal static IntPtr getCPtr(AkDurationCallbackInfo obj)
     {
         return obj == null ? IntPtr.Zero : obj.swigCPtr;
     }
 
+    // RVA: 0x1FD2B20
     internal override void setCPtr(IntPtr cPtr)
     {
-        base.setCPtr(cPtr);
+        base.setCPtr(AkSoundEnginePINVOKE.CSharp_AkDurationCallbackInfo_SWIGUpcast(cPtr));
         swigCPtr = cPtr;
     }
 
+    // RVA: 0x1FD2C3C
     ~AkDurationCallbackInfo()
     {
-        Dispose(false);
+        Dispose();
     }
 
-    public virtual void Dispose()
+    // RVA: 0x1FD2D0C
+    public override void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (swigCPtr != IntPtr.Zero)
+        lock (this)
         {
-            if (swigCMemOwn)
+            if (swigCPtr != IntPtr.Zero)
             {
-                swigCMemOwn = false;
-                AkSoundEnginePINVOKE.CSharp_delete_AkDurationCallbackInfo(swigCPtr);
+                if (swigCMemOwn)
+                {
+                    swigCMemOwn = false;
+                    AkSoundEnginePINVOKE.CSharp_delete_AkDurationCallbackInfo(swigCPtr);
+                }
+                swigCPtr = IntPtr.Zero;
             }
-            swigCPtr = IntPtr.Zero;
+            GC.SuppressFinalize(this);
+            base.Dispose();
         }
-        base.Dispose(disposing);
     }
 
     // RVA: 0x1FD2F74
@@ -87,5 +78,11 @@ public class AkDurationCallbackInfo : AkEventCallbackInfo
     public bool bStreaming
     {
         get { return AkSoundEnginePINVOKE.CSharp_AkDurationCallbackInfo_bStreaming_get(swigCPtr); }
+    }
+
+    // RVA: 0x1FD3190
+    public AkDurationCallbackInfo()
+        : this(AkSoundEnginePINVOKE.CSharp_new_AkDurationCallbackInfo(), true)
+    {
     }
 }

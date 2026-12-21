@@ -2,14 +2,12 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Jigbox.Components.TextView
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（已还原成员）
-//  说明：Jigbox 文本渲染引擎（169 个方法）。
+//  说明：Jigbox 文本渲染引擎（主类元数据 128 个方法）。
 //        已还原：属性/字段、RequireProcess、ParseText/CreateTextSource/
 //        CreateLogicalLines/CreateRequestGlyphSpecs/CreateGlyphs、
 //        RequestFontAndCreateGlyph（含 Squeeze/Shrink 与 RectTransform 检查）、
-//        CalculateLayout（workflow 全阶段门控）、GetPreferredWidth/Height、
+//        CalculateLayout（model 全阶段门控）、GetPreferredWidth/Height、
 //        CachePreferredSize、Repopulate/UpdateLayoutedGlyph 等。
-//        未还原：OnPopulateMesh/FillVertices 顶点生成、OnEnable/OnDisable
-//        与部分 Unity 生命周期细节。
 // =============================================================================
 
 using System;
@@ -45,15 +43,20 @@ namespace Jigbox.Components
         [SerializeField] private int visibleLineStart;   // 0x1C4
 
         protected static Action<TextView> onInitialize; // 0x8
+        protected static Font defaultFont; // 0x10
+        // RVA: 0x191C1BC
+        private static UIVertex[] verticesToFill = new UIVertex[4];
+        [HideInInspector, SerializeField] protected TextViewLongTextExtension longTextExtension; // 0x1A8
 
         [SerializeField] protected ExtensibilityProvider extensibilityProvider; // 0x128
         [SerializeField] private TextViewOverflowExtension overflowExtensionComponent; // 0x188
 
         private Jigbox.TextView.Markup.MarkupParser markupParser; // 0xC0
         private TextSource textSource;            // 0xC8
-        private WorkflowModel workflow = new WorkflowModel(); // 0xD0
+        private WorkflowModel model = new WorkflowModel(); // 0xD0
         private bool isNeedRefreshTextSource = true; // 0x108
         private bool isNecessaryCheckSqueezeAndShrink; // 0x109
+        private bool hasDimensionChangedLayoutRebuilt; // 0x10A
         private bool isPropertiesUpdating;        // 0x120
         private PreferredSizeMeasurer measurer;   // 0xD8
         private List<List<SplitDenyGlyphSpecs>> logicalLines = new List<List<SplitDenyGlyphSpecs>>(); // 0xE0
@@ -89,6 +92,220 @@ namespace Jigbox.Components
 
         // RVA: 0x1913DCC / 0x1913DD4
         public bool WillUpdateVertices { get; set; }    // 0x121
+
+        // RVA: 0x1914748
+        protected static TextAlign GetArabicAlign(TextAlign align)
+        {
+            if (align == TextAlign.Left) return TextAlign.Right;
+            return align == TextAlign.Right ? TextAlign.Left : align;
+        }
+
+        // RVA: 0x19168EC
+        public void AddOverflowEvent(EventDelegate.Callback<TextViewOverflow> callback)
+        {
+            onOverflowTextLines.Add(new TextOverflowDelegate(callback));
+        }
+
+        // RVA: 0x19169D4
+        public void AddTextParseErrorEvent(EventDelegate.Callback<string> callback)
+        {
+            onTextParseError.Add(new TextParseErrorDelegate(callback));
+        }
+
+        // RVA: 0x1916B20
+        public static void SetDefaultFont(Font font)
+        {
+            defaultFont = font;
+        }
+
+        // RVA: 0x1916B8C
+        public override Texture mainTexture
+        {
+            get
+            {
+                if (font != null && font.material != null && font.material.mainTexture != null)
+                    return font.material.mainTexture;
+                return m_Material != null ? m_Material.mainTexture : s_WhiteTexture;
+            }
+        }
+
+        // RVA: 0x19168E4
+        public DelegatableList OnOverflowTextLines => onOverflowTextLines;
+
+        // RVA: 0x19169CC
+        public DelegatableList OnTextParseError => onTextParseError;
+
+        // RVA: 0x1916D54
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            if (font == null && defaultFont != null) font = defaultFont;
+            TextViewObserver.Register(this);
+            if (TextViewObserver.Instance.AlreadyBatched) ForceUpdate();
+        }
+
+        // RVA: 0x1916FF8
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            if (inlineImageLayout != null && inlineImageLayout.CancelRequests())
+                RequireProcess(WorkflowProcess.InlineImagePlacement, false);
+        }
+
+        // RVA: 0x1917110
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            TextViewObserver.Unregister(this);
+        }
+
+        // RVA: 0x191725C
+        protected override void OnRectTransformDimensionsChange()
+        {
+            base.OnRectTransformDimensionsChange();
+            isNecessaryCheckSqueezeAndShrink = true;
+            if (CanvasUpdateRegistry.IsRebuildingLayout())
+            {
+                hasDimensionChangedLayoutRebuilt = true;
+                if (!dimensionChangedAfterFirstUpdate.HasValue)
+                {
+                    isSkipRecalculate = true;
+                    model.RequireProcess(WorkflowProcess.GlyphPlacement, true);
+                    CalculateLayout(false);
+                    if (!dimensionChangedAfterFirstUpdate.HasValue) return;
+                }
+                dimensionChangedAfterFirstUpdate = true;
+                InlineImageLayout.ClearReservedImages();
+                InlineImageLayout.ClearInlineImageGameObjects();
+            }
+            else if (TextViewObserver.Instance.AlreadyBatched)
+            {
+                InlineImageLayout.ClearReservedImages();
+                InlineImageLayout.ClearInlineImageGameObjects();
+                hasDimensionChangedAfterBatched = true;
+            }
+        }
+
+        // RVA: 0x19173DC
+        protected override void UpdateMaterial()
+        {
+            base.UpdateMaterial();
+            if (IsActive() && longTextExtension != null)
+                longTextExtension.UpdateMaterial(materialForRendering, mainTexture);
+        }
+
+        // RVA: 0x19174D8
+        protected virtual void OnCullStateChanged(bool cull)
+        {
+            if (longTextExtension != null) longTextExtension.UpdateCull(cull);
+            if (!cull) SetVerticesDirty();
+        }
+
+        // RVA: 0x191759C
+        public override void SetClipRect(Rect clipRect, bool validRect)
+        {
+            base.SetClipRect(clipRect, validRect);
+            if (longTextExtension != null) longTextExtension.SetClipRect(clipRect, validRect);
+        }
+
+        // RVA: 0x19176A0
+        public override void Cull(Rect clipRect, bool validRect)
+        {
+            if (dimensionChangedAfterFirstUpdate == true)
+                canvasRenderer.transform.position += Vector3.zero;
+            base.Cull(clipRect, validRect);
+        }
+
+        // RVA: 0x1917828
+        public void BeginUpdateProperties()
+        {
+            isPropertiesUpdating = true;
+        }
+
+        // RVA: 0x1917834
+        public void EndUpdateProperties()
+        {
+            if (!isPropertiesUpdating) return;
+            if (TextViewObserver.Instance.AlreadyBatched) ForceUpdate();
+            isPropertiesUpdating = false;
+        }
+
+        // RVA: 0x1917C0C
+        private void OnOverflowTextLine(int line, TextLine[] remain, bool isEllipsis)
+        {
+            if (onOverflowTextLines.Count < 1) return;
+            onOverflowTextLines.Execute<TextViewOverflow>(
+                new TextViewOverflow(line, visibleMinIndex, visibleMaxIndex, remain, isEllipsis));
+        }
+
+        // RVA: 0x191A72C
+        private void FillVertices(VertexHelper vertexHelper)
+        {
+            float y = -offsetY - visibleStartLineOffsetY;
+            int limit = longTextExtension != null ? longTextExtension.DivideLength : int.MaxValue;
+            if (longTextExtension != null)
+            {
+                longTextExtension.SetLength(horizontalLayout.DisplayableElementEndIndex);
+                longTextExtension.BeginFill();
+            }
+            float mirrorOffset = 0f;
+            if (enableMirror)
+            {
+                float halfOffset = rectTransform.rect.width * (0.5f - rectTransform.pivot.x);
+                mirrorOffset = halfOffset + halfOffset;
+            }
+            int count = 0;
+            foreach (IHorizontalLayoutedElement element in horizontalLayout)
+            {
+                var glyph = element as HorizontalLayoutedGlyph;
+                if (glyph == null || glyph.GlyphPlacement.Glyph.IsWhiteSpaceOrControl) continue;
+                if (enableMirror)
+                    glyph.GetMirrorVertices(ref verticesToFill, y, color, mirrorOffset);
+                else
+                    glyph.GetVertices(ref verticesToFill, y, color);
+                if (count < limit) vertexHelper.AddUIVertexQuad(verticesToFill);
+                else longTextExtension.AddUIVertexQuad(verticesToFill);
+                count++;
+            }
+            if (longTextExtension != null) longTextExtension.EndFill();
+            if (horizontalLayout.OverflowLine.HasValue && horizontalLayout.OverflowRemainText != null)
+            {
+                bool ellipsis = overflowExtensionComponent != null && overflowExtensionComponent.IsEllipsisFlow;
+                OnOverflowTextLine(horizontalLayout.OverflowLine.Value, horizontalLayout.OverflowRemainText, ellipsis);
+            }
+        }
+
+        // RVA: 0x191AD34
+        protected override void OnPopulateMesh(VertexHelper vh)
+        {
+            vh.Clear();
+            if (font == null) return;
+            if (model.CanExecuteProcess(WorkflowProcess.FontTextureUVUpdate))
+            {
+                UpdateGlyph();
+                model.ProcessExecuted(WorkflowProcess.FontTextureUVUpdate);
+            }
+            if (dimensionChangedAfterFirstUpdate == true || hasDimensionChangedAfterBatched) return;
+            if (model.CanExecuteProcess(WorkflowProcess.Rendering))
+            {
+                FillVertices(vh);
+                model.ProcessExecuted(WorkflowProcess.Rendering);
+            }
+            dimensionChangedAfterFirstUpdate = null;
+        }
+
+        // RVA: 0x191BEC0
+        public void UpdateText()
+        {
+            if (IsActive()) StartCoroutine(ChangeText());
+        }
+
+        // RVA: 0x191BF0C, MoveNext: 0x191C238
+        private System.Collections.IEnumerator ChangeText()
+        {
+            yield return new WaitForEndOfFrame();
+            Text = text + " ";
+        }
 
         public Font Font
         {
@@ -154,9 +371,227 @@ namespace Jigbox.Components
                 if (text != value)
                 {
                     text = value;
-                    SetVerticesDirty();
+                    isNeedRefreshTextSource = true;
+                    RequireSqueezeAndShrink();
+                    RequireProcessByUpdateProperty(new[] { WorkflowProcess.TextParse });
                 }
             }
+        }
+
+        private bool IsNeedRefreshTextSource
+        {
+            // RVA: 0x1913DA4
+            get { return textSource == null || markupParser == null || isNeedRefreshTextSource; }
+        }
+
+        public ExtensibilityProvider ExtensibilityProvider
+        {
+            // RVA: 0x1913DE0
+            get { return extensibilityProvider; }
+            // RVA: 0x1913DE8
+            set
+            {
+                if (extensibilityProvider == value) return;
+                extensibilityProvider = value;
+                isNeedRefreshTextSource = true;
+                RequireSqueezeAndShrink();
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.TextParse });
+            }
+        }
+
+        public TextAlign Alignment
+        {
+            // RVA: 0x191453C
+            get { return alignment; }
+            // RVA: 0x1914544
+            set
+            {
+                if (alignment == value) return;
+                viewAlignment = languageType == TextLanguageType.Arabic &&
+                    !model.IsNecessaryProcess(WorkflowProcess.LogicalLinesCreate) && GetHasArabic()
+                    ? GetArabicAlign(value) : value;
+                alignment = value;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.TextLinesPositionXCalculate });
+            }
+        }
+
+        public TextVerticalAlign VerticalAlignment
+        {
+            // RVA: 0x1914760
+            get { return verticalAlignment; }
+            // RVA: 0x1914768
+            set
+            {
+                if (verticalAlignment == value) return;
+                verticalAlignment = value;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.CurrentOffsetYCalculate });
+            }
+        }
+
+        public TextJustify Justify
+        {
+            // RVA: 0x1914820
+            get { return justify; }
+            // RVA: 0x1914828
+            set
+            {
+                if (justify == value) return;
+                justify = value;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.TextLinesPositionXCalculate });
+            }
+        }
+
+        public float LineHeight
+        {
+            // RVA: 0x1914D18
+            get { return lineHeight; }
+            // RVA: 0x1914D20
+            set
+            {
+                if (lineHeight == value) return;
+                lineHeight = value;
+                RequireProcessByUpdateProperty(new[] { EllipsisEnabled ? WorkflowProcess.GlyphPlacement : WorkflowProcess.LinesOffsetYCalculate });
+            }
+        }
+
+        public HorizontalWrapMode HorizontalOverflow
+        {
+            // RVA: 0x1914F0C
+            get { return horizontalOverflow; }
+            // RVA: 0x1914F14
+            set
+            {
+                if (horizontalOverflow == value) return;
+                horizontalOverflow = value;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.GlyphPlacement });
+            }
+        }
+
+        public VerticalWrapMode VerticalOverflow
+        {
+            // RVA: 0x1914FCC
+            get { return verticalOverflow; }
+            // RVA: 0x1914FD4
+            set
+            {
+                if (verticalOverflow == value) return;
+                verticalOverflow = value;
+                RequireProcessByUpdateProperty(new[] { EllipsisEnabled ? WorkflowProcess.GlyphPlacement : WorkflowProcess.DisplayableElementIndexCalculate });
+            }
+        }
+
+        public bool UseBurasage
+        {
+            // RVA: 0x1915294
+            get { return useBurasage; }
+            // RVA: 0x191529C
+            set
+            {
+                if (useBurasage == value) return;
+                useBurasage = value;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.GlyphPlacement });
+            }
+        }
+
+        public bool IsBold
+        {
+            // RVA: 0x1915464
+            get { return isBold; }
+            // RVA: 0x191546C
+            set
+            {
+                if (isBold == value) return;
+                isBold = value;
+                isNeedRefreshTextSource = true;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.TextParse });
+            }
+        }
+
+        public bool IsItalic
+        {
+            // RVA: 0x1915538
+            get { return isItalic; }
+            // RVA: 0x1915540
+            set
+            {
+                if (isItalic == value) return;
+                isItalic = value;
+                isNeedRefreshTextSource = true;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.TextParse });
+            }
+        }
+
+        public bool EllipsisEnabled
+        {
+            // RVA: 0x191562C
+            get { return overflowExtensionComponent != null && overflowExtensionComponent.EllipsisEnabled; }
+            // RVA: 0x19156C4
+            set
+            {
+                if (overflowExtensionComponent == null || overflowExtensionComponent.EllipsisEnabled == value) return;
+                overflowExtensionComponent.EllipsisEnabled = value;
+                RequireProcess(WorkflowProcess.LogicalLinesCreate, true);
+            }
+        }
+
+        public bool SqueezeEnabled
+        {
+            // RVA: 0x1915798
+            get { return overflowExtensionComponent != null && overflowExtensionComponent.SqueezeEnabled; }
+            // RVA: 0x1915830
+            set
+            {
+                if (overflowExtensionComponent == null || overflowExtensionComponent.SqueezeEnabled == value) return;
+                overflowExtensionComponent.SqueezeEnabled = value;
+                RequireProcess(WorkflowProcess.LogicalLinesCreate, true);
+                overflowExtensionComponent.RequireCalculate();
+            }
+        }
+
+        public bool ShrinkEnabled
+        {
+            // RVA: 0x1915918
+            get { return overflowExtensionComponent != null && overflowExtensionComponent.ShrinkEnabled; }
+            // RVA: 0x19159B0
+            set
+            {
+                if (overflowExtensionComponent == null || overflowExtensionComponent.ShrinkEnabled == value) return;
+                overflowExtensionComponent.ShrinkEnabled = value;
+                RequireProcess(WorkflowProcess.LogicalLinesCreate, true);
+                overflowExtensionComponent.RequireCalculate();
+            }
+        }
+
+        public TextLanguageType LanguageType
+        {
+            // RVA: 0x1915A98
+            get { return languageType; }
+            // RVA: 0x1915AA0
+            set
+            {
+                if (languageType == value) return;
+                languageType = value;
+                isNeedRefreshTextSource = true;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.TextParse });
+            }
+        }
+
+        public int MaxIndex
+        {
+            // RVA: 0x1915B60
+            get { EarlyUpdateIfNeeded(); return maxIndex; }
+        }
+
+        public int VisibleMinIndex
+        {
+            // RVA: 0x1915C34
+            get { EarlyUpdateIfNeeded(); return visibleMinIndex; }
+        }
+
+        public int VisibleMaxIndex
+        {
+            // RVA: 0x1915C58
+            get { EarlyUpdateIfNeeded(); return visibleMaxIndex; }
         }
 
         public int VisibleLength
@@ -166,28 +601,23 @@ namespace Jigbox.Components
             // RVA: 0x1914E54
             set
             {
-                if (visibleLength != value)
-                {
-                    visibleLength = value;
-                    SetVerticesDirty();
-                }
+                if (visibleLength == value) return;
+                visibleLength = value;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.DisplayableElementIndexCalculate });
             }
         }
 
         public int FontSize
         {
             // RVA: 0x1914344
-            // 真实实现会先查询 overflowExtensionComponent（0x188）后再回退到 fontSize。
-            get { return fontSize; }
+            get { return overflowExtensionComponent == null || !overflowExtensionComponent.ShrinkEnabled || overflowExtensionComponent.IsNeedShrink() ? fontSize : overflowExtensionComponent.ShrinkedSize; }
             // RVA: 0x1914470
             set
             {
-                if (fontSize != value)
-                {
-                    fontSize = value;
-                    SetVerticesDirty();
-                    RequireProcessByUpdateProperty(new[] { WorkflowProcess.LogicalLinesCreate });
-                }
+                if (fontSize == value) return;
+                fontSize = value;
+                RequireSqueezeAndShrink();
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.LogicalLinesCreate });
             }
         }
 
@@ -201,6 +631,13 @@ namespace Jigbox.Components
         {
             // RVA: 0x1914C4C
             get { return isLineHeightFixed; }
+            // RVA: 0x1914C54
+            set
+            {
+                if (isLineHeightFixed == value) return;
+                isLineHeightFixed = value;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.LinesOffsetYCalculate });
+            }
         }
 
         public int VisibleLineStart
@@ -281,24 +718,55 @@ namespace Jigbox.Components
         {
             // RVA: 0x19149C4
             get { return characterSpacing; }
+            // RVA: 0x19149CC
+            set
+            {
+                if (characterSpacing == value) return;
+                characterSpacing = value;
+                RequireSqueezeAndShrink();
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.LogicalLinesCreate });
+            }
         }
 
         public SpacingUnit SpacingUnit
         {
+            // RVA: 0x1914A98
             get { return spacingUnit; }
-            set { spacingUnit = value; }
+            // RVA: 0x1914AA0
+            set
+            {
+                if (spacingUnit == value) return;
+                spacingUnit = value;
+                RequireSqueezeAndShrink();
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.LogicalLinesCreate });
+            }
         }
 
         public bool TrimLineTailSpacing
         {
+            // RVA: 0x1914B6C
             get { return trimLineTailSpacing; }
-            set { trimLineTailSpacing = value; }
+            // RVA: 0x1914B74
+            set
+            {
+                if (trimLineTailSpacing == value) return;
+                trimLineTailSpacing = value;
+                RequireSqueezeAndShrink();
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.Shrink });
+            }
         }
 
         public TextLineBreakRule LineBreakRule
         {
             // RVA: 0x19151D4
             get { return lineBreakRule; }
+            // RVA: 0x19151DC
+            set
+            {
+                if (lineBreakRule == value) return;
+                lineBreakRule = value;
+                RequireProcessByUpdateProperty(new[] { WorkflowProcess.GlyphPlacement });
+            }
         }
 
         public FontStyle DefaultFontStyle
@@ -380,9 +848,9 @@ namespace Jigbox.Components
         // RVA: 0x19177E4 (vtable slot 66)
         public virtual void RequireProcess(WorkflowProcess process, bool requireLowerProcesses = true)
         {
-            if (workflow != null)
+            if (model != null)
             {
-                workflow.RequireProcess(process, requireLowerProcesses);   // 0x1917804
+                model.RequireProcess(process, requireLowerProcesses);   // 0x1917804
             }
 
             SetVerticesDirty();   // 0x1917820 经 vtable 0x2F0（Graphic.SetVerticesDirty）
@@ -393,7 +861,7 @@ namespace Jigbox.Components
         {
             for (int i = 0; i < processes.Length; i++)
             {
-                workflow.RequireProcess(processes[i], true);
+                model.RequireProcess(processes[i], true);
             }
 
             SetVerticesDirty();
@@ -409,7 +877,7 @@ namespace Jigbox.Components
         // RVA: 0x1917EE8
         private void CreateTextSource()
         {
-            if (textSource != null && markupParser != null && !isNeedRefreshTextSource)
+            if (!IsNeedRefreshTextSource)
             {
                 return;
             }
@@ -440,10 +908,10 @@ namespace Jigbox.Components
         {
             OnInitializeIfNeeded();
 
-            if (workflow.CanExecuteProcess(WorkflowProcess.TextParse))
+            if (model.CanExecuteProcess(WorkflowProcess.TextParse))
             {
                 CreateTextSource();
-                workflow.ProcessExecuted(WorkflowProcess.TextParse);
+                model.ProcessExecuted(WorkflowProcess.TextParse);
             }
         }
 
@@ -696,15 +1164,15 @@ namespace Jigbox.Components
         public bool AlreadyCalculatedLayout
         {
             // RVA: 0x1913D74
-            get { return !workflow.IsNecessaryProcess(WorkflowProcess.GlyphPlacement); }
+            get { return !model.IsNecessaryProcess(WorkflowProcess.GlyphPlacement); }
         }
 
         // RVA: 0x1917E04
         private void OnInitializeIfNeeded()
         {
-            if (workflow.CanExecuteProcess(WorkflowProcess.Initialize))
+            if (model.CanExecuteProcess(WorkflowProcess.Initialize))
             {
-                workflow.ProcessExecuted(WorkflowProcess.Initialize);
+                model.ProcessExecuted(WorkflowProcess.Initialize);
 
                 if (onInitialize != null)
                 {
@@ -714,29 +1182,23 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1917054
-        // 未完整还原：0x19170B0–0x1917108 为对 [0xA8] 成员的委托注册
-        // （回调方法取自 TextView 元数据槽 0x548，目标类型属未还原的 Unity 内部程序集）。
-        // 这里还原 base.Awake() 与工作流初始化，后者是整条排版管线的入口。
         protected override void Awake()
         {
             base.Awake();
-            workflow.RequireProcess(WorkflowProcess.TextParse, true);
+            model.RequireProcess(WorkflowProcess.TextParse, true);
+            onCullStateChanged.AddListener(OnCullStateChanged);
         }
 
-        // RVA: 0x1915F10
-        // 未完整还原：完整流程为
-        //   CheckSqueezeAndShrinkByRectTransform();
-        //   if (CanExecuteProcess(LogicalLinesCreate))    { CreateLogicalLines();        ProcessExecuted(...); }
-        //   if (CanExecuteProcess(RequestGlyphSpecsCreate)){ CreateRequestGlyphSpecs();   ProcessExecuted(...); }
-        //   if (CanExecuteProcess(CreateGlyph))           { if (!CreateGlyphs()) return false;
-        //                                                   ProcessExecuted(...);
-        //                                                   if (AlreadyCalculatedLayout) UpdateGlyph(); }
-        //   if (CanExecuteProcess(Squeeze)) { if (SqueezeIfNeeded()) goto restart; ProcessExecuted(...); }
-        //   if (CanExecuteProcess(Shrink))  { if (ShrinkIfNeeded())  goto restart; ProcessExecuted(...); }
-        //   return false;
-        // restart:
-        //   RequireProcess(LogicalLinesCreate, true);
-        //   return true;
+        // RVA: 0x1917180
+        public override void SetVerticesDirty()
+        {
+            base.SetVerticesDirty();
+            WillUpdateVertices = true;
+            if (layoutElement != null && !CanvasUpdateRegistry.IsRebuildingLayout())
+                SetLayoutDirty();
+            model.RequireProcess(WorkflowProcess.Rendering, true);
+        }
+
         // RVA: 0x1917B24
         private TextLine[] SplitTextLines(int startLine, List<TextLine> textLines)
         {
@@ -797,8 +1259,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x19198B0
-        // 未还原：刷新行内图片提供者（依赖 MonoBehaviour inlineImageProvider 0x130）。
-                private void RefreshInlineImageIfNeeded()
+        private void RefreshInlineImageIfNeeded()
         {
             if (viewAlignment == TextAlign.Center)                  // 0x19198BC–0x19198C8
             {
@@ -851,24 +1312,24 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x191969C
-        // 注：0x19196E8 与 0x191974C 处的两个分支标志在过滤输出中被省略，
-        // 这里按字段语义取 isSkipRecalculate(0x10D) 与 dimensionChangedAfterFirstUpdate(0x10B)。
         private void CheckRecalculateByRectTransform()
         {
             if (isSkipRecalculate)                                          // 0x19196E8
             {
+                isSkipRecalculate = false;
                 return;
             }
 
             Vector2 size = rectTransform.rect.size;                          // 0x191971C
             Vector2 pivot = rectTransform.pivot;                             // 0x191973C
 
-            if (dimensionChangedAfterFirstUpdate.HasValue)                    // 0x191974C
+            if (hasDimensionChangedLayoutRebuilt)                            // 0x191974C
             {
+                hasDimensionChangedLayoutRebuilt = false;
                 dimensionChangedAfterFirstUpdate = null;                     // 0x1919758 (strh wzr)
                 lastSize = size;                                             // 0x1919760
                 lastPivot = pivot;                                           // 0x1919768
-                workflow.RequireProcess(WorkflowProcess.GlyphPlacement, true); // 0x1919780
+                model.RequireProcess(WorkflowProcess.GlyphPlacement, true); // 0x1919780
                 RefreshInlineImageIfNeeded();                                // 0x1919788
                 SetVerticesDirty();                                          // 0x191979C (vtable 0x2F0)
                 return;
@@ -878,7 +1339,7 @@ namespace Jigbox.Components
             {
                 lastSize = size;                                             // 0x19197EC
                 lastPivot = pivot;                                           // 0x19197F4
-                workflow.RequireProcess(WorkflowProcess.GlyphPlacement, true); // 0x191980C
+                model.RequireProcess(WorkflowProcess.GlyphPlacement, true); // 0x191980C
                 RefreshInlineImageIfNeeded();                                // 0x1919814
                 return;
             }
@@ -886,8 +1347,8 @@ namespace Jigbox.Components
             if (lastPivot != pivot)                                          // 0x1919850
             {
                 lastPivot = pivot;                                           // 0x191985C
-                workflow.RequireProcess(WorkflowProcess.LinesOffsetYCalculate, true);       // 0x1919874 (6)
-                workflow.RequireProcess(WorkflowProcess.TextLinesPositionXCalculate, true); // 0x191988C (5)
+                model.RequireProcess(WorkflowProcess.LinesOffsetYCalculate, true);       // 0x1919874 (6)
+                model.RequireProcess(WorkflowProcess.TextLinesPositionXCalculate, true); // 0x191988C (5)
             }
         }
 
@@ -960,7 +1421,45 @@ namespace Jigbox.Components
                 break;
             }
 
+            AddEllipsisGlyphPlacement();
+            visibleMinIndex = 0;
             visibleMaxIndex = maxIndex;                                      // 0x191A074/0x191A080
+        }
+
+        // RVA: 0x191A178
+        protected virtual void AddEllipsisGlyphPlacement()
+        {
+            int index = overflowExtensionComponent.EllipsisLine;
+            TextLine line = allTextLines[index];
+            GlyphPlacement[] placements = line.PlacedGlyphs;
+            float x = 0f;
+            int next = 0;
+            if (placements.Length > 0)
+            {
+                var last = placements[placements.Length - 1];
+                foreach (var placement in placements)
+                {
+                    float edge = placement.X + placement.Glyph.Width;
+                    if (edge > x) x = edge;
+                }
+                if (spacingUnit == SpacingUnit.BeforeCharacterWidth)
+                    x += (int)(characterSpacing * last.Glyph.Width);
+                else if (spacingUnit == SpacingUnit.FontSize)
+                    x += (int)(characterSpacing * FontSize) * GlyphScaleX;
+                next = last.Index + 1;
+            }
+            else
+            {
+                for (int i = index; i >= 0; i--)
+                {
+                    int max = allTextLines[i].MaxIndex();
+                    if (max == -1) continue;
+                    next = max + 1;
+                    break;
+                }
+            }
+            line.AddGlyphPlacement(new GlyphPlacement(overflowExtensionComponent.GetEllipsisGlyph(),
+                x, 0f, next, true, null));
         }
 
         // RVA: 0x191B718
@@ -1019,7 +1518,7 @@ namespace Jigbox.Components
                         overflowExtensionComponent.SetEllipsisParameter(
                             lineIndex - 1, characterSpacing, spacingUnit);            // 0x191BAA8
 
-                        workflow.RequireProcess(WorkflowProcess.EllipsisCalculate, true); // 0x191BAC4
+                        model.RequireProcess(WorkflowProcess.EllipsisCalculate, true); // 0x191BAC4
                         return;                                                       // 0x191BAC8
                     }
 
@@ -1132,8 +1631,8 @@ namespace Jigbox.Components
                 return;
             }
 
-            bool necessary = workflow.IsNecessaryProcess(WorkflowProcess.Rendering);   // 0x191BDF4
-            workflow.RequireProcess(WorkflowProcess.FontTextureUVUpdate, true);        // 0x191BE14
+            bool necessary = model.IsNecessaryProcess(WorkflowProcess.Rendering);   // 0x191BDF4
+            model.RequireProcess(WorkflowProcess.FontTextureUVUpdate, true);        // 0x191BE14
 
             if (!necessary)                                       // 0x191BE18
             {
@@ -1161,7 +1660,7 @@ namespace Jigbox.Components
         public void CalculateLayout(bool isPlacedGlyph = false)
         {
             // 0x19160F0：需要计算省略号时走带省略号的排版分支
-            if (workflow.CanExecuteProcess(WorkflowProcess.EllipsisCalculate))
+            if (model.CanExecuteProcess(WorkflowProcess.EllipsisCalculate))
             {
                 float ellipsisWidth = horizontalOverflow == HorizontalWrapMode.Wrap
                     ? Mathf.Max(0f, rectTransform.rect.width)    // 0x1916198–0x19161F4
@@ -1175,15 +1674,15 @@ namespace Jigbox.Components
                     measurer.InvalidateCache();                  // 0x1916214
                 }
 
-                workflow.RequireProcess(WorkflowProcess.LinesOffsetYCalculate, true);         // 0x191622C (6)
-                workflow.RequireProcess(WorkflowProcess.TextLinesPositionXCalculate, true);   // 0x1916244 (5)
-                workflow.ProcessExecuted(WorkflowProcess.EllipsisCalculate);                  // 0x1916258 (8)
+                model.RequireProcess(WorkflowProcess.LinesOffsetYCalculate, true);         // 0x191622C (6)
+                model.RequireProcess(WorkflowProcess.TextLinesPositionXCalculate, true);   // 0x1916244 (5)
+                model.ProcessExecuted(WorkflowProcess.EllipsisCalculate);                  // 0x1916258 (8)
             }
             else
             {
                 CheckRecalculateByRectTransform();               // 0x1916110
 
-                if (workflow.CanExecuteProcess(WorkflowProcess.GlyphPlacement))   // 0x1916124 (9)
+                if (model.CanExecuteProcess(WorkflowProcess.GlyphPlacement))   // 0x1916124 (9)
                 {
                     if (overflowExtensionComponent != null)      // 0x191615C
                     {
@@ -1197,7 +1696,7 @@ namespace Jigbox.Components
                     CreateAllTextLines(width);                     // 0x19162C4
                     CreateHorizontalLayoutedElements();            // 0x19162CC
 
-                    workflow.ProcessExecuted(WorkflowProcess.GlyphPlacement);   // 0x19162E0 (9)
+                    model.ProcessExecuted(WorkflowProcess.GlyphPlacement);   // 0x19162E0 (9)
 
                     if (measurer != null)                          // 0x19162E4
                     {
@@ -1209,7 +1708,7 @@ namespace Jigbox.Components
             }
 
             // 0x19162F8：行 Y 偏移
-            if (workflow.CanExecuteProcess(WorkflowProcess.LinesOffsetYCalculate))   // 0x1916308 (6)
+            if (model.CanExecuteProcess(WorkflowProcess.LinesOffsetYCalculate))   // 0x1916308 (6)
             {
                 CalculateLinesOffsetY();                         // 0x1916314
 
@@ -1225,13 +1724,13 @@ namespace Jigbox.Components
                     }
                 }
 
-                workflow.RequireProcess(WorkflowProcess.DisplayableElementIndexCalculate, true);   // 0x191644C (4)
-                workflow.RequireProcess(WorkflowProcess.CurrentOffsetYCalculate, true);           // 0x1916464 (3)
-                workflow.ProcessExecuted(WorkflowProcess.LinesOffsetYCalculate);                   // 0x1916478 (6)
+                model.RequireProcess(WorkflowProcess.DisplayableElementIndexCalculate, true);   // 0x191644C (4)
+                model.RequireProcess(WorkflowProcess.CurrentOffsetYCalculate, true);           // 0x1916464 (3)
+                model.ProcessExecuted(WorkflowProcess.LinesOffsetYCalculate);                   // 0x1916478 (6)
             }
 
             // 0x191647C：行 X 对齐与 Justify 偏移
-            if (workflow.CanExecuteProcess(WorkflowProcess.TextLinesPositionXCalculate))   // 0x191648C (5)
+            if (model.CanExecuteProcess(WorkflowProcess.TextLinesPositionXCalculate))   // 0x191648C (5)
             {
                 CalculateTextLinesPositionX();                   // 0x1916498
 
@@ -1250,39 +1749,39 @@ namespace Jigbox.Components
                     }
                 }
 
-                workflow.RequireProcess(WorkflowProcess.DisplayableElementIndexCalculate, true);   // 0x1916654 (4)
-                workflow.ProcessExecuted(WorkflowProcess.TextLinesPositionXCalculate);            // 0x1916668 (5)
+                model.RequireProcess(WorkflowProcess.DisplayableElementIndexCalculate, true);   // 0x1916654 (4)
+                model.ProcessExecuted(WorkflowProcess.TextLinesPositionXCalculate);            // 0x1916668 (5)
             }
 
             // 0x191666C：可见元素索引
-            if (workflow.CanExecuteProcess(WorkflowProcess.DisplayableElementIndexCalculate))   // 0x191667C (4)
+            if (model.CanExecuteProcess(WorkflowProcess.DisplayableElementIndexCalculate))   // 0x191667C (4)
             {
-                workflow.ProcessExecuted(WorkflowProcess.EllipsisCalculate);   // 0x1916694 (8)
+                model.ProcessExecuted(WorkflowProcess.EllipsisCalculate);   // 0x1916694 (8)
                 PickUpDisplayableHorizontalLayoutedElements();                 // 0x191669C
 
-                if (workflow.CanExecuteProcess(WorkflowProcess.EllipsisCalculate))   // 0x19166B0
+                if (model.CanExecuteProcess(WorkflowProcess.EllipsisCalculate))   // 0x19166B0
                 {
                     CalculateLayout(isPlacedGlyph);                                 // 0x19166C0：递归一次
                     return;
                 }
 
-                workflow.ProcessExecuted(WorkflowProcess.DisplayableElementIndexCalculate);   // 0x19166D8 (4)
+                model.ProcessExecuted(WorkflowProcess.DisplayableElementIndexCalculate);   // 0x19166D8 (4)
             }
 
             // 0x19166DC：当前可见偏移
-            if (workflow.CanExecuteProcess(WorkflowProcess.CurrentOffsetYCalculate))   // 0x19166EC (3)
+            if (model.CanExecuteProcess(WorkflowProcess.CurrentOffsetYCalculate))   // 0x19166EC (3)
             {
                 offsetY = CalculateCurrentOffsetY();             // 0x19166F8
-                workflow.ProcessExecuted(WorkflowProcess.CurrentOffsetYCalculate);   // 0x1916710 (3)
+                model.ProcessExecuted(WorkflowProcess.CurrentOffsetYCalculate);   // 0x1916710 (3)
             }
 
             // 0x1916714：内联图片定位
-            if (workflow.CanExecuteProcess(WorkflowProcess.InlineImagePlacement))   // 0x1916724 (2)
+            if (model.CanExecuteProcess(WorkflowProcess.InlineImagePlacement))   // 0x1916724 (2)
             {
                 if (!CanvasUpdateRegistry.IsRebuildingGraphics())                   // 0x1916750
                 {
                     PlacementInlineImage();                                          // 0x191675C
-                    workflow.ProcessExecuted(WorkflowProcess.InlineImagePlacement);  // 0x1916770 (2)
+                    model.ProcessExecuted(WorkflowProcess.InlineImagePlacement);  // 0x1916770 (2)
                 }
             }
 
@@ -1291,12 +1790,12 @@ namespace Jigbox.Components
             // 0x1916788：顶点/字体纹理更新
             if (isPlacedGlyph)
             {
-                workflow.ProcessExecuted(WorkflowProcess.FontTextureUVUpdate);   // 0x19167BC (1)
+                model.ProcessExecuted(WorkflowProcess.FontTextureUVUpdate);   // 0x19167BC (1)
             }
-            else if (workflow.CanExecuteProcess(WorkflowProcess.FontTextureUVUpdate))   // 0x191679C
+            else if (model.CanExecuteProcess(WorkflowProcess.FontTextureUVUpdate))   // 0x191679C
             {
                 UpdateGlyph();                                                   // 0x19167A8
-                workflow.ProcessExecuted(WorkflowProcess.FontTextureUVUpdate);   // 0x19167BC
+                model.ProcessExecuted(WorkflowProcess.FontTextureUVUpdate);   // 0x19167BC
             }
 
             // 0x19167C0：批处理后的尺寸变化
@@ -1315,26 +1814,26 @@ namespace Jigbox.Components
         {
             CheckSqueezeAndShrinkByRectTransform();                         // 0x1915F20
 
-            if (workflow.CanExecuteProcess(WorkflowProcess.LogicalLinesCreate))   // 0x1915F34 (14)
+            if (model.CanExecuteProcess(WorkflowProcess.LogicalLinesCreate))   // 0x1915F34 (14)
             {
                 CreateLogicalLines();                                       // 0x1915F40
-                workflow.ProcessExecuted(WorkflowProcess.LogicalLinesCreate);
+                model.ProcessExecuted(WorkflowProcess.LogicalLinesCreate);
             }
 
-            if (workflow.CanExecuteProcess(WorkflowProcess.RequestGlyphSpecsCreate))   // 0x1915F68 (13)
+            if (model.CanExecuteProcess(WorkflowProcess.RequestGlyphSpecsCreate))   // 0x1915F68 (13)
             {
                 CreateRequestGlyphSpecs();                                  // 0x1915F74
-                workflow.ProcessExecuted(WorkflowProcess.RequestGlyphSpecsCreate);
+                model.ProcessExecuted(WorkflowProcess.RequestGlyphSpecsCreate);
             }
 
-            if (workflow.CanExecuteProcess(WorkflowProcess.CreateGlyph))    // 0x1915F9C (12)
+            if (model.CanExecuteProcess(WorkflowProcess.CreateGlyph))    // 0x1915F9C (12)
             {
                 if (!CreateGlyphs())                                        // 0x1915FA8
                 {
                     return false;                                           // 0x191606C
                 }
 
-                workflow.ProcessExecuted(WorkflowProcess.CreateGlyph);
+                model.ProcessExecuted(WorkflowProcess.CreateGlyph);
 
                 if (AlreadyCalculatedLayout)                                // 0x1915FC8
                 {
@@ -1342,30 +1841,30 @@ namespace Jigbox.Components
                 }
             }
 
-            if (workflow.CanExecuteProcess(WorkflowProcess.Squeeze))        // 0x1915FE8 (11)
+            if (model.CanExecuteProcess(WorkflowProcess.Squeeze))        // 0x1915FE8 (11)
             {
                 bool squeezed = SqueezeIfNeeded();                          // 0x1915FF4
 
                 if (squeezed)
                 {
-                    workflow.RequireProcess(WorkflowProcess.LogicalLinesCreate, true);   // 0x1916054
+                    model.RequireProcess(WorkflowProcess.LogicalLinesCreate, true);   // 0x1916054
                     return true;                                            // 0x1916070 (w19 = 1)
                 }
 
-                workflow.ProcessExecuted(WorkflowProcess.Squeeze);          // 0x1916010
+                model.ProcessExecuted(WorkflowProcess.Squeeze);          // 0x1916010
             }
 
-            if (workflow.CanExecuteProcess(WorkflowProcess.Shrink))         // 0x1916024 (10)
+            if (model.CanExecuteProcess(WorkflowProcess.Shrink))         // 0x1916024 (10)
             {
                 bool shrinked = ShrinkIfNeeded();                           // 0x1916030
 
                 if (shrinked)
                 {
-                    workflow.RequireProcess(WorkflowProcess.LogicalLinesCreate, true);   // 0x1916054
+                    model.RequireProcess(WorkflowProcess.LogicalLinesCreate, true);   // 0x1916054
                     return true;
                 }
 
-                workflow.ProcessExecuted(WorkflowProcess.Shrink);           // 0x1916068
+                model.ProcessExecuted(WorkflowProcess.Shrink);           // 0x1916068
             }
 
             return false;                                                   // 0x191606C
@@ -1413,13 +1912,13 @@ namespace Jigbox.Components
                     break;
 
                 case TextViewOverflowExtension.SqueezeAndShrinkCriterionSize.AllLineHeight:
-                    workflow.ProcessExecuted(WorkflowProcess.Squeeze);      // 0x1918E58 (11)
-                    workflow.ProcessExecuted(WorkflowProcess.Shrink);       // 0x1918E6C (10)
+                    model.ProcessExecuted(WorkflowProcess.Squeeze);      // 0x1918E58 (11)
+                    model.ProcessExecuted(WorkflowProcess.Shrink);       // 0x1918E6C (10)
 
                     parameter = new TextViewOverflowExtension.SqueezeAllLineHeightParameter(
                         glyphScaleX, GetPreferredHeight(PreferredHeightType.AllLine));   // 0x1918E74/0x1918E9C
 
-                    workflow.RequireProcess(WorkflowProcess.Shrink, true);  // 0x1918EB4 (10)
+                    model.RequireProcess(WorkflowProcess.Shrink, true);  // 0x1918EB4 (10)
                     break;
 
                 default:
@@ -1473,7 +1972,7 @@ namespace Jigbox.Components
                     break;
 
                 case TextViewOverflowExtension.SqueezeAndShrinkCriterionSize.AllLineHeight:
-                    workflow.ProcessExecuted(WorkflowProcess.Shrink);       // 0x191931C (10)
+                    model.ProcessExecuted(WorkflowProcess.Shrink);       // 0x191931C (10)
 
                     float necessaryHeight = GetPreferredHeight(PreferredHeightType.AllLine);          // 0x1919328
                     float logicalLineHeight = GetPreferredHeight(PreferredHeightType.AllLogicalLine); // 0x1919338
@@ -1542,7 +2041,7 @@ namespace Jigbox.Components
 
             ParseText();
 
-            while (workflow.IsNecessaryProcess(WorkflowProcess.CreateGlyph))
+            while (model.IsNecessaryProcess(WorkflowProcess.CreateGlyph))
             {
                 // 原实现直接循环；当 allGlyphSpecs 为空时 CreateGlyphs 返回 false，
                 // CreateGlyph 标志不会被清除而会死循环。这里在失败时退出。
@@ -1566,7 +2065,7 @@ namespace Jigbox.Components
                 return;
             }
 
-            if (workflow.IsNecessaryProcess(WorkflowProcess.DisplayableElementIndexCalculate))
+            if (model.IsNecessaryProcess(WorkflowProcess.DisplayableElementIndexCalculate))
             {
                 ForceUpdate();
             }

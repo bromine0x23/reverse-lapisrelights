@@ -1,74 +1,76 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  AkBankCallbackInfo（Wwise SWIG 回调信息包装器，全局命名空间）
-//  来源：Il2CppDumper 元数据 + libil2cpp.so
-//  说明：仅还原 AkCallbackManager 使用的构造/setCPtr/getter 成员；
-//        SWIG 对基类指针的 upcast 以同一 cPtr 简化。
-// =============================================================================
-
+// Wwise SWIG — Assembly-CSharp 1.5.0, ARM64
 using System;
 
 public class AkBankCallbackInfo : IDisposable
 {
-    private IntPtr swigCPtr;      // 0x10
-    protected bool swigCMemOwn;   // 0x18
+    private IntPtr swigCPtr; // 0x10
+    protected bool swigCMemOwn; // 0x18
 
+    // RVA: 0x1FC6730
     internal AkBankCallbackInfo(IntPtr cPtr, bool cMemoryOwn)
     {
-        swigCPtr = cPtr;
         swigCMemOwn = cMemoryOwn;
+        swigCPtr = cPtr;
     }
 
-    public AkBankCallbackInfo() : this(AkSoundEnginePINVOKE.CSharp_new_AkBankCallbackInfo(), true)
-    {
-    }
-
+    // RVA: 0x1FC6770
     internal static IntPtr getCPtr(AkBankCallbackInfo obj)
     {
         return obj == null ? IntPtr.Zero : obj.swigCPtr;
     }
 
+    // RVA: 0x1FC67C0
     internal virtual void setCPtr(IntPtr cPtr)
     {
+        Dispose();
         swigCPtr = cPtr;
     }
 
-    public uint get_bankID()
-    {
-        return AkSoundEnginePINVOKE.CSharp_AkBankCallbackInfo_bankID_get(getCPtr(this));
-    }
-
-    public IntPtr get_inMemoryBankPtr()
-    {
-        return AkSoundEnginePINVOKE.CSharp_AkBankCallbackInfo_inMemoryBankPtr_get(getCPtr(this));
-    }
-
-    public AKRESULT get_loadResult()
-    {
-        return (AKRESULT)AkSoundEnginePINVOKE.CSharp_AkBankCallbackInfo_loadResult_get(getCPtr(this));
-    }
-
+    // RVA: 0x1FC67F4
     ~AkBankCallbackInfo()
     {
-        Dispose(false);
+        Dispose();
     }
 
+    // RVA: 0x1FC6864
     public virtual void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
+        lock (this)
+        {
+            if (swigCPtr != IntPtr.Zero)
+            {
+                if (swigCMemOwn)
+                {
+                    swigCMemOwn = false;
+                    AkSoundEnginePINVOKE.CSharp_delete_AkBankCallbackInfo(swigCPtr);
+                }
+                swigCPtr = IntPtr.Zero;
+            }
+            GC.SuppressFinalize(this);
+        }
     }
 
-    protected virtual void Dispose(bool disposing)
+    // RVA: 0x1FC6990
+    public uint bankID
     {
-        if (swigCPtr != IntPtr.Zero)
-        {
-            if (swigCMemOwn)
-            {
-                swigCMemOwn = false;
-                AkSoundEnginePINVOKE.CSharp_delete_AkBankCallbackInfo(swigCPtr);
-            }
-            swigCPtr = IntPtr.Zero;
-        }
+        get { return AkSoundEnginePINVOKE.CSharp_AkBankCallbackInfo_bankID_get(swigCPtr); }
+    }
+
+    // RVA: 0x1FC69FC
+    public IntPtr inMemoryBankPtr
+    {
+        get { return AkSoundEnginePINVOKE.CSharp_AkBankCallbackInfo_inMemoryBankPtr_get(swigCPtr); }
+    }
+
+    // RVA: 0x1FC6A68
+    public AKRESULT loadResult
+    {
+        get { return (AKRESULT)AkSoundEnginePINVOKE.CSharp_AkBankCallbackInfo_loadResult_get(swigCPtr); }
+    }
+
+    // RVA: 0x1FC6AD4
+    public AkBankCallbackInfo()
+        : this(AkSoundEnginePINVOKE.CSharp_new_AkBankCallbackInfo(), true)
+    {
     }
 }
