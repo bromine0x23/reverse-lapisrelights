@@ -14,21 +14,22 @@ public sealed class InterpVector4 : InterpValue<Vector4>
 	{
 	}
 // RVA: 0x17636C0
-	public InterpVector4(Vector4 DefaulValue)
+	public InterpVector4(Vector4 DefaulValue) : base(DefaulValue)
 	{
 	}
 // RVA: 0x1763740
 	protected override void Interp(Vector4 from, Vector4 to, float t)
 	{
+		value = from + (to - from) * t;
 	}
 // RVA: 0x1763770
 	public static implicit operator Vector2(InterpVector4 prop)
 	{
-		return default(Vector2);
+		return prop.value;
 	}
 // RVA: 0x1763804
 	public static implicit operator Vector3(InterpVector4 prop)
 	{
-		return default(Vector3);
+		return prop.value;
 	}
 }

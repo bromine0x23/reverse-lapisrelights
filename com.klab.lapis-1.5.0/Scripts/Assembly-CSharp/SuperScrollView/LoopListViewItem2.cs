@@ -9,8 +9,8 @@ namespace SuperScrollView
 {
 public class LoopListViewItem2 : MonoBehaviour
 {
-	private int mItemIndex;
-	private int mItemId;
+	private int mItemIndex = -1;
+	private int mItemId = -1;
 	private LoopListView2 mParentListView;
 	private bool mIsInitHandlerCalled;
 	private string mItemPrefabName;
@@ -29,11 +29,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB778
 		get
 		{
-			return null;
+			return mUserObjectData;
 		}
 // RVA: 0x1ACB780
 		set
 		{
+			mUserObjectData = value;
 		}
 	}
 	public int UserIntData1
@@ -41,11 +42,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB788
 		get
 		{
-			return default(int);
+			return mUserIntData1;
 		}
 // RVA: 0x1ACB790
 		set
 		{
+			mUserIntData1 = value;
 		}
 	}
 	public int UserIntData2
@@ -53,11 +55,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB798
 		get
 		{
-			return default(int);
+			return mUserIntData2;
 		}
 // RVA: 0x1ACB7A0
 		set
 		{
+			mUserIntData2 = value;
 		}
 	}
 	public string UserStringData1
@@ -65,11 +68,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB7A8
 		get
 		{
-			return null;
+			return mUserStringData1;
 		}
 // RVA: 0x1ACB7B0
 		set
 		{
+			mUserStringData1 = value;
 		}
 	}
 	public string UserStringData2
@@ -77,11 +81,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB7B8
 		get
 		{
-			return null;
+			return mUserStringData2;
 		}
 // RVA: 0x1ACB7C0
 		set
 		{
+			mUserStringData2 = value;
 		}
 	}
 	public float DistanceWithViewPortSnapCenter
@@ -89,11 +94,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB7C8
 		get
 		{
-			return default(float);
+			return mDistanceWithViewPortSnapCenter;
 		}
 // RVA: 0x1ACB7D0
 		set
 		{
+			mDistanceWithViewPortSnapCenter = value;
 		}
 	}
 	public float StartPosOffset
@@ -101,11 +107,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB7D8
 		get
 		{
-			return default(float);
+			return mStartPosOffset;
 		}
 // RVA: 0x1ACB7E0
 		set
 		{
+			mStartPosOffset = value;
 		}
 	}
 	public int ItemCreatedCheckFrameCount
@@ -113,11 +120,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB7E8
 		get
 		{
-			return default(int);
+			return mItemCreatedCheckFrameCount;
 		}
 // RVA: 0x1ACB7F0
 		set
 		{
+			mItemCreatedCheckFrameCount = value;
 		}
 	}
 	public float Padding
@@ -125,11 +133,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB7F8
 		get
 		{
-			return default(float);
+			return mPadding;
 		}
 // RVA: 0x1ACB800
 		set
 		{
+			mPadding = value;
 		}
 	}
 	public RectTransform CachedRectTransform
@@ -137,7 +146,9 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1AC3FA4
 		get
 		{
-			return null;
+			if (mCachedRectTransform == null)
+				mCachedRectTransform = gameObject.GetComponent<RectTransform>();
+			return mCachedRectTransform;
 		}
 	}
 	public string ItemPrefabName
@@ -145,11 +156,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB808
 		get
 		{
-			return null;
+			return mItemPrefabName;
 		}
 // RVA: 0x1ACB810
 		set
 		{
+			mItemPrefabName = value;
 		}
 	}
 	public int ItemIndex
@@ -157,11 +169,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB818
 		get
 		{
-			return default(int);
+			return mItemIndex;
 		}
 // RVA: 0x1ACB820
 		set
 		{
+			mItemIndex = value;
 		}
 	}
 	public int ItemId
@@ -169,11 +182,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB828
 		get
 		{
-			return default(int);
+			return mItemId;
 		}
 // RVA: 0x1ACB830
 		set
 		{
+			mItemId = value;
 		}
 	}
 	public bool IsInitHandlerCalled
@@ -181,11 +195,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB838
 		get
 		{
-			return default(bool);
+			return mIsInitHandlerCalled;
 		}
 // RVA: 0x1ACB840
 		set
 		{
+			mIsInitHandlerCalled = value;
 		}
 	}
 	public LoopListView2 ParentListView
@@ -193,11 +208,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB84C
 		get
 		{
-			return null;
+			return mParentListView;
 		}
 // RVA: 0x1ACB854
 		set
 		{
+			mParentListView = value;
 		}
 	}
 	public float TopY
@@ -205,7 +221,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB22C
 		get
 		{
-			return default(float);
+			switch (mParentListView.ArrangeType)
+			{
+				case ListItemArrangeType.TopToBottom: return CachedRectTransform.localPosition.y;
+				case ListItemArrangeType.BottomToTop: return CachedRectTransform.localPosition.y + CachedRectTransform.rect.height;
+				default: return 0f;
+			}
 		}
 	}
 	public float BottomY
@@ -213,7 +234,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB2DC
 		get
 		{
-			return default(float);
+			switch (mParentListView.ArrangeType)
+			{
+				case ListItemArrangeType.TopToBottom: return CachedRectTransform.localPosition.y - CachedRectTransform.rect.height;
+				case ListItemArrangeType.BottomToTop: return CachedRectTransform.localPosition.y;
+				default: return 0f;
+			}
 		}
 	}
 	public float LeftX
@@ -221,7 +247,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB38C
 		get
 		{
-			return default(float);
+			switch (mParentListView.ArrangeType)
+			{
+				case ListItemArrangeType.LeftToRight: return CachedRectTransform.localPosition.x;
+				case ListItemArrangeType.RightToLeft: return CachedRectTransform.localPosition.x - CachedRectTransform.rect.width;
+				default: return 0f;
+			}
 		}
 	}
 	public float RightX
@@ -229,7 +260,12 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1ACB43C
 		get
 		{
-			return default(float);
+			switch (mParentListView.ArrangeType)
+			{
+				case ListItemArrangeType.LeftToRight: return CachedRectTransform.localPosition.x + CachedRectTransform.rect.width;
+				case ListItemArrangeType.RightToLeft: return CachedRectTransform.localPosition.x;
+				default: return 0f;
+			}
 		}
 	}
 	public float ItemSize
@@ -237,7 +273,7 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1AC8E7C
 		get
 		{
-			return default(float);
+			return mParentListView.IsVertList ? CachedRectTransform.rect.height : CachedRectTransform.rect.width;
 		}
 	}
 	public float ItemSizeWithPadding
@@ -245,7 +281,7 @@ public class LoopListViewItem2 : MonoBehaviour
 // RVA: 0x1AC8E54
 		get
 		{
-			return default(float);
+			return ItemSize + mPadding;
 		}
 	}
 // RVA: 0x1ACB85C

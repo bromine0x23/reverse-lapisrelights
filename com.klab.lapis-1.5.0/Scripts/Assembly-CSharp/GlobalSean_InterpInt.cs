@@ -13,11 +13,12 @@ public sealed class InterpInt : InterpValue<int>
 	{
 	}
 // RVA: 0x1763118
-	public InterpInt(int DefaulValue)
+	public InterpInt(int DefaulValue) : base(DefaulValue)
 	{
 	}
 // RVA: 0x1763178
 	protected override void Interp(int from, int to, float t)
 	{
+		value = (int)(from + (to - from) * t);
 	}
 }

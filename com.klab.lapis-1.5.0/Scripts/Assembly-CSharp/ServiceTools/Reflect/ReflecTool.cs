@@ -50,16 +50,16 @@ namespace ServiceTools.Reflect
             return result;
         }
 
-        public static bool HasAttribute<T>(MemberInfo field) where T : Attribute
+        public static bool HasAttribute<T>(MemberInfo field) where T : class
             => field != null && field.IsDefined(typeof(T), true);
 
-        public static T GetAttribute<T>(MemberInfo field) where T : Attribute
+        public static T GetAttribute<T>(MemberInfo field) where T : class
             => GetAttribute(field, typeof(T)) as T;
 
-        public static bool HasAttribute<T>(Type type) where T : Attribute
+        public static bool HasAttribute<T>(Type type) where T : class
             => HasAttribute(type, typeof(T));
 
-        public static T GetAttribute<T>(Type type) where T : Attribute
+        public static T GetAttribute<T>(Type type) where T : class
             => GetAttribute(type, typeof(T)) as T;
 
         // RVA: 0x17D3B88
@@ -78,9 +78,10 @@ namespace ServiceTools.Reflect
         public static Attribute GetAttribute(Type type, Type attribute)
             => type == null || attribute == null ? null : Attribute.GetCustomAttribute(type, attribute);
 
-        public static T Instantiate<T>() => (T)Instantiate(typeof(T));
+        public static T Instantiate<T>() where T : class => (T)Instantiate(typeof(T));
 
         public static T Instantiate<T>(Type[] parameterTypes, object[] parameters)
+            where T : class
             => (T)Instantiate(typeof(T), parameterTypes, parameters);
 
         // RVA: 0x17D4154
@@ -98,6 +99,7 @@ namespace ServiceTools.Reflect
         }
 
         public static List<T> Instantiate<T>(List<Type> types)
+            where T : class
         {
             List<T> result = new List<T>();
             if (types == null) return result;

@@ -11,8 +11,9 @@ using UnityEngine;
 
 [Serializable]
 public class SerializablePolymorphicList<PARENT, CHILD1, CHILD2> : ISerializationCallbackReceiver, IEnumerable<PARENT>
-    where CHILD1 : PARENT
-    where CHILD2 : PARENT
+    where PARENT : class
+    where CHILD1 : class, PARENT
+    where CHILD2 : class, PARENT
 {
     [SerializeField]
     private List<PARENT> m_List;

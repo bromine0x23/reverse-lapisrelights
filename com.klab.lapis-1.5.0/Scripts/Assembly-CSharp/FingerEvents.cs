@@ -221,7 +221,7 @@ public abstract class FingerEventDetector : MonoBehaviour
     }
 }
 
-public abstract class FingerEventDetector<T> : FingerEventDetector
+public abstract class FingerEventDetector<T> : FingerEventDetector where T : FingerEvent, new()
 {
     private List<T> fingerEventsList;   // 0x98
 

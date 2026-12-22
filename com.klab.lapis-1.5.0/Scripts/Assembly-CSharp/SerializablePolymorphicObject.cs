@@ -9,8 +9,9 @@ using UnityEngine;
 
 [Serializable]
 public class SerializablePolymorphicObject<PARENT, CHILD1, CHILD2> : ISerializationCallbackReceiver
-    where CHILD1 : PARENT
-    where CHILD2 : PARENT
+    where PARENT : class
+    where CHILD1 : class, PARENT
+    where CHILD2 : class, PARENT
 {
     protected PARENT m_Object;
     private CHILD1 m_Child1;
@@ -47,8 +48,9 @@ public class SerializablePolymorphicObject<PARENT, CHILD1, CHILD2> : ISerializat
 
 [Serializable]
 public class SerializablePolymorphicDictionary<KEY, VALUE, CHILD1, CHILD2> : Dictionary<KEY, VALUE>, ISerializationCallbackReceiver
-    where CHILD1 : VALUE
-    where CHILD2 : VALUE
+    where VALUE : class
+    where CHILD1 : class, VALUE
+    where CHILD2 : class, VALUE
 {
     private List<KEY> m_Child1Keys = new List<KEY>();
     private List<CHILD1> m_Child1Values = new List<CHILD1>();

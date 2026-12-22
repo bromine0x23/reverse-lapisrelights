@@ -13,7 +13,7 @@ using System.Collections.Generic;
 namespace Oz.GameFramework.Runtime
 {
     /// <summary>单键对象栈缓存：取出时 Pop，回收时 Reset 后 Push。</summary>
-    public class CachePool<T>
+    public class CachePool<T> where T : class, ICacheable
     {
         private Stack<T> m_Objects;
 
@@ -50,7 +50,7 @@ namespace Oz.GameFramework.Runtime
     }
 
     /// <summary>按 key 分组的对象栈缓存。</summary>
-    public class CachePool<K, V>
+    public class CachePool<K, V> where V : class, ICacheable<K>
     {
         private Dictionary<K, Stack<V>> m_Objects;
 

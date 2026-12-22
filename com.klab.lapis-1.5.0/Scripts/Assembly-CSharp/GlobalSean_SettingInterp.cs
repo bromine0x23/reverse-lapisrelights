@@ -18,10 +18,14 @@ public abstract class SettingInterp : ScriptableObject, ISettingInterp
 // RVA: 0x17D6074
 	public virtual void Start()
 	{
+		OnStart?.Invoke();
 	}
 // RVA: 0x17D6088
 	public void End()
 	{
+		From = null;
+		To = null;
+		OnEnd?.Invoke();
 	}
 	public abstract void UpdateSettingInterp();
 // RVA: 0x17D60E8

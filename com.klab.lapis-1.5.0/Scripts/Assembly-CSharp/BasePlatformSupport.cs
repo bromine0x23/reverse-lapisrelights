@@ -8,7 +8,7 @@
 using System;
 using UnityEngine;
 
-public class BasePlatformSupport<T>
+public class BasePlatformSupport<T> where T : new()
 {
     private static T _instance;
 

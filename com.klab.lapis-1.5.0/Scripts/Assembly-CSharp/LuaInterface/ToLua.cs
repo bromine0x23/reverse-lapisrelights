@@ -840,7 +840,7 @@ namespace LuaInterface
                         return null;
         }
 
-        public static object CheckObject<T>(IntPtr L, int stackPos)
+        public static object CheckObject<T>(IntPtr L, int stackPos) where T : class
         {
                         int udata = LuaDLL.tolua_rawnetobj(L, stackPos);
 
@@ -959,7 +959,7 @@ namespace LuaInterface
                         return ToLayerMask(L, stackPos);
         }
 
-        public static T CheckValue<T>(IntPtr L, int stackPos)
+        public static T CheckValue<T>(IntPtr L, int stackPos) where T : struct
         {
                         return StackTraits<T>.Check(L, stackPos);
         }
@@ -1200,7 +1200,7 @@ namespace LuaInterface
             }
         }
 
-        public static T[] CheckObjectArray<T>(IntPtr L, int stackPos)
+        public static T[] CheckObjectArray<T>(IntPtr L, int stackPos) where T : class
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
             int top = 0;
@@ -1237,7 +1237,7 @@ namespace LuaInterface
                         }
         }
 
-        public static T[] CheckStructArray<T>(IntPtr L, int stackPos)
+        public static T[] CheckStructArray<T>(IntPtr L, int stackPos) where T : struct
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
             int top = 0;
@@ -1313,7 +1313,7 @@ namespace LuaInterface
             }
         }
 
-        public static T[] CheckNumberArray<T>(IntPtr L, int stackPos)
+        public static T[] CheckNumberArray<T>(IntPtr L, int stackPos) where T : struct
         {
             // CheckNumberArray<int> 0x25E57D0
             switch (LuaDLL.lua_type(L, stackPos))
@@ -1496,7 +1496,7 @@ namespace LuaInterface
                         return list;
         }
 
-        public static T[] ToParamsNumber<T>(IntPtr L, int stackPos, int count)
+        public static T[] ToParamsNumber<T>(IntPtr L, int stackPos, int count) where T : struct
         {
                         if (count <= 0)
                         {
@@ -1555,7 +1555,7 @@ namespace LuaInterface
                         return list;
         }
 
-        public static T[] CheckParamsNumber<T>(IntPtr L, int stackPos, int count)
+        public static T[] CheckParamsNumber<T>(IntPtr L, int stackPos, int count) where T : struct
         {
                         if (count <= 0)
                         {
@@ -1675,7 +1675,7 @@ namespace LuaInterface
                         }
         }
 
-        public static T[] ToNumberArray<T>(IntPtr L, int stackPos)
+        public static T[] ToNumberArray<T>(IntPtr L, int stackPos) where T : struct
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
             int top = 0;
@@ -1816,7 +1816,7 @@ namespace LuaInterface
                         }
         }
 
-        public static T[] ToObjectArray<T>(IntPtr L, int stackPos)
+        public static T[] ToObjectArray<T>(IntPtr L, int stackPos) where T : class
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
             int top = 0;
@@ -1852,7 +1852,7 @@ namespace LuaInterface
                         }
         }
 
-        public static T[] ToStructArray<T>(IntPtr L, int stackPos)
+        public static T[] ToStructArray<T>(IntPtr L, int stackPos) where T : struct
         {
                         LuaTypes luatype = LuaDLL.lua_type(L, stackPos);
             int top = 0;
@@ -2219,7 +2219,7 @@ namespace LuaInterface
                         LuaDLL.tolua_pushnewudata(L, reference, index);
         }
 
-        public static void PushValue<T>(IntPtr L, T v)
+        public static void PushValue<T>(IntPtr L, T v) where T : struct
         {
                         StackTraits<T>.Push(L, v);
         }

@@ -66,6 +66,7 @@ namespace Oz.Timeline
         // RVA: 0x1544770（泛型共享，实例：IMaterialPropertyBlockModifier / object）
         [Extension]
         public static T GetBindingInterface<T>(TrackAsset trackAsset, PlayableDirector director)
+            where T : class, ITimelineBinding
         {
             if (director == null)
             {

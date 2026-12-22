@@ -29,7 +29,7 @@ namespace Oz.GameFramework.Runtime
     }
 
     /// <summary>对象池：栈式复用，空时经 Activator 新建。</summary>
-    public class SpawnPool<T>
+    public class SpawnPool<T> where T : new()
     {
         private Stack<T> m_Objects;
 

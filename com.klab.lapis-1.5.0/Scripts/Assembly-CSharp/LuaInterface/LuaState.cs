@@ -1419,7 +1419,7 @@ namespace LuaInterface
         }
 
         // ARM64: 0x136077C, 0x1360874, 0x136095C, 0x1360A34
-        public void PushValue<T>(T v)
+        public void PushValue<T>(T v) where T : struct
         {
             StackTraits<T>.Push(L, v);
         }
@@ -1661,7 +1661,7 @@ namespace LuaInterface
                         return ToLua.CheckByteBuffer(L, stackPos);
         }
 
-        public T[] CheckNumberArray<T>(int stackPos)
+        public T[] CheckNumberArray<T>(int stackPos) where T : struct
         {
                         return ToLua.CheckNumberArray<T>(L, stackPos);
         }

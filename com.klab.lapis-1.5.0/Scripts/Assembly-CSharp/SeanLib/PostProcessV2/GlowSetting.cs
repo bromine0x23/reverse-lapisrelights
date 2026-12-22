@@ -27,7 +27,7 @@ public class GlowSetting : EffectSetting<GlowSetting>
 // RVA: 0x1957094
 		get
 		{
-			return null;
+			return "Glow";
 		}
 	}
 	public override PiplineType Available
@@ -35,7 +35,7 @@ public class GlowSetting : EffectSetting<GlowSetting>
 // RVA: 0x19570DC
 		get
 		{
-			return default(PiplineType);
+			return PiplineType.MRT;
 		}
 	}
 	public override int DebugStepCount
@@ -43,21 +43,30 @@ public class GlowSetting : EffectSetting<GlowSetting>
 // RVA: 0x19570E4
 		get
 		{
-			return default(int);
+			return 2;
 		}
 	}
 // RVA: 0x19570EC
 	public override GlowSetting Clone()
 	{
-		return null;
+		var copy = base.Clone();
+		copy.radius = radius.Clone<InterpFloat>();
+		copy.intensity = intensity.Clone<InterpFloat>();
+		return copy;
 	}
 // RVA: 0x19571C8
 	internal override void Interp(GlowSetting from, GlowSetting to, float t)
 	{
+		base.Interp(from, to, t);
+		glowType = to.glowType;
+		radius.Interp(from.radius, to.radius, t);
+		intensity.Interp(from.intensity, to.intensity, t);
 	}
 // RVA: 0x1957294
 	public GlowSetting()
 	{
+		radius = new InterpFloat(2f);
+		intensity = new InterpFloat(0.7f);
 	}
 }
 

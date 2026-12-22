@@ -15,14 +15,21 @@ public class DirectInterp : ISettingInterp
 // RVA: 0x1743E94
 	public void Start()
 	{
+		OnStart?.Invoke();
 	}
 // RVA: 0x1743EA8
 	public virtual void UpdateSettingInterp()
 	{
+		if (From == null || To == null) return;
+		output.Interp(From, To, 1f);
+		End();
 	}
 // RVA: 0x1743F5C
 	public void End()
 	{
+		From = null;
+		To = null;
+		OnEnd?.Invoke();
 	}
 // RVA: 0x1743FBC
 	public DirectInterp()

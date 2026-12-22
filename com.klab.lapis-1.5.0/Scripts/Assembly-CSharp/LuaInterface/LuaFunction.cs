@@ -747,7 +747,7 @@ namespace LuaInterface
             }
         }
 
-        public void PushValue<T>(T value)
+        public void PushValue<T>(T value) where T : struct
         {
                         try
                         {

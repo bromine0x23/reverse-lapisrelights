@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gesture
+public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gesture, new()
 {
     public delegate void GestureEventHandler(T gesture);
 
@@ -307,7 +307,7 @@ public abstract class GestureRecognizerTS<T> : GestureRecognizer where T : Gestu
     }
 }
 
-public abstract class ContinuousGestureRecognizer<T> : GestureRecognizerTS<T> where T : ContinuousGesture
+public abstract class ContinuousGestureRecognizer<T> : GestureRecognizerTS<T> where T : ContinuousGesture, new()
 {
     // RVA: 0x28D0A90
     protected override void Reset(T gesture)
@@ -329,7 +329,7 @@ public abstract class ContinuousGestureRecognizer<T> : GestureRecognizerTS<T> wh
     protected ContinuousGestureRecognizer() : base() { }
 }
 
-public abstract class DiscreteGestureRecognizer<T> : GestureRecognizerTS<T> where T : DiscreteGesture
+public abstract class DiscreteGestureRecognizer<T> : GestureRecognizerTS<T> where T : DiscreteGesture, new()
 {
     // RVA: 0x257A548
     protected override void OnStateChanged(Gesture sender)
