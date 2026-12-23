@@ -15,8 +15,7 @@ namespace Oz.Timeline
     public static class TrackAssetExtensions
     {
         // RVA: 0x13DCE2C
-        [Extension]
-        public static GameObject GetBindingGameObject(TrackAsset trackAsset, PlayableDirector director)
+        public static GameObject GetBindingGameObject(this TrackAsset trackAsset, PlayableDirector director)
         {
             if (director == null)
             {
@@ -41,8 +40,7 @@ namespace Oz.Timeline
         }
 
         // RVA: 0x15445B8（泛型共享，实例：Actor / ExpressionAnimator / object）
-        [Extension]
-        public static T GetBindingComponent<T>(TrackAsset trackAsset, PlayableDirector director)
+        public static T GetBindingComponent<T>(this TrackAsset trackAsset, PlayableDirector director) where T : Component
         {
             if (director == null)
             {
@@ -50,22 +48,18 @@ namespace Oz.Timeline
             }
 
             Object binding = director.GetGenericBinding(trackAsset);
-            if (binding is T result)
+            T result = binding as T;
+            if (result != null)
             {
                 return result;
             }
 
-            if (binding is Component component)
-            {
-                return component.GetComponent<T>();
-            }
-
-            return default;
+            GameObject go = binding as GameObject;
+            return go != null ? go.GetComponent<T>() : null;
         }
 
         // RVA: 0x1544770（泛型共享，实例：IMaterialPropertyBlockModifier / object）
-        [Extension]
-        public static T GetBindingInterface<T>(TrackAsset trackAsset, PlayableDirector director)
+        public static T GetBindingInterface<T>(this TrackAsset trackAsset, PlayableDirector director)
             where T : class, ITimelineBinding
         {
             if (director == null)
@@ -79,9 +73,10 @@ namespace Oz.Timeline
                 return result;
             }
 
-            if (binding is Component component)
+            GameObject go = binding as GameObject;
+            if (go != null)
             {
-                Component[] components = component.gameObject.GetComponents(typeof(T));
+                Component[] components = go.GetComponents<Component>();
                 for (int i = 0; i < components.Length; i++)
                 {
                     if (components[i] is T found)

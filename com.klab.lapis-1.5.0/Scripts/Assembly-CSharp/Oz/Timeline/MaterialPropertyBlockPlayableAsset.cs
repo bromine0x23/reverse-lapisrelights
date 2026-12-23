@@ -17,7 +17,7 @@ namespace Oz.Timeline
         public string propertyName;
 
         // RVA: 0x13DB3BC
-        public override ClipCaps clipCaps
+        public ClipCaps clipCaps
         {
             get { return (ClipCaps)0; }
         }

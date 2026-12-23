@@ -13,7 +13,7 @@ namespace Jigbox.Components
         public class VirtualCollectionUpdateDelegate : EventDelegate<GameObject, int>
         {
             // RVA: 0x221EC7C
-            public VirtualCollectionUpdateDelegate(EventDelegate.Callback<GameObject, int> callback) : base(callback) { }
+            public VirtualCollectionUpdateDelegate(EventDelegate<GameObject, int>.Callback callback) : base(callback) { }
         }
 
         protected Padding padding;                                     // 0x18
@@ -323,7 +323,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x2221698
-        public void AddUpdateEvent(EventDelegate.Callback<GameObject, int> callback)
+        public void AddUpdateEvent(EventDelegate<GameObject, int>.Callback callback)
         {
             OnUpdateCellDelegates.Add(new VirtualCollectionUpdateDelegate(callback));
         }

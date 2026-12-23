@@ -11,10 +11,11 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using Oz.Framework.SoundModule;
+using Oz.Framework;
 
 namespace Oz.Timeline
 {
-    public class SoundPlayableBehaviour : PlayableBehaviour
+    public class SoundPlayableBehaviour : PlayableBehaviour, ITimelineClipAsset
     {
         public string lastEventName;
         public string eventName;
@@ -22,10 +23,7 @@ namespace Oz.Timeline
         public GameObject go;
 
         // RVA: 0x13DC1C8
-        public ClipCaps get_clipCaps()
-        {
-            return ClipCaps.Looping | ClipCaps.Holding | ClipCaps.Extrapolation | ClipCaps.SpeedMultiplier;
-        }
+        public ClipCaps clipCaps => ClipCaps.Looping | ClipCaps.Extrapolation | ClipCaps.ClipIn | ClipCaps.Blending;
 
         // RVA: 0x13DC1D0
         public override void OnGraphStop(Playable playable)

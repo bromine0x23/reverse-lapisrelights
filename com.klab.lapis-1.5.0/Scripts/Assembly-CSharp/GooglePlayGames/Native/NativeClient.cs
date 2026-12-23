@@ -1,261 +1,1049 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Collections.Generic;
-using GooglePlayGames.BasicApi;
-using GooglePlayGames.BasicApi.Events;
-using GooglePlayGames.BasicApi.Multiplayer;
-using GooglePlayGames.BasicApi.SavedGame;
-using GooglePlayGames.BasicApi.Video;
-using GooglePlayGames.Native.Cwrapper;
-using GooglePlayGames.Native.PInvoke;
-using UnityEngine.SocialPlatforms;
+// <copyright file="NativeClient.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.  All Rights Reserved.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native
 {
-public class NativeClient : IPlayGamesClient
-{
-	private enum AuthState
-	{
-		Unauthenticated,
-		Authenticated
-	}
-	private readonly IClientImpl clientImpl;
-	private readonly object GameServicesLock;
-	private readonly object AuthStateLock;
-	private readonly PlayGamesClientConfiguration mConfiguration;
-	private GooglePlayGames.Native.PInvoke.GameServices mServices;
-	private NativeTurnBasedMultiplayerClient mTurnBasedClient;
-	private NativeRealtimeMultiplayerClient mRealTimeClient;
-	private ISavedGameClient mSavedGameClient;
-	private IEventsClient mEventsClient;
-	private IVideoClient mVideoClient;
-	private TokenClient mTokenClient;
-	private Action<Invitation, bool> mInvitationDelegate;
-	private Dictionary<string, GooglePlayGames.BasicApi.Achievement> mAchievements;
-	private GooglePlayGames.BasicApi.Multiplayer.Player mUser;
-	private List<GooglePlayGames.BasicApi.Multiplayer.Player> mFriends;
-	private Action<bool, string> mPendingAuthCallbacks;
-	private AuthState mAuthState;
-	private uint mAuthGeneration;
-	private bool friendsLoading;
-// RVA: 0x1CE3870
-	internal NativeClient(PlayGamesClientConfiguration configuration, IClientImpl clientImpl)
-	{
-	}
-// RVA: 0x1CE398C
-	private GooglePlayGames.Native.PInvoke.GameServices GameServices()
-	{
-		return null;
-	}
-// RVA: 0x1CE3A18
-	public void Authenticate(Action<bool, string> callback, bool silent)
-	{
-	}
-// RVA: 0x270F4BC
-	private static Action<T> AsOnGameThreadCallback<T>(Action<T> callback)
-	{
-		return null;
-	}
-// RVA: 0x14685C4
-	private static void InvokeCallbackOnGameThread<T, S>(Action<T, S> callback, T data, S msg)
-	{
-	}
-// RVA: 0x14686D4
-	private static void InvokeCallbackOnGameThread<T>(Action<T> callback, T data)
-	{
-	}
-// RVA: 0x1CE42C8
-	private void InitializeGameServices()
-	{
-	}
-// RVA: 0x1CE3C6C
-	private void InitializeTokenClient()
-	{
-	}
-// RVA: 0x1CE4C94
-	internal void HandleInvitation(Types.MultiplayerEvent eventType, string invitationId, GooglePlayGames.Native.PInvoke.MultiplayerInvitation invitation)
-	{
-	}
-// RVA: 0x1CE4F90
-	public string GetUserEmail()
-	{
-		return null;
-	}
-// RVA: 0x1CE5130
-	public string GetIdToken()
-	{
-		return null;
-	}
-// RVA: 0x1CE5238
-	public string GetServerAuthCode()
-	{
-		return null;
-	}
-// RVA: 0x1CE5340
-	public void GetAnotherServerAuthCode(bool reAuthenticateIfNeeded, Action<string> callback)
-	{
-	}
-// RVA: 0x1CE5094
-	public bool IsAuthenticated()
-	{
-		return default(bool);
-	}
-// RVA: 0x1CE5410
-	public void LoadFriends(Action<bool> callback)
-	{
-	}
-// RVA: 0x1CE55B4
-	public IUserProfile[] GetFriends()
-	{
-		return null;
-	}
-// RVA: 0x1CE56D4
-	private void PopulateAchievements(uint authGeneration, GooglePlayGames.Native.PInvoke.AchievementManager.FetchAllResponse response)
-	{
-	}
-// RVA: 0x1CE5E74
-	private void MaybeFinishAuthentication()
-	{
-	}
-// RVA: 0x1CE6204
-	private void PopulateUser(uint authGeneration, GooglePlayGames.Native.PInvoke.PlayerManager.FetchSelfResponse response)
-	{
-	}
-// RVA: 0x1CE64C8
-	private void HandleAuthTransition(Types.AuthOperation operation, CommonErrorStatus.AuthStatus status)
-	{
-	}
-// RVA: 0x1CE6954
-	private void ToUnauthenticated()
-	{
-	}
-// RVA: 0x1CE5D88
-	public void SignOut()
-	{
-	}
-// RVA: 0x1CE6AC8
-	public string GetUserId()
-	{
-		return null;
-	}
-// RVA: 0x1CE6B0C
-	public string GetUserDisplayName()
-	{
-		return null;
-	}
-// RVA: 0x1CE6B50
-	public string GetUserImageUrl()
-	{
-		return null;
-	}
-// RVA: 0x1CE6B94
-	public void SetGravityForPopups(GooglePlayGames.BasicApi.Gravity gravity)
-	{
-	}
-// RVA: 0x1CE6C68
-	public void GetPlayerStats(Action<CommonStatusCodes, GooglePlayGames.BasicApi.PlayerStats> callback)
-	{
-	}
-// RVA: 0x1CE6D38
-	public void LoadUsers(string[] userIds, Action<IUserProfile[]> callback)
-	{
-	}
-// RVA: 0x1CE6E18
-	public GooglePlayGames.BasicApi.Achievement GetAchievement(string achId)
-	{
-		return null;
-	}
-// RVA: 0x1CE6EC8
-	public void LoadAchievements(Action<GooglePlayGames.BasicApi.Achievement[]> callback)
-	{
-	}
-// RVA: 0x1CE7010
-	public void UnlockAchievement(string achId, Action<bool> callback)
-	{
-	}
-// RVA: 0x1CE7468
-	public void RevealAchievement(string achId, Action<bool> callback)
-	{
-	}
-// RVA: 0x1CE718C
-	private void UpdateAchievement(string updateType, string achId, Action<bool> callback, Predicate<GooglePlayGames.BasicApi.Achievement> alreadyDone, Action<GooglePlayGames.BasicApi.Achievement> updateAchievment)
-	{
-	}
-// RVA: 0x1CE75EC
-	public void IncrementAchievement(string achId, int steps, Action<bool> callback)
-	{
-	}
-// RVA: 0x1CE7868
-	public void SetStepsAtLeast(string achId, int steps, Action<bool> callback)
-	{
-	}
-// RVA: 0x1CE7AE4
-	public void ShowAchievementsUI(Action<UIStatus> cb)
-	{
-	}
-// RVA: 0x1CE7C20
-	public int LeaderboardMaxResults()
-	{
-		return default(int);
-	}
-// RVA: 0x1CE7C4C
-	public void ShowLeaderboardUI(string leaderboardId, LeaderboardTimeSpan span, Action<UIStatus> cb)
-	{
-	}
-// RVA: 0x1CE7DC4
-	public void LoadScores(string leaderboardId, LeaderboardStart start, int rowCount, LeaderboardCollection collection, LeaderboardTimeSpan timeSpan, Action<LeaderboardScoreData> callback)
-	{
-	}
-// RVA: 0x1CE7EA8
-	public void LoadMoreScores(ScorePageToken token, int rowCount, Action<LeaderboardScoreData> callback)
-	{
-	}
-// RVA: 0x1CE7F4C
-	public void SubmitScore(string leaderboardId, long score, Action<bool> callback)
-	{
-	}
-// RVA: 0x1CE8078
-	public void SubmitScore(string leaderboardId, long score, string metadata, Action<bool> callback)
-	{
-	}
-// RVA: 0x1CE81A8
-	public IRealTimeMultiplayerClient GetRtmpClient()
-	{
-		return null;
-	}
-// RVA: 0x1CE824C
-	public ITurnBasedMultiplayerClient GetTbmpClient()
-	{
-		return null;
-	}
-// RVA: 0x1CE82E0
-	public ISavedGameClient GetSavedGameClient()
-	{
-		return null;
-	}
-// RVA: 0x1CE8374
-	public IEventsClient GetEventsClient()
-	{
-		return null;
-	}
-// RVA: 0x1CE8408
-	public IVideoClient GetVideoClient()
-	{
-		return null;
-	}
-// RVA: 0x1CE49A0
-	public void RegisterInvitationDelegate(InvitationReceivedDelegate invitationDelegate)
-	{
-	}
-// RVA: 0x1CE84A4
-	public IntPtr GetApiClient()
-	{
-		return default(IntPtr);
-	}
-}
+    using GooglePlayGames.BasicApi;
+    using GooglePlayGames.BasicApi.Multiplayer;
+    using GooglePlayGames.BasicApi.SavedGame;
+    using GooglePlayGames.Native.PInvoke;
+    using GooglePlayGames.OurUtils;
+    using System;
+    using System.Collections.Generic;
+    using GooglePlayGames.BasicApi.Events;
+    using GooglePlayGames.BasicApi.Video;
+    using Types = GooglePlayGames.Native.Cwrapper.Types;
+    using Status = GooglePlayGames.Native.Cwrapper.CommonErrorStatus;
+    using UnityEngine;
+    using UnityEngine.SocialPlatforms;
 
+    public class NativeClient : IPlayGamesClient
+    {
+        private readonly IClientImpl clientImpl;
+        private enum AuthState
+        {
+            Unauthenticated,
+            Authenticated
+        }
+
+        private readonly object GameServicesLock = new object ();
+        private readonly object AuthStateLock = new object ();
+        private readonly PlayGamesClientConfiguration mConfiguration;
+        private GameServices mServices;
+        private volatile NativeTurnBasedMultiplayerClient mTurnBasedClient;
+        private volatile NativeRealtimeMultiplayerClient mRealTimeClient;
+        private volatile ISavedGameClient mSavedGameClient;
+        private volatile IEventsClient mEventsClient;
+        private volatile IVideoClient mVideoClient;
+        private volatile TokenClient mTokenClient;
+        private volatile Action<Invitation, bool> mInvitationDelegate;
+        private volatile Dictionary<String, Achievement> mAchievements = null;
+        private volatile Player mUser = null;
+        private volatile List<Player> mFriends = null;
+        private volatile Action<bool, string> mPendingAuthCallbacks;
+        private volatile AuthState mAuthState = AuthState.Unauthenticated;
+        private volatile uint mAuthGeneration = 0;
+        private volatile bool friendsLoading = false;
+        // RVA: 0x1CE3870
+        internal NativeClient(PlayGamesClientConfiguration configuration, IClientImpl clientImpl)
+        {
+            PlayGamesHelperObject.CreateObject();
+            this.mConfiguration = Misc.CheckNotNull(configuration);
+            this.clientImpl = clientImpl;
+        }
+
+        // RVA: 0x1CE398C
+        private GameServices GameServices()
+        {
+            lock (GameServicesLock)
+            {
+                return mServices;
+            }
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.Authenticate"/>
+        // RVA: 0x1CE3A18
+        public void Authenticate(Action<bool, string> callback, bool silent)
+        {
+            lock (AuthStateLock)
+            {
+                // If the user is already authenticated, just fire the callback, we don't need
+                // any additional work.
+                if (mAuthState == AuthState.Authenticated)
+                {
+                    InvokeCallbackOnGameThread(callback, true, null);
+                    return;
+                }
+            }
+
+            // reset friends loading flag
+            friendsLoading = false;
+            InitializeTokenClient();
+            Debug.Log("Starting Auth with token client.");
+            mTokenClient.FetchTokens(silent, (int result) =>
+            {
+                bool succeed = result == 0 /* CommonStatusCodes.SUCCEED */;
+                InitializeGameServices();
+                if (succeed)
+                {
+                    if (callback != null)
+                    {
+                        mPendingAuthCallbacks += callback;
+                    }
+
+                    GameServices().StartAuthorizationUI();
+                }
+                else
+                {
+                    Action<bool, string> localCallback = callback;
+                    if (result == 16 /* CommonStatusCodes.CANCELED */)
+                    {
+                        InvokeCallbackOnGameThread(localCallback, false, "Authentication canceled");
+                    }
+                    else if (result == 8 /* CommonStatusCodes.DEVELOPER_ERROR */)
+                    {
+                        InvokeCallbackOnGameThread(localCallback, false, "Authentication failed - developer error");
+                    }
+                    else
+                    {
+                        InvokeCallbackOnGameThread(localCallback, false, "Authentication failed");
+                    }
+                }
+            });
+        }
+
+        private static Action<T> AsOnGameThreadCallback<T>(Action<T> callback)
+        {
+            if (callback == null)
+            {
+                return delegate
+                {
+                };
+            }
+
+            return result => InvokeCallbackOnGameThread(callback, result);
+        }
+
+        private static void InvokeCallbackOnGameThread<T, S>(Action<T, S> callback, T data, S msg)
+        {
+            if (callback == null)
+            {
+                return;
+            }
+
+            PlayGamesHelperObject.RunOnGameThread(() =>
+            {
+                OurUtils.Logger.d("Invoking user callback on game thread");
+                callback(data, msg);
+            });
+        }
+
+        private static void InvokeCallbackOnGameThread<T>(Action<T> callback, T data)
+        {
+            if (callback == null)
+            {
+                return;
+            }
+
+            PlayGamesHelperObject.RunOnGameThread(() =>
+            {
+                GooglePlayGames.OurUtils.Logger.d("Invoking user callback on game thread");
+                callback(data);
+            });
+        }
+
+        // RVA: 0x1CE42C8
+        private void InitializeGameServices()
+        {
+            lock (GameServicesLock)
+            {
+                if (mServices != null)
+                {
+                    return;
+                }
+
+                using (var builder = GameServicesBuilder.Create())
+                {
+                    using (var config = clientImpl.CreatePlatformConfiguration(mConfiguration))
+                    {
+                        // We need to make sure that the invitation delegate
+                        // is registered before the services object is
+                        // initialized - otherwise we might miss a callback if
+                        // the game was opened because of a user accepting an
+                        // invitation through a system notification.
+                        RegisterInvitationDelegate(mConfiguration.InvitationDelegate);
+                        builder.SetOnAuthFinishedCallback(HandleAuthTransition);
+                        builder.SetOnTurnBasedMatchEventCallback((eventType, matchId, match) => mTurnBasedClient.HandleMatchEvent(eventType, matchId, match));
+                        builder.SetOnMultiplayerInvitationEventCallback(HandleInvitation);
+                        if (mConfiguration.EnableSavedGames)
+                        {
+                            builder.EnableSnapshots();
+                        }
+
+                        string[] scopes = mConfiguration.Scopes;
+                        for (int i = 0; i < scopes.Length; i++)
+                        {
+                            builder.AddOauthScope(scopes[i]);
+                        }
+
+                        if (mConfiguration.IsHidingPopups)
+                        {
+                            builder.SetShowConnectingPopup(false);
+                        }
+
+                        Debug.Log("Building GPG services, implicitly attempts silent auth");
+                        mServices = builder.Build(config);
+                        mEventsClient = new NativeEventClient(new EventManager(mServices));
+                        mVideoClient = new NativeVideoClient(new VideoManager(mServices));
+                        mTurnBasedClient = new NativeTurnBasedMultiplayerClient(this, new TurnBasedManager(mServices));
+                        mTurnBasedClient.RegisterMatchDelegate(mConfiguration.MatchDelegate);
+                        mRealTimeClient = new NativeRealtimeMultiplayerClient(this, new RealtimeManager(mServices));
+                        if (mConfiguration.EnableSavedGames)
+                        {
+                            mSavedGameClient = new NativeSavedGameClient(new SnapshotManager(mServices));
+                        }
+                        else
+                        {
+                            mSavedGameClient = new UnsupportedSavedGamesClient("You must enable saved games before it can be used. " + "See PlayGamesClientConfiguration.Builder.EnableSavedGames.");
+                        }
+
+                        InitializeTokenClient();
+                    }
+                }
+            }
+        }
+
+        // RVA: 0x1CE3C6C
+        private void InitializeTokenClient()
+        {
+            if (mTokenClient != null)
+            {
+                return;
+            }
+
+            mTokenClient = clientImpl.CreateTokenClient(true);
+            if (!GameInfo.WebClientIdInitialized() && (mConfiguration.IsRequestingIdToken || mConfiguration.IsRequestingAuthCode))
+            {
+                OurUtils.Logger.e("Server Auth Code and ID Token require web clientId to configured.");
+            }
+
+            string[] scopes = mConfiguration.Scopes;
+            // Set the auth flags in the token client.
+            mTokenClient.SetWebClientId(GameInfo.WebClientId);
+            mTokenClient.SetRequestAuthCode(mConfiguration.IsRequestingAuthCode, mConfiguration.IsForcingRefresh);
+            mTokenClient.SetRequestEmail(mConfiguration.IsRequestingEmail);
+            mTokenClient.SetRequestIdToken(mConfiguration.IsRequestingIdToken);
+            mTokenClient.SetHidePopups(mConfiguration.IsHidingPopups);
+            mTokenClient.AddOauthScopes("https://www.googleapis.com/auth/games_lite");
+            if (mConfiguration.EnableSavedGames)
+            {
+                mTokenClient.AddOauthScopes("https://www.googleapis.com/auth/drive.appdata");
+            }
+
+            mTokenClient.AddOauthScopes(scopes);
+            mTokenClient.SetAccountName(mConfiguration.AccountName);
+        }
+
+        // RVA: 0x1CE4C94
+        internal void HandleInvitation(Types.MultiplayerEvent eventType, string invitationId, MultiplayerInvitation invitation)
+        {
+            // Stash a reference to the invitation handler in case it is updated while we're handling
+            // this callback.
+            var currentHandler = mInvitationDelegate;
+            if (currentHandler == null)
+            {
+                GooglePlayGames.OurUtils.Logger.d("Received " + eventType + " for invitation " + invitationId + " but no handler was registered.");
+                return;
+            }
+
+            if (eventType == Types.MultiplayerEvent.REMOVED)
+            {
+                GooglePlayGames.OurUtils.Logger.d("Ignoring REMOVED for invitation " + invitationId);
+                return;
+            }
+
+            bool shouldAutolaunch = eventType == Types.MultiplayerEvent.UPDATED_FROM_APP_LAUNCH;
+            // Copy the invitation into managed memory.
+            Invitation invite = invitation.AsInvitation();
+            PlayGamesHelperObject.RunOnGameThread(() => currentHandler(invite, shouldAutolaunch));
+        }
+
+        /// <summary>
+        /// Gets the user's email.
+        /// </summary>
+        /// <remarks>The email address returned is selected by the user from the accounts present
+        /// on the device. There is no guarantee this uniquely identifies the player.
+        /// For unique identification use the id property of the local player.
+        /// The user can also choose to not select any email address, meaning it is not
+        /// available.</remarks>
+        /// <returns>The user email or null if not authenticated or the permission is
+        /// not available.</returns>
+        // RVA: 0x1CE4F90
+        public string GetUserEmail()
+        {
+            if (!this.IsAuthenticated())
+            {
+                Debug.Log("Cannot get API client - not authenticated");
+                return null;
+            }
+
+            return mTokenClient.GetEmail();
+        }
+
+        /// <summary>
+        /// Returns an id token, which can be verified server side, if they are logged in.
+        /// </summary>
+        /// <param name = "idTokenCallback"> A callback to be invoked after token is retrieved. Will be passed null value
+        /// on failure. </param>
+        /// <returns>The identifier token.</returns>
+        // RVA: 0x1CE5130
+        public string GetIdToken()
+        {
+            if (!this.IsAuthenticated())
+            {
+                Debug.Log("Cannot get API client - not authenticated");
+                return null;
+            }
+
+            return mTokenClient.GetIdToken();
+        }
+
+        /// <summary>
+        /// Asynchronously retrieves the server auth code for this client.
+        /// </summary>
+        /// <remarks>Note: This function is currently only implemented for Android.</remarks>
+        /// <param name = "serverClientId">The Client ID.</param>
+        /// <param name = "callback">Callback for response.</param>
+        // RVA: 0x1CE5238
+        public string GetServerAuthCode()
+        {
+            if (!this.IsAuthenticated())
+            {
+                Debug.Log("Cannot get API client - not authenticated");
+                return null;
+            }
+
+            return mTokenClient.GetAuthCode();
+        }
+
+        // RVA: 0x1CE5340
+        public void GetAnotherServerAuthCode(bool reAuthenticateIfNeeded, Action<string> callback)
+        {
+            mTokenClient.GetAnotherServerAuthCode(reAuthenticateIfNeeded, callback);
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.IsAuthenticated"/>
+        // RVA: 0x1CE5094
+        public bool IsAuthenticated()
+        {
+            lock (AuthStateLock)
+            {
+                return mAuthState == AuthState.Authenticated;
+            }
+        }
+
+        // RVA: 0x1CE5410
+        public void LoadFriends(Action<bool> callback)
+        {
+            if (!IsAuthenticated())
+            {
+                GooglePlayGames.OurUtils.Logger.d("Cannot loadFriends when not authenticated");
+                PlayGamesHelperObject.RunOnGameThread(() => callback(false));
+                return;
+            }
+
+            // avoid calling excessively
+            if (mFriends != null)
+            {
+                PlayGamesHelperObject.RunOnGameThread(() => callback(true));
+                return;
+            }
+
+            mServices.PlayerManager().FetchFriends((status, players) =>
+            {
+                if (status == ResponseStatus.Success || status == ResponseStatus.SuccessWithStale)
+                {
+                    mFriends = players;
+                    PlayGamesHelperObject.RunOnGameThread(() => callback(true));
+                }
+                else
+                {
+                    mFriends = new List<Player>();
+                    GooglePlayGames.OurUtils.Logger.e("Got " + status + " loading friends");
+                    PlayGamesHelperObject.RunOnGameThread(() => callback(false));
+                }
+            });
+        }
+
+        // RVA: 0x1CE55B4
+        public IUserProfile[] GetFriends()
+        {
+            if (mFriends == null && !friendsLoading)
+            {
+                GooglePlayGames.OurUtils.Logger.w("Getting friends before they are loaded!!!");
+                friendsLoading = true;
+                LoadFriends((ok) =>
+                {
+                    GooglePlayGames.OurUtils.Logger.d("loading: " + ok + " mFriends = " + mFriends);
+                    if (!ok)
+                    {
+                        GooglePlayGames.OurUtils.Logger.e("Friends list did not load successfully." + "  Disabling loading until re-authenticated");
+                    }
+
+                    friendsLoading = !ok;
+                });
+            }
+
+            return (mFriends == null) ? new IUserProfile[0] : mFriends.ToArray();
+        }
+
+        // RVA: 0x1CE56D4
+        private void PopulateAchievements(uint authGeneration, AchievementManager.FetchAllResponse response)
+        {
+            if (authGeneration != mAuthGeneration)
+            {
+                GooglePlayGames.OurUtils.Logger.d("Received achievement callback after signout occurred, ignoring");
+                return;
+            }
+
+            GooglePlayGames.OurUtils.Logger.d("Populating Achievements, status = " + response.Status());
+            lock (AuthStateLock)
+            {
+                if (response.Status() != Status.ResponseStatus.VALID && response.Status() != Status.ResponseStatus.VALID_BUT_STALE)
+                {
+                    GooglePlayGames.OurUtils.Logger.e("Error retrieving achievements - check the log for more information. " + "Failing signin.");
+                    var localLoudAuthCallbacks = mPendingAuthCallbacks;
+                    mPendingAuthCallbacks = null;
+                    if (localLoudAuthCallbacks != null)
+                    {
+                        InvokeCallbackOnGameThread(localLoudAuthCallbacks, false, "Cannot load achievements, Authenication failing");
+                    }
+
+                    SignOut();
+                    return;
+                }
+
+                var achievements = new Dictionary<string, Achievement>();
+                foreach (var achievement in response)
+                {
+                    using (achievement)
+                    {
+                        achievements[achievement.Id()] = achievement.AsAchievement();
+                    }
+                }
+
+                GooglePlayGames.OurUtils.Logger.d("Found " + achievements.Count + " Achievements");
+                mAchievements = achievements;
+            }
+
+            GooglePlayGames.OurUtils.Logger.d("Maybe finish for Achievements");
+            MaybeFinishAuthentication();
+        }
+
+        // RVA: 0x1CE5E74
+        void MaybeFinishAuthentication()
+        {
+            Action<bool, string> localCallbacks = null;
+            lock (AuthStateLock)
+            {
+                // Only proceed if both the fetch-self and fetch-achievements callback have
+                // completed.
+                if (mUser == null || mAchievements == null)
+                {
+                    GooglePlayGames.OurUtils.Logger.d("Auth not finished. User=" + mUser + " achievements=" + mAchievements);
+                    return;
+                }
+
+                GooglePlayGames.OurUtils.Logger.d("Auth finished. Proceeding.");
+                // Null out the pending callbacks - we will be invoking any pending ones.
+                localCallbacks = mPendingAuthCallbacks;
+                mPendingAuthCallbacks = null;
+                mAuthState = AuthState.Authenticated;
+            }
+
+            if (localCallbacks != null)
+            {
+                GooglePlayGames.OurUtils.Logger.d("Invoking Callbacks: " + localCallbacks);
+                InvokeCallbackOnGameThread(localCallbacks, true, null);
+            }
+        }
+
+        // RVA: 0x1CE6204
+        void PopulateUser(uint authGeneration, PlayerManager.FetchSelfResponse response)
+        {
+            GooglePlayGames.OurUtils.Logger.d("Populating User");
+            if (authGeneration != mAuthGeneration)
+            {
+                GooglePlayGames.OurUtils.Logger.d("Received user callback after signout occurred, ignoring");
+                return;
+            }
+
+            lock (AuthStateLock)
+            {
+                if (response.Status() != Status.ResponseStatus.VALID && response.Status() != Status.ResponseStatus.VALID_BUT_STALE)
+                {
+                    GooglePlayGames.OurUtils.Logger.e("Error retrieving user, signing out");
+                    var localCallbacks = mPendingAuthCallbacks;
+                    mPendingAuthCallbacks = null;
+                    if (localCallbacks != null)
+                    {
+                        InvokeCallbackOnGameThread(localCallbacks, false, "Cannot load user profile");
+                    }
+
+                    SignOut();
+                    return;
+                }
+
+                mUser = response.Self().AsPlayer();
+                mFriends = null;
+            }
+
+            GooglePlayGames.OurUtils.Logger.d("Found User: " + mUser);
+            GooglePlayGames.OurUtils.Logger.d("Maybe finish for User");
+            MaybeFinishAuthentication();
+        }
+
+        // RVA: 0x1CE64C8
+        private void HandleAuthTransition(Types.AuthOperation operation, Status.AuthStatus status)
+        {
+            GooglePlayGames.OurUtils.Logger.d("Starting Auth Transition. Op: " + operation + " status: " + status);
+            lock (AuthStateLock)
+            {
+                switch (operation)
+                {
+                    case Types.AuthOperation.SIGN_IN:
+                        if (status == Status.AuthStatus.VALID)
+                        {
+                            uint currentAuthGeneration = mAuthGeneration;
+                            mServices.AchievementManager().FetchAll(results => PopulateAchievements(currentAuthGeneration, results));
+                            mServices.PlayerManager().FetchSelf(results => PopulateUser(currentAuthGeneration, results));
+                        }
+                        else
+                        {
+                            // Auth failed
+                            // The initial silent auth failed - take note of that and
+                            // notify any pending silent-auth callbacks. If there are
+                            // additional non-silent auth callbacks pending, attempt to auth
+                            // by popping the Auth UI.
+                            mAuthState = AuthState.Unauthenticated;
+                            GooglePlayGames.OurUtils.Logger.d("AuthState == " + mAuthState + " calling auth callbacks with failure");
+                            // Noisy sign-in failed - report failure.
+                            Action<bool, string> localCallbacks = mPendingAuthCallbacks;
+                            mPendingAuthCallbacks = null;
+                            InvokeCallbackOnGameThread(localCallbacks, false, "Authentication failed");
+                        }
+
+                        break;
+                    case Types.AuthOperation.SIGN_OUT:
+                        ToUnauthenticated();
+                        break;
+                    default:
+                        GooglePlayGames.OurUtils.Logger.e("Unknown AuthOperation " + operation);
+                        break;
+                }
+            }
+        }
+
+        // RVA: 0x1CE6954
+        private void ToUnauthenticated()
+        {
+            lock (AuthStateLock)
+            {
+                mUser = null;
+                mFriends = null;
+                mAchievements = null;
+                mAuthState = AuthState.Unauthenticated;
+                mTokenClient = clientImpl.CreateTokenClient(true);
+                mAuthGeneration++;
+            }
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.SignOut"/>
+        // RVA: 0x1CE5D88
+        public void SignOut()
+        {
+            ToUnauthenticated();
+            if (GameServices() == null)
+            {
+                return;
+            }
+
+            mTokenClient.Signout();
+            GameServices().SignOut();
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetUserId"/>
+        // RVA: 0x1CE6AC8
+        public string GetUserId()
+        {
+            if (mUser == null)
+            {
+                return null;
+            }
+
+            return mUser.id;
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetUserDisplayName"/>
+        // RVA: 0x1CE6B0C
+        public string GetUserDisplayName()
+        {
+            if (mUser == null)
+            {
+                return null;
+            }
+
+            return mUser.userName;
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetUserImageUrl"/>
+        // RVA: 0x1CE6B50
+        public string GetUserImageUrl()
+        {
+            if (mUser == null)
+            {
+                return null;
+            }
+
+            return mUser.AvatarURL;
+        }
+
+        // RVA: 0x1CE6B94
+        public void SetGravityForPopups(global::GooglePlayGames.BasicApi.Gravity gravity)
+        {
+            PlayGamesHelperObject.RunOnGameThread(() => clientImpl.SetGravityForPopups(GetApiClient(), gravity));
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetPlayerStats"/>
+        // RVA: 0x1CE6C68
+        public void GetPlayerStats(Action<CommonStatusCodes, PlayerStats> callback)
+        {
+            // Temporary fix to get SpendProbability until the
+            // C++ SDK supports it.
+            PlayGamesHelperObject.RunOnGameThread(() => clientImpl.GetPlayerStats(GetApiClient(), callback));
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.LoadUsers"/>
+        // RVA: 0x1CE6D38
+        public void LoadUsers(string[] userIds, Action<IUserProfile[]> callback)
+        {
+            mServices.PlayerManager().FetchList(userIds, (nativeUsers) =>
+            {
+                IUserProfile[] users = new IUserProfile[nativeUsers.Length];
+                for (int i = 0; i < users.Length; i++)
+                {
+                    users[i] = nativeUsers[i].AsPlayer();
+                }
+
+                PlayGamesHelperObject.RunOnGameThread(() => callback(users));
+            });
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetAchievement"/>
+        // RVA: 0x1CE6E18
+        public Achievement GetAchievement(string achId)
+        {
+            if (mAchievements == null || !mAchievements.ContainsKey(achId))
+            {
+                return null;
+            }
+
+            return mAchievements[achId];
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.LoadAchievements"/>
+        // RVA: 0x1CE6EC8
+        public void LoadAchievements(Action<Achievement[]> callback)
+        {
+            Achievement[] data = new Achievement[mAchievements.Count];
+            mAchievements.Values.CopyTo(data, 0);
+            PlayGamesHelperObject.RunOnGameThread(() => callback.Invoke(data));
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.UnlockAchievement"/>
+        // RVA: 0x1CE7010
+        public void UnlockAchievement(string achId, Action<bool> callback)
+        {
+            UpdateAchievement("Unlock", achId, callback, a => a.IsUnlocked, a =>
+            {
+                a.IsUnlocked = true;
+                GameServices().AchievementManager().Unlock(achId);
+            });
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.RevealAchievement"/>
+        // RVA: 0x1CE7468
+        public void RevealAchievement(string achId, Action<bool> callback)
+        {
+            UpdateAchievement("Reveal", achId, callback, a => a.IsRevealed, a =>
+            {
+                a.IsRevealed = true;
+                GameServices().AchievementManager().Reveal(achId);
+            });
+        }
+
+        // RVA: 0x1CE718C
+        private void UpdateAchievement(string updateType, string achId, Action<bool> callback, Predicate<Achievement> alreadyDone, Action<Achievement> updateAchievment)
+        {
+            callback = AsOnGameThreadCallback(callback);
+            Misc.CheckNotNull(achId);
+            InitializeGameServices();
+            var achievement = GetAchievement(achId);
+            if (achievement == null)
+            {
+                GooglePlayGames.OurUtils.Logger.d("Could not " + updateType + ", no achievement with ID " + achId);
+                callback(false);
+                return;
+            }
+
+            if (alreadyDone(achievement))
+            {
+                GooglePlayGames.OurUtils.Logger.d("Did not need to perform " + updateType + ": " + "on achievement " + achId);
+                callback(true);
+                return;
+            }
+
+            GooglePlayGames.OurUtils.Logger.d("Performing " + updateType + " on " + achId);
+            updateAchievment(achievement);
+            GameServices().AchievementManager().Fetch(achId, rsp =>
+            {
+                if (rsp.Status() == Status.ResponseStatus.VALID)
+                {
+                    mAchievements.Remove(achId);
+                    mAchievements.Add(achId, rsp.Achievement().AsAchievement());
+                    callback(true);
+                }
+                else
+                {
+                    GooglePlayGames.OurUtils.Logger.e("Cannot refresh achievement " + achId + ": " + rsp.Status());
+                    callback(false);
+                }
+            });
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.IncrementAchievement"/>
+        // RVA: 0x1CE75EC
+        public void IncrementAchievement(string achId, int steps, Action<bool> callback)
+        {
+            Misc.CheckNotNull(achId);
+            callback = AsOnGameThreadCallback(callback);
+            InitializeGameServices();
+            var achievement = GetAchievement(achId);
+            if (achievement == null)
+            {
+                GooglePlayGames.OurUtils.Logger.e("Could not increment, no achievement with ID " + achId);
+                callback(false);
+                return;
+            }
+
+            if (!achievement.IsIncremental)
+            {
+                GooglePlayGames.OurUtils.Logger.e("Could not increment, achievement with ID " + achId + " was not incremental");
+                callback(false);
+                return;
+            }
+
+            if (steps < 0)
+            {
+                GooglePlayGames.OurUtils.Logger.e("Attempted to increment by negative steps");
+                callback(false);
+                return;
+            }
+
+            GameServices().AchievementManager().Increment(achId, Convert.ToUInt32(steps));
+            GameServices().AchievementManager().Fetch(achId, rsp =>
+            {
+                if (rsp.Status() == Status.ResponseStatus.VALID)
+                {
+                    mAchievements.Remove(achId);
+                    mAchievements.Add(achId, rsp.Achievement().AsAchievement());
+                    callback(true);
+                }
+                else
+                {
+                    GooglePlayGames.OurUtils.Logger.e("Cannot refresh achievement " + achId + ": " + rsp.Status());
+                    callback(false);
+                }
+            });
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.SetStepsAtLeast"/>
+        // RVA: 0x1CE7868
+        public void SetStepsAtLeast(string achId, int steps, Action<bool> callback)
+        {
+            Misc.CheckNotNull(achId);
+            callback = AsOnGameThreadCallback(callback);
+            InitializeGameServices();
+            var achievement = GetAchievement(achId);
+            if (achievement == null)
+            {
+                GooglePlayGames.OurUtils.Logger.e("Could not increment, no achievement with ID " + achId);
+                callback(false);
+                return;
+            }
+
+            if (!achievement.IsIncremental)
+            {
+                GooglePlayGames.OurUtils.Logger.e("Could not increment, achievement with ID " + achId + " is not incremental");
+                callback(false);
+                return;
+            }
+
+            if (steps < 0)
+            {
+                GooglePlayGames.OurUtils.Logger.e("Attempted to increment by negative steps");
+                callback(false);
+                return;
+            }
+
+            GameServices().AchievementManager().SetStepsAtLeast(achId, Convert.ToUInt32(steps));
+            GameServices().AchievementManager().Fetch(achId, rsp =>
+            {
+                if (rsp.Status() == Status.ResponseStatus.VALID)
+                {
+                    mAchievements.Remove(achId);
+                    mAchievements.Add(achId, rsp.Achievement().AsAchievement());
+                    callback(true);
+                }
+                else
+                {
+                    GooglePlayGames.OurUtils.Logger.e("Cannot refresh achievement " + achId + ": " + rsp.Status());
+                    callback(false);
+                }
+            });
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.ShowAchievementsUI"/>
+        // RVA: 0x1CE7AE4
+        public void ShowAchievementsUI(Action<UIStatus> cb)
+        {
+            if (!IsAuthenticated())
+            {
+                return;
+            }
+
+            var callback = Callbacks.NoopUICallback;
+            if (cb != null)
+            {
+                callback = (result) =>
+                {
+                    cb.Invoke((UIStatus)result);
+                };
+            }
+
+            callback = AsOnGameThreadCallback(callback);
+            GameServices().AchievementManager().ShowAllUI(callback);
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.LeaderboardMaxResults"/>
+        // RVA: 0x1CE7C20
+        public int LeaderboardMaxResults()
+        {
+            return GameServices().LeaderboardManager().LeaderboardMaxResults;
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.ShowLeaderboardUI"/>
+        // RVA: 0x1CE7C4C
+        public void ShowLeaderboardUI(string leaderboardId, LeaderboardTimeSpan span, Action<UIStatus> cb)
+        {
+            if (!IsAuthenticated())
+            {
+                return;
+            }
+
+            Action<Status.UIStatus> callback = Callbacks.NoopUICallback;
+            if (cb != null)
+            {
+                callback = (result) =>
+                {
+                    cb.Invoke((UIStatus)result);
+                };
+            }
+
+            callback = AsOnGameThreadCallback(callback);
+            if (leaderboardId == null)
+            {
+                GameServices().LeaderboardManager().ShowAllUI(callback);
+            }
+            else
+            {
+                GameServices().LeaderboardManager().ShowUI(leaderboardId, span, callback);
+            }
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.LoadScores"/>
+        // RVA: 0x1CE7DC4
+        public void LoadScores(string leaderboardId, LeaderboardStart start, int rowCount, LeaderboardCollection collection, LeaderboardTimeSpan timeSpan, Action<LeaderboardScoreData> callback)
+        {
+            callback = AsOnGameThreadCallback(callback);
+            GameServices().LeaderboardManager().LoadLeaderboardData(leaderboardId, start, rowCount, collection, timeSpan, this.mUser.id, callback);
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.LoadMoreScores"/>
+        // RVA: 0x1CE7EA8
+        public void LoadMoreScores(ScorePageToken token, int rowCount, Action<LeaderboardScoreData> callback)
+        {
+            callback = AsOnGameThreadCallback(callback);
+            GameServices().LeaderboardManager().LoadScorePage(null, rowCount, token, callback);
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.SubmitScore"/>
+        // RVA: 0x1CE7F4C
+        public void SubmitScore(string leaderboardId, long score, Action<bool> callback)
+        {
+            callback = AsOnGameThreadCallback(callback);
+            if (!IsAuthenticated())
+            {
+                callback(false);
+            }
+
+            InitializeGameServices();
+            if (leaderboardId == null)
+            {
+                throw new ArgumentNullException("leaderboardId");
+            }
+
+            GameServices().LeaderboardManager().SubmitScore(leaderboardId, score, null);
+            // Score submissions cannot fail.
+            callback(true);
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.SubmitScore"/>
+        // RVA: 0x1CE8078
+        public void SubmitScore(string leaderboardId, long score, string metadata, Action<bool> callback)
+        {
+            callback = AsOnGameThreadCallback(callback);
+            if (!IsAuthenticated())
+            {
+                callback(false);
+            }
+
+            InitializeGameServices();
+            if (leaderboardId == null)
+            {
+                throw new ArgumentNullException("leaderboardId");
+            }
+
+            GameServices().LeaderboardManager().SubmitScore(leaderboardId, score, metadata);
+            // Score submissions cannot fail.
+            callback(true);
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetRtmpClient"/>
+        // RVA: 0x1CE81A8
+        public IRealTimeMultiplayerClient GetRtmpClient()
+        {
+            if (!IsAuthenticated())
+            {
+                return null;
+            }
+
+            lock (GameServicesLock)
+            {
+                return mRealTimeClient;
+            }
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetTbmpClient"/>
+        // RVA: 0x1CE824C
+        public ITurnBasedMultiplayerClient GetTbmpClient()
+        {
+            lock (GameServicesLock)
+            {
+                return mTurnBasedClient;
+            }
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetSavedGameClient"/>
+        // RVA: 0x1CE82E0
+        public ISavedGameClient GetSavedGameClient()
+        {
+            lock (GameServicesLock)
+            {
+                return mSavedGameClient;
+            }
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetEventsClient"/>
+        // RVA: 0x1CE8374
+        public IEventsClient GetEventsClient()
+        {
+            lock (GameServicesLock)
+            {
+                return mEventsClient;
+            }
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.GetVideoClient"/>
+        // RVA: 0x1CE8408
+        public IVideoClient GetVideoClient()
+        {
+            lock (GameServicesLock)
+            {
+                return mVideoClient;
+            }
+        }
+
+        ///<summary></summary>
+        /// <seealso cref = "GooglePlayGames.BasicApi.IPlayGamesClient.RegisterInvitationDelegate"/>
+        // RVA: 0x1CE49A0
+        public void RegisterInvitationDelegate(InvitationReceivedDelegate invitationDelegate)
+        {
+            if (invitationDelegate == null)
+            {
+                mInvitationDelegate = null;
+            }
+            else
+            {
+                mInvitationDelegate = Callbacks.AsOnGameThreadCallback<Invitation, bool>((invitation, autoAccept) => invitationDelegate(invitation, autoAccept));
+            }
+        }
+
+        // RVA: 0x1CE84A4
+        public IntPtr GetApiClient()
+        {
+            IntPtr ptr = Cwrapper.InternalHooks.InternalHooks_GetApiClient(mServices.AsHandle());
+            return ptr;
+        }
+    }
 }

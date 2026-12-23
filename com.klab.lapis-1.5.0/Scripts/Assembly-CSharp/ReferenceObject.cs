@@ -55,7 +55,7 @@ public class ReferenceObject : MonoBehaviour
     }
 
     // RVA: 0x1544980
-    public virtual T Resolve<T>()
+    public virtual T Resolve<T>() where T : Component
     {
         return transform.GetComponent<T>();
     }

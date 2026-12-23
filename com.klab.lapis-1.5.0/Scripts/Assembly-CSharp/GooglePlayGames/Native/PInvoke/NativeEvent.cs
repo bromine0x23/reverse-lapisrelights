@@ -1,77 +1,114 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Runtime.InteropServices;
-using GooglePlayGames.BasicApi.Events;
+// <copyright file="NativeEvent.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc. All Rights Reserved.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.PInvoke
 {
-internal class NativeEvent : BaseReferenceHolder, IEvent
-{
-	public string Id
-	{
-// RVA: 0x1C7DD14
-		get
-		{
-			return null;
-		}
-	}
-	public string Name
-	{
-// RVA: 0x1C7DDA4
-		get
-		{
-			return null;
-		}
-	}
-	public string Description
-	{
-// RVA: 0x1C7DE34
-		get
-		{
-			return null;
-		}
-	}
-	public string ImageUrl
-	{
-// RVA: 0x1C7DEC4
-		get
-		{
-			return null;
-		}
-	}
-	public ulong CurrentCount
-	{
-// RVA: 0x1C7DF54
-		get
-		{
-			return default(ulong);
-		}
-	}
-	public EventVisibility Visibility
-	{
-// RVA: 0x1C7DF6C
-		get
-		{
-			return default(EventVisibility);
-		}
-	}
-// RVA: 0x1C77930
-	internal NativeEvent(IntPtr selfPointer)
-	{
-	}
-// RVA: 0x1C7E048
-	protected override void CallDispose(HandleRef selfPointer)
-	{
-	}
-// RVA: 0x1C7E058
-	public override string ToString()
-	{
-		return null;
-	}
-}
+    using System;
+    using System.Runtime.InteropServices;
+    using GooglePlayGames.BasicApi.Events;
+    using GooglePlayGames.Native.PInvoke;
+    using Types = GooglePlayGames.Native.Cwrapper.Types;
+    using C = GooglePlayGames.Native.Cwrapper.Event;
 
+    internal class NativeEvent : BaseReferenceHolder, IEvent
+    {
+        // RVA: 0x1C77930
+        internal NativeEvent(IntPtr selfPointer) : base(selfPointer)
+        {
+        }
+
+        public string Id
+        {
+            // RVA: 0x1C7DD14
+            get
+            {
+                return PInvokeUtilities.OutParamsToString((out_string, out_size) => C.Event_Id(SelfPtr(), out_string, out_size));
+            }
+        }
+
+        public string Name
+        {
+            // RVA: 0x1C7DDA4
+            get
+            {
+                return PInvokeUtilities.OutParamsToString((out_string, out_size) => C.Event_Name(SelfPtr(), out_string, out_size));
+            }
+        }
+
+        public string Description
+        {
+            // RVA: 0x1C7DE34
+            get
+            {
+                return PInvokeUtilities.OutParamsToString((out_string, out_size) => C.Event_Description(SelfPtr(), out_string, out_size));
+            }
+        }
+
+        public string ImageUrl
+        {
+            // RVA: 0x1C7DEC4
+            get
+            {
+                return PInvokeUtilities.OutParamsToString((out_string, out_size) => C.Event_ImageUrl(SelfPtr(), out_string, out_size));
+            }
+        }
+
+        public ulong CurrentCount
+        {
+            // RVA: 0x1C7DF54
+            get
+            {
+                return C.Event_Count(SelfPtr());
+            }
+        }
+
+        public EventVisibility Visibility
+        {
+            // RVA: 0x1C7DF6C
+            get
+            {
+                var visibility = C.Event_Visibility(SelfPtr());
+                switch (visibility)
+                {
+                    case Types.EventVisibility.HIDDEN:
+                        return EventVisibility.Hidden;
+                    case Types.EventVisibility.REVEALED:
+                        return EventVisibility.Revealed;
+                    default:
+                        throw new InvalidOperationException("Unknown visibility: " + visibility);
+                }
+            }
+        }
+
+        // RVA: 0x1C7E048
+        protected override void CallDispose(HandleRef selfPointer)
+        {
+            C.Event_Dispose(selfPointer);
+        }
+
+        // RVA: 0x1C7E058
+        public override string ToString()
+        {
+            if (IsDisposed())
+            {
+                return "[NativeEvent: DELETED]";
+            }
+
+            return string.Format("[NativeEvent: Id={0}, Name={1}, Description={2}, " + "ImageUrl={3}, CurrentCount={4}, Visibility={5}]", Id, Name, Description, ImageUrl, CurrentCount, Visibility);
+        }
+    }
 }

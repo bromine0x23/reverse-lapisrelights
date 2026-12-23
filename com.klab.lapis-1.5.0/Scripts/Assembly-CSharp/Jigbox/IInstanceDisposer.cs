@@ -6,7 +6,7 @@
 
 namespace Jigbox
 {
-    public interface IInstanceDisposer<T>
+    public interface IInstanceDisposer<T> where T : UnityEngine.Object
     {
         void Dispose(T target);
     }

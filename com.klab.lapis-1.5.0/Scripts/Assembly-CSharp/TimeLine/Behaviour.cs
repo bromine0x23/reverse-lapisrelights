@@ -196,7 +196,7 @@ namespace TimeLine
             public double localTime;
 
             // RVA: 0x147D2BC
-            public T Clip<T>()
+            public T Clip<T>() where T : TimeLine.Clip
             {
                 return (T)(object)clip;
             }

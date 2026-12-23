@@ -1,76 +1,167 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Runtime.InteropServices;
+// <copyright file="SnapshotManager.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class SnapshotManager
-{
-	internal delegate void FetchAllCallback(IntPtr arg0, IntPtr arg1);
-	internal delegate void OpenCallback(IntPtr arg0, IntPtr arg1);
-	internal delegate void CommitCallback(IntPtr arg0, IntPtr arg1);
-	internal delegate void ReadCallback(IntPtr arg0, IntPtr arg1);
-	internal delegate void SnapshotSelectUICallback(IntPtr arg0, IntPtr arg1);
-// RVA: 0x2DEB798
-	internal static extern void SnapshotManager_FetchAll(HandleRef self, Types.DataSource data_source, FetchAllCallback callback, IntPtr callback_arg);
-// RVA: 0x2DEB848
-	internal static extern void SnapshotManager_ShowSelectUIOperation(HandleRef self, bool allow_create, bool allow_delete, uint max_snapshots, string title, SnapshotSelectUICallback callback, IntPtr callback_arg);
-// RVA: 0x2DEB92C
-	internal static extern void SnapshotManager_Read(HandleRef self, IntPtr snapshot_metadata, ReadCallback callback, IntPtr callback_arg);
-// RVA: 0x2DEB9DC
-	internal static extern void SnapshotManager_Commit(HandleRef self, IntPtr snapshot_metadata, IntPtr metadata_change, byte[] data, UIntPtr data_size, CommitCallback callback, IntPtr callback_arg);
-// RVA: 0x2DEBAB8
-	internal static extern void SnapshotManager_Open(HandleRef self, Types.DataSource data_source, string file_name, Types.SnapshotConflictPolicy conflict_policy, OpenCallback callback, IntPtr callback_arg);
-// RVA: 0x2DEBB94
-	internal static extern void SnapshotManager_ResolveConflict(HandleRef self, string conflict_id, IntPtr snapshot_metadata, IntPtr metadata_change, OpenCallback callback, IntPtr callback_arg);
-// RVA: 0x2DEBC70
-	internal static extern void SnapshotManager_ResolveConflict(HandleRef self, string conflict_id, IntPtr snapshot_metadata, IntPtr metadata_change, byte[] data, UIntPtr data_size, OpenCallback callback, IntPtr callback_arg);
-// RVA: 0x2DEBD70
-	internal static extern void SnapshotManager_ResolveConflict(HandleRef self, string conflict_id, IntPtr snapshot_metadata, OpenCallback callback, IntPtr callback_arg);
-// RVA: 0x2DEBE3C
-	internal static extern void SnapshotManager_Delete(HandleRef self, IntPtr snapshot_metadata);
-// RVA: 0x2DEBECC
-	internal static extern void SnapshotManager_FetchAllResponse_Dispose(HandleRef self);
-// RVA: 0x2DEBF4C
-	internal static extern CommonErrorStatus.ResponseStatus SnapshotManager_FetchAllResponse_GetStatus(HandleRef self);
-// RVA: 0x2DEBFCC
-	internal static extern UIntPtr SnapshotManager_FetchAllResponse_GetData_Length(HandleRef self);
-// RVA: 0x2DEC04C
-	internal static extern IntPtr SnapshotManager_FetchAllResponse_GetData_GetElement(HandleRef self, UIntPtr index);
-// RVA: 0x2DEC0DC
-	internal static extern void SnapshotManager_OpenResponse_Dispose(HandleRef self);
-// RVA: 0x2DEC15C
-	internal static extern CommonErrorStatus.SnapshotOpenStatus SnapshotManager_OpenResponse_GetStatus(HandleRef self);
-// RVA: 0x2DEC1DC
-	internal static extern IntPtr SnapshotManager_OpenResponse_GetData(HandleRef self);
-// RVA: 0x2DEC25C
-	internal static extern UIntPtr SnapshotManager_OpenResponse_GetConflictId(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DEC2FC
-	internal static extern IntPtr SnapshotManager_OpenResponse_GetConflictOriginal(HandleRef self);
-// RVA: 0x2DEC37C
-	internal static extern IntPtr SnapshotManager_OpenResponse_GetConflictUnmerged(HandleRef self);
-// RVA: 0x2DEC3FC
-	internal static extern void SnapshotManager_CommitResponse_Dispose(HandleRef self);
-// RVA: 0x2DEC47C
-	internal static extern CommonErrorStatus.ResponseStatus SnapshotManager_CommitResponse_GetStatus(HandleRef self);
-// RVA: 0x2DEC4FC
-	internal static extern IntPtr SnapshotManager_CommitResponse_GetData(HandleRef self);
-// RVA: 0x2DEC57C
-	internal static extern void SnapshotManager_ReadResponse_Dispose(HandleRef self);
-// RVA: 0x2DEC5FC
-	internal static extern CommonErrorStatus.ResponseStatus SnapshotManager_ReadResponse_GetStatus(HandleRef self);
-// RVA: 0x2DEC67C
-	internal static extern UIntPtr SnapshotManager_ReadResponse_GetData(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DEC71C
-	internal static extern void SnapshotManager_SnapshotSelectUIResponse_Dispose(HandleRef self);
-// RVA: 0x2DEC79C
-	internal static extern CommonErrorStatus.UIStatus SnapshotManager_SnapshotSelectUIResponse_GetStatus(HandleRef self);
-// RVA: 0x2DEC81C
-	internal static extern IntPtr SnapshotManager_SnapshotSelectUIResponse_GetData(HandleRef self);
-}
+    using System;
+    using System.Runtime.InteropServices;
+    using System.Text;
 
+    internal static class SnapshotManager
+    {
+        internal delegate void FetchAllCallback(/* from(SnapshotManager_FetchAllResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void OpenCallback(/* from(SnapshotManager_OpenResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void CommitCallback(/* from(SnapshotManager_CommitResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void ReadCallback(/* from(SnapshotManager_ReadResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void SnapshotSelectUICallback(/* from(SnapshotManager_SnapshotSelectUIResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        // RVA: 0x2DEB798
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_FetchAll(HandleRef self, /* from(DataSource_t) */
+        Types.DataSource data_source, /* from(SnapshotManager_FetchAllCallback_t) */
+        FetchAllCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEB848
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_ShowSelectUIOperation(HandleRef self, [MarshalAs(UnmanagedType.I1)] /* from(bool) */ bool allow_create, [MarshalAs(UnmanagedType.I1)] /* from(bool) */ bool allow_delete, /* from(uint32_t) */
+        uint max_snapshots, /* from(char const *) */
+        string title, /* from(SnapshotManager_SnapshotSelectUICallback_t) */
+        SnapshotSelectUICallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEB92C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_Read(HandleRef self, /* from(SnapshotMetadata_t) */
+        IntPtr snapshot_metadata, /* from(SnapshotManager_ReadCallback_t) */
+        ReadCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEB9DC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_Commit(HandleRef self, /* from(SnapshotMetadata_t) */
+        IntPtr snapshot_metadata, /* from(SnapshotMetadataChange_t) */
+        IntPtr metadata_change, /* from(uint8_t const *) */
+        byte[] data, /* from(size_t) */
+        UIntPtr data_size, /* from(SnapshotManager_CommitCallback_t) */
+        CommitCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEBAB8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_Open(HandleRef self, /* from(DataSource_t) */
+        Types.DataSource data_source, /* from(char const *) */
+        string file_name, /* from(SnapshotConflictPolicy_t) */
+        Types.SnapshotConflictPolicy conflict_policy, /* from(SnapshotManager_OpenCallback_t) */
+        OpenCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEBB94
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_ResolveConflict(HandleRef self, /* from(char const *) */
+        string conflict_id, /* from(SnapshotMetadata_t) */
+        IntPtr snapshot_metadata, /* from(SnapshotMetadataChange_t) */
+        IntPtr metadata_change, /* from(SnapshotManager_OpenCallback_t) */
+        OpenCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEBC70
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_ResolveConflict(HandleRef self, /* from(char const *) */
+        string conflict_id, /* from(SnapshotMetadata_t) */
+        IntPtr snapshot_metadata, /* from(SnapshotMetadataChange_t) */
+        IntPtr metadata_change, /* from(uint8_t const *) */
+        byte[] data, /* from(size_t) */
+        UIntPtr data_size, /* from(SnapshotManager_OpenCallback_t) */
+        OpenCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEBD70
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_ResolveConflict(HandleRef self, /* from(char const *) */
+        string conflict_id, /* from(SnapshotMetadata_t) */
+        IntPtr snapshot_metadata, /* from(SnapshotManager_OpenCallback_t) */
+        OpenCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEBE3C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_Delete(HandleRef self, /* from(SnapshotMetadata_t) */
+        IntPtr snapshot_metadata);
+        // RVA: 0x2DEBECC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_FetchAllResponse_Dispose(HandleRef self);
+        // RVA: 0x2DEBF4C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(ResponseStatus_t) */ CommonErrorStatus.ResponseStatus SnapshotManager_FetchAllResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DEBFCC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr SnapshotManager_FetchAllResponse_GetData_Length(HandleRef self);
+        // RVA: 0x2DEC04C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotMetadata_t) */ IntPtr SnapshotManager_FetchAllResponse_GetData_GetElement(HandleRef self, /* from(size_t) */
+        UIntPtr index);
+        // RVA: 0x2DEC0DC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_OpenResponse_Dispose(HandleRef self);
+        // RVA: 0x2DEC15C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotOpenStatus_t) */ CommonErrorStatus.SnapshotOpenStatus SnapshotManager_OpenResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DEC1DC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotMetadata_t) */ IntPtr SnapshotManager_OpenResponse_GetData(HandleRef self);
+        // RVA: 0x2DEC25C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr SnapshotManager_OpenResponse_GetConflictId(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DEC2FC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotMetadata_t) */ IntPtr SnapshotManager_OpenResponse_GetConflictOriginal(HandleRef self);
+        // RVA: 0x2DEC37C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotMetadata_t) */ IntPtr SnapshotManager_OpenResponse_GetConflictUnmerged(HandleRef self);
+        // RVA: 0x2DEC3FC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_CommitResponse_Dispose(HandleRef self);
+        // RVA: 0x2DEC47C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(ResponseStatus_t) */ CommonErrorStatus.ResponseStatus SnapshotManager_CommitResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DEC4FC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotMetadata_t) */ IntPtr SnapshotManager_CommitResponse_GetData(HandleRef self);
+        // RVA: 0x2DEC57C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_ReadResponse_Dispose(HandleRef self);
+        // RVA: 0x2DEC5FC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(ResponseStatus_t) */ CommonErrorStatus.ResponseStatus SnapshotManager_ReadResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DEC67C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr SnapshotManager_ReadResponse_GetData(HandleRef self, [In, Out] /* from(uint8_t *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DEC71C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotManager_SnapshotSelectUIResponse_Dispose(HandleRef self);
+        // RVA: 0x2DEC79C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(UIStatus_t) */ CommonErrorStatus.UIStatus SnapshotManager_SnapshotSelectUIResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DEC81C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotMetadata_t) */ IntPtr SnapshotManager_SnapshotSelectUIResponse_GetData(HandleRef self);
+    }
 }

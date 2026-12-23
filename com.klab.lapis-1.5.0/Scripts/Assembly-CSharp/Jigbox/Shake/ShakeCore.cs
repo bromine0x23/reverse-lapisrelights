@@ -51,6 +51,7 @@ namespace Jigbox.Shake
     }
 
     public interface IShake<TValue, TWave, TDerived> : IMovement<TValue, TDerived>
+        where TWave : Wave
         where TDerived : IShake<TValue, TWave, TDerived>
     {
         TWave Wave { get; set; }

@@ -73,7 +73,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x22B4060
-        public virtual void AddEvent(EventDelegate.Callback<bool> callback)
+        public virtual void AddEvent(EventDelegate<bool>.Callback callback)
         {
             onValueChangedDelegates.Add(new ToggleDelegate(callback));
         }
@@ -115,7 +115,7 @@ namespace Jigbox.Components
         public class ToggleDelegate : EventDelegate<bool>
         {
             // RVA: 0x22B40E0
-            public ToggleDelegate(EventDelegate.Callback<bool> callback) : base(callback)
+            public ToggleDelegate(EventDelegate<bool>.Callback callback) : base(callback)
             {
             }
         }

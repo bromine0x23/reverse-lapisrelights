@@ -197,13 +197,13 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E17C80
-        public void AddValueChangedEvent(EventDelegate.Callback<float> callback)
+        public void AddValueChangedEvent(EventDelegate<float>.Callback callback)
         {
             onValueChanged.Add(new GaugeValueChangedDelegate(callback));
         }
 
         // RVA: 0x1E17D60
-        public void AddStepChangedEvent(EventDelegate.Callback<int> callback)
+        public void AddStepChangedEvent(EventDelegate<int>.Callback callback)
         {
             onStepChanged.Add(new GaugeStepChangedDelegate(callback));
         }
@@ -310,7 +310,7 @@ namespace Jigbox.Components
         public class GaugeValueChangedDelegate : EventDelegate<float>
         {
             // RVA: 0x1E17D00
-            public GaugeValueChangedDelegate(EventDelegate.Callback<float> eventDelegate) : base(eventDelegate)
+            public GaugeValueChangedDelegate(EventDelegate<float>.Callback eventDelegate) : base(eventDelegate)
             {
             }
         }
@@ -318,7 +318,7 @@ namespace Jigbox.Components
         public class GaugeStepChangedDelegate : EventDelegate<int>
         {
             // RVA: 0x1E17DE0
-            public GaugeStepChangedDelegate(EventDelegate.Callback<int> eventDelegate) : base(eventDelegate)
+            public GaugeStepChangedDelegate(EventDelegate<int>.Callback eventDelegate) : base(eventDelegate)
             {
             }
         }

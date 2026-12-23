@@ -5,16 +5,9 @@
 // =============================================================================
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
+using Jackpot.Extensions;
 
 namespace Jackpot
 {
@@ -45,14 +38,14 @@ namespace Jackpot
             this.isDefault = isDefault;
         }
 
-        public static List<TEnum> Of<TEnum>(TEnum enumeration, TEnum[] moreEnumerations)
+        public static List<TEnum> Of<TEnum>(TEnum enumeration, TEnum[] moreEnumerations) where TEnum : Enumeration
         {
             List<TEnum> list = new List<TEnum>();
             ListExtensions.AddUnique(list, enumeration, moreEnumerations);
             return list;
         }
 
-        public static List<TEnum> All<TEnum>()
+        public static List<TEnum> All<TEnum>() where TEnum : Enumeration
         {
             IMemory memory = Cache(EnumerationsCacheKey);
             string key = typeof(TEnum).FullName;
@@ -71,17 +64,17 @@ namespace Jackpot
             return memory.Get<List<TEnum>>(key);
         }
 
-        public static TEnum FromValue<TEnum>(int value)
+        public static TEnum FromValue<TEnum>(int value) where TEnum : Enumeration
         {
             return FromValue(value, Default<TEnum>());
         }
 
-        public static TEnum FromValue<TEnum>(int value, TEnum defaultValue)
+        public static TEnum FromValue<TEnum>(int value, TEnum defaultValue) where TEnum : Enumeration
         {
             return Parse((TEnum enumeration) => enumeration.Value == value, defaultValue);
         }
 
-        public static TEnum FromValueStrictly<TEnum>(int value)
+        public static TEnum FromValueStrictly<TEnum>(int value) where TEnum : Enumeration
         {
             foreach (TEnum item in All<TEnum>())
             {
@@ -95,26 +88,31 @@ namespace Jackpot
         }
 
         public static TEnum FromValue<TEnum, TValue>(TValue value)
+            where TEnum : Enumeration<TValue> where TValue : IComparable
         {
             return FromValue(value, Default<TEnum>());
         }
 
         public static TEnum FromValue<TEnum, TValue>(TValue value, TEnum defaultValue)
+            where TEnum : Enumeration<TValue> where TValue : IComparable
         {
             return FromValue(value, defaultValue, (TValue a, TValue b) => EqualityComparer<TValue>.Default.Equals(a, b));
         }
 
         public static TEnum FromValue<TEnum, TValue>(TValue value, TEnum defaultValue, Func<TValue, TValue, bool> equalityComparer)
+            where TEnum : Enumeration<TValue> where TValue : IComparable
         {
             return Parse((TEnum enumeration) => equalityComparer(value, enumeration.Value), defaultValue);
         }
 
         public static TEnum FromValueStrictly<TEnum, TValue>(TValue value)
+            where TEnum : Enumeration<TValue> where TValue : IComparable
         {
-            return FromValueStrictly(value, (TValue a, TValue b) => a != null && a.Equals(b));
+            return FromValueStrictly<TEnum, TValue>(value, (TValue a, TValue b) => a != null && a.Equals(b));
         }
 
         public static TEnum FromValueStrictly<TEnum, TValue>(TValue value, Func<TValue, TValue, bool> equalityComparer)
+            where TEnum : Enumeration<TValue> where TValue : IComparable
         {
             foreach (TEnum item in All<TEnum>())
             {
@@ -127,17 +125,17 @@ namespace Jackpot
             throw new ArgumentException(string.Format("Failed to parse {0}. The value was {1}", typeof(TEnum).FullName, value));
         }
 
-        public static TEnum FromName<TEnum>(string name)
+        public static TEnum FromName<TEnum>(string name) where TEnum : Enumeration
         {
             return FromName(name, Default<TEnum>());
         }
 
-        public static TEnum FromName<TEnum>(string name, TEnum defaultValue)
+        public static TEnum FromName<TEnum>(string name, TEnum defaultValue) where TEnum : Enumeration
         {
             return Parse((TEnum enumeration) => name == enumeration.Name, defaultValue);
         }
 
-        public static TEnum FromNameStrictly<TEnum>(string name)
+        public static TEnum FromNameStrictly<TEnum>(string name) where TEnum : Enumeration
         {
             foreach (TEnum item in All<TEnum>())
             {
@@ -150,7 +148,7 @@ namespace Jackpot
             throw new ArgumentException(string.Format("Failed to parse {0}. The name was {1}", typeof(TEnum).FullName, name));
         }
 
-        protected static TEnum Parse<TEnum>(Predicate<TEnum> predicate, TEnum defaultValue)
+        protected static TEnum Parse<TEnum>(Predicate<TEnum> predicate, TEnum defaultValue) where TEnum : Enumeration
         {
             foreach (TEnum item in All<TEnum>())
             {
@@ -163,7 +161,7 @@ namespace Jackpot
             return defaultValue;
         }
 
-        protected static TEnum Default<TEnum>()
+        protected static TEnum Default<TEnum>() where TEnum : Enumeration
         {
             IMemory memory = Cache(DefaultValueCacheKey);
             string key = typeof(TEnum).FullName;

@@ -63,7 +63,7 @@ public class SceneReference
     }
 
     // RVA: 0x1544F4C
-    public virtual T Resolve<T>()
+    public virtual T Resolve<T>() where T : Component
     {
         if (ReferenceRoot.Instance == null)
         {

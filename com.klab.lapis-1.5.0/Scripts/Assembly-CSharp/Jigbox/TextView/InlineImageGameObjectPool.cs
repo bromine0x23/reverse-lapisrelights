@@ -35,7 +35,7 @@ namespace Jigbox.TextView
         }
 
         // RVA: 0x13D31D4（共享泛型）
-        public T Take<T>() where T : Component
+        public T Take<T>() where T : MaskableGraphic
         {
             if (typeof(T) == typeof(Image))
             {
@@ -56,7 +56,7 @@ namespace Jigbox.TextView
         }
 
         // RVA: 0x146CC08（共享泛型）
-        public void Release<T>(T instance) where T : Component
+        public void Release<T>(T instance) where T : MaskableGraphic
         {
             if (instance is Image)              // 0x146CC54
             {
@@ -108,7 +108,7 @@ namespace Jigbox.TextView
         }
 
         // RVA: 0x13D3038（共享泛型）
-        private T CreateObject<T>() where T : Component
+        private T CreateObject<T>() where T : MaskableGraphic
         {
             // 0x13D30C4–0x13D311C：GameObject("", new Type[] { typeof(T) })
             GameObject gameObject = new GameObject(string.Empty, new Type[] { typeof(T) });
@@ -128,7 +128,7 @@ namespace Jigbox.TextView
             rectTransform.localScale = new Vector3(1f, 1f, 1f); // 0x1817894/0x18178A8
         }
 
-        protected class Pool<T> : ObjectPool<T> where T : Component
+        protected class Pool<T> : ObjectPool<T> where T : MaskableGraphic
         {
             // RVA: 0x2B2C9FC（共享泛型）
             public override T Take()

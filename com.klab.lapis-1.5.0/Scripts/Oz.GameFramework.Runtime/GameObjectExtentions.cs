@@ -12,7 +12,7 @@ namespace Oz.GameFramework.Runtime
     public static class GameObjectExtentions
     {
         /// <summary>是否已挂载组件 T（共享泛型 RVA 0x26B28F0：gameObject.TryGetComponent&lt;T&gt;(out _)）。</summary>
-        public static bool HasComponent<T>(this GameObject gameObject)
+        public static bool HasComponent<T>(this GameObject gameObject) where T : Component
         {
             return gameObject.TryGetComponent<T>(out _);
         }

@@ -1,156 +1,221 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  GooglePlayGames.Native.PInvoke.Callbacks
-//  来源：Il2CppDumper 元数据 + Cpp2IL + ICSharpCode.Decompiler + IDA 反汇编
-// =============================================================================
-
-using System;
-using System.Collections;
-using System.Runtime.InteropServices;
-using GooglePlayGames.Native.Cwrapper;
-using GooglePlayGames.OurUtils;
+// <copyright file="Callbacks.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc. All Rights Reserved.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.PInvoke
 {
-    internal static class Callbacks
+    using System;
+    using System.Collections;
+    using System.Runtime.InteropServices;
+    using GooglePlayGames.Native.Cwrapper;
+    using GooglePlayGames.OurUtils;
+
+    static class Callbacks
     {
-        internal delegate void ShowUICallbackInternal(CommonErrorStatus.UIStatus status, IntPtr data);
-
-        internal enum Type
-        {
-            Permanent,
-            Temporary
-        }
-
         internal static readonly Action<CommonErrorStatus.UIStatus> NoopUICallback = status =>
+        {
             Logger.d("Received UI callback: " + status);
-
-        // RVA: 0x1C76A5C
-        static Callbacks() { }
-
+        };
+        internal delegate void ShowUICallbackInternal(CommonErrorStatus.UIStatus status, IntPtr data);
         internal static IntPtr ToIntPtr<T>(Action<T> callback, Func<IntPtr, T> conversionFunction)
             where T : BaseReferenceHolder
         {
-            if (callback == null) return IntPtr.Zero;
-
-            Action<IntPtr> callbackPtr = ptr =>
+            Action<IntPtr> pointerReceiver = result =>
             {
-                T converted = conversionFunction(ptr);
-                callback(converted);
+                using (T converted = conversionFunction(result))
+                {
+                    if (callback != null)
+                    {
+                        callback(converted);
+                    }
+                }
             };
-            return ToIntPtr(callbackPtr);
+            return ToIntPtr(pointerReceiver);
         }
 
         internal static IntPtr ToIntPtr<T, P>(Action<T, P> callback, Func<IntPtr, P> conversionFunction)
             where P : BaseReferenceHolder
         {
-            if (callback == null) return IntPtr.Zero;
-
-            Action<IntPtr, IntPtr> callbackPtr = (param1, param2) =>
+            Action<T, IntPtr> pointerReceiver = (param1, param2) =>
             {
-                P converted = conversionFunction(param2);
-                callback((T)(object)param1, converted);
+                using (P converted = conversionFunction(param2))
+                {
+                    if (callback != null)
+                    {
+                        callback(param1, converted);
+                    }
+                }
             };
-            return ToIntPtr(callbackPtr);
+            return ToIntPtr(pointerReceiver);
         }
 
         // RVA: 0x1C75048
         internal static IntPtr ToIntPtr(Delegate callback)
         {
-            if (callback == null) return IntPtr.Zero;
-            GCHandle handle = GCHandle.Alloc(callback, GCHandleType.Normal);
+            if (callback == null)
+            {
+                return IntPtr.Zero;
+            }
+
+            // Once the callback is passed off to native, we don't retain a reference to it - which
+            // means it's eligible for garbage collecting or being moved around by the runtime. If
+            // the garbage collector runs before the native code invokes the callback, chaos will
+            // ensue.
+            //
+            // To handle this, we create a normal GCHandle. The GCHandle will be freed when the callback returns the and
+            // handle is converted back to callback via IntPtrToCallback.
+            var handle = GCHandle.Alloc(callback);
             return GCHandle.ToIntPtr(handle);
         }
 
-        internal static T IntPtrToTempCallback<T>(IntPtr handle) where T : class
+        internal static T IntPtrToTempCallback<T>(IntPtr handle)
+            where T : class
         {
             return IntPtrToCallback<T>(handle, true);
         }
 
-        private static T IntPtrToCallback<T>(IntPtr handle, bool unpinHandle) where T : class
+        private static T IntPtrToCallback<T>(IntPtr handle, bool unpinHandle)
+            where T : class
         {
-            if (PInvokeUtilities.IsNull(handle)) return null;
+            if (PInvokeUtilities.IsNull(handle))
+            {
+                return null;
+            }
 
-            GCHandle gcHandle = GCHandle.FromIntPtr(handle);
-            T result = gcHandle.Target as T;
-            if (unpinHandle) gcHandle.Free();
-            return result;
+            var gcHandle = GCHandle.FromIntPtr(handle);
+            try
+            {
+                return (T)gcHandle.Target;
+            }
+            catch (System.InvalidCastException e)
+            {
+                Logger.e("GC Handle pointed to unexpected type: " + gcHandle.Target.ToString() + ". Expected " + typeof(T));
+                throw e;
+            }
+            finally
+            {
+                if (unpinHandle)
+                {
+                    gcHandle.Free();
+                }
+            }
         }
 
-        internal static T IntPtrToPermanentCallback<T>(IntPtr handle) where T : class
+        // TODO(hsakai): Better way of handling this.
+        internal static T IntPtrToPermanentCallback<T>(IntPtr handle)
+            where T : class
         {
             return IntPtrToCallback<T>(handle, false);
         }
 
         // RVA: 0x1C767C0
+        [AOT.MonoPInvokeCallback(typeof(ShowUICallbackInternal))]
         internal static void InternalShowUICallback(CommonErrorStatus.UIStatus status, IntPtr data)
         {
-            if (PInvokeUtilities.IsNull(data)) return;
-
-            Action<CommonErrorStatus.UIStatus> callback =
-                IntPtrToTempCallback<Action<CommonErrorStatus.UIStatus>>(data);
-            callback?.Invoke(status);
+            Logger.d("Showing UI Internal callback: " + status);
+            var callback = IntPtrToTempCallback<Action<CommonErrorStatus.UIStatus>>(data);
+            try
+            {
+                callback(status);
+            }
+            catch (Exception e)
+            {
+                Logger.e("Error encountered executing InternalShowAllUICallback. " + "Smothering to avoid passing exception into Native: " + e);
+            }
         }
 
+        internal enum Type
+        {
+            Permanent,
+            Temporary
+        };
         // RVA: 0x1C751E0
-        internal static void PerformInternalCallback(string callbackName, Type callbackType,
-            IntPtr response, IntPtr userData)
+        internal static void PerformInternalCallback(string callbackName, Type callbackType, IntPtr response, IntPtr userData)
         {
             Logger.d("Entering internal callback for " + callbackName);
-
-            Action<IntPtr> callback = callbackType == Type.Permanent
-                ? IntPtrToPermanentCallback<Action<IntPtr>>(userData)
-                : IntPtrToTempCallback<Action<IntPtr>>(userData);
-
-            if (callback == null) return;
+            Action<IntPtr> callback = callbackType == Type.Permanent ? IntPtrToPermanentCallback<Action<IntPtr>>(userData) : IntPtrToTempCallback<Action<IntPtr>>(userData);
+            if (callback == null)
+            {
+                return;
+            }
 
             try
             {
                 callback(response);
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
-                Logger.e("Error encountered executing " + callbackName + ". " +
-                         "Smothering to avoid passing exception into Native: " + ex);
+                Logger.e("Error encountered executing " + callbackName + ". " + "Smothering to avoid passing exception into Native: " + e);
             }
         }
 
-        internal static void PerformInternalCallback<T>(string callbackName, Type callbackType,
-            T param1, IntPtr param2, IntPtr userData)
+        internal static void PerformInternalCallback<T>(string callbackName, Type callbackType, T param1, IntPtr param2, IntPtr userData)
         {
             Logger.d("Entering internal callback for " + callbackName);
+            Action<T, IntPtr> callback = null;
+            try
+            {
+                callback = callbackType == Type.Permanent ? IntPtrToPermanentCallback<Action<T, IntPtr>>(userData) : IntPtrToTempCallback<Action<T, IntPtr>>(userData);
+            }
+            catch (Exception e)
+            {
+                Logger.e("Error encountered converting " + callbackName + ". " + "Smothering to avoid passing exception into Native: " + e);
+                return;
+            }
 
-            Action<T, IntPtr> callback = callbackType == Type.Permanent
-                ? IntPtrToPermanentCallback<Action<T, IntPtr>>(userData)
-                : IntPtrToTempCallback<Action<T, IntPtr>>(userData);
-
-            if (callback == null) return;
+            Logger.d("Internal Callback converted to action");
+            if (callback == null)
+            {
+                return;
+            }
 
             try
             {
                 callback(param1, param2);
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
-                Logger.e("Error encountered executing " + callbackName + ". " +
-                         "Smothering to avoid passing exception into Native: " + ex);
+                Logger.e("Error encountered executing " + callbackName + ". " + "Smothering to avoid passing exception into Native: " + e);
             }
         }
 
         internal static Action<T> AsOnGameThreadCallback<T>(Action<T> toInvokeOnGameThread)
         {
-            if (toInvokeOnGameThread == null) return null;
+            return result =>
+            {
+                if (toInvokeOnGameThread == null)
+                {
+                    return;
+                }
 
-            return result => PlayGamesHelperObject.RunOnGameThread(() => toInvokeOnGameThread(result));
+                PlayGamesHelperObject.RunOnGameThread(() => toInvokeOnGameThread(result));
+            };
         }
 
-        internal static Action<T1, T2> AsOnGameThreadCallback<T1, T2>(
-            Action<T1, T2> toInvokeOnGameThread)
+        internal static Action<T1, T2> AsOnGameThreadCallback<T1, T2>(Action<T1, T2> toInvokeOnGameThread)
         {
-            if (toInvokeOnGameThread == null) return null;
+            return (result1, result2) =>
+            {
+                if (toInvokeOnGameThread == null)
+                {
+                    return;
+                }
 
-            return (result1, result2) => PlayGamesHelperObject.RunOnGameThread(
-                () => toInvokeOnGameThread(result1, result2));
+                PlayGamesHelperObject.RunOnGameThread(() => toInvokeOnGameThread(result1, result2));
+            };
         }
 
         // RVA: 0x1C6F630
@@ -162,10 +227,14 @@ namespace GooglePlayGames.Native.PInvoke
         // RVA: 0x1C76980
         internal static byte[] IntPtrAndSizeToByteArray(IntPtr data, UIntPtr dataLength)
         {
-            int length = (int)dataLength.ToUInt32();
-            byte[] bytes = new byte[length];
-            if (length > 0) Marshal.Copy(data, bytes, 0, length);
-            return bytes;
+            if (dataLength.ToUInt64() == 0)
+            {
+                return null;
+            }
+
+            byte[] convertedData = new byte[dataLength.ToUInt32()];
+            Marshal.Copy(data, convertedData, 0, (int)dataLength.ToUInt32());
+            return convertedData;
         }
     }
 }

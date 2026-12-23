@@ -1,19 +1,32 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Runtime.InteropServices;
+// <copyright file="InternalHooks.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class InternalHooks
-{
-// RVA: 0x2DDC88C
-	internal static extern void InternalHooks_ConfigureForUnityPlugin(HandleRef builder, string unity_version);
-// RVA: 0x2DDC930
-	internal static extern IntPtr InternalHooks_GetApiClient(HandleRef services);
-}
+    using System;
+    using System.Runtime.InteropServices;
 
+    internal static class InternalHooks
+    {
+        // RVA: 0x2DDC88C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void InternalHooks_ConfigureForUnityPlugin(HandleRef builder, string unity_version);
+        // RVA: 0x2DDC930
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern IntPtr InternalHooks_GetApiClient(HandleRef services);
+    }
 }

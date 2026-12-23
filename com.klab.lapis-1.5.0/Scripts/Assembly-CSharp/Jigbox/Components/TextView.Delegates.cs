@@ -13,7 +13,7 @@ namespace Jigbox.Components
         public class TextOverflowDelegate : EventDelegate<TextViewOverflow>
         {
             // RVA: 0x191696C
-            public TextOverflowDelegate(EventDelegate.Callback<TextViewOverflow> callback) : base(callback)
+            public TextOverflowDelegate(EventDelegate<TextViewOverflow>.Callback callback) : base(callback)
             {
             }
         }
@@ -21,7 +21,7 @@ namespace Jigbox.Components
         public class TextParseErrorDelegate : EventDelegate<string>
         {
             // RVA: 0x1916A54
-            public TextParseErrorDelegate(EventDelegate.Callback<string> callback) : base(callback)
+            public TextParseErrorDelegate(EventDelegate<string>.Callback callback) : base(callback)
             {
             }
         }

@@ -8,7 +8,7 @@
 namespace Oz.GameFramework.Runtime
 {
     /// <summary>状态机中的状态基类，<typeparamref name="T"/> 为状态/命令枚举类型。</summary>
-    public class State<T>
+    public class State<T> where T : System.IComparable
     {
         public T ID { get; private set; }
 

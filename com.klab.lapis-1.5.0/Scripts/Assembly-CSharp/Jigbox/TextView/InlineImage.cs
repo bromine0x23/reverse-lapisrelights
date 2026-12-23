@@ -22,7 +22,7 @@ namespace Jigbox.TextView
         public int? MarginRightWithPixel { get; set; }        // 0x38
         public int? OffsetYWithPixel { get; set; }            // 0x40
 
-        // RVA: 0x18171C8 (see Length)
+        // RVA: 0x1817240
         public InlineImage()
         {
         }

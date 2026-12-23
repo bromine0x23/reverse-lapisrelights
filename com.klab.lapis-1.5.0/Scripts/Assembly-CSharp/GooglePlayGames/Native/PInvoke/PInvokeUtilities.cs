@@ -1,37 +1,45 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  GooglePlayGames.Native.PInvoke.PInvokeUtilities
-//  来源：Il2CppDumper 元数据 + Cpp2IL + ICSharpCode.Decompiler + IDA 反汇编
-// =============================================================================
-
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using System.Text;
+// <copyright file="PInvokeUtilities.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.PInvoke
 {
-    internal static class PInvokeUtilities
+    using System;
+    using System.Runtime.InteropServices;
+    using System.Text;
+    using System.Collections.Generic;
+
+    static class PInvokeUtilities
     {
-        internal delegate UIntPtr OutStringMethod([In][Out] byte[] out_bytes, UIntPtr out_size);
-        internal delegate UIntPtr OutMethod<T>([In][Out] T[] out_bytes, UIntPtr out_size);
-
-        private static readonly DateTime UnixEpoch;
-
+        private static readonly DateTime UnixEpoch = DateTime.SpecifyKind(new DateTime(1970, 1, 1), DateTimeKind.Utc);
         // RVA: 0x1C764EC
         internal static HandleRef CheckNonNull(HandleRef reference)
         {
             if (IsNull(reference))
             {
-                throw new InvalidOperationException("Null native handle.");
+                throw new System.InvalidOperationException();
             }
+
             return reference;
         }
 
         // RVA: 0x1C76488
         internal static bool IsNull(HandleRef reference)
         {
-            return IsNull(reference.Handle);
+            return IsNull(HandleRef.ToIntPtr(reference));
         }
 
         // RVA: 0x1C7BC8C
@@ -43,27 +51,49 @@ namespace GooglePlayGames.Native.PInvoke
         // RVA: 0x1C80024
         internal static DateTime FromMillisSinceUnixEpoch(long millisSinceEpoch)
         {
+            // DateTime in C# uses Gregorian Calendar rather than millis since epoch.
+            // We account for this by manually constructing a timestamp for Unix Epoch
+            // and incrementing it by the indicated number of milliseconds.
             return UnixEpoch.Add(TimeSpan.FromMilliseconds(millisSinceEpoch));
         }
 
+        internal delegate UIntPtr OutStringMethod([In, Out] byte[] out_bytes, UIntPtr out_size);
         // RVA: 0x1C7B828
-        internal static string OutParamsToString(OutStringMethod outStringMethod)
+        internal static String OutParamsToString(OutStringMethod outStringMethod)
         {
-            UIntPtr size = outStringMethod(null, UIntPtr.Zero);
-            int length = (int)size.ToUInt32();
-            if (length <= 0) return string.Empty;
+            UIntPtr requiredSize = outStringMethod(null, UIntPtr.Zero);
+            if (requiredSize.Equals(UIntPtr.Zero))
+            {
+                return null;
+            }
 
-            byte[] bytes = new byte[length];
-            outStringMethod(bytes, size);
-            return Encoding.UTF8.GetString(bytes, 0, length - 1);
+            string str = null;
+            try
+            {
+                byte[] array = new byte[requiredSize.ToUInt32()];
+                outStringMethod(array, requiredSize);
+                str = Encoding.UTF8.GetString(array, 0, (int)requiredSize.ToUInt32() - 1);
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogError("Exception creating string from char array: " + e);
+                str = string.Empty;
+            }
+
+            return str;
         }
 
+        internal delegate UIntPtr OutMethod<T>([In, Out] T[] out_bytes, UIntPtr out_size);
         internal static T[] OutParamsToArray<T>(OutMethod<T> outMethod)
         {
-            UIntPtr size = outMethod(null, UIntPtr.Zero);
-            int length = (int)size.ToUInt32();
-            T[] array = new T[length];
-            if (length > 0) outMethod(array, size);
+            UIntPtr requiredSize = outMethod(null, UIntPtr.Zero);
+            if (requiredSize.Equals(UIntPtr.Zero))
+            {
+                return new T[0];
+            }
+
+            T[] array = new T[requiredSize.ToUInt64()];
+            outMethod(array, requiredSize);
             return array;
         }
 
@@ -77,27 +107,34 @@ namespace GooglePlayGames.Native.PInvoke
 
         internal static IEnumerator<T> ToEnumerator<T>(UIntPtr size, Func<UIntPtr, T> getElement)
         {
-            return ToEnumerable(size, getElement).GetEnumerator();
+            return ToEnumerable<T>(size, getElement).GetEnumerator();
         }
 
         internal static UIntPtr ArrayToSizeT<T>(T[] array)
         {
-            return new UIntPtr((uint)array.Length);
+            if (array == null)
+            {
+                return UIntPtr.Zero;
+            }
+
+            return new UIntPtr((ulong)array.Length);
         }
 
         // RVA: 0x1C82C10
         internal static long ToMilliseconds(TimeSpan span)
         {
             double millis = span.TotalMilliseconds;
-            if (millis > long.MaxValue) return long.MaxValue;
-            if (millis < long.MinValue) return long.MinValue;
-            return Convert.ToInt64(millis);
-        }
+            if (millis > long.MaxValue)
+            {
+                return long.MaxValue;
+            }
 
-        // RVA: 0x1C82CCC
-        static PInvokeUtilities()
-        {
-            UnixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            if (millis < long.MinValue)
+            {
+                return long.MinValue;
+            }
+
+            return Convert.ToInt64(millis);
         }
     }
 }

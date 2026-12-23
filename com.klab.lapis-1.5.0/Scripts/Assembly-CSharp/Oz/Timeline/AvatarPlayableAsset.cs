@@ -6,6 +6,7 @@
 //        avatarSetting 非空时 behaviour.avatarPart = AvatarPart.Build(avatarSetting, false)
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -15,13 +16,9 @@ namespace Oz.Timeline
     public class AvatarPlayableAsset : PlayableAsset, ITimelineClipAsset
     {
         public AvatarSetting avatarSetting;
-        public ClipCaps clipCaps { get; }
 
         // RVA: 0x13D6528
-        public ClipCaps get_clipCaps()
-        {
-            return ClipCaps.None;
-        }
+        public ClipCaps clipCaps => ClipCaps.None;
 
         // RVA: 0x13D6530
         public override Playable CreatePlayable(PlayableGraph graph, GameObject owner)

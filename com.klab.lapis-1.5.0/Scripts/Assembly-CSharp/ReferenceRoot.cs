@@ -187,7 +187,7 @@ public class ReferenceRoot : MonoBehaviour
     }
 
     // RVA: 0x15449BC
-    public static T AddReference<T>(GameObject go, Type ComponentType, SceneReference sceneRef)
+    public static T AddReference<T>(GameObject go, Type ComponentType, SceneReference sceneRef) where T : ReferenceObject
     {
         return (T)(object)AddReference(typeof(T), go, ComponentType, sceneRef);
     }

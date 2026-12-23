@@ -1,25 +1,54 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
+// <copyright file="MessageListenerHelper.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc. All Rights Reserved.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
 
-using System;
-using System.Runtime.InteropServices;
+// Android only feature
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class MessageListenerHelper
-{
-	internal delegate void OnMessageReceivedCallback(long arg0, string arg1, IntPtr arg2, UIntPtr arg3, bool arg4, IntPtr arg5);
-	internal delegate void OnDisconnectedCallback(long arg0, string arg1, IntPtr arg2);
-// RVA: 0x2DDF37C
-	internal static extern void MessageListenerHelper_SetOnMessageReceivedCallback(HandleRef self, OnMessageReceivedCallback callback, IntPtr callback_arg);
-// RVA: 0x2DDF41C
-	internal static extern void MessageListenerHelper_SetOnDisconnectedCallback(HandleRef self, OnDisconnectedCallback callback, IntPtr callback_arg);
-// RVA: 0x2DDF4BC
-	internal static extern IntPtr MessageListenerHelper_Construct();
-// RVA: 0x2DDF530
-	internal static extern void MessageListenerHelper_Dispose(HandleRef self);
-}
+    using System;
+    using System.Runtime.InteropServices;
 
+    internal static class MessageListenerHelper
+    {
+        internal delegate void OnMessageReceivedCallback(/* from(int64_t) */
+        long arg0, /* from(char const *) */
+        string arg1, /* from(uint8_t const *) */
+        IntPtr arg2, /* from(size_t) */
+        UIntPtr arg3, [MarshalAs(UnmanagedType.I1)] /* from(bool) */ bool arg4, /* from(void *) */
+        IntPtr arg5);
+        internal delegate void OnDisconnectedCallback(/* from(int64_t) */
+        long arg0, /* from(char const *) */
+        string arg1, /* from(void *) */
+        IntPtr arg2);
+        // RVA: 0x2DDF37C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void MessageListenerHelper_SetOnMessageReceivedCallback(HandleRef self, /* from(MessageListenerHelper_OnMessageReceivedCallback_t) */
+        OnMessageReceivedCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DDF41C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void MessageListenerHelper_SetOnDisconnectedCallback(HandleRef self, /* from(MessageListenerHelper_OnDisconnectedCallback_t) */
+        OnDisconnectedCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DDF4BC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MessageListenerHelper_t) */ IntPtr MessageListenerHelper_Construct();
+        // RVA: 0x2DDF530
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void MessageListenerHelper_Dispose(HandleRef self);
+    }
 }

@@ -1,103 +1,90 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  Jackpot.CaseAction
-//  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
-// =============================================================================
-
+// Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
+// Jackpot.CaseAction：CLR 嵌套类型与约束取自 DummyDll，注释列出 ARM64 泛型实例。
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Jackpot
 {
     public static class CaseAction
     {
+        // RVA: 0x2445FAC
+        public static Case<T1>.IMatcher When<T1>(T1 value1, Action callback)
+            where T1 : IEquatable<T1>
+            => new Case<T1>.ActionMatcher().When(value1, callback);
 
-        public static Case.IMatcher<T1> When<T1>(T1 value1, Action callback)
-        {
-            return new Case.ActionMatcher<T1>((T1 a) => EqualityComparer<T1>.Default.Equals(a, value1), (T1 a) => callback());
-        }
+        // RVA: 0x244602C
+        public static Case<T1>.IMatcher When<T1>(T1 value1, Action<T1> callback)
+            where T1 : IEquatable<T1>
+            => new Case<T1>.ActionMatcher().When(value1, callback);
 
-        public static Case.IMatcher<T1> When<T1>(T1 value1, Action<T1> callback)
-        {
-            return new Case.ActionMatcher<T1>((T1 a) => EqualityComparer<T1>.Default.Equals(a, value1), callback);
-        }
+        // RVA: 0x2445EAC
+        public static Case<T1>.IMatcher When<T1>(Func<T1, bool> predicate, Action callback)
+            where T1 : IEquatable<T1>
+            => new Case<T1>.ActionMatcher().When(predicate, callback);
 
-        public static Case.IMatcher<T1> When<T1>(Func<T1, bool> predicate, Action callback)
-        {
-            return new Case.ActionMatcher<T1>(predicate, (T1 a) => callback());
-        }
+        // RVA: 0x2445F2C
+        public static Case<T1>.IMatcher When<T1>(Func<T1, bool> predicate, Action<T1> callback)
+            where T1 : IEquatable<T1>
+            => new Case<T1>.ActionMatcher().When(predicate, callback);
 
-        public static Case.IMatcher<T1> When<T1>(Func<T1, bool> predicate, Action<T1> callback)
-        {
-            return new Case.ActionMatcher<T1>(predicate, callback);
-        }
+        // RVA: 0x244652C
+        public static Case<T1, T2>.IMatcher When<T1, T2>(T1 value1, T2 value2, Action callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2>
+            => new Case<T1, T2>.ActionMatcher().When(value1, value2, callback);
 
-        public static Case.IMatcher<T1, T2> When<T1, T2>(T1 value1, T2 value2, Action callback)
-        {
-            return new Case.ActionMatcher<T1, T2>((T1 a, T2 b) => EqualityComparer<T1>.Default.Equals(a, value1) && EqualityComparer<T2>.Default.Equals(b, value2), (T1 a, T2 b) => callback());
-        }
+        // RVA: 0x24465BC
+        public static Case<T1, T2>.IMatcher When<T1, T2>(T1 value1, T2 value2, Action<T1, T2> callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2>
+            => new Case<T1, T2>.ActionMatcher().When(value1, value2, callback);
 
-        public static Case.IMatcher<T1, T2> When<T1, T2>(T1 value1, T2 value2, Action<T1, T2> callback)
-        {
-            return new Case.ActionMatcher<T1, T2>((T1 a, T2 b) => EqualityComparer<T1>.Default.Equals(a, value1) && EqualityComparer<T2>.Default.Equals(b, value2), callback);
-        }
+        // RVA: 0x24463AC, 0x244642C
+        public static Case<T1, T2>.IMatcher When<T1, T2>(Func<T1, T2, bool> predicate, Action callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2>
+            => new Case<T1, T2>.ActionMatcher().When(predicate, callback);
 
-        public static Case.IMatcher<T1, T2> When<T1, T2>(Func<T1, T2, bool> predicate, Action callback)
-        {
-            return new Case.ActionMatcher<T1, T2>(predicate, (T1 a, T2 b) => callback());
-        }
+        // RVA: 0x24464AC
+        public static Case<T1, T2>.IMatcher When<T1, T2>(Func<T1, T2, bool> predicate, Action<T1, T2> callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2>
+            => new Case<T1, T2>.ActionMatcher().When(predicate, callback);
 
-        public static Case.IMatcher<T1, T2> When<T1, T2>(Func<T1, T2, bool> predicate, Action<T1, T2> callback)
-        {
-            return new Case.ActionMatcher<T1, T2>(predicate, callback);
-        }
+        // RVA: 0x2446A7C
+        public static Case<T1, T2, T3>.IMatcher When<T1, T2, T3>(T1 value1, T2 value2, T3 value3, Action callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2> where T3 : IEquatable<T3>
+            => new Case<T1, T2, T3>.ActionMatcher().When(value1, value2, value3, callback);
 
-        public static Case.IMatcher<T1, T2, T3> When<T1, T2, T3>(T1 value1, T2 value2, T3 value3, Action callback)
-        {
-            return new Case.ActionMatcher<T1, T2, T3>((T1 a, T2 b, T3 c) => EqualityComparer<T1>.Default.Equals(a, value1) && EqualityComparer<T2>.Default.Equals(b, value2) && EqualityComparer<T3>.Default.Equals(c, value3), (T1 a, T2 b, T3 c) => callback());
-        }
+        // RVA: 0x2446B14
+        public static Case<T1, T2, T3>.IMatcher When<T1, T2, T3>(T1 value1, T2 value2, T3 value3, Action<T1, T2, T3> callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2> where T3 : IEquatable<T3>
+            => new Case<T1, T2, T3>.ActionMatcher().When(value1, value2, value3, callback);
 
-        public static Case.IMatcher<T1, T2, T3> When<T1, T2, T3>(T1 value1, T2 value2, T3 value3, Action<T1, T2, T3> callback)
-        {
-            return new Case.ActionMatcher<T1, T2, T3>((T1 a, T2 b, T3 c) => EqualityComparer<T1>.Default.Equals(a, value1) && EqualityComparer<T2>.Default.Equals(b, value2) && EqualityComparer<T3>.Default.Equals(c, value3), callback);
-        }
+        // RVA: 0x244697C
+        public static Case<T1, T2, T3>.IMatcher When<T1, T2, T3>(Func<T1, T2, T3, bool> predicate, Action callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2> where T3 : IEquatable<T3>
+            => new Case<T1, T2, T3>.ActionMatcher().When(predicate, callback);
 
-        public static Case.IMatcher<T1, T2, T3> When<T1, T2, T3>(Func<T1, T2, T3, bool> predicate, Action callback)
-        {
-            return new Case.ActionMatcher<T1, T2, T3>(predicate, (T1 a, T2 b, T3 c) => callback());
-        }
+        // RVA: 0x24469FC
+        public static Case<T1, T2, T3>.IMatcher When<T1, T2, T3>(Func<T1, T2, T3, bool> predicate, Action<T1, T2, T3> callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2> where T3 : IEquatable<T3>
+            => new Case<T1, T2, T3>.ActionMatcher().When(predicate, callback);
 
-        public static Case.IMatcher<T1, T2, T3> When<T1, T2, T3>(Func<T1, T2, T3, bool> predicate, Action<T1, T2, T3> callback)
-        {
-            return new Case.ActionMatcher<T1, T2, T3>(predicate, callback);
-        }
+        // RVA: 0x2446FF4
+        public static Case<T1, T2, T3, T4>.IMatcher When<T1, T2, T3, T4>(T1 value1, T2 value2, T3 value3, T4 value4, Action callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2> where T3 : IEquatable<T3> where T4 : IEquatable<T4>
+            => new Case<T1, T2, T3, T4>.ActionMatcher().When(value1, value2, value3, value4, callback);
 
-        public static Case.IMatcher<T1, T2, T3, T4> When<T1, T2, T3, T4>(T1 value1, T2 value2, T3 value3, T4 value4, Action callback)
-        {
-            return new Case.ActionMatcher<T1, T2, T3, T4>((T1 a, T2 b, T3 c, T4 d) => EqualityComparer<T1>.Default.Equals(a, value1) && EqualityComparer<T2>.Default.Equals(b, value2) && EqualityComparer<T3>.Default.Equals(c, value3) && EqualityComparer<T4>.Default.Equals(d, value4), (T1 a, T2 b, T3 c, T4 d) => callback());
-        }
+        // RVA: 0x244709C
+        public static Case<T1, T2, T3, T4>.IMatcher When<T1, T2, T3, T4>(T1 value1, T2 value2, T3 value3, T4 value4, Action<T1, T2, T3, T4> callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2> where T3 : IEquatable<T3> where T4 : IEquatable<T4>
+            => new Case<T1, T2, T3, T4>.ActionMatcher().When(value1, value2, value3, value4, callback);
 
-        public static Case.IMatcher<T1, T2, T3, T4> When<T1, T2, T3, T4>(T1 value1, T2 value2, T3 value3, T4 value4, Action<T1, T2, T3, T4> callback)
-        {
-            return new Case.ActionMatcher<T1, T2, T3, T4>((T1 a, T2 b, T3 c, T4 d) => EqualityComparer<T1>.Default.Equals(a, value1) && EqualityComparer<T2>.Default.Equals(b, value2) && EqualityComparer<T3>.Default.Equals(c, value3) && EqualityComparer<T4>.Default.Equals(d, value4), callback);
-        }
+        // RVA: 0x2446EF4
+        public static Case<T1, T2, T3, T4>.IMatcher When<T1, T2, T3, T4>(Func<T1, T2, T3, T4, bool> predicate, Action callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2> where T3 : IEquatable<T3> where T4 : IEquatable<T4>
+            => new Case<T1, T2, T3, T4>.ActionMatcher().When(predicate, callback);
 
-        public static Case.IMatcher<T1, T2, T3, T4> When<T1, T2, T3, T4>(Func<T1, T2, T3, T4, bool> predicate, Action callback)
-        {
-            return new Case.ActionMatcher<T1, T2, T3, T4>(predicate, (T1 a, T2 b, T3 c, T4 d) => callback());
-        }
-
-        public static Case.IMatcher<T1, T2, T3, T4> When<T1, T2, T3, T4>(Func<T1, T2, T3, T4, bool> predicate, Action<T1, T2, T3, T4> callback)
-        {
-            return new Case.ActionMatcher<T1, T2, T3, T4>(predicate, callback);
-        }
+        // RVA: 0x2446F74
+        public static Case<T1, T2, T3, T4>.IMatcher When<T1, T2, T3, T4>(Func<T1, T2, T3, T4, bool> predicate, Action<T1, T2, T3, T4> callback)
+            where T1 : IEquatable<T1> where T2 : IEquatable<T2> where T3 : IEquatable<T3> where T4 : IEquatable<T4>
+            => new Case<T1, T2, T3, T4>.ActionMatcher().When(predicate, callback);
     }
 }

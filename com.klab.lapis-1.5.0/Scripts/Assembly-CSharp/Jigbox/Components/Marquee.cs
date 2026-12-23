@@ -352,61 +352,61 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C10474
-        public virtual void AddUpdateContentEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddUpdateContentEvent(EventDelegate<Marquee>.Callback callback)
         {
             onUpdateContent.Add(new MarqueeDelegate(callback));
         }
 
         // RVA: 0x1C10554
-        public virtual void AddStartTransitionEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddStartTransitionEvent(EventDelegate<Marquee>.Callback callback)
         {
             onStartTransition.Add(new MarqueeDelegate(callback));
         }
 
         // RVA: 0x1C105D4
-        public virtual void AddCompleteStartDelayEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddCompleteStartDelayEvent(EventDelegate<Marquee>.Callback callback)
         {
             onCompleteStartDelay.Add(new MarqueeDelegate(callback));
         }
 
         // RVA: 0x1C10654
-        public virtual void AddCompleteDurationEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddCompleteDurationEvent(EventDelegate<Marquee>.Callback callback)
         {
             onCompleteDuration.Add(new MarqueeDelegate(callback));
         }
 
         // RVA: 0x1C106D4
-        public virtual void AddCompleteIntervaEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddCompleteIntervaEvent(EventDelegate<Marquee>.Callback callback)
         {
             onCompleteInterval.Add(new MarqueeDelegate(callback));
         }
 
         // RVA: 0x1C10754
-        public virtual void AddCompleteLoopStartDelayEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddCompleteLoopStartDelayEvent(EventDelegate<Marquee>.Callback callback)
         {
             onCompleteLoopStartDelay.Add(new MarqueeDelegate(callback));
         }
 
         // RVA: 0x1C107D4
-        public virtual void AddCompleteLayoutContent(EventDelegate.Callback<Marquee, bool> callback)
+        public virtual void AddCompleteLayoutContent(EventDelegate<Marquee, bool>.Callback callback)
         {
             onCompleteLayoutContent.Add(new MarqueeLayoutDelegate(callback));
         }
 
         // RVA: 0x1C108B4
-        public virtual void AddPauseEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddPauseEvent(EventDelegate<Marquee>.Callback callback)
         {
             onPause.Add(new MarqueeDelegate(callback));
         }
 
         // RVA: 0x1C10934
-        public virtual void AddResumeEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddResumeEvent(EventDelegate<Marquee>.Callback callback)
         {
             onResume.Add(new MarqueeDelegate(callback));
         }
 
         // RVA: 0x1C109B4
-        public virtual void AddKillTransitionEvent(EventDelegate.Callback<Marquee> callback)
+        public virtual void AddKillTransitionEvent(EventDelegate<Marquee>.Callback callback)
         {
             onKillTransition.Add(new MarqueeDelegate(callback));
         }
@@ -553,7 +553,7 @@ namespace Jigbox.Components
         public class MarqueeDelegate : EventDelegate<Marquee>
         {
             // RVA: 0x1C104F4
-            public MarqueeDelegate(EventDelegate.Callback<Marquee> callback)
+            public MarqueeDelegate(EventDelegate<Marquee>.Callback callback)
                 : base(callback)
             {
             }
@@ -562,7 +562,7 @@ namespace Jigbox.Components
         public class MarqueeLayoutDelegate : EventDelegate<Marquee, bool>
         {
             // RVA: 0x1C10854
-            public MarqueeLayoutDelegate(EventDelegate.Callback<Marquee, bool> callback)
+            public MarqueeLayoutDelegate(EventDelegate<Marquee, bool>.Callback callback)
                 : base(callback)
             {
             }

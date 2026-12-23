@@ -1,72 +1,162 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Runtime.InteropServices;
+// <copyright file="RealTimeMultiplayerManager.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class RealTimeMultiplayerManager
-{
-	internal delegate void RealTimeRoomCallback(IntPtr arg0, IntPtr arg1);
-	internal delegate void LeaveRoomCallback(CommonErrorStatus.ResponseStatus arg0, IntPtr arg1);
-	internal delegate void SendReliableMessageCallback(CommonErrorStatus.MultiplayerStatus arg0, IntPtr arg1);
-	internal delegate void RoomInboxUICallback(IntPtr arg0, IntPtr arg1);
-	internal delegate void PlayerSelectUICallback(IntPtr arg0, IntPtr arg1);
-	internal delegate void WaitingRoomUICallback(IntPtr arg0, IntPtr arg1);
-	internal delegate void FetchInvitationsCallback(IntPtr arg0, IntPtr arg1);
-// RVA: 0x2DE6F18
-	internal static extern void RealTimeMultiplayerManager_CreateRealTimeRoom(HandleRef self, IntPtr config, IntPtr helper, RealTimeRoomCallback callback, IntPtr callback_arg);
-// RVA: 0x2DE6FD0
-	internal static extern void RealTimeMultiplayerManager_LeaveRoom(HandleRef self, IntPtr room, LeaveRoomCallback callback, IntPtr callback_arg);
-// RVA: 0x2DE7080
-	internal static extern void RealTimeMultiplayerManager_SendUnreliableMessage(HandleRef self, IntPtr room, IntPtr[] participants, UIntPtr participants_size, byte[] data, UIntPtr data_size);
-// RVA: 0x2DE714C
-	internal static extern void RealTimeMultiplayerManager_ShowWaitingRoomUI(HandleRef self, IntPtr room, uint min_participants_to_start, WaitingRoomUICallback callback, IntPtr callback_arg);
-// RVA: 0x2DE7204
-	internal static extern void RealTimeMultiplayerManager_ShowPlayerSelectUI(HandleRef self, uint minimum_players, uint maximum_players, bool allow_automatch, PlayerSelectUICallback callback, IntPtr callback_arg);
-// RVA: 0x2DE72CC
-	internal static extern void RealTimeMultiplayerManager_DismissInvitation(HandleRef self, IntPtr invitation);
-// RVA: 0x2DE735C
-	internal static extern void RealTimeMultiplayerManager_DeclineInvitation(HandleRef self, IntPtr invitation);
-// RVA: 0x2DE73EC
-	internal static extern void RealTimeMultiplayerManager_SendReliableMessage(HandleRef self, IntPtr room, IntPtr participant, byte[] data, UIntPtr data_size, SendReliableMessageCallback callback, IntPtr callback_arg);
-// RVA: 0x2DE74C8
-	internal static extern void RealTimeMultiplayerManager_AcceptInvitation(HandleRef self, IntPtr invitation, IntPtr helper, RealTimeRoomCallback callback, IntPtr callback_arg);
-// RVA: 0x2DE7580
-	internal static extern void RealTimeMultiplayerManager_FetchInvitations(HandleRef self, FetchInvitationsCallback callback, IntPtr callback_arg);
-// RVA: 0x2DE7620
-	internal static extern void RealTimeMultiplayerManager_SendUnreliableMessageToOthers(HandleRef self, IntPtr room, byte[] data, UIntPtr data_size);
-// RVA: 0x2DE76D0
-	internal static extern void RealTimeMultiplayerManager_ShowRoomInboxUI(HandleRef self, RoomInboxUICallback callback, IntPtr callback_arg);
-// RVA: 0x2DE7770
-	internal static extern void RealTimeMultiplayerManager_RealTimeRoomResponse_Dispose(HandleRef self);
-// RVA: 0x2DE77F0
-	internal static extern CommonErrorStatus.MultiplayerStatus RealTimeMultiplayerManager_RealTimeRoomResponse_GetStatus(HandleRef self);
-// RVA: 0x2DE7870
-	internal static extern IntPtr RealTimeMultiplayerManager_RealTimeRoomResponse_GetRoom(HandleRef self);
-// RVA: 0x2DE78F0
-	internal static extern void RealTimeMultiplayerManager_RoomInboxUIResponse_Dispose(HandleRef self);
-// RVA: 0x2DE7970
-	internal static extern CommonErrorStatus.UIStatus RealTimeMultiplayerManager_RoomInboxUIResponse_GetStatus(HandleRef self);
-// RVA: 0x2DE79F0
-	internal static extern IntPtr RealTimeMultiplayerManager_RoomInboxUIResponse_GetInvitation(HandleRef self);
-// RVA: 0x2DE7A70
-	internal static extern void RealTimeMultiplayerManager_WaitingRoomUIResponse_Dispose(HandleRef self);
-// RVA: 0x2DE7AF0
-	internal static extern CommonErrorStatus.UIStatus RealTimeMultiplayerManager_WaitingRoomUIResponse_GetStatus(HandleRef self);
-// RVA: 0x2DE7B70
-	internal static extern IntPtr RealTimeMultiplayerManager_WaitingRoomUIResponse_GetRoom(HandleRef self);
-// RVA: 0x2DE7BF0
-	internal static extern void RealTimeMultiplayerManager_FetchInvitationsResponse_Dispose(HandleRef self);
-// RVA: 0x2DE7C70
-	internal static extern CommonErrorStatus.ResponseStatus RealTimeMultiplayerManager_FetchInvitationsResponse_GetStatus(HandleRef self);
-// RVA: 0x2DE7CF0
-	internal static extern UIntPtr RealTimeMultiplayerManager_FetchInvitationsResponse_GetInvitations_Length(HandleRef self);
-// RVA: 0x2DE7D70
-	internal static extern IntPtr RealTimeMultiplayerManager_FetchInvitationsResponse_GetInvitations_GetElement(HandleRef self, UIntPtr index);
-}
+    using System;
+    using System.Runtime.InteropServices;
 
+    internal static class RealTimeMultiplayerManager
+    {
+        internal delegate void RealTimeRoomCallback(/* from(RealTimeMultiplayerManager_RealTimeRoomResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void LeaveRoomCallback(/* from(ResponseStatus_t) */
+        CommonErrorStatus.ResponseStatus arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void SendReliableMessageCallback(/* from(MultiplayerStatus_t) */
+        CommonErrorStatus.MultiplayerStatus arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void RoomInboxUICallback(/* from(RealTimeMultiplayerManager_RoomInboxUIResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void PlayerSelectUICallback(/* from(RealTimeMultiplayerManager_PlayerSelectUIResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void WaitingRoomUICallback(/* from(RealTimeMultiplayerManager_WaitingRoomUIResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void FetchInvitationsCallback(/* from(RealTimeMultiplayerManager_FetchInvitationsResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        // RVA: 0x2DE6F18
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_CreateRealTimeRoom(HandleRef self, /* from(RealTimeRoomConfig_t) */
+        IntPtr config, /* from(RealTimeEventListenerHelper_t) */
+        IntPtr helper, /* from(RealTimeMultiplayerManager_RealTimeRoomCallback_t) */
+        RealTimeRoomCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE6FD0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_LeaveRoom(HandleRef self, /* from(RealTimeRoom_t) */
+        IntPtr room, /* from(RealTimeMultiplayerManager_LeaveRoomCallback_t) */
+        LeaveRoomCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE7080
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_SendUnreliableMessage(HandleRef self, /* from(RealTimeRoom_t) */
+        IntPtr room, /* from(MultiplayerParticipant_t const *) */
+        IntPtr[] participants, /* from(size_t) */
+        UIntPtr participants_size, /* from(uint8_t const *) */
+        byte[] data, /* from(size_t) */
+        UIntPtr data_size);
+        // RVA: 0x2DE714C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_ShowWaitingRoomUI(HandleRef self, /* from(RealTimeRoom_t) */
+        IntPtr room, /* from(uint32_t) */
+        uint min_participants_to_start, /* from(RealTimeMultiplayerManager_WaitingRoomUICallback_t) */
+        WaitingRoomUICallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE7204
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_ShowPlayerSelectUI(HandleRef self, /* from(uint32_t) */
+        uint minimum_players, /* from(uint32_t) */
+        uint maximum_players, [MarshalAs(UnmanagedType.I1)] /* from(bool) */ bool allow_automatch, /* from(RealTimeMultiplayerManager_PlayerSelectUICallback_t) */
+        PlayerSelectUICallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE72CC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_DismissInvitation(HandleRef self, /* from(MultiplayerInvitation_t) */
+        IntPtr invitation);
+        // RVA: 0x2DE735C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_DeclineInvitation(HandleRef self, /* from(MultiplayerInvitation_t) */
+        IntPtr invitation);
+        // RVA: 0x2DE73EC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_SendReliableMessage(HandleRef self, /* from(RealTimeRoom_t) */
+        IntPtr room, /* from(MultiplayerParticipant_t) */
+        IntPtr participant, /* from(uint8_t const *) */
+        byte[] data, /* from(size_t) */
+        UIntPtr data_size, /* from(RealTimeMultiplayerManager_SendReliableMessageCallback_t) */
+        SendReliableMessageCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE74C8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_AcceptInvitation(HandleRef self, /* from(MultiplayerInvitation_t) */
+        IntPtr invitation, /* from(RealTimeEventListenerHelper_t) */
+        IntPtr helper, /* from(RealTimeMultiplayerManager_RealTimeRoomCallback_t) */
+        RealTimeRoomCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE7580
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_FetchInvitations(HandleRef self, /* from(RealTimeMultiplayerManager_FetchInvitationsCallback_t) */
+        FetchInvitationsCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE7620
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_SendUnreliableMessageToOthers(HandleRef self, /* from(RealTimeRoom_t) */
+        IntPtr room, /* from(uint8_t const *) */
+        byte[] data, /* from(size_t) */
+        UIntPtr data_size);
+        // RVA: 0x2DE76D0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_ShowRoomInboxUI(HandleRef self, /* from(RealTimeMultiplayerManager_RoomInboxUICallback_t) */
+        RoomInboxUICallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE7770
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_RealTimeRoomResponse_Dispose(HandleRef self);
+        // RVA: 0x2DE77F0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MultiplayerStatus_t) */ CommonErrorStatus.MultiplayerStatus RealTimeMultiplayerManager_RealTimeRoomResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DE7870
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(RealTimeRoom_t) */ IntPtr RealTimeMultiplayerManager_RealTimeRoomResponse_GetRoom(HandleRef self);
+        // RVA: 0x2DE78F0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_RoomInboxUIResponse_Dispose(HandleRef self);
+        // RVA: 0x2DE7970
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(UIStatus_t) */ CommonErrorStatus.UIStatus RealTimeMultiplayerManager_RoomInboxUIResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DE79F0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MultiplayerInvitation_t) */ IntPtr RealTimeMultiplayerManager_RoomInboxUIResponse_GetInvitation(HandleRef self);
+        // RVA: 0x2DE7A70
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_WaitingRoomUIResponse_Dispose(HandleRef self);
+        // RVA: 0x2DE7AF0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(UIStatus_t) */ CommonErrorStatus.UIStatus RealTimeMultiplayerManager_WaitingRoomUIResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DE7B70
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(RealTimeRoom_t) */ IntPtr RealTimeMultiplayerManager_WaitingRoomUIResponse_GetRoom(HandleRef self);
+        // RVA: 0x2DE7BF0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void RealTimeMultiplayerManager_FetchInvitationsResponse_Dispose(HandleRef self);
+        // RVA: 0x2DE7C70
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(ResponseStatus_t) */ CommonErrorStatus.ResponseStatus RealTimeMultiplayerManager_FetchInvitationsResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DE7CF0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr RealTimeMultiplayerManager_FetchInvitationsResponse_GetInvitations_Length(HandleRef self);
+        // RVA: 0x2DE7D70
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MultiplayerInvitation_t) */ IntPtr RealTimeMultiplayerManager_FetchInvitationsResponse_GetInvitations_GetElement(HandleRef self, /* from(size_t) */
+        UIntPtr index);
+    }
 }

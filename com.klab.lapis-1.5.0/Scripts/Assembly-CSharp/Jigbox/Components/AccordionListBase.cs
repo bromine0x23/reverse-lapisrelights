@@ -398,22 +398,22 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x16CE8E4
-        public virtual void AddUpdateCellEvent(EventDelegate.Callback<AccordionListCellBase, AccordionListNode> callback)
+        public virtual void AddUpdateCellEvent(EventDelegate<AccordionListCellBase, AccordionListNode>.Callback callback)
             => onUpdateCellDelegates.Add(new AccordionListUpdateDelegate(callback));
         // RVA: 0x16CE968
-        public virtual void AddUpdateCellSizeEvent(EventDelegate.Callback<AccordionListCellBase, AccordionListNode> callback)
+        public virtual void AddUpdateCellSizeEvent(EventDelegate<AccordionListCellBase, AccordionListNode>.Callback callback)
             => onUpdateCellSizeDelegates.Add(new AccordionListUpdateDelegate(callback));
         // RVA: 0x16CE9EC
-        public virtual void AddOnStartExpandEvent(EventDelegate.Callback<AccordionListCellBase, AccordionListNode> callback)
+        public virtual void AddOnStartExpandEvent(EventDelegate<AccordionListCellBase, AccordionListNode>.Callback callback)
             => onStartExpandDelegates.Add(new AccordionListUpdateDelegate(callback));
         // RVA: 0x16CEA70
-        public virtual void AddOnCompleteExpandEvent(EventDelegate.Callback<AccordionListCellBase, AccordionListNode> callback)
+        public virtual void AddOnCompleteExpandEvent(EventDelegate<AccordionListCellBase, AccordionListNode>.Callback callback)
             => onCompleteExpandDelegates.Add(new AccordionListUpdateDelegate(callback));
         // RVA: 0x16CEAF4
-        public virtual void AddOnStartCollapseEvent(EventDelegate.Callback<AccordionListCellBase, AccordionListNode> callback)
+        public virtual void AddOnStartCollapseEvent(EventDelegate<AccordionListCellBase, AccordionListNode>.Callback callback)
             => onStartCollapseDelegates.Add(new AccordionListUpdateDelegate(callback));
         // RVA: 0x16CEB78
-        public virtual void AddOnCompleteCollapseEvent(EventDelegate.Callback<AccordionListCellBase, AccordionListNode> callback)
+        public virtual void AddOnCompleteCollapseEvent(EventDelegate<AccordionListCellBase, AccordionListNode>.Callback callback)
             => onCompleteCollapseDelegates.Add(new AccordionListUpdateDelegate(callback));
 
         // RVA: 0x16CEBFC
@@ -1093,7 +1093,7 @@ namespace Jigbox.Components
         public class AccordionListUpdateDelegate : EventDelegate<AccordionListCellBase, AccordionListNode>
         {
             // RVA: 0x22A1248
-            public AccordionListUpdateDelegate(EventDelegate.Callback<AccordionListCellBase, AccordionListNode> callback)
+            public AccordionListUpdateDelegate(EventDelegate<AccordionListCellBase, AccordionListNode>.Callback callback)
                 : base(callback) { }
         }
     }

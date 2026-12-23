@@ -83,7 +83,7 @@ public class Jigbox_Components_TextViewWrap
         {
             ToLua.CheckArgsCount(L, 2);
             var obj = (TextView)ToLua.CheckObject<TextView>(L, 1);
-            obj.AddOverflowEvent((EventDelegate.Callback<TextViewOverflow>)ToLua.CheckDelegate<EventDelegate.Callback<TextViewOverflow>>(L, 2));
+            obj.AddOverflowEvent((EventDelegate<TextViewOverflow>.Callback)ToLua.CheckDelegate<EventDelegate<TextViewOverflow>.Callback>(L, 2));
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e); }
@@ -97,7 +97,7 @@ public class Jigbox_Components_TextViewWrap
         {
             ToLua.CheckArgsCount(L, 2);
             var obj = (TextView)ToLua.CheckObject<TextView>(L, 1);
-            obj.AddTextParseErrorEvent((EventDelegate.Callback<string>)ToLua.CheckDelegate<EventDelegate.Callback<string>>(L, 2));
+            obj.AddTextParseErrorEvent((EventDelegate<string>.Callback)ToLua.CheckDelegate<EventDelegate<string>.Callback>(L, 2));
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e); }

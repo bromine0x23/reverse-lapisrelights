@@ -11,6 +11,7 @@
 //        0x13DA71C: STR X,   [asset+0x30]  → asset.Mixer = behaviour
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -26,16 +27,9 @@ namespace Oz.Timeline
             ScriptPlayable<LipsyncMixer> playable = ScriptPlayable<LipsyncMixer>.Create(graph, inputCount);
             LipsyncMixer behaviour = playable.GetBehaviour();
 
-            if (go != null)
-            {
-                PlayableDirector director = go.GetComponent<PlayableDirector>();
-                ExpressionAnimator animator =
-                    TrackAssetExtensions.GetBindingComponent<ExpressionAnimator>(this, director);
-                if (animator != null)
-                {
-                    behaviour.voiceVowel = animator.Voice;
-                }
-            }
+            PlayableDirector director = go.GetComponent<PlayableDirector>();
+            var animator = TrackAssetExtensions.GetBindingComponent<ExpressionAnimator>(this, director);
+            if (animator != null) behaviour.voiceVowel = animator.Voice;
 
             int clipIndex = 0;
             foreach (TimelineClip clip in GetClips())

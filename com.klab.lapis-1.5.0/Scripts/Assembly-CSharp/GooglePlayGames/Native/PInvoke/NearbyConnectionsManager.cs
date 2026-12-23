@@ -1,106 +1,179 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
+// <copyright file="NearbyConnectionsManager.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
 
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
+// Android only feature
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.PInvoke
 {
-internal class NearbyConnectionsManager : BaseReferenceHolder
-{
-	private static readonly string sServiceId;
-	public string AppBundleId
-	{
-// RVA: 0x1C81C80
-		get
-		{
-			return null;
-		}
-	}
-	public static string ServiceId
-	{
-// RVA: 0x1C82418
-		get
-		{
-			return null;
-		}
-	}
-// RVA: 0x1C81544
-	internal NearbyConnectionsManager(IntPtr selfPointer)
-	{
-	}
-// RVA: 0x1C815B8
-	protected override void CallDispose(HandleRef selfPointer)
-	{
-	}
-// RVA: 0x1C815C8
-	internal void SendUnreliable(string remoteEndpointId, byte[] payload)
-	{
-	}
-// RVA: 0x1C8163C
-	internal void SendReliable(string remoteEndpointId, byte[] payload)
-	{
-	}
-// RVA: 0x1C816B0
-	internal void StartAdvertising(string name, List<NativeAppIdentifier> appIds, long advertisingDuration, Action<long, NativeStartAdvertisingResult> advertisingCallback, Action<long, NativeConnectionRequest> connectionRequestCallback)
-	{
-	}
-// RVA: 0x1C8137C
-	private static void InternalStartAdvertisingCallback(long id, IntPtr result, IntPtr userData)
-	{
-	}
-// RVA: 0x1C81414
-	private static void InternalConnectionRequestCallback(long id, IntPtr result, IntPtr userData)
-	{
-	}
-// RVA: 0x1C81958
-	internal void StopAdvertising()
-	{
-	}
-// RVA: 0x1C81970
-	internal void SendConnectionRequest(string name, string remoteEndpointId, byte[] payload, Action<long, NativeConnectionResponse> callback, NativeMessageListenerHelper listener)
-	{
-	}
-// RVA: 0x1C814AC
-	private static void InternalConnectResponseCallback(long localClientId, IntPtr response, IntPtr userData)
-	{
-	}
-// RVA: 0x1C81AE8
-	internal void AcceptConnectionRequest(string remoteEndpointId, byte[] payload, NativeMessageListenerHelper listener)
-	{
-	}
-// RVA: 0x1C81B70
-	internal void DisconnectFromEndpoint(string remoteEndpointId)
-	{
-	}
-// RVA: 0x1C81B98
-	internal void StopAllConnections()
-	{
-	}
-// RVA: 0x1C81BB0
-	internal void StartDiscovery(string serviceId, long duration, NativeEndpointDiscoveryListenerHelper listener)
-	{
-	}
-// RVA: 0x1C81C18
-	internal void StopDiscovery(string serviceId)
-	{
-	}
-// RVA: 0x1C81C40
-	internal void RejectConnectionRequest(string remoteEndpointId)
-	{
-	}
-// RVA: 0x1C81C68
-	internal void Shutdown()
-	{
-	}
-// RVA: 0x1C81E80
-	internal static string ReadServiceId()
-	{
-		return null;
-	}
-}
+    using System;
+    using System.Linq;
+    using System.Collections.Generic;
+    using System.Runtime.InteropServices;
+    using C = GooglePlayGames.Native.Cwrapper.NearbyConnections;
+    using N = GooglePlayGames.Native.Cwrapper.NearbyConnectionTypes;
+    using Types = GooglePlayGames.Native.Cwrapper.Types;
+    using UnityEngine;
 
+    internal class NearbyConnectionsManager : BaseReferenceHolder
+    {
+        private readonly static string sServiceId = ReadServiceId();
+        // RVA: 0x1C81544
+        internal NearbyConnectionsManager(IntPtr selfPointer) : base(selfPointer)
+        {
+        }
+
+        // RVA: 0x1C815B8
+        protected override void CallDispose(HandleRef selfPointer)
+        {
+            C.NearbyConnections_Dispose(selfPointer);
+        }
+
+        // RVA: 0x1C815C8
+        internal void SendUnreliable(string remoteEndpointId, byte[] payload)
+        {
+            C.NearbyConnections_SendUnreliableMessage(SelfPtr(), remoteEndpointId, payload, new UIntPtr((ulong)payload.Length));
+        }
+
+        // RVA: 0x1C8163C
+        internal void SendReliable(string remoteEndpointId, byte[] payload)
+        {
+            C.NearbyConnections_SendReliableMessage(SelfPtr(), remoteEndpointId, payload, new UIntPtr((ulong)payload.Length));
+        }
+
+        // RVA: 0x1C816B0
+        internal void StartAdvertising(string name, List<NativeAppIdentifier> appIds, long advertisingDuration, Action<long, NativeStartAdvertisingResult> advertisingCallback, Action<long, NativeConnectionRequest> connectionRequestCallback)
+        {
+            C.NearbyConnections_StartAdvertising(SelfPtr(), name, appIds.Select(id => id.AsPointer()).ToArray(), new UIntPtr((ulong)appIds.Count), advertisingDuration, InternalStartAdvertisingCallback, Callbacks.ToIntPtr<long, NativeStartAdvertisingResult>(advertisingCallback, NativeStartAdvertisingResult.FromPointer), InternalConnectionRequestCallback, Callbacks.ToIntPtr<long, NativeConnectionRequest>(connectionRequestCallback, NativeConnectionRequest.FromPointer));
+        }
+
+        // RVA: 0x1C8137C
+        [AOT.MonoPInvokeCallback(typeof(N.StartAdvertisingCallback))]
+        private static void InternalStartAdvertisingCallback(long id, IntPtr result, IntPtr userData)
+        {
+            Callbacks.PerformInternalCallback<long>("NearbyConnectionsManager#InternalStartAdvertisingCallback", Callbacks.Type.Permanent, id, result, userData);
+        }
+
+        // RVA: 0x1C81414
+        [AOT.MonoPInvokeCallback(typeof(N.ConnectionRequestCallback))]
+        private static void InternalConnectionRequestCallback(long id, IntPtr result, IntPtr userData)
+        {
+            Callbacks.PerformInternalCallback<long>("NearbyConnectionsManager#InternalConnectionRequestCallback", Callbacks.Type.Permanent, id, result, userData);
+        }
+
+        // RVA: 0x1C81958
+        internal void StopAdvertising()
+        {
+            C.NearbyConnections_StopAdvertising(SelfPtr());
+        }
+
+        // RVA: 0x1C81970
+        internal void SendConnectionRequest(string name, string remoteEndpointId, byte[] payload, Action<long, NativeConnectionResponse> callback, NativeMessageListenerHelper listener)
+        {
+            C.NearbyConnections_SendConnectionRequest(SelfPtr(), name, remoteEndpointId, payload, new UIntPtr((ulong)payload.Length), InternalConnectResponseCallback, Callbacks.ToIntPtr<long, NativeConnectionResponse>(callback, NativeConnectionResponse.FromPointer), listener.AsPointer());
+        }
+
+        // RVA: 0x1C814AC
+        [AOT.MonoPInvokeCallback(typeof(N.ConnectionResponseCallback))]
+        private static void InternalConnectResponseCallback(long localClientId, IntPtr response, IntPtr userData)
+        {
+            Callbacks.PerformInternalCallback<long>("NearbyConnectionManager#InternalConnectResponseCallback", Callbacks.Type.Temporary, localClientId, response, userData);
+        }
+
+        // RVA: 0x1C81AE8
+        internal void AcceptConnectionRequest(string remoteEndpointId, byte[] payload, NativeMessageListenerHelper listener)
+        {
+            C.NearbyConnections_AcceptConnectionRequest(SelfPtr(), remoteEndpointId, payload, new UIntPtr((ulong)payload.Length), listener.AsPointer());
+        }
+
+        // RVA: 0x1C81B70
+        internal void DisconnectFromEndpoint(string remoteEndpointId)
+        {
+            C.NearbyConnections_Disconnect(SelfPtr(), remoteEndpointId);
+        }
+
+        // RVA: 0x1C81B98
+        internal void StopAllConnections()
+        {
+            C.NearbyConnections_Stop(SelfPtr());
+        }
+
+        // RVA: 0x1C81BB0
+        internal void StartDiscovery(string serviceId, long duration, NativeEndpointDiscoveryListenerHelper listener)
+        {
+            C.NearbyConnections_StartDiscovery(SelfPtr(), serviceId, duration, listener.AsPointer());
+        }
+
+        // RVA: 0x1C81C18
+        internal void StopDiscovery(string serviceId)
+        {
+            C.NearbyConnections_StopDiscovery(SelfPtr(), serviceId);
+        }
+
+        // RVA: 0x1C81C40
+        internal void RejectConnectionRequest(string remoteEndpointId)
+        {
+            C.NearbyConnections_RejectConnectionRequest(SelfPtr(), remoteEndpointId);
+        }
+
+        // RVA: 0x1C81C68
+        internal void Shutdown()
+        {
+            C.NearbyConnections_Stop(SelfPtr());
+        }
+
+        public string AppBundleId
+        {
+            // RVA: 0x1C81C80
+            get
+            {
+                using (var jc = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                {
+                    AndroidJavaObject activity = jc.GetStatic<AndroidJavaObject>("currentActivity");
+                    return activity.Call<string>("getPackageName");
+                }
+            }
+        }
+
+        // RVA: 0x1C81E80
+        internal static string ReadServiceId()
+        {
+            Debug.Log("Initializing ServiceId property!!!!");
+            using (var jc = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+            {
+                using (var activity = jc.GetStatic<AndroidJavaObject>("currentActivity"))
+                {
+                    string packageName = activity.Call<string>("getPackageName");
+                    AndroidJavaObject pm = activity.Call<AndroidJavaObject>("getPackageManager");
+                    AndroidJavaObject appInfo = pm.Call<AndroidJavaObject>("getApplicationInfo", packageName, (int)0x00000080);
+                    AndroidJavaObject bundle = appInfo.Get<AndroidJavaObject>("metaData");
+                    string sysId = bundle.Call<string>("getString", "com.google.android.gms.nearby.connection.SERVICE_ID");
+                    Debug.Log("SystemId from Manifest: " + sysId);
+                    return sysId;
+                }
+            }
+        }
+
+        public static string ServiceId
+        {
+            // RVA: 0x1C82418
+            get
+            {
+                return sServiceId;
+            }
+        }
+    }
 }

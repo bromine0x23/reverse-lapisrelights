@@ -121,8 +121,8 @@ public class DelegateFactory
         dict.Add(typeof(System.Action<Phone_SwitchController.LuaCase>), factory.System_Action_Phone_SwitchController_LuaCase);
         dict.Add(typeof(System.Comparison<Phone_SwitchController.LuaCase>), factory.System_Comparison_Phone_SwitchController_LuaCase);
         dict.Add(typeof(System.Action<object>), factory.System_Action_object);
-        dict.Add(typeof(Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow>), factory.Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback);
-        dict.Add(typeof(Jigbox.Delegatable.EventDelegate.Callback<string>), factory.Jigbox_Delegatable_EventDelegate_string_Callback);
+        dict.Add(typeof(Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback), factory.Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback);
+        dict.Add(typeof(Jigbox.Delegatable.EventDelegate<string>.Callback), factory.Jigbox_Delegatable_EventDelegate_string_Callback);
         dict.Add(typeof(System.Action<Jigbox.Components.TextView>), factory.System_Action_Jigbox_Components_TextView);
         dict.Add(typeof(System.Predicate<HistoryLine.Data>), factory.System_Predicate_HistoryLine_Data);
         dict.Add(typeof(System.Action<HistoryLine.Data>), factory.System_Action_HistoryLine_Data);
@@ -297,8 +297,8 @@ public class DelegateFactory
         DelegateTraits<System.Action<Phone_SwitchController.LuaCase>>.Init(factory.System_Action_Phone_SwitchController_LuaCase);
         DelegateTraits<System.Comparison<Phone_SwitchController.LuaCase>>.Init(factory.System_Comparison_Phone_SwitchController_LuaCase);
         DelegateTraits<System.Action<object>>.Init(factory.System_Action_object);
-        DelegateTraits<Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow>>.Init(factory.Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback);
-        DelegateTraits<Jigbox.Delegatable.EventDelegate.Callback<string>>.Init(factory.Jigbox_Delegatable_EventDelegate_string_Callback);
+        DelegateTraits<Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback>.Init(factory.Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback);
+        DelegateTraits<Jigbox.Delegatable.EventDelegate<string>.Callback>.Init(factory.Jigbox_Delegatable_EventDelegate_string_Callback);
         DelegateTraits<System.Action<Jigbox.Components.TextView>>.Init(factory.System_Action_Jigbox_Components_TextView);
         DelegateTraits<System.Predicate<HistoryLine.Data>>.Init(factory.System_Predicate_HistoryLine_Data);
         DelegateTraits<System.Action<HistoryLine.Data>>.Init(factory.System_Action_HistoryLine_Data);
@@ -473,8 +473,8 @@ public class DelegateFactory
         TypeTraits<System.Action<Phone_SwitchController.LuaCase>>.Init(factory.Check_System_Action_Phone_SwitchController_LuaCase);
         TypeTraits<System.Comparison<Phone_SwitchController.LuaCase>>.Init(factory.Check_System_Comparison_Phone_SwitchController_LuaCase);
         TypeTraits<System.Action<object>>.Init(factory.Check_System_Action_object);
-        TypeTraits<Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow>>.Init(factory.Check_Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback);
-        TypeTraits<Jigbox.Delegatable.EventDelegate.Callback<string>>.Init(factory.Check_Jigbox_Delegatable_EventDelegate_string_Callback);
+        TypeTraits<Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback>.Init(factory.Check_Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback);
+        TypeTraits<Jigbox.Delegatable.EventDelegate<string>.Callback>.Init(factory.Check_Jigbox_Delegatable_EventDelegate_string_Callback);
         TypeTraits<System.Action<Jigbox.Components.TextView>>.Init(factory.Check_System_Action_Jigbox_Components_TextView);
         TypeTraits<System.Predicate<HistoryLine.Data>>.Init(factory.Check_System_Predicate_HistoryLine_Data);
         TypeTraits<System.Action<HistoryLine.Data>>.Init(factory.Check_System_Action_HistoryLine_Data);
@@ -649,8 +649,8 @@ public class DelegateFactory
         StackTraits<System.Action<Phone_SwitchController.LuaCase>>.Push = factory.Push_System_Action_Phone_SwitchController_LuaCase;
         StackTraits<System.Comparison<Phone_SwitchController.LuaCase>>.Push = factory.Push_System_Comparison_Phone_SwitchController_LuaCase;
         StackTraits<System.Action<object>>.Push = factory.Push_System_Action_object;
-        StackTraits<Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow>>.Push = factory.Push_Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback;
-        StackTraits<Jigbox.Delegatable.EventDelegate.Callback<string>>.Push = factory.Push_Jigbox_Delegatable_EventDelegate_string_Callback;
+        StackTraits<Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback>.Push = factory.Push_Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback;
+        StackTraits<Jigbox.Delegatable.EventDelegate<string>.Callback>.Push = factory.Push_Jigbox_Delegatable_EventDelegate_string_Callback;
         StackTraits<System.Action<Jigbox.Components.TextView>>.Push = factory.Push_System_Action_Jigbox_Components_TextView;
         StackTraits<System.Predicate<HistoryLine.Data>>.Push = factory.Push_System_Predicate_HistoryLine_Data;
         StackTraits<System.Action<HistoryLine.Data>>.Push = factory.Push_System_Action_HistoryLine_Data;
@@ -4224,7 +4224,7 @@ public class DelegateFactory
     }
 
     // RVA: 0x12F6E74 (null callback: 0x23EF058)
-    public Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow> Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback(LuaFunction func, LuaTable self, bool flag)
+    public Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback(LuaFunction func, LuaTable self, bool flag)
     {
         if (func == null)
         {
@@ -4234,14 +4234,14 @@ public class DelegateFactory
         if (flag)
         {
             Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback_Event e = new Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback_Event(func, self);
-            Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow> d = e.CallWithSelf;
+            Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback d = e.CallWithSelf;
             e.method = d.Method;
             return d;
         }
         else
         {
             Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback_Event e = new Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback_Event(func);
-            Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow> d = e.Call;
+            Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback d = e.Call;
             e.method = d.Method;
             return d;
         }
@@ -4250,17 +4250,17 @@ public class DelegateFactory
     // RVA: 0x12F700C
     private bool Check_Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback(IntPtr L, int pos)
     {
-        return TypeChecker.CheckDelegateType(typeof(Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow>), L, pos);
+        return TypeChecker.CheckDelegateType(typeof(Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback), L, pos);
     }
 
     // RVA: 0x12F70C8
-    private void Push_Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback(IntPtr L, Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow> o)
+    private void Push_Jigbox_Delegatable_EventDelegate_Jigbox_Components_TextViewOverflow_Callback(IntPtr L, Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback o)
     {
         ToLua.Push(L, o);
     }
 
     // RVA: 0x12F7140 (null callback: 0x23EF05C)
-    public Jigbox.Delegatable.EventDelegate.Callback<string> Jigbox_Delegatable_EventDelegate_string_Callback(LuaFunction func, LuaTable self, bool flag)
+    public Jigbox.Delegatable.EventDelegate<string>.Callback Jigbox_Delegatable_EventDelegate_string_Callback(LuaFunction func, LuaTable self, bool flag)
     {
         if (func == null)
         {
@@ -4270,14 +4270,14 @@ public class DelegateFactory
         if (flag)
         {
             Jigbox_Delegatable_EventDelegate_string_Callback_Event e = new Jigbox_Delegatable_EventDelegate_string_Callback_Event(func, self);
-            Jigbox.Delegatable.EventDelegate.Callback<string> d = e.CallWithSelf;
+            Jigbox.Delegatable.EventDelegate<string>.Callback d = e.CallWithSelf;
             e.method = d.Method;
             return d;
         }
         else
         {
             Jigbox_Delegatable_EventDelegate_string_Callback_Event e = new Jigbox_Delegatable_EventDelegate_string_Callback_Event(func);
-            Jigbox.Delegatable.EventDelegate.Callback<string> d = e.Call;
+            Jigbox.Delegatable.EventDelegate<string>.Callback d = e.Call;
             e.method = d.Method;
             return d;
         }
@@ -4286,11 +4286,11 @@ public class DelegateFactory
     // RVA: 0x12F72D8
     private bool Check_Jigbox_Delegatable_EventDelegate_string_Callback(IntPtr L, int pos)
     {
-        return TypeChecker.CheckDelegateType(typeof(Jigbox.Delegatable.EventDelegate.Callback<string>), L, pos);
+        return TypeChecker.CheckDelegateType(typeof(Jigbox.Delegatable.EventDelegate<string>.Callback), L, pos);
     }
 
     // RVA: 0x12F7394
-    private void Push_Jigbox_Delegatable_EventDelegate_string_Callback(IntPtr L, Jigbox.Delegatable.EventDelegate.Callback<string> o)
+    private void Push_Jigbox_Delegatable_EventDelegate_string_Callback(IntPtr L, Jigbox.Delegatable.EventDelegate<string>.Callback o)
     {
         ToLua.Push(L, o);
     }

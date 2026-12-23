@@ -1,27 +1,48 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Runtime.InteropServices;
+// <copyright file="SnapshotMetadataChangeBuilder.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class SnapshotMetadataChangeBuilder
-{
-// RVA: 0x2DEE218
-	internal static extern void SnapshotMetadataChange_Builder_SetDescription(HandleRef self, string description);
-// RVA: 0x2DEE2BC
-	internal static extern IntPtr SnapshotMetadataChange_Builder_Construct();
-// RVA: 0x2DEE330
-	internal static extern void SnapshotMetadataChange_Builder_SetPlayedTime(HandleRef self, ulong played_time);
-// RVA: 0x2DEE3C0
-	internal static extern void SnapshotMetadataChange_Builder_SetCoverImageFromPngData(HandleRef self, byte[] png_data, UIntPtr png_data_size);
-// RVA: 0x2DEE460
-	internal static extern IntPtr SnapshotMetadataChange_Builder_Create(HandleRef self);
-// RVA: 0x2DEE4E0
-	internal static extern void SnapshotMetadataChange_Builder_Dispose(HandleRef self);
-}
+    using System;
+    using System.Runtime.InteropServices;
 
+    internal static class SnapshotMetadataChangeBuilder
+    {
+        // RVA: 0x2DEE218
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotMetadataChange_Builder_SetDescription(HandleRef self, /* from(char const *) */
+        string description);
+        // RVA: 0x2DEE2BC
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotMetadataChange_Builder_t) */ IntPtr SnapshotMetadataChange_Builder_Construct();
+        // RVA: 0x2DEE330
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotMetadataChange_Builder_SetPlayedTime(HandleRef self, /* from(uint64_t) */
+        ulong played_time);
+        // RVA: 0x2DEE3C0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotMetadataChange_Builder_SetCoverImageFromPngData(HandleRef self, /* from(uint8_t const *) */
+        byte[] png_data, /* from(size_t) */
+        UIntPtr png_data_size);
+        // RVA: 0x2DEE460
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(SnapshotMetadataChange_t) */ IntPtr SnapshotMetadataChange_Builder_Create(HandleRef self);
+        // RVA: 0x2DEE4E0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void SnapshotMetadataChange_Builder_Dispose(HandleRef self);
+    }
 }

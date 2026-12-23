@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Jackpot
 {
-    public abstract class EventHandlerReference<TEventArgs>
+    public abstract class EventHandlerReference<TEventArgs> where TEventArgs : EventArgs
     {
         public bool IsHandleOnce { get; private set; }
 
@@ -23,7 +23,7 @@ namespace Jackpot
         }
     }
 
-    public class HardEventHandlerReference<TEventArgs> : EventHandlerReference<TEventArgs>
+    public class HardEventHandlerReference<TEventArgs> : EventHandlerReference<TEventArgs> where TEventArgs : EventArgs
     {
         public override bool IsAlive { get { return Handler != null; } }
         public override EventHandler<TEventArgs> Handler { get; protected set; }
@@ -35,7 +35,7 @@ namespace Jackpot
         }
     }
 
-    public class WeakEventHandlerReference<TEventArgs> : EventHandlerReference<TEventArgs>
+    public class WeakEventHandlerReference<TEventArgs> : EventHandlerReference<TEventArgs> where TEventArgs : EventArgs
     {
         private WeakReference handlerReference;
         private readonly WeakReference targetReference;

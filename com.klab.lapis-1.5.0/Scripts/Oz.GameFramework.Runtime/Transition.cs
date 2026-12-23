@@ -9,7 +9,7 @@ using System;
 namespace Oz.GameFramework.Runtime
 {
     /// <summary>状态迁移基类（共享泛型 RVA：Initialize 0x1E44718 / CheckCondition 0x1E44798 / Complete 0x1E447FC）。</summary>
-    public abstract class Transition<TState>
+    public abstract class Transition<TState> where TState : IComparable
     {
         private Func<bool> m_ConditionFunc;
         private Action<Transition<TState>> m_OnComplete;

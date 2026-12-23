@@ -218,19 +218,19 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x22ABD04
-        public virtual void AddBeginOpenEvent(EventDelegate.Callback<Balloon> callback)
+        public virtual void AddBeginOpenEvent(EventDelegate<Balloon>.Callback callback)
             => onBeginOpen.Add(new BalloonDelegate(callback));
 
         // RVA: 0x22ABDE4
-        public virtual void AddCompleteOpenEvent(EventDelegate.Callback<Balloon> callback)
+        public virtual void AddCompleteOpenEvent(EventDelegate<Balloon>.Callback callback)
             => onCompleteOpen.Add(new BalloonDelegate(callback));
 
         // RVA: 0x22ABE64
-        public virtual void AddBeginCloseEvent(EventDelegate.Callback<Balloon> callback)
+        public virtual void AddBeginCloseEvent(EventDelegate<Balloon>.Callback callback)
             => onBeginClose.Add(new BalloonDelegate(callback));
 
         // RVA: 0x22ABEE4
-        public virtual void AddCompleteCloseEvent(EventDelegate.Callback<Balloon> callback)
+        public virtual void AddCompleteCloseEvent(EventDelegate<Balloon>.Callback callback)
             => onCompleteClose.Add(new BalloonDelegate(callback));
 
         // RVA: 0x22ABF64
@@ -252,7 +252,7 @@ namespace Jigbox.Components
         public class BalloonDelegate : EventDelegate<Balloon>
         {
             // RVA: 0x22ABD84
-            public BalloonDelegate(EventDelegate.Callback<Balloon> callback) : base(callback) { }
+            public BalloonDelegate(EventDelegate<Balloon>.Callback callback) : base(callback) { }
         }
     }
 }

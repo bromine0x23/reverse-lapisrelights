@@ -1,31 +1,66 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
+// <copyright file="NearbyConnectionsBuilder.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
 
-using System;
-using System.Runtime.InteropServices;
+// Android only feature
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class NearbyConnectionsBuilder
-{
-	internal delegate void OnInitializationFinishedCallback(NearbyConnectionsStatus.InitializationStatus arg0, IntPtr arg1);
-	internal delegate void OnLogCallback(Types.LogLevel arg0, string arg1, IntPtr arg2);
-// RVA: 0x2DE2660
-	internal static extern void NearbyConnections_Builder_SetOnInitializationFinished(HandleRef self, OnInitializationFinishedCallback callback, IntPtr callback_arg);
-// RVA: 0x2DE2700
-	internal static extern IntPtr NearbyConnections_Builder_Construct();
-// RVA: 0x2DE2774
-	internal static extern void NearbyConnections_Builder_SetClientId(HandleRef self, long client_id);
-// RVA: 0x2DE2804
-	internal static extern void NearbyConnections_Builder_SetOnLog(HandleRef self, OnLogCallback callback, IntPtr callback_arg, Types.LogLevel min_level);
-// RVA: 0x2DE28B4
-	internal static extern void NearbyConnections_Builder_SetDefaultOnLog(HandleRef self, Types.LogLevel min_level);
-// RVA: 0x2DE2944
-	internal static extern IntPtr NearbyConnections_Builder_Create(HandleRef self, IntPtr platform);
-// RVA: 0x2DE29D4
-	internal static extern void NearbyConnections_Builder_Dispose(HandleRef self);
-}
+    using System;
+    using System.Collections.Generic;
+    using System.Runtime.InteropServices;
+    using System.Text;
 
+    internal static class NearbyConnectionsBuilder
+    {
+        internal delegate void OnInitializationFinishedCallback(/* from(InitializationStatus_t) */
+        NearbyConnectionsStatus.InitializationStatus arg0, /* from(void *) */
+        IntPtr arg1);
+        internal delegate void OnLogCallback(/* from(LogLevel_t) */
+        Types.LogLevel arg0, /* from(char const *) */
+        string arg1, /* from(void *) */
+        IntPtr arg2);
+        // RVA: 0x2DE2660
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_Builder_SetOnInitializationFinished(HandleRef self, /* from(NearbyConnections_Builder_OnInitializationFinishedCallback_t) */
+        OnInitializationFinishedCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DE2700
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(NearbyConnections_Builder_t) */ IntPtr NearbyConnections_Builder_Construct();
+        // RVA: 0x2DE2774
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_Builder_SetClientId(HandleRef self, /* from(int64_t) */
+        long client_id);
+        // RVA: 0x2DE2804
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_Builder_SetOnLog(HandleRef self, /* from(NearbyConnections_Builder_OnLogCallback_t) */
+        OnLogCallback callback, /* from(void *) */
+        IntPtr callback_arg, /* from(LogLevel_t) */
+        Types.LogLevel min_level);
+        // RVA: 0x2DE28B4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_Builder_SetDefaultOnLog(HandleRef self, /* from(LogLevel_t) */
+        Types.LogLevel min_level);
+        // RVA: 0x2DE2944
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(NearbyConnections_t) */ IntPtr NearbyConnections_Builder_Create(HandleRef self, /* from(PlatformConfiguration_t) */
+        IntPtr platform);
+        // RVA: 0x2DE29D4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_Builder_Dispose(HandleRef self);
+    }
 }

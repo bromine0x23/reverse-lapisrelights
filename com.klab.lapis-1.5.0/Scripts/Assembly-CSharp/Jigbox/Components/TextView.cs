@@ -101,13 +101,13 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x19168EC
-        public void AddOverflowEvent(EventDelegate.Callback<TextViewOverflow> callback)
+        public void AddOverflowEvent(EventDelegate<TextViewOverflow>.Callback callback)
         {
             onOverflowTextLines.Add(new TextOverflowDelegate(callback));
         }
 
         // RVA: 0x19169D4
-        public void AddTextParseErrorEvent(EventDelegate.Callback<string> callback)
+        public void AddTextParseErrorEvent(EventDelegate<string>.Callback callback)
         {
             onTextParseError.Add(new TextParseErrorDelegate(callback));
         }

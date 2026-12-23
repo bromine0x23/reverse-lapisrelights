@@ -1,65 +1,96 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
+// <copyright file="Logger.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.OurUtils
 {
-public class Logger
-{
-	private static bool debugLogEnabled;
-	private static bool warningLogEnabled;
-	public static bool DebugLogEnabled
-	{
-// RVA: 0x17FC184
-		get
-		{
-			return default(bool);
-		}
-// RVA: 0x17FC1EC
-		set
-		{
-		}
-	}
-	public static bool WarningLogEnabled
-	{
-// RVA: 0x17FC25C
-		get
-		{
-			return default(bool);
-		}
-// RVA: 0x17FC2C4
-		set
-		{
-		}
-	}
-// RVA: 0x17F4794
-	public static void d(string msg)
-	{
-	}
-// RVA: 0x17FC090
-	public static void w(string msg)
-	{
-	}
-// RVA: 0x17F4888
-	public static void e(string msg)
-	{
-	}
-// RVA: 0x17FC4D4
-	public static string describe(byte[] b)
-	{
-		return null;
-	}
-// RVA: 0x17FC574
-	private static string ToLogMessage(string prefix, string logType, string msg)
-	{
-		return null;
-	}
-// RVA: 0x17FC704
-	public Logger()
-	{
-	}
-}
+    using System;
+    using UnityEngine;
 
+    public class Logger
+    {
+        private static bool debugLogEnabled = false;
+        public static bool DebugLogEnabled
+        {
+            // RVA: 0x17FC184
+            get
+            {
+                return debugLogEnabled;
+            }
+
+            // RVA: 0x17FC1EC
+            set
+            {
+                debugLogEnabled = value;
+            }
+        }
+
+        private static bool warningLogEnabled = true;
+        public static bool WarningLogEnabled
+        {
+            // RVA: 0x17FC25C
+            get
+            {
+                return warningLogEnabled;
+            }
+
+            // RVA: 0x17FC2C4
+            set
+            {
+                warningLogEnabled = value;
+            }
+        }
+
+        // RVA: 0x17F4794
+        public static void d(string msg)
+        {
+            if (debugLogEnabled)
+            {
+                PlayGamesHelperObject.RunOnGameThread(() => Debug.Log(ToLogMessage(string.Empty, "DEBUG", msg)));
+            }
+        }
+
+        // RVA: 0x17FC090
+        public static void w(string msg)
+        {
+            if (warningLogEnabled)
+            {
+                PlayGamesHelperObject.RunOnGameThread(() => Debug.LogWarning(ToLogMessage("!!!", "WARNING", msg)));
+            }
+        }
+
+        // RVA: 0x17F4888
+        public static void e(string msg)
+        {
+            if (warningLogEnabled)
+            {
+                PlayGamesHelperObject.RunOnGameThread(() => Debug.LogWarning(ToLogMessage("***", "ERROR", msg)));
+            }
+        }
+
+        // RVA: 0x17FC4D4
+        public static string describe(byte[] b)
+        {
+            return b == null ? "(null)" : "byte[" + b.Length + "]";
+        }
+
+        // RVA: 0x17FC574
+        private static string ToLogMessage(string prefix, string logType, string msg)
+        {
+            return string.Format("{0} [Play Games Plugin DLL] {1} {2}: {3}", prefix, DateTime.Now.ToString("MM/dd/yy H:mm:ss zzz"), logType, msg);
+        }
+    }
 }

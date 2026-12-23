@@ -4,6 +4,7 @@
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -20,15 +21,8 @@ namespace Oz.Timeline
                 ScriptPlayable<AvatarMixerPlayableBehaviour>.Create(graph, inputCount);
             AvatarMixerPlayableBehaviour behaviour = playable.GetBehaviour();
 
-            if (go != null)
-            {
-                PlayableDirector director = go.GetComponent<PlayableDirector>();
-                AvatarSystem binding = TrackAssetExtensions.GetBindingComponent(this, director) as AvatarSystem;
-                if (binding != null)
-                {
-                    behaviour.avatarSystem = binding;
-                }
-            }
+            Actor actor = TrackAssetExtensions.GetBindingComponent<Actor>(this, go.GetComponent<PlayableDirector>());
+            if (actor != null) behaviour.avatarSystem = actor.AvatarSystem;
             return playable;
         }
 

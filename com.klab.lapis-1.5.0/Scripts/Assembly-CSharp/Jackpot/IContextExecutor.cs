@@ -6,7 +6,7 @@
 
 namespace Jackpot
 {
-    public interface IContextExecutor<T>
+    public interface IContextExecutor<T> where T : Context
     {
         bool CanExecute(T context);
         void Execute(T context);

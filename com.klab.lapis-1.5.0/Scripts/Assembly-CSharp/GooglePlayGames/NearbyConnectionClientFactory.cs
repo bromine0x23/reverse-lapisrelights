@@ -1,25 +1,60 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
+// <copyright file="NearbyConnectionClientFactory.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
 
-using System;
-using GooglePlayGames.BasicApi.Nearby;
-using GooglePlayGames.Native.Cwrapper;
+// Android only feature
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames
 {
-public static class NearbyConnectionClientFactory
-{
-// RVA: 0x17FBEC8
-	public static void Create(Action<INearbyConnectionClient> callback)
-	{
-	}
-// RVA: 0x17FBFB8
-	private static InitializationStatus ToStatus(NearbyConnectionsStatus.InitializationStatus status)
-	{
-		return default(InitializationStatus);
-	}
-}
+    using UnityEngine;
+    using System;
+    using GooglePlayGames.OurUtils;
+    using GooglePlayGames.BasicApi.Nearby;
+    using S = GooglePlayGames.Native.Cwrapper.NearbyConnectionsStatus;
 
+    public static class NearbyConnectionClientFactory
+    {
+        // RVA: 0x17FBEC8
+        public static void Create(Action<INearbyConnectionClient> callback)
+        {
+            if (Application.isEditor)
+            {
+                GooglePlayGames.OurUtils.Logger.d("Creating INearbyConnection in editor, using DummyClient.");
+                callback.Invoke(new GooglePlayGames.BasicApi.Nearby.DummyNearbyConnectionClient());
+            }
+
+            GooglePlayGames.OurUtils.Logger.d("Creating real INearbyConnectionClient");
+            GooglePlayGames.Native.NativeNearbyConnectionClientFactory.Create(callback);
+        }
+
+        // RVA: 0x17FBFB8
+        private static InitializationStatus ToStatus(S.InitializationStatus status)
+        {
+            switch (status)
+            {
+                case S.InitializationStatus.VALID:
+                    return InitializationStatus.Success;
+                case S.InitializationStatus.ERROR_INTERNAL:
+                    return InitializationStatus.InternalError;
+                case S.InitializationStatus.ERROR_VERSION_UPDATE_REQUIRED:
+                    return InitializationStatus.VersionUpdateRequired;
+                default:
+                    GooglePlayGames.OurUtils.Logger.w("Unknown initialization status: " + status);
+                    return InitializationStatus.InternalError;
+            }
+        }
+    }
 }

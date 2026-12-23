@@ -5,11 +5,12 @@ using UnityEngine;
 namespace Jigbox.Components
 {
     public abstract class PeriodicMovementBase<TPeriodicMovement> : MonoBehaviour
+        where TPeriodicMovement : IPeriodicMovement
     {
         public class TweenCompleteDelegate : EventDelegate<TPeriodicMovement>
         {
             // RVA: 0x221DF9C
-            public TweenCompleteDelegate(EventDelegate.Callback<TPeriodicMovement> callback) : base(callback) { }
+            public TweenCompleteDelegate(EventDelegate<TPeriodicMovement>.Callback callback) : base(callback) { }
         }
 
         protected DelegatableList onComplete; // 0x20
@@ -20,7 +21,7 @@ namespace Jigbox.Components
         public abstract TPeriodicMovement PeriodicMovement { get; }
 
         // RVA: 0x221DFC8
-        public void AddCompleteEvent(EventDelegate.Callback<TPeriodicMovement> callback)
+        public void AddCompleteEvent(EventDelegate<TPeriodicMovement>.Callback callback)
         {
             OnComplete.Add(new TweenCompleteDelegate(callback));
         }

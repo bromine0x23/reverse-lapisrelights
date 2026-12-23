@@ -6,6 +6,7 @@
 //        = behaviour.voiceVowel = animator.Voice
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -21,16 +22,9 @@ namespace Oz.Timeline
                 ScriptPlayable<VowelTrackBehaviour>.Create(graph, inputCount);
             VowelTrackBehaviour behaviour = playable.GetBehaviour();
 
-            if (go != null)
-            {
-                PlayableDirector director = go.GetComponent<PlayableDirector>();
-                ExpressionAnimator animator =
-                    TrackAssetExtensions.GetBindingComponent<ExpressionAnimator>(this, director);
-                if (animator != null)
-                {
-                    behaviour.voiceVowel = animator.Voice;
-                }
-            }
+            PlayableDirector director = go.GetComponent<PlayableDirector>();
+            var animator = TrackAssetExtensions.GetBindingComponent<ExpressionAnimator>(this, director);
+            if (animator != null) behaviour.voiceVowel = animator.Voice;
             return playable;
         }
 

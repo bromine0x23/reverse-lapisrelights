@@ -96,19 +96,19 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E1598C
-        public void AddEnterEvent(EventDelegate.Callback<DroppableEventData> callback)
+        public void AddEnterEvent(EventDelegate<DroppableEventData>.Callback callback)
         {
             onEnter.Add(new DroppableEventDelegate(callback));
         }
 
         // RVA: 0x1E15A6C
-        public void AddExitEvent(EventDelegate.Callback<DroppableEventData> callback)
+        public void AddExitEvent(EventDelegate<DroppableEventData>.Callback callback)
         {
             onExit.Add(new DroppableEventDelegate(callback));
         }
 
         // RVA: 0x1E15AEC
-        public void AddDropEvent(EventDelegate.Callback<DroppableEventData> callback)
+        public void AddDropEvent(EventDelegate<DroppableEventData>.Callback callback)
         {
             onDrop.Add(new DroppableEventDelegate(callback));
         }
@@ -257,7 +257,7 @@ namespace Jigbox.Components
         public class DroppableEventDelegate : EventDelegate<DroppableEventData>
         {
             // RVA: 0x1E15A0C
-            public DroppableEventDelegate(EventDelegate.Callback<DroppableEventData> eventDelegate) : base(eventDelegate)
+            public DroppableEventDelegate(EventDelegate<DroppableEventData>.Callback eventDelegate) : base(eventDelegate)
             {
             }
         }

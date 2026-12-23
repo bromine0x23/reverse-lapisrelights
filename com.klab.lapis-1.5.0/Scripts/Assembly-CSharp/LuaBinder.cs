@@ -3199,8 +3199,8 @@ public static class LuaBinder
         {
             int count = LuaDLL.lua_gettop(L);
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
-            Delegate result = count == 1 ? DelegateTraits<Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow>>.Create(func)
-                : DelegateTraits<Jigbox.Delegatable.EventDelegate.Callback<Jigbox.Components.TextViewOverflow>>.Create(func, ToLua.CheckLuaTable(L, 2));
+            Delegate result = count == 1 ? DelegateTraits<Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback>.Create(func)
+                : DelegateTraits<Jigbox.Delegatable.EventDelegate<Jigbox.Components.TextViewOverflow>.Callback>.Create(func, ToLua.CheckLuaTable(L, 2));
             ToLua.Push(L, result);
             return 1;
         }
@@ -3215,8 +3215,8 @@ public static class LuaBinder
         {
             int count = LuaDLL.lua_gettop(L);
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
-            Delegate result = count == 1 ? DelegateTraits<Jigbox.Delegatable.EventDelegate.Callback<string>>.Create(func)
-                : DelegateTraits<Jigbox.Delegatable.EventDelegate.Callback<string>>.Create(func, ToLua.CheckLuaTable(L, 2));
+            Delegate result = count == 1 ? DelegateTraits<Jigbox.Delegatable.EventDelegate<string>.Callback>.Create(func)
+                : DelegateTraits<Jigbox.Delegatable.EventDelegate<string>.Callback>.Create(func, ToLua.CheckLuaTable(L, 2));
             ToLua.Push(L, result);
             return 1;
         }

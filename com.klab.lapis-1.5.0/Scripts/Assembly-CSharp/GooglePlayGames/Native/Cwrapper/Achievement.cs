@@ -1,43 +1,75 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Runtime.InteropServices;
+// <copyright file="Achievement.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class Achievement
-{
-// RVA: 0x193C038
-	internal static extern uint Achievement_TotalSteps(HandleRef self);
-// RVA: 0x193C0B8
-	internal static extern UIntPtr Achievement_Description(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x193C158
-	internal static extern void Achievement_Dispose(HandleRef self);
-// RVA: 0x193C1D8
-	internal static extern UIntPtr Achievement_UnlockedIconUrl(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x193C278
-	internal static extern ulong Achievement_LastModifiedTime(HandleRef self);
-// RVA: 0x193C2F8
-	internal static extern UIntPtr Achievement_RevealedIconUrl(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x193C398
-	internal static extern uint Achievement_CurrentSteps(HandleRef self);
-// RVA: 0x193C418
-	internal static extern Types.AchievementState Achievement_State(HandleRef self);
-// RVA: 0x193C498
-	internal static extern bool Achievement_Valid(HandleRef self);
-// RVA: 0x193C520
-	internal static extern ulong Achievement_LastModified(HandleRef self);
-// RVA: 0x193C5A0
-	internal static extern ulong Achievement_XP(HandleRef self);
-// RVA: 0x193C620
-	internal static extern Types.AchievementType Achievement_Type(HandleRef self);
-// RVA: 0x193C6A0
-	internal static extern UIntPtr Achievement_Id(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x193C740
-	internal static extern UIntPtr Achievement_Name(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-}
+    using System;
+    using System.Runtime.InteropServices;
+    using System.Text;
 
+    internal static class Achievement
+    {
+        // RVA: 0x193C038
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint32_t) */ uint Achievement_TotalSteps(HandleRef self);
+        // RVA: 0x193C0B8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr Achievement_Description(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x193C158
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void Achievement_Dispose(HandleRef self);
+        // RVA: 0x193C1D8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr Achievement_UnlockedIconUrl(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x193C278
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint64_t) */ ulong Achievement_LastModifiedTime(HandleRef self);
+        // RVA: 0x193C2F8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr Achievement_RevealedIconUrl(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x193C398
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint32_t) */ uint Achievement_CurrentSteps(HandleRef self);
+        // RVA: 0x193C418
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(AchievementState_t) */ Types.AchievementState Achievement_State(HandleRef self);
+        // RVA: 0x193C498
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        internal static extern /* from(bool) */ bool Achievement_Valid(HandleRef self);
+        // RVA: 0x193C520
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint64_t) */ ulong Achievement_LastModified(HandleRef self);
+        // RVA: 0x193C5A0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint64_t) */ ulong Achievement_XP(HandleRef self);
+        // RVA: 0x193C620
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(AchievementType_t) */ Types.AchievementType Achievement_Type(HandleRef self);
+        // RVA: 0x193C6A0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr Achievement_Id(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x193C740
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr Achievement_Name(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+    }
 }

@@ -362,7 +362,7 @@ public partial class FingerGestures : MonoBehaviour
     // RVA: 0x1A2F4A0 / 0x1A2F590
     public static event Gesture.EventHandler OnGestureEvent;
     // RVA: 0x1A2F680 / 0x1A2F770
-    public static event FingerEventDetector.FingerEventHandler<FingerEvent> OnFingerEvent;
+    public static event FingerEventDetector<FingerEvent>.FingerEventHandler OnFingerEvent;
     // RVA: 0x1A2F860 / 0x1A2F950
     public static event EventHandler OnInputProviderChanged;
 

@@ -6,6 +6,7 @@
 //        → headDirection(0x20) / lookAtTarget(0x10,Resolve) / weightCurve(0x18)
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -17,13 +18,9 @@ namespace Oz.Timeline
         public IKHeadController headDirection;
         public ExposedReference<Transform> lookAtTarget;
         public AnimationCurve weight;
-        public ClipCaps clipCaps { get; }
 
         // RVA: 0x13D8BEC
-        public ClipCaps get_clipCaps()
-        {
-            return ClipCaps.None;
-        }
+        public ClipCaps clipCaps => ClipCaps.None;
 
         // RVA: 0x13D8BF4
         public override Playable CreatePlayable(PlayableGraph graph, GameObject owner)

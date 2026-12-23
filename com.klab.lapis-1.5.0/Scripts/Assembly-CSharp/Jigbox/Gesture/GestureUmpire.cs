@@ -14,7 +14,7 @@ namespace Jigbox.Gesture
         RectTransform EventTarget { get; set; }
     }
 
-    public class GestureEventHandler<T>
+    public class GestureEventHandler<T> where T : IConvertible
     {
         protected T type;                  // 0x10
         protected DelegatableList delegates; // 0x18
@@ -34,6 +34,7 @@ namespace Jigbox.Gesture
     }
 
     public abstract class GestureUmpire<T, U, V> : GestureUmpireBehaviour
+        where T : IConvertible
         where U : IGestureEventData
         where V : GestureEventHandler<T>
     {
@@ -46,7 +47,7 @@ namespace Jigbox.Gesture
             handlers = new List<V>();
         }
 
-        public abstract bool AddEvent(T type, EventDelegate.Callback<U> callback);
+        public abstract bool AddEvent(T type, EventDelegate<U>.Callback callback);
 
         // RVA: 0x2B29350 / 0x2B29D08
         public bool AddEvent(T type, DelegatableObject.Callback callback)
@@ -134,6 +135,7 @@ namespace Jigbox.Gesture
     }
 
     public abstract class SinglePointerGestureUmpire<T, U, V> : GestureUmpire<T, U, V>
+        where T : IConvertible
         where U : IGestureEventData
         where V : GestureEventHandler<T>
     {
@@ -182,6 +184,7 @@ namespace Jigbox.Gesture
     }
 
     public abstract class DualPointerGestureUmpire<T, U, V> : GestureUmpire<T, U, V>
+        where T : IConvertible
         where U : IGestureEventData
         where V : GestureEventHandler<T>
     {

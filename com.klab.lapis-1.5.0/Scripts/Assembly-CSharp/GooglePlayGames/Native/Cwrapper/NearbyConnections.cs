@@ -1,39 +1,96 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
+// <copyright file="NearbyConnections.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc. All Rights Reserved.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
 
-using System;
-using System.Runtime.InteropServices;
+// Android only feature
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class NearbyConnections
-{
-// RVA: 0x2DE1DC4
-	internal static extern void NearbyConnections_StartDiscovery(HandleRef self, string service_id, long duration, IntPtr helper);
-// RVA: 0x2DE1E7C
-	internal static extern void NearbyConnections_RejectConnectionRequest(HandleRef self, string remote_endpoint_id);
-// RVA: 0x2DE1F20
-	internal static extern void NearbyConnections_Disconnect(HandleRef self, string remote_endpoint_id);
-// RVA: 0x2DE1FC4
-	internal static extern void NearbyConnections_SendUnreliableMessage(HandleRef self, string remote_endpoint_id, byte[] payload, UIntPtr payload_size);
-// RVA: 0x2DE2088
-	internal static extern void NearbyConnections_StopAdvertising(HandleRef self);
-// RVA: 0x2DE2108
-	internal static extern void NearbyConnections_Dispose(HandleRef self);
-// RVA: 0x2DE2188
-	internal static extern void NearbyConnections_SendReliableMessage(HandleRef self, string remote_endpoint_id, byte[] payload, UIntPtr payload_size);
-// RVA: 0x2DE224C
-	internal static extern void NearbyConnections_StopDiscovery(HandleRef self, string service_id);
-// RVA: 0x2DE22F0
-	internal static extern void NearbyConnections_SendConnectionRequest(HandleRef self, string name, string remote_endpoint_id, byte[] payload, UIntPtr payload_size, NearbyConnectionTypes.ConnectionResponseCallback callback, IntPtr callback_arg, IntPtr helper);
-// RVA: 0x2DE2404
-	internal static extern void NearbyConnections_StartAdvertising(HandleRef self, string name, IntPtr[] app_identifiers, UIntPtr app_identifiers_size, long duration, NearbyConnectionTypes.StartAdvertisingCallback start_advertising_callback, IntPtr start_advertising_callback_arg, NearbyConnectionTypes.ConnectionRequestCallback request_callback, IntPtr request_callback_arg);
-// RVA: 0x2DE2514
-	internal static extern void NearbyConnections_Stop(HandleRef self);
-// RVA: 0x2DE2594
-	internal static extern void NearbyConnections_AcceptConnectionRequest(HandleRef self, string remote_endpoint_id, byte[] payload, UIntPtr payload_size, IntPtr helper);
-}
+    using System;
+    using System.Runtime.InteropServices;
+    using System.Text;
 
+    internal static class NearbyConnections
+    {
+        // RVA: 0x2DE1DC4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_StartDiscovery(HandleRef self, /* from(char const *) */
+        string service_id, /* from(int64_t) */
+        long duration, /* from(EndpointDiscoveryListenerHelper_t) */
+        IntPtr helper);
+        // RVA: 0x2DE1E7C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_RejectConnectionRequest(HandleRef self, /* from(char const *) */
+        string remote_endpoint_id);
+        // RVA: 0x2DE1F20
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_Disconnect(HandleRef self, /* from(char const *) */
+        string remote_endpoint_id);
+        // RVA: 0x2DE1FC4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_SendUnreliableMessage(HandleRef self, /* from(char const *) */
+        string remote_endpoint_id, /* from(uint8_t const *) */
+        byte[] payload, /* from(size_t) */
+        UIntPtr payload_size);
+        // RVA: 0x2DE2088
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_StopAdvertising(HandleRef self);
+        // RVA: 0x2DE2108
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_Dispose(HandleRef self);
+        // RVA: 0x2DE2188
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_SendReliableMessage(HandleRef self, /* from(char const *) */
+        string remote_endpoint_id, /* from(uint8_t const *) */
+        byte[] payload, /* from(size_t) */
+        UIntPtr payload_size);
+        // RVA: 0x2DE224C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_StopDiscovery(HandleRef self, /* from(char const *) */
+        string service_id);
+        // RVA: 0x2DE22F0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_SendConnectionRequest(HandleRef self, /* from(char const *) */
+        string name, /* from(char const *) */
+        string remote_endpoint_id, /* from(uint8_t const *) */
+        byte[] payload, /* from(size_t) */
+        UIntPtr payload_size, /* from(ConnectionResponseCallback_t) */
+        NearbyConnectionTypes.ConnectionResponseCallback callback, /* from(void *) */
+        IntPtr callback_arg, /* from(MessageListenerHelper_t) */
+        IntPtr helper);
+        // RVA: 0x2DE2404
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_StartAdvertising(HandleRef self, /* from(char const *) */
+        string name, /* from(AppIdentifier_t const *) */
+        IntPtr[] app_identifiers, /* from(size_t) */
+        UIntPtr app_identifiers_size, /* from(int64_t) */
+        long duration, /* from(StartAdvertisingCallback_t) */
+        NearbyConnectionTypes.StartAdvertisingCallback start_advertising_callback, /* from(void *) */
+        IntPtr start_advertising_callback_arg, /* from(ConnectionRequestCallback_t) */
+        NearbyConnectionTypes.ConnectionRequestCallback request_callback, /* from(void *) */
+        IntPtr request_callback_arg);
+        // RVA: 0x2DE2514
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_Stop(HandleRef self);
+        // RVA: 0x2DE2594
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void NearbyConnections_AcceptConnectionRequest(HandleRef self, /* from(char const *) */
+        string remote_endpoint_id, /* from(uint8_t const *) */
+        byte[] payload, /* from(size_t) */
+        UIntPtr payload_size, /* from(MessageListenerHelper_t) */
+        IntPtr helper);
+    }
 }

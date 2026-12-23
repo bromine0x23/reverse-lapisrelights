@@ -1,24 +1,44 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Runtime.InteropServices;
+// <copyright file="StatsManager.cs" company="Google Inc.">
+// Copyright (C) 2015 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class StatsManager
-{
-	internal delegate void FetchForPlayerCallback(IntPtr arg0, IntPtr arg1);
-// RVA: 0x2DEE560
-	internal static extern void StatsManager_FetchForPlayer(HandleRef self, Types.DataSource data_source, FetchForPlayerCallback callback, IntPtr callback_arg);
-// RVA: 0x2DEE610
-	internal static extern void StatsManager_FetchForPlayerResponse_Dispose(HandleRef self);
-// RVA: 0x2DEE690
-	internal static extern CommonErrorStatus.ResponseStatus StatsManager_FetchForPlayerResponse_GetStatus(HandleRef self);
-// RVA: 0x2DEE710
-	internal static extern IntPtr StatsManager_FetchForPlayerResponse_GetData(HandleRef self);
-}
+    using System;
+    using System.Runtime.InteropServices;
 
+    internal static class StatsManager
+    {
+        internal delegate void FetchForPlayerCallback(/* from(StatsManager_FetchForPlayerResponse_t) */
+        IntPtr arg0, /* from(void *) */
+        IntPtr arg1);
+        // RVA: 0x2DEE560
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void StatsManager_FetchForPlayer(HandleRef self, /* from(DataSource_t) */
+        Types.DataSource data_source, /* from(StatsManager_FetchForPlayerCallback_t) */
+        FetchForPlayerCallback callback, /* from(void *) */
+        IntPtr callback_arg);
+        // RVA: 0x2DEE610
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void StatsManager_FetchForPlayerResponse_Dispose(HandleRef self);
+        // RVA: 0x2DEE690
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(ResponseStatus_t) */ CommonErrorStatus.ResponseStatus StatsManager_FetchForPlayerResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DEE710
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(PlayerStats_t) */ IntPtr StatsManager_FetchForPlayerResponse_GetData(HandleRef self);
+    }
 }

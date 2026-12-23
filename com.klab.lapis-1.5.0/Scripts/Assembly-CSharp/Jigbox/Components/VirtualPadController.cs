@@ -14,7 +14,7 @@ namespace Jigbox.Components
         public class VirtualPadDelegate : EventDelegate<VirtualPadData>
         {
             // RVA: 0x1CA85A4
-            public VirtualPadDelegate(EventDelegate.Callback<VirtualPadData> eventDelegate)
+            public VirtualPadDelegate(EventDelegate<VirtualPadData>.Callback eventDelegate)
                 : base(eventDelegate) { }
         }
 
@@ -156,7 +156,7 @@ namespace Jigbox.Components
 
         // RVA: 0x1CA84D8
         public override bool AddEvent(VirtualPadEventType type,
-            EventDelegate.Callback<VirtualPadData> callback)
+            EventDelegate<VirtualPadData>.Callback callback)
         {
             var delegatable = new DelegatableObject();
             delegatable.SetEvent(new VirtualPadDelegate(callback));

@@ -176,15 +176,15 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C1FFC4
-        public void AddSelectEvent(EventDelegate.Callback<GameObject, int> callback)
+        public void AddSelectEvent(EventDelegate<GameObject, int>.Callback callback)
             => onSelect.Add(new VirtualCollectionUpdateDelegate(callback));
 
         // RVA: 0x1C20050
-        public void AddDeselectEvent(EventDelegate.Callback<GameObject, int> callback)
+        public void AddDeselectEvent(EventDelegate<GameObject, int>.Callback callback)
             => onDeselect.Add(new VirtualCollectionUpdateDelegate(callback));
 
         // RVA: 0x1C200DC
-        public void AddAdjustCompleteEvent(EventDelegate.Callback<GameObject, int> callback)
+        public void AddAdjustCompleteEvent(EventDelegate<GameObject, int>.Callback callback)
             => onAdjustComplete.Add(new VirtualCollectionUpdateDelegate(callback));
 
         // RVA: 0x1C20168

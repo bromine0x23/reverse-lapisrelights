@@ -8,7 +8,7 @@ using System.Collections.Generic;
 
 namespace Jackpot
 {
-    public class ContextQueue<T>
+    public class ContextQueue<T> where T : Context
     {
         private static ILogger logger;
         private IContextExecutor<T> executor;

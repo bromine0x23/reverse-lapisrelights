@@ -20,7 +20,7 @@ namespace Jigbox.Components
         public class CarouselChangeIndexDelegate : EventDelegate<int>
         {
             // RVA: 0x1E11474
-            public CarouselChangeIndexDelegate(EventDelegate.Callback<int> eventDelegate)
+            public CarouselChangeIndexDelegate(EventDelegate<int>.Callback eventDelegate)
                 : base(eventDelegate) { }
         }
 
@@ -291,7 +291,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E113C0
-        public bool AddChangeIndexEvent(EventDelegate.Callback<int> callback)
+        public bool AddChangeIndexEvent(EventDelegate<int>.Callback callback)
         {
             var item = new DelegatableObject();
             item.SetEvent(new CarouselChangeIndexDelegate(callback));

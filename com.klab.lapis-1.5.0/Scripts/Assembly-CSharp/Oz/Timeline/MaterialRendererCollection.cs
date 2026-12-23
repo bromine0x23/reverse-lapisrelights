@@ -14,14 +14,15 @@ namespace Oz.Timeline
         public Renderer[] collection;
         private MaterialPropertyBlock _materialPropertyBlock;
 
-        // RVA: 0x13DB9F0
-        private MaterialPropertyBlock get_MaterialPropertyBlock()
+        private MaterialPropertyBlock MaterialPropertyBlock
         {
-            if (_materialPropertyBlock == null)
+            // RVA: 0x13DB9F0
+            get
             {
-                _materialPropertyBlock = new MaterialPropertyBlock();
+                if (_materialPropertyBlock == null)
+                    _materialPropertyBlock = new MaterialPropertyBlock();
+                return _materialPropertyBlock;
             }
-            return _materialPropertyBlock;
         }
 
         // RVA: 0x13DBA5C

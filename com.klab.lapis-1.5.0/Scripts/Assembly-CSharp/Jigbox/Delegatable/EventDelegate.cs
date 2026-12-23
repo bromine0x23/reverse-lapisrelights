@@ -10,17 +10,10 @@ using UnityEngine;
 
 namespace Jigbox.Delegatable
 {
-    // EventDelegate.Callback<T> 的宿主（dump 中未单独列出该外壳类型）
-    public static class EventDelegate
-    {
-        public delegate void Callback<T>(T arg);
-        public delegate void Callback<T0, T1>(T0 arg0, T1 arg1);
-        public delegate void Callback<T0, T1, T2>(T0 arg0, T1 arg1, T2 arg2);
-    }
-
     public abstract class EventDelegate<T> : IEventDelegate
     {
-        protected EventDelegate.Callback<T> eventDelegate;
+        public delegate void Callback(T arg);
+        protected Callback eventDelegate;
 
         // RVA: 0x2B25768 (Slot: 4)
         public UnityEngine.Object Target
@@ -35,7 +28,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B257E0
-        protected EventDelegate(EventDelegate.Callback<T> eventDelegate)
+        protected EventDelegate(Callback eventDelegate)
         {
             this.eventDelegate = eventDelegate;
         }
@@ -68,7 +61,8 @@ namespace Jigbox.Delegatable
 
     public abstract class EventDelegate<T0, T1> : IEventDelegate
     {
-        protected EventDelegate.Callback<T0, T1> eventDelegate;
+        public delegate void Callback(T0 arg1, T1 arg2);
+        protected Callback eventDelegate;
 
         // RVA: 0x2B27180 (Slot: 4)
         public UnityEngine.Object Target
@@ -83,7 +77,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B271F8
-        protected EventDelegate(EventDelegate.Callback<T0, T1> eventDelegate)
+        protected EventDelegate(Callback eventDelegate)
         {
             this.eventDelegate = eventDelegate;
         }
@@ -121,7 +115,8 @@ namespace Jigbox.Delegatable
 
     public abstract class EventDelegate<T0, T1, T2> : IEventDelegate
     {
-        protected EventDelegate.Callback<T0, T1, T2> eventDelegate;
+        public delegate void Callback(T0 arg1, T1 arg2, T2 arg3);
+        protected Callback eventDelegate;
 
         // RVA: 0x2B2795C (Slot: 4)
         public UnityEngine.Object Target
@@ -136,7 +131,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B279D4
-        protected EventDelegate(EventDelegate.Callback<T0, T1, T2> eventDelegate)
+        protected EventDelegate(Callback eventDelegate)
         {
             this.eventDelegate = eventDelegate;
         }

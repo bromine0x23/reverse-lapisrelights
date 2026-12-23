@@ -15,29 +15,33 @@ namespace Oz.Timeline
         [SerializeField]
         private AnimationIndex index;
         [SerializeField]
-        private string originWord;
+        private string originWord = "ん";
         [SerializeField]
         private int volume;
-        [SerializeField]
-        private float weight;
-        [SerializeField]
-        [SerializeField]
+        [SerializeField, Range(0f, 1f)]
+        private float weight = 1f;
 
         // RVA: 0x13DA8FC
-        public AnimationIndex get_Index()
-        {
-            return index;
-        }
+        public AnimationIndex Index => index;
 
         // RVA: 0x13DA904
-        public float get_Weight()
+        public float Weight => weight;
+
+        public LipsyncMixer Mixer
         {
-            return weight;
+            // RVA: 0x13DA90C
+            get;
+            // RVA: 0x13DA914
+            internal set;
         }
 
-
-
-
+        public int ClipIdx
+        {
+            // RVA: 0x13DA91C
+            get;
+            // RVA: 0x13DA924
+            internal set;
+        }
 
         // RVA: 0x13DA92C
         public override Playable CreatePlayable(PlayableGraph graph, GameObject go)

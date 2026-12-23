@@ -5,6 +5,7 @@
 // =============================================================================
 
 using System.Collections.Generic;
+using Physical.RuntimeOpt;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -34,7 +35,7 @@ namespace Oz.Timeline
                             SpringBoneBaseAsset asset = clip.asset as SpringBoneBaseAsset;
                             if (asset != null)
                             {
-                                asset.springManager = component;
+                                asset.springMgr = component;
                             }
                         }
                     }

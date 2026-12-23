@@ -15,7 +15,7 @@ namespace Oz.GameFramework.Runtime
     /// <summary>
     /// 状态机：持有状态表与「(from, command) → to」迁移表。
     /// </summary>
-    public class StateMachine<TState, TCommand>
+    public class StateMachine<TState, TCommand> where TState : IComparable
     {
         private Dictionary<TState, State<TState>> m_States;
         private Dictionary<TState, Dictionary<TCommand, Transition<TState>>> m_Transitions;

@@ -10,7 +10,7 @@ namespace Jigbox.Components
         public class ToggleGroupDelegate : EventDelegate<int>
         {
             // RVA: 0x1924C4C
-            public ToggleGroupDelegate(EventDelegate.Callback<int> callback) : base(callback) { }
+            public ToggleGroupDelegate(EventDelegate<int>.Callback callback) : base(callback) { }
         }
 
         protected List<BasicToggle> toggles = new List<BasicToggle>();                          // 0x18
@@ -46,7 +46,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1924BCC
-        public virtual void AddEvent(EventDelegate.Callback<int> callback)
+        public virtual void AddEvent(EventDelegate<int>.Callback callback)
         {
             onActiveToggleChangedDelegates.Add(new ToggleGroupDelegate(callback));
         }

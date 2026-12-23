@@ -16,13 +16,9 @@ namespace Oz.Timeline
     {
         public string eventName;
         public string bankName;
-        public ClipCaps clipCaps { get; }
 
         // RVA: 0x13DC0D8
-        public ClipCaps get_clipCaps()
-        {
-            return ClipCaps.None;
-        }
+        public ClipCaps clipCaps => ClipCaps.None;
 
         // RVA: 0x13DC0E0
         public override Playable CreatePlayable(PlayableGraph graph, GameObject owner)

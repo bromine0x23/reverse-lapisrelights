@@ -1,65 +1,121 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System.Collections.Generic;
+// <copyright file="MatchOutcome.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.BasicApi.Multiplayer
 {
-public class MatchOutcome
-{
-	public enum ParticipantResult
-	{
-		Unset = -1,
-		None,
-		Win,
-		Loss,
-		Tie
-	}
-	public const uint PlacementUnset = 0u;
-	private List<string> mParticipantIds;
-	private Dictionary<string, uint> mPlacements;
-	private Dictionary<string, ParticipantResult> mResults;
-	public List<string> ParticipantIds
-	{
-// RVA: 0x1936BC8
-		get
-		{
-			return null;
-		}
-	}
-// RVA: 0x1936A1C
-	public MatchOutcome()
-	{
-	}
-// RVA: 0x1936ADC
-	public void SetParticipantResult(string participantId, ParticipantResult result, uint placement)
-	{
-	}
-// RVA: 0x1936BB4
-	public void SetParticipantResult(string participantId, ParticipantResult result)
-	{
-	}
-// RVA: 0x1936BBC
-	public void SetParticipantResult(string participantId, uint placement)
-	{
-	}
-// RVA: 0x1936BD0
-	public ParticipantResult GetResultFor(string participantId)
-	{
-		return default(ParticipantResult);
-	}
-// RVA: 0x1936C6C
-	public uint GetPlacementFor(string participantId)
-	{
-		return default(uint);
-	}
-// RVA: 0x1936D08
-	public override string ToString()
-	{
-		return null;
-	}
-}
+    using System.Collections.Generic;
 
+    /// <summary>
+    /// Represents the outcome of a match (who won, who lost...).
+    /// </summary>
+    public class MatchOutcome
+    {
+        public enum ParticipantResult
+        {
+            Unset = -1,
+            None = 0,
+            Win = 1,
+            Loss = 2,
+            Tie = 3
+        }
+
+        public const uint PlacementUnset = 0;
+        private List<string> mParticipantIds = new List<string>();
+        private Dictionary<string, uint> mPlacements = new Dictionary<string, uint>();
+        private Dictionary<string, ParticipantResult> mResults = new Dictionary<string, ParticipantResult>();
+        // RVA: 0x1936A1C
+        public MatchOutcome()
+        {
+        }
+
+        /// <summary>
+        /// Sets the result for a given participant. A result is whether they won,
+        /// lost or tied and, optionally, their placement (1st, 2nd, ...).
+        /// </summary>
+        /// <param name = "participantId">Participant identifier.</param>
+        /// <param name = "result">Result. May be Win, Loss, Tie or None.</param>
+        /// <param name = "placement">Placement. Use 0 for unset, 1 for 1st, 2 for 2nd, etc.</param>
+        // RVA: 0x1936ADC
+        public void SetParticipantResult(string participantId, ParticipantResult result, uint placement)
+        {
+            if (!mParticipantIds.Contains(participantId))
+            {
+                mParticipantIds.Add(participantId);
+            }
+
+            mPlacements[participantId] = placement;
+            mResults[participantId] = result;
+        }
+
+        /// <summary>
+        /// <see cref = "SetParticipantResult(string, ParticipantResult, uint)"/>
+        /// </summary>
+        // RVA: 0x1936BB4
+        public void SetParticipantResult(string participantId, ParticipantResult result)
+        {
+            SetParticipantResult(participantId, result, PlacementUnset);
+        }
+
+        /// <summary>
+        /// <see cref = "SetParticipantResult(string, ParticipantResult, uint)"/>
+        /// </summary>
+        // RVA: 0x1936BBC
+        public void SetParticipantResult(string participantId, uint placement)
+        {
+            SetParticipantResult(participantId, ParticipantResult.Unset, placement);
+        }
+
+        /// <summary>
+        /// Returns a list of the participant IDs in this match outcome.
+        /// </summary>
+        /// <value>The participant ids.</value>
+        public List<string> ParticipantIds
+        {
+            // RVA: 0x1936BC8
+            get
+            {
+                return mParticipantIds;
+            }
+        }
+
+        /// Returns the result for the given participant ID.
+        // RVA: 0x1936BD0
+        public ParticipantResult GetResultFor(string participantId)
+        {
+            return mResults.ContainsKey(participantId) ? mResults[participantId] : ParticipantResult.Unset;
+        }
+
+        /// Returns the placement for the given participant ID.
+        // RVA: 0x1936C6C
+        public uint GetPlacementFor(string participantId)
+        {
+            return mPlacements.ContainsKey(participantId) ? mPlacements[participantId] : PlacementUnset;
+        }
+
+        // RVA: 0x1936D08
+        public override string ToString()
+        {
+            string s = "[MatchOutcome";
+            foreach (string pid in mParticipantIds)
+            {
+                s += string.Format(" {0}->({1},{2})", pid, GetResultFor(pid), GetPlacementFor(pid));
+            }
+
+            return s + "]";
+        }
+    }
 }

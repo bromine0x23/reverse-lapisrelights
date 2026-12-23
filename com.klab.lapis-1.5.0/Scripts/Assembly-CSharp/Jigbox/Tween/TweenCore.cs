@@ -115,6 +115,7 @@ namespace Jigbox.Tween
     }
 
     public interface IPeriodicMovementBehaviour<TValue, TPeriodicMovement>
+        where TPeriodicMovement : IPeriodicMovement<TValue, TPeriodicMovement>
     {
         float ProgressSpan { get; }
         float DeltaTime { get; }
@@ -127,6 +128,7 @@ namespace Jigbox.Tween
 
     public interface IPeriodicMovementLoopBehaviour<TValue, TPeriodicMovement>
         : IPeriodicMovementBehaviour<TValue, TPeriodicMovement>
+        where TPeriodicMovement : IPeriodicMovement<TValue, TPeriodicMovement>
     {
         float FirstProgressSpan { get; }
         float TotalSpan { get; }
@@ -348,6 +350,7 @@ namespace Jigbox.Tween
 
     public abstract class PeriodicMovementBehaviour<TValue, TPeriodicMovement>
         : IPeriodicMovementBehaviour<TValue, TPeriodicMovement>
+        where TPeriodicMovement : IPeriodicMovement<TValue, TPeriodicMovement>
     {
         protected TPeriodicMovement periodicMovement;
         protected float progressTime;
@@ -398,6 +401,7 @@ namespace Jigbox.Tween
     public abstract class PeriodicMovementLoopBehaviour<TValue, TPeriodicMovement>
         : PeriodicMovementBehaviour<TValue, TPeriodicMovement>,
           IPeriodicMovementLoopBehaviour<TValue, TPeriodicMovement>
+        where TPeriodicMovement : IPeriodicMovement<TValue, TPeriodicMovement>
     {
         public override float ProgressSpan => periodicMovement is IPeriodicMovement pm ? pm.Duration : 1f;
         public virtual float FirstProgressSpan => ProgressSpan;

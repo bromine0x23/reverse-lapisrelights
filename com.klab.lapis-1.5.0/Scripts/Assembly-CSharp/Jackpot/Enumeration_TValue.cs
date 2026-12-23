@@ -8,7 +8,7 @@ using System;
 
 namespace Jackpot
 {
-    public abstract class Enumeration<TValue> : Enumeration
+    public abstract class Enumeration<TValue> : Enumeration where TValue : IComparable
     {
 
         public new TValue Value { get; private set; }

@@ -6,6 +6,7 @@
 //        0x13D8A04: STR X8,[X21,#0x18]  → asset.expressionSystem
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -22,28 +23,20 @@ namespace Oz.Timeline
                 ScriptPlayable<EyeTargetMixerPlayableBehaviour>.Create(graph, inputCount);
             EyeTargetMixerPlayableBehaviour behaviour = playable.GetBehaviour();
 
-            if (go != null)
+            Actor actor = TrackAssetExtensions.GetBindingComponent<Actor>(this, go.GetComponent<PlayableDirector>());
+            if (actor != null)
             {
-                PlayableDirector director = go.GetComponent<PlayableDirector>();
-                Component binding = TrackAssetExtensions.GetBindingComponent(this, director);
-                if (binding != null)
+                behaviour.expressionSystem = actor.ExpressionSystem;
+                foreach (TimelineClip clip in GetClips())
                 {
-                    behaviour.expressionSystem = binding.GetComponent<ExpressionSystem>();
-                }
-            }
-
-            foreach (TimelineClip clip in GetClips())
-            {
-                EyeTargetPlayableAsset asset = clip.asset as EyeTargetPlayableAsset;
-                if (asset != null)
-                {
-                    asset.expressionSystem = behaviour.expressionSystem;
+                    EyeTargetPlayableAsset asset = clip.asset as EyeTargetPlayableAsset;
+                    if (asset != null) asset.expressionSystem = actor.ExpressionSystem;
                 }
             }
             return playable;
         }
 
-        // RVA: 0x13D8A60
+        // RVA: 0x13D8B84
         public EyeTargetTrack()
         {
         }

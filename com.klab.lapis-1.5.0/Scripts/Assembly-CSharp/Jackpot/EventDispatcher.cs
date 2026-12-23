@@ -9,7 +9,7 @@ using System.Collections.Generic;
 
 namespace Jackpot
 {
-    public class EventDispatcher<TEventArgs>
+    public class EventDispatcher<TEventArgs> where TEventArgs : EventArgs
     {
         private static readonly ILogger logger;
         private readonly List<EventHandlerReference<TEventArgs>> references;

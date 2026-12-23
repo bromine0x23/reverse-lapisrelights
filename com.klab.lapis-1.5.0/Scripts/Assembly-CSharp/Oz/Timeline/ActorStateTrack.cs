@@ -11,7 +11,7 @@ using UnityEngine.Timeline;
 
 namespace Oz.Timeline
 {
-    public class ActorStateTrack : Track
+    public class ActorStateTrack : TimeLine.Track
     {
         public int lastPostion;
 

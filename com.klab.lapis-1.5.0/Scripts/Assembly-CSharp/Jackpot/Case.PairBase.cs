@@ -6,7 +6,7 @@
 
 namespace Jackpot
 {
-    public static partial class Case
+    internal static partial class Case
     {
         internal class PairBase<TPredicate, TCallback>
         {

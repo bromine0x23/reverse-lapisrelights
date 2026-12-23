@@ -15,7 +15,7 @@ using UnityEngine;
 namespace Oz.GameFramework.Runtime
 {
     /// <summary>任务执行器：由 Processor 在空闲栈与工作链表之间调度。</summary>
-    public interface IExecutor<T>
+    public interface IExecutor<T> where T : Task
     {
         T Task { get; }
 

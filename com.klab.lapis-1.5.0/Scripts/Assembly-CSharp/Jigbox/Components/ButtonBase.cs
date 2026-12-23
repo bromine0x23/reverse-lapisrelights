@@ -124,7 +124,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E0E5D4
-        public bool AddEvent(InputEventType type, EventDelegate.Callback<PointerEventData> callback)
+        public bool AddEvent(InputEventType type, EventDelegate<PointerEventData>.Callback callback)
         {
             DelegatableObject delegatable = new DelegatableObject();
             delegatable.SetEvent(new ButtonDelegate(callback));
@@ -543,7 +543,7 @@ namespace Jigbox.Components
         public class ButtonDelegate : EventDelegate<PointerEventData>
         {
             // RVA: 0x1E0E690
-            public ButtonDelegate(EventDelegate.Callback<PointerEventData> eventDelegate) : base(eventDelegate)
+            public ButtonDelegate(EventDelegate<PointerEventData>.Callback eventDelegate) : base(eventDelegate)
             {
             }
         }

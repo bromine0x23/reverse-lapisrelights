@@ -2,9 +2,10 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  Oz.Timeline.EyeBlinkTrack
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + IDA 反汇编核对
-//        （0x13D82C8: STR X8, [X20,#0x18] → EyeBlinkPlayableAsset.ClipIdx）
+//        0x13D82C8: bindingComponent；0x13D8408、0x13D8410: ClipIdx、Mixer
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -21,30 +22,20 @@ namespace Oz.Timeline
                 ScriptPlayable<EyeBlinkMixerPlayableBehaviour>.Create(graph, inputCount);
             EyeBlinkMixerPlayableBehaviour behaviour = playable.GetBehaviour();
 
-            if (go != null)
-            {
-                // 0x13D8250: X20 = GetBehaviour()；0x13D82B8–0x13D82C8:
-                // behaviour.<0x18> = binding.<0x38>
-                PlayableDirector director = go.GetComponent<PlayableDirector>();
-                Component binding = TrackAssetExtensions.GetBindingComponent(this, director);
-                if (binding != null)
-                {
-                    behaviour.bindingComponent = binding.GetComponent<ExpressionAnimator>();
-                }
-            }
+            Actor actor = TrackAssetExtensions.GetBindingComponent<Actor>(this, go.GetComponent<PlayableDirector>());
+            if (actor != null) behaviour.bindingComponent = actor.ExpressionSystem.ExpressionAnimator;
 
+            int index = 0;
             foreach (TimelineClip clip in GetClips())
             {
                 EyeBlinkPlayableAsset asset = clip.asset as EyeBlinkPlayableAsset;
-                if (asset != null)
-                {
-                    asset.Mixer = behaviour;
-                }
+                asset.ClipIdx = index++;
+                asset.Mixer = behaviour;
             }
             return playable;
         }
 
-        // RVA: 0x13D848C
+        // RVA: 0x13D8588
         public EyeBlinkTrack()
         {
         }

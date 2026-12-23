@@ -17,7 +17,7 @@ namespace Oz.Timeline
         public bool mouthOpen;
 
         // RVA: 0x13D7A08
-        public override ClipCaps clipCaps
+        public ClipCaps clipCaps
         {
             get { return (ClipCaps)16; }
         }
@@ -27,7 +27,7 @@ namespace Oz.Timeline
         {
             ScriptPlayable<ExpressionPlayableBehaviour> playable = ScriptPlayable<ExpressionPlayableBehaviour>.Create(graph, 0);
             ExpressionPlayableBehaviour behaviour = playable.GetBehaviour();
-            behaviour.expression = this.expression;
+            behaviour.expression = (int)expression;
             behaviour.mouthOpen = this.mouthOpen;
             return playable;
         }

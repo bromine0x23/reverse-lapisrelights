@@ -9,7 +9,7 @@
 namespace Oz.GameFramework.Runtime
 {
     /// <summary>默认迁移：启动即完成，条件判定由 <see cref="StateMachine{TState,TCommand}"/> 负责。</summary>
-    public class DefaultTransition<TState> : Transition<TState>
+    public class DefaultTransition<TState> : Transition<TState> where TState : System.IComparable
     {
         public override void Begin()
         {

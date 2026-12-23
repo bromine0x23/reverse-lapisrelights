@@ -9,6 +9,8 @@
 using UnityEngine;
 using UnityEngine.Playables;
 
+using Oz.ActorModule;
+
 namespace Oz.Timeline
 {
     public class AvatarMixerPlayableBehaviour : PlayableBehaviour

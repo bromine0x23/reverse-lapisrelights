@@ -72,13 +72,13 @@ public class ScenarioUI : Module
         get { return GetView<ScenarioVideo>(); }
     }
 
-    public T GetController<T>()
+    public T GetController<T>() where T : UIController
     {
         UIController controller = Controllers.Find(x => x is T);
         return (T)(object)controller;
     }
 
-    public T GetView<T>()
+    public T GetView<T>() where T : UIView
     {
         UIView view = Views.Find(x => x is T);
         return (T)(object)view;

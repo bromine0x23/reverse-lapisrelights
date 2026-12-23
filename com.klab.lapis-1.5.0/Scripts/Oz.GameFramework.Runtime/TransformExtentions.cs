@@ -103,7 +103,7 @@ namespace Oz.GameFramework.Runtime
         }
 
         /// <summary>是否已挂载组件 T（共享泛型 RVA 0x26B292C：transform.TryGetComponent&lt;T&gt;(out _)）。</summary>
-        public static bool HasComponent<T>(Transform transform)
+        public static bool HasComponent<T>(Transform transform) where T : Component
         {
             return transform.TryGetComponent<T>(out _);
         }

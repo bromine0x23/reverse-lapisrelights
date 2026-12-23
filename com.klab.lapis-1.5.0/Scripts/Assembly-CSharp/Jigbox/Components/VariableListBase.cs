@@ -11,7 +11,7 @@ namespace Jigbox.Components
         public class VariableListUpdateDelegate : EventDelegate<VariableListCell>
         {
             // RVA: 0x1CA341C
-            public VariableListUpdateDelegate(EventDelegate.Callback<VariableListCell> callback) : base(callback) { }
+            public VariableListUpdateDelegate(EventDelegate<VariableListCell>.Callback callback) : base(callback) { }
         }
 
         protected static readonly Vector2 cellPivot;  // 0x0
@@ -412,13 +412,13 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1CA33A0
-        public virtual void AddUpdateCellEvent(EventDelegate.Callback<VariableListCell> callback)
+        public virtual void AddUpdateCellEvent(EventDelegate<VariableListCell>.Callback callback)
         {
             onUpdateCellDelegates.Add(new VariableListUpdateDelegate(callback));
         }
 
         // RVA: 0x1CA352C
-        public virtual void AddUpdateCellSizeEvent(EventDelegate.Callback<VariableListCell> callback)
+        public virtual void AddUpdateCellSizeEvent(EventDelegate<VariableListCell>.Callback callback)
         {
             onUpdateCellSizeDelegates.Add(new VariableListUpdateDelegate(callback));
         }

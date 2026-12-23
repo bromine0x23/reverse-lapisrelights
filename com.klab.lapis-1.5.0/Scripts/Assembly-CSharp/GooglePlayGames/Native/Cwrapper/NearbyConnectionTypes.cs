@@ -1,61 +1,113 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
+// <copyright file="NearbyConnectionTypes.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
 
-using System;
-using System.Runtime.InteropServices;
+// Android only feature
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class NearbyConnectionTypes
-{
-	internal enum ConnectionResponse_ResponseCode
-	{
-		ACCEPTED = 1,
-		REJECTED = 2,
-		ERROR_INTERNAL = -1,
-		ERROR_NETWORK_NOT_CONNECTED = -2,
-		ERROR_ENDPOINT_ALREADY_CONNECTED = -3,
-		ERROR_ENDPOINT_NOT_CONNECTED = -4
-	}
-	internal delegate void ConnectionRequestCallback(long arg0, IntPtr arg1, IntPtr arg2);
-	internal delegate void StartAdvertisingCallback(long arg0, IntPtr arg1, IntPtr arg2);
-	internal delegate void ConnectionResponseCallback(long arg0, IntPtr arg1, IntPtr arg2);
-// RVA: 0x2DE09B4
-	internal static extern void AppIdentifier_Dispose(HandleRef self);
-// RVA: 0x2DE0A34
-	internal static extern UIntPtr AppIdentifier_GetIdentifier(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE0AD4
-	internal static extern void StartAdvertisingResult_Dispose(HandleRef self);
-// RVA: 0x2DE0B54
-	internal static extern int StartAdvertisingResult_GetStatus(HandleRef self);
-// RVA: 0x2DE0BD4
-	internal static extern UIntPtr StartAdvertisingResult_GetLocalEndpointName(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE0C74
-	internal static extern void EndpointDetails_Dispose(HandleRef self);
-// RVA: 0x2DE0CF4
-	internal static extern UIntPtr EndpointDetails_GetEndpointId(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE0D94
-	internal static extern UIntPtr EndpointDetails_GetName(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE0E34
-	internal static extern UIntPtr EndpointDetails_GetServiceId(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE0ED4
-	internal static extern void ConnectionRequest_Dispose(HandleRef self);
-// RVA: 0x2DE0F54
-	internal static extern UIntPtr ConnectionRequest_GetRemoteEndpointId(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE0FF4
-	internal static extern UIntPtr ConnectionRequest_GetRemoteEndpointName(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE1094
-	internal static extern UIntPtr ConnectionRequest_GetPayload(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE1134
-	internal static extern void ConnectionResponse_Dispose(HandleRef self);
-// RVA: 0x2DE11B4
-	internal static extern UIntPtr ConnectionResponse_GetRemoteEndpointId(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DE1254
-	internal static extern ConnectionResponse_ResponseCode ConnectionResponse_GetStatus(HandleRef self);
-// RVA: 0x2DE12D4
-	internal static extern UIntPtr ConnectionResponse_GetPayload(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-}
+    using System;
+    using System.Runtime.InteropServices;
+    using System.Text;
 
+    internal static class NearbyConnectionTypes
+    {
+        internal enum ConnectionResponse_ResponseCode
+        {
+            ACCEPTED = 1,
+            REJECTED = 2,
+            ERROR_INTERNAL = -1,
+            ERROR_NETWORK_NOT_CONNECTED = -2,
+            ERROR_ENDPOINT_ALREADY_CONNECTED = -3,
+            ERROR_ENDPOINT_NOT_CONNECTED = -4
+        }
+
+        internal delegate void ConnectionRequestCallback(/* from(int64_t) */
+        long arg0, /* from(ConnectionRequest_t) */
+        IntPtr arg1, /* from(void *) */
+        IntPtr arg2);
+        internal delegate void StartAdvertisingCallback(/* from(int64_t) */
+        long arg0, /* from(StartAdvertisingResult_t) */
+        IntPtr arg1, /* from(void *) */
+        IntPtr arg2);
+        internal delegate void ConnectionResponseCallback(/* from(int64_t) */
+        long arg0, /* from(ConnectionResponse_t) */
+        IntPtr arg1, /* from(void *) */
+        IntPtr arg2);
+        // RVA: 0x2DE09B4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void AppIdentifier_Dispose(HandleRef self);
+        // RVA: 0x2DE0A34
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr AppIdentifier_GetIdentifier(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE0AD4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void StartAdvertisingResult_Dispose(HandleRef self);
+        // RVA: 0x2DE0B54
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        [return: MarshalAs(UnmanagedType.I4)]
+        internal static extern /* from(uint32_t) */ int StartAdvertisingResult_GetStatus(HandleRef self);
+        // RVA: 0x2DE0BD4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr StartAdvertisingResult_GetLocalEndpointName(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE0C74
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void EndpointDetails_Dispose(HandleRef self);
+        // RVA: 0x2DE0CF4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr EndpointDetails_GetEndpointId(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE0D94
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr EndpointDetails_GetName(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE0E34
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr EndpointDetails_GetServiceId(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE0ED4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void ConnectionRequest_Dispose(HandleRef self);
+        // RVA: 0x2DE0F54
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr ConnectionRequest_GetRemoteEndpointId(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE0FF4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr ConnectionRequest_GetRemoteEndpointName(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE1094
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr ConnectionRequest_GetPayload(HandleRef self, [In, Out] /* from(uint8_t *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE1134
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void ConnectionResponse_Dispose(HandleRef self);
+        // RVA: 0x2DE11B4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr ConnectionResponse_GetRemoteEndpointId(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DE1254
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(ConnectionResponse_ResponseCode_t) */ NearbyConnectionTypes.ConnectionResponse_ResponseCode ConnectionResponse_GetStatus(HandleRef self);
+        // RVA: 0x2DE12D4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr ConnectionResponse_GetPayload(HandleRef self, [In, Out] /* from(uint8_t *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+    }
 }

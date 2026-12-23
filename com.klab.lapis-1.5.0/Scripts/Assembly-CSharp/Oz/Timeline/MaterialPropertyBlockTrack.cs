@@ -16,32 +16,16 @@ namespace Oz.Timeline
         // RVA: 0x13DB3C4
         public override Playable CreateTrackMixer(PlayableGraph graph, GameObject go, int inputCount)
         {
-            if (go != null)
+            PlayableDirector director = go.GetComponent<PlayableDirector>();
+            var binding = TrackAssetExtensions.GetBindingInterface<IMaterialPropertyBlockModifier>(this, director);
+            foreach (TimelineClip clip in GetClips())
             {
-                PlayableDirector director = go.GetComponent<PlayableDirector>();
-                IMaterialPropertyBlockModifier binding =
-                    TrackAssetExtensions.GetBindingInterface(this, director) as IMaterialPropertyBlockModifier;
-
-                foreach (TimelineClip clip in GetClips())
-                {
-                    MaterialPropertyBlockPlayableAsset asset = clip.asset as MaterialPropertyBlockPlayableAsset;
-                    if (asset != null && binding != null)
-                    {
-                        asset.modifier = binding;
-                    }
-                }
-
-                ScriptPlayable<MaterialPropertyBlockMixerPlayableBehaviour> playable =
-                    ScriptPlayable<MaterialPropertyBlockMixerPlayableBehaviour>.Create(graph, inputCount);
-                MaterialPropertyBlockMixerPlayableBehaviour behaviour = playable.GetBehaviour();
-                if (binding != null)
-                {
-                    behaviour.modifier = binding;
-                }
-                return playable;
+                var asset = clip.asset as MaterialPropertyBlockPlayableAsset;
+                if (asset != null) asset.modifier = binding;
             }
-
-            return base.CreateTrackMixer(graph, go, inputCount);
+            var playable = ScriptPlayable<MaterialPropertyBlockMixerPlayableBehaviour>.Create(graph, inputCount);
+            playable.GetBehaviour().modifier = binding;
+            return playable;
         }
 
         // RVA: 0x13DB790

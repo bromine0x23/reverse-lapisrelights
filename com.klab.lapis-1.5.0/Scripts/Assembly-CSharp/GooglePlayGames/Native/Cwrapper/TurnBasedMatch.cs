@@ -1,63 +1,109 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
-// =============================================================================
-
-using System;
-using System.Runtime.InteropServices;
+// <copyright file="TurnBasedMatch.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.Cwrapper
 {
-internal static class TurnBasedMatch
-{
-// RVA: 0x2DEEAC8
-	internal static extern uint TurnBasedMatch_AutomatchingSlotsAvailable(HandleRef self);
-// RVA: 0x2DEEB48
-	internal static extern ulong TurnBasedMatch_CreationTime(HandleRef self);
-// RVA: 0x2DEEBC8
-	internal static extern UIntPtr TurnBasedMatch_Participants_Length(HandleRef self);
-// RVA: 0x2DEEC48
-	internal static extern IntPtr TurnBasedMatch_Participants_GetElement(HandleRef self, UIntPtr index);
-// RVA: 0x2DEECD8
-	internal static extern uint TurnBasedMatch_Version(HandleRef self);
-// RVA: 0x2DEED58
-	internal static extern IntPtr TurnBasedMatch_ParticipantResults(HandleRef self);
-// RVA: 0x2DEEDD8
-	internal static extern Types.MatchStatus TurnBasedMatch_Status(HandleRef self);
-// RVA: 0x2DEEE58
-	internal static extern UIntPtr TurnBasedMatch_Description(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DEEEF8
-	internal static extern IntPtr TurnBasedMatch_PendingParticipant(HandleRef self);
-// RVA: 0x2DEEF78
-	internal static extern uint TurnBasedMatch_Variant(HandleRef self);
-// RVA: 0x2DEEFF8
-	internal static extern bool TurnBasedMatch_HasPreviousMatchData(HandleRef self);
-// RVA: 0x2DEF080
-	internal static extern UIntPtr TurnBasedMatch_Data(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DEF120
-	internal static extern IntPtr TurnBasedMatch_LastUpdatingParticipant(HandleRef self);
-// RVA: 0x2DEF1A0
-	internal static extern bool TurnBasedMatch_HasData(HandleRef self);
-// RVA: 0x2DEF228
-	internal static extern IntPtr TurnBasedMatch_SuggestedNextParticipant(HandleRef self);
-// RVA: 0x2DEF2A8
-	internal static extern UIntPtr TurnBasedMatch_PreviousMatchData(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DEF348
-	internal static extern ulong TurnBasedMatch_LastUpdateTime(HandleRef self);
-// RVA: 0x2DEF3C8
-	internal static extern UIntPtr TurnBasedMatch_RematchId(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DEF464
-	internal static extern uint TurnBasedMatch_Number(HandleRef self);
-// RVA: 0x2DEF4E4
-	internal static extern bool TurnBasedMatch_HasRematchId(HandleRef self);
-// RVA: 0x2DEF56C
-	internal static extern bool TurnBasedMatch_Valid(HandleRef self);
-// RVA: 0x2DEF5F4
-	internal static extern IntPtr TurnBasedMatch_CreatingParticipant(HandleRef self);
-// RVA: 0x2DEF674
-	internal static extern UIntPtr TurnBasedMatch_Id(HandleRef self, [In][Out] byte[] out_arg, UIntPtr out_size);
-// RVA: 0x2DEF714
-	internal static extern void TurnBasedMatch_Dispose(HandleRef self);
-}
+    using System;
+    using System.Runtime.InteropServices;
+    using System.Text;
 
+    internal static class TurnBasedMatch
+    {
+        // RVA: 0x2DEEAC8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint32_t) */ uint TurnBasedMatch_AutomatchingSlotsAvailable(HandleRef self);
+        // RVA: 0x2DEEB48
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint64_t) */ ulong TurnBasedMatch_CreationTime(HandleRef self);
+        // RVA: 0x2DEEBC8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr TurnBasedMatch_Participants_Length(HandleRef self);
+        // RVA: 0x2DEEC48
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MultiplayerParticipant_t) */ IntPtr TurnBasedMatch_Participants_GetElement(HandleRef self, /* from(size_t) */
+        UIntPtr index);
+        // RVA: 0x2DEECD8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint32_t) */ uint TurnBasedMatch_Version(HandleRef self);
+        // RVA: 0x2DEED58
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(ParticipantResults_t) */ IntPtr TurnBasedMatch_ParticipantResults(HandleRef self);
+        // RVA: 0x2DEEDD8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MatchStatus_t) */ Types.MatchStatus TurnBasedMatch_Status(HandleRef self);
+        // RVA: 0x2DEEE58
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr TurnBasedMatch_Description(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DEEEF8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MultiplayerParticipant_t) */ IntPtr TurnBasedMatch_PendingParticipant(HandleRef self);
+        // RVA: 0x2DEEF78
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint32_t) */ uint TurnBasedMatch_Variant(HandleRef self);
+        // RVA: 0x2DEEFF8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        internal static extern /* from(bool) */ bool TurnBasedMatch_HasPreviousMatchData(HandleRef self);
+        // RVA: 0x2DEF080
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr TurnBasedMatch_Data(HandleRef self, [In, Out] /* from(uint8_t *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DEF120
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MultiplayerParticipant_t) */ IntPtr TurnBasedMatch_LastUpdatingParticipant(HandleRef self);
+        // RVA: 0x2DEF1A0
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        internal static extern /* from(bool) */ bool TurnBasedMatch_HasData(HandleRef self);
+        // RVA: 0x2DEF228
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MultiplayerParticipant_t) */ IntPtr TurnBasedMatch_SuggestedNextParticipant(HandleRef self);
+        // RVA: 0x2DEF2A8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr TurnBasedMatch_PreviousMatchData(HandleRef self, [In, Out] /* from(uint8_t *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DEF348
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint64_t) */ ulong TurnBasedMatch_LastUpdateTime(HandleRef self);
+        // RVA: 0x2DEF3C8
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr TurnBasedMatch_RematchId(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DEF464
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(uint32_t) */ uint TurnBasedMatch_Number(HandleRef self);
+        // RVA: 0x2DEF4E4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        internal static extern /* from(bool) */ bool TurnBasedMatch_HasRematchId(HandleRef self);
+        // RVA: 0x2DEF56C
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        internal static extern /* from(bool) */ bool TurnBasedMatch_Valid(HandleRef self);
+        // RVA: 0x2DEF5F4
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(MultiplayerParticipant_t) */ IntPtr TurnBasedMatch_CreatingParticipant(HandleRef self);
+        // RVA: 0x2DEF674
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern /* from(size_t) */ UIntPtr TurnBasedMatch_Id(HandleRef self, [In, Out] /* from(char *) */ byte[] out_arg, /* from(size_t) */
+        UIntPtr out_size);
+        // RVA: 0x2DEF714
+        [DllImport(SymbolLocation.NativeSymbolLocation)]
+        internal static extern void TurnBasedMatch_Dispose(HandleRef self);
+    }
 }

@@ -15,14 +15,10 @@ namespace Oz.Timeline
     public class EyeBlinkPlayableAsset : PlayableAsset, ITimelineClipAsset
     {
         public AnimationCurve blinkCurve;
-        public ClipCaps clipCaps { get; }
         public int ClipIdx { get; internal set; }
         public EyeBlinkMixerPlayableBehaviour Mixer { get; internal set; }
         // RVA: 0x13D8048
-        public ClipCaps get_clipCaps()
-        {
-            return ClipCaps.None;
-        }
+        public ClipCaps clipCaps => ClipCaps.None;
 
 
 

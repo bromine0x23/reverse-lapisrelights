@@ -8,6 +8,7 @@
 //        = actor.MotionSystem.HeadDirection → asset.headDirection
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;

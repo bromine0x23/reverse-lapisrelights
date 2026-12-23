@@ -1,20 +1,31 @@
-// =============================================================================
-//  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  GooglePlayGames.Native.PInvoke.BaseReferenceHolder
-//  来源：Il2CppDumper 元数据 + Cpp2IL + ICSharpCode.Decompiler + IDA 反汇编
-// =============================================================================
-
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
+// <copyright file="BaseReferenceHolder.cs" company="Google Inc.">
+// Copyright (C) 2014 Google Inc.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//    limitations under the License.
+// </copyright>
+// Lapis 1.5.0: Android, GameInfo and RVA annotations adapted from GPGS cddb95f.
 
 namespace GooglePlayGames.Native.PInvoke
 {
+    using System;
+    using System.Runtime.InteropServices;
+    using System.Collections.Generic;
+    using GooglePlayGames.OurUtils;
+
     internal abstract class BaseReferenceHolder : IDisposable
     {
-        private static Dictionary<HandleRef, BaseReferenceHolder> _refs;
+        private static Dictionary<HandleRef, BaseReferenceHolder> _refs = new Dictionary<HandleRef, BaseReferenceHolder>();
         private HandleRef mSelfPointer;
-
         // RVA: 0x1C7641C
         protected bool IsDisposed()
         {
@@ -26,13 +37,11 @@ namespace GooglePlayGames.Native.PInvoke
         {
             if (IsDisposed())
             {
-                throw new InvalidOperationException(
-                    "Attempted to use a reference that has already been disposed.");
+                throw new InvalidOperationException("Attempted to use object after it was cleaned up");
             }
+
             return mSelfPointer;
         }
-
-        protected BaseReferenceHolder() { }
 
         // RVA: 0x1C75854
         public BaseReferenceHolder(IntPtr pointer)
@@ -41,18 +50,17 @@ namespace GooglePlayGames.Native.PInvoke
         }
 
         protected abstract void CallDispose(HandleRef selfPointer);
-
         // RVA: 0x1C765A0
         ~BaseReferenceHolder()
         {
-            Dispose(false);
+            Dispose(true);
         }
 
         // RVA: 0x1C725CC
         public void Dispose()
         {
             Dispose(false);
-            GC.SuppressFinalize(this);
+            System.GC.SuppressFinalize(this);
         }
 
         // RVA: 0x1C76734
@@ -64,47 +72,30 @@ namespace GooglePlayGames.Native.PInvoke
         // RVA: 0x1C7660C
         private void Dispose(bool fromFinalizer)
         {
-            if (!fromFinalizer)
+            if (fromFinalizer || !_refs.ContainsKey(mSelfPointer))
             {
-                lock (_refs)
+                if (!PInvokeUtilities.IsNull(mSelfPointer))
                 {
-                    if (_refs.ContainsKey(mSelfPointer)) _refs.Remove(mSelfPointer);
+                    CallDispose(mSelfPointer);
+                    mSelfPointer = new HandleRef(this, IntPtr.Zero);
                 }
-            }
-
-            if (!PInvokeUtilities.IsNull(mSelfPointer))
-            {
-                CallDispose(mSelfPointer);
-                mSelfPointer = new HandleRef(this, IntPtr.Zero);
             }
         }
 
         // RVA: 0x1C6F514
         internal void ReferToMe()
         {
-            lock (_refs)
-            {
-                _refs[SelfPtr()] = this;
-            }
+            _refs[SelfPtr()] = this;
         }
 
         // RVA: 0x1C714D8
         internal void ForgetMe()
         {
-            lock (_refs)
+            if (_refs.ContainsKey(SelfPtr()))
             {
-                if (_refs.ContainsKey(SelfPtr()))
-                {
-                    _refs.Remove(SelfPtr());
-                    Dispose();
-                }
+                _refs.Remove(SelfPtr());
+                Dispose(false);
             }
-        }
-
-        // RVA: 0x1C7674C
-        static BaseReferenceHolder()
-        {
-            _refs = new Dictionary<HandleRef, BaseReferenceHolder>();
         }
     }
 }

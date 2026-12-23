@@ -5,6 +5,7 @@
 //  成员体均为模板形态（基类构造 / 字段属性 / ScriptPlayable 标准创建），已逐条核对
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -17,7 +18,7 @@ namespace Oz.Timeline
         public IKBodyController ikController;
 
         // RVA: 0x13D9304
-        public override ClipCaps clipCaps
+        public ClipCaps clipCaps
         {
             get { return (ClipCaps)0; }
         }

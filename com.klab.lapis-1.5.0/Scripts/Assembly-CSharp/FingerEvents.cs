@@ -134,8 +134,6 @@ public class FingerMotionEvent : FingerEvent
 
 public abstract class FingerEventDetector : MonoBehaviour
 {
-    public delegate void FingerEventHandler<T>(T eventData);
-
     public int FingerIndexFilter;        // 0x18
     public ScreenRaycaster Raycaster;    // 0x20
     public bool UseSendMessage;          // 0x28
@@ -223,6 +221,8 @@ public abstract class FingerEventDetector : MonoBehaviour
 
 public abstract class FingerEventDetector<T> : FingerEventDetector where T : FingerEvent, new()
 {
+    public delegate void FingerEventHandler(T eventData);
+
     private List<T> fingerEventsList;   // 0x98
 
     // RVA: 0x257AC68
@@ -297,7 +297,7 @@ public abstract class FingerEventDetector<T> : FingerEventDetector where T : Fin
 public class FingerDownDetector : FingerEventDetector<FingerDownEvent>
 {
     // RVA: 0x1A2CC80 / 0x1A2CD24
-    public event FingerEventDetector.FingerEventHandler<FingerDownEvent> OnFingerDown;
+    public event FingerEventDetector<FingerDownEvent>.FingerEventHandler OnFingerDown;
     public string MessageName;   // 0xA8
 
     // RVA: 0x1A2CDC8
@@ -323,7 +323,7 @@ public class FingerDownDetector : FingerEventDetector<FingerDownEvent>
 public class FingerUpDetector : FingerEventDetector<FingerUpEvent>
 {
     // RVA: 0x1A3557C / 0x1A35620
-    public event FingerEventDetector.FingerEventHandler<FingerUpEvent> OnFingerUp;
+    public event FingerEventDetector<FingerUpEvent>.FingerEventHandler OnFingerUp;
     public string MessageName;   // 0xA8
 
     // RVA: 0x1A356C4
@@ -350,7 +350,7 @@ public class FingerUpDetector : FingerEventDetector<FingerUpEvent>
 public class FingerHoverDetector : FingerEventDetector<FingerHoverEvent>
 {
     // RVA: 0x1A33B20 / 0x1A33BC4
-    public event FingerEventDetector.FingerEventHandler<FingerHoverEvent> OnFingerHover;
+    public event FingerEventDetector<FingerHoverEvent>.FingerEventHandler OnFingerHover;
     public string MessageName;   // 0xA8
 
     // RVA: 0x1A33C68
@@ -412,9 +412,9 @@ public class FingerMotionDetector : FingerEventDetector<FingerMotionEvent>
     }
 
     // RVA: 0x1A344C8 / 0x1A3456C
-    public event FingerEventDetector.FingerEventHandler<FingerMotionEvent> OnFingerMove;
+    public event FingerEventDetector<FingerMotionEvent>.FingerEventHandler OnFingerMove;
     // RVA: 0x1A34610 / 0x1A346B4
-    public event FingerEventDetector.FingerEventHandler<FingerMotionEvent> OnFingerStationary;
+    public event FingerEventDetector<FingerMotionEvent>.FingerEventHandler OnFingerStationary;
     public string MoveMessageName;        // 0xB0
     public string StationaryMessageName;  // 0xB8
     public bool TrackMove;                // 0xC0

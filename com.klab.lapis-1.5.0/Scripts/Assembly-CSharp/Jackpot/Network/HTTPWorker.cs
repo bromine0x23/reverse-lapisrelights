@@ -27,7 +27,7 @@ namespace Jackpot.Network
         private float lastProgressNotifiedTime;
         private bool isOrderdDisconnect;
         private HTTPWorker.ConnectionState connectionState;
-        private Case.IMatcher<int, HTTPClient> routeResponseStatus;
+        private Case<int, HTTPClient>.IMatcher routeResponseStatus;
 
         public HTTPRequest Request { get; protected set; }
 

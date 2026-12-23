@@ -212,19 +212,19 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E14720
-        public void AddBeginDragEvent(EventDelegate.Callback<DraggableEventData> callback)
+        public void AddBeginDragEvent(EventDelegate<DraggableEventData>.Callback callback)
         {
             onBeginDrag.Add(new DraggableEventDelegate(callback));
         }
 
         // RVA: 0x1E14800
-        public void AddDragEvent(EventDelegate.Callback<DraggableEventData> callback)
+        public void AddDragEvent(EventDelegate<DraggableEventData>.Callback callback)
         {
             onDrag.Add(new DraggableEventDelegate(callback));
         }
 
         // RVA: 0x1E14880
-        public void AddEndDragEvent(EventDelegate.Callback<DraggableEventData> callback)
+        public void AddEndDragEvent(EventDelegate<DraggableEventData>.Callback callback)
         {
             onEndDrag.Add(new DraggableEventDelegate(callback));
         }
@@ -502,7 +502,7 @@ namespace Jigbox.Components
         public class DraggableEventDelegate : EventDelegate<DraggableEventData>
         {
             // RVA: 0x1E147A0
-            public DraggableEventDelegate(EventDelegate.Callback<DraggableEventData> eventDelegate) : base(eventDelegate)
+            public DraggableEventDelegate(EventDelegate<DraggableEventData>.Callback eventDelegate) : base(eventDelegate)
             {
             }
         }

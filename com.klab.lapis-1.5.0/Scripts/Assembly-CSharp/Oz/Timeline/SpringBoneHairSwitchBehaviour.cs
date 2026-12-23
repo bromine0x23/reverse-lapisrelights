@@ -9,6 +9,8 @@
 using UnityEngine;
 using UnityEngine.Playables;
 
+using Physical.RuntimeOpt;
+
 namespace Oz.Timeline
 {
     public class SpringBoneHairSwitchBehaviour : PlayableBehaviour

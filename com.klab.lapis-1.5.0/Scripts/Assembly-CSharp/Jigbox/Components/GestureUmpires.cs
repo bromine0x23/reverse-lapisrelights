@@ -12,7 +12,7 @@ namespace Jigbox.Components
         public class DragGestureDelegate : EventDelegate<DragGestureEventData>
         {
             // RVA: 0x1E14530
-            public DragGestureDelegate(EventDelegate.Callback<DragGestureEventData> callback)
+            public DragGestureDelegate(EventDelegate<DragGestureEventData>.Callback callback)
                 : base(callback) { }
         }
 
@@ -73,7 +73,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E14468
-        public override bool AddEvent(DragGestureType type, EventDelegate.Callback<DragGestureEventData> callback)
+        public override bool AddEvent(DragGestureType type, EventDelegate<DragGestureEventData>.Callback callback)
         {
             var delegatable = new DelegatableObject();
             delegatable.SetEvent(new DragGestureDelegate(callback));
@@ -100,7 +100,7 @@ namespace Jigbox.Components
         public class FlickGestureDelegate : EventDelegate<FlickGestureEventData>
         {
             // RVA: 0x1E16F04
-            public FlickGestureDelegate(EventDelegate.Callback<FlickGestureEventData> callback)
+            public FlickGestureDelegate(EventDelegate<FlickGestureEventData>.Callback callback)
                 : base(callback) { }
         }
 
@@ -170,7 +170,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E16E3C
-        public override bool AddEvent(FlickGestureType type, EventDelegate.Callback<FlickGestureEventData> callback)
+        public override bool AddEvent(FlickGestureType type, EventDelegate<FlickGestureEventData>.Callback callback)
         {
             var delegatable = new DelegatableObject();
             delegatable.SetEvent(new FlickGestureDelegate(callback));
@@ -211,7 +211,7 @@ namespace Jigbox.Components
         public class PinchGestureDelegate : EventDelegate<PinchGestureEventData>
         {
             // RVA: 0x1C15900
-            public PinchGestureDelegate(EventDelegate.Callback<PinchGestureEventData> callback)
+            public PinchGestureDelegate(EventDelegate<PinchGestureEventData>.Callback callback)
                 : base(callback) { }
         }
 
@@ -262,7 +262,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C15838
-        public override bool AddEvent(PinchGestureType type, EventDelegate.Callback<PinchGestureEventData> callback)
+        public override bool AddEvent(PinchGestureType type, EventDelegate<PinchGestureEventData>.Callback callback)
         {
             var delegatable = new DelegatableObject();
             delegatable.SetEvent(new PinchGestureDelegate(callback));
@@ -289,7 +289,7 @@ namespace Jigbox.Components
         public class PointingGestureDelegate : EventDelegate<PointingGestureEventData>
         {
             // RVA: 0x1C161D0
-            public PointingGestureDelegate(EventDelegate.Callback<PointingGestureEventData> callback)
+            public PointingGestureDelegate(EventDelegate<PointingGestureEventData>.Callback callback)
                 : base(callback) { }
         }
 
@@ -403,7 +403,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C16108
-        public override bool AddEvent(PointingGestureType type, EventDelegate.Callback<PointingGestureEventData> callback)
+        public override bool AddEvent(PointingGestureType type, EventDelegate<PointingGestureEventData>.Callback callback)
         {
             var delegatable = new DelegatableObject();
             delegatable.SetEvent(new PointingGestureDelegate(callback));
@@ -451,7 +451,7 @@ namespace Jigbox.Components
         public class RotateGestureDelegate : EventDelegate<RotateGestureEventData>
         {
             // RVA: 0x1C1B068
-            public RotateGestureDelegate(EventDelegate.Callback<RotateGestureEventData> callback)
+            public RotateGestureDelegate(EventDelegate<RotateGestureEventData>.Callback callback)
                 : base(callback) { }
         }
 
@@ -500,7 +500,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C1AFA0
-        public override bool AddEvent(RotateGestureType type, EventDelegate.Callback<RotateGestureEventData> callback)
+        public override bool AddEvent(RotateGestureType type, EventDelegate<RotateGestureEventData>.Callback callback)
         {
             var delegatable = new DelegatableObject();
             delegatable.SetEvent(new RotateGestureDelegate(callback));
@@ -527,7 +527,7 @@ namespace Jigbox.Components
         public class SwipeGestureDelegate : EventDelegate<SwipeGestureEventData>
         {
             // RVA: 0x19136BC
-            public SwipeGestureDelegate(EventDelegate.Callback<SwipeGestureEventData> callback)
+            public SwipeGestureDelegate(EventDelegate<SwipeGestureEventData>.Callback callback)
                 : base(callback) { }
         }
 
@@ -562,7 +562,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x19135F4
-        public override bool AddEvent(SwipeGestureType type, EventDelegate.Callback<SwipeGestureEventData> callback)
+        public override bool AddEvent(SwipeGestureType type, EventDelegate<SwipeGestureEventData>.Callback callback)
         {
             var delegatable = new DelegatableObject();
             delegatable.SetEvent(new SwipeGestureDelegate(callback));

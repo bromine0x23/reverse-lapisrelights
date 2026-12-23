@@ -449,7 +449,7 @@ namespace Jackpot.Network
         }
 
         // RVA: 0x1E942EC
-        private bool System.IEquatable<Jackpot.Network.HTTPClient>.Equals(HTTPClient other)
+        bool System.IEquatable<Jackpot.Network.HTTPClient>.Equals(HTTPClient other)
         {
             return Equals(other);
         }

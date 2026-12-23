@@ -6,6 +6,7 @@
 //        → behaviour.expressionSystem(0x10) / behaviour.lookAtTarget(0x18,Resolve)
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -16,13 +17,9 @@ namespace Oz.Timeline
     {
         [SerializeField]
         public ExposedReference<Transform> lookAtTarget;
-        public ClipCaps clipCaps { get; }
         public ExpressionSystem expressionSystem { get; set; }
         // RVA: 0x13D8610
-        public ClipCaps get_clipCaps()
-        {
-            return ClipCaps.None;
-        }
+        public ClipCaps clipCaps => ClipCaps.None;
 
 
 

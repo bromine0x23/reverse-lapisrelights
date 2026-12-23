@@ -35,6 +35,7 @@ namespace Jackpot.PlatformMessage
 
 
         public static void Init<T1>()
+            where T1 : PlatformMessageReceiverBase
         {
             Init(new Type[]
             {
@@ -43,6 +44,7 @@ namespace Jackpot.PlatformMessage
         }
 
         public static void Init<T1, T2>()
+            where T1 : PlatformMessageReceiverBase where T2 : PlatformMessageReceiverBase
         {
             Init(new Type[]
             {
@@ -51,6 +53,8 @@ namespace Jackpot.PlatformMessage
         }
 
         public static void Init<T1, T2, T3>()
+            where T1 : PlatformMessageReceiverBase where T2 : PlatformMessageReceiverBase
+            where T3 : PlatformMessageReceiverBase
         {
             Init(new Type[]
             {
@@ -59,6 +63,8 @@ namespace Jackpot.PlatformMessage
         }
 
         public static void Init<T1, T2, T3, T4>()
+            where T1 : PlatformMessageReceiverBase where T2 : PlatformMessageReceiverBase
+            where T3 : PlatformMessageReceiverBase where T4 : PlatformMessageReceiverBase
         {
             Init(new Type[]
             {
