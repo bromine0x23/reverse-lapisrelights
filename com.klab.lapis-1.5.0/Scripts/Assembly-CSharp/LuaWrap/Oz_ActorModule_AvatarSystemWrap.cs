@@ -9,7 +9,7 @@ public class Oz_ActorModule_AvatarSystemWrap
     // RVA: 0x208ECB0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AvatarSystem), typeof(object));
+        L.BeginClass(typeof(AvatarSystem), typeof(object), null);
         L.RegFunction("Create", Create);
         L.RegFunction("Destroy", Destroy);
         L.RegFunction("PutOn", PutOn);

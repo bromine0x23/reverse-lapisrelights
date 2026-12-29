@@ -29,23 +29,6 @@ namespace Jackpot
         public string OldStringValue { get; private set; }
         public string NewStringValue { get; private set; }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         // RVA: 0x1E9F77C
         public static PlayerPrefsChangedEventArgs Update(string key, int oldValue, int newValue)
         {
@@ -91,7 +74,7 @@ namespace Jackpot
         // RVA: 0x1E9FE00
         public static PlayerPrefsChangedEventArgs DeleteAll()
         {
-                        return new PlayerPrefsChangedEventArgs(PlayerPrefsChangedEventKind.DeleteAll);
+                        return new PlayerPrefsChangedEventArgs(PlayerPrefsChangedEventKind.DeletedAll);
         }
 
         // RVA: 0x1E9FE5C

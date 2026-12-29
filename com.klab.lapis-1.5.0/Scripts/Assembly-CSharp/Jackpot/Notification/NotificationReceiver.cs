@@ -6,7 +6,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
 
 namespace Jackpot.Notification
@@ -18,80 +17,27 @@ namespace Jackpot.Notification
         public delegate void ReceiveNotificationDelegate(string message, Dictionary<string, string> userInfo);
 
         private static readonly ILogger logger;
-        private LaunchedWithNotificationDelegate LaunchedWithNotification;
-        private ReceiveNotificationDelegate ReceiveNotification;
+        // RVA: 0x1E9CBA4 add
+        // RVA: 0x1E9CC48 remove
+        public event LaunchedWithNotificationDelegate LaunchedWithNotification;
+        // RVA: 0x1E9CCEC add
+        // RVA: 0x1E9CD90 remove
+        public event ReceiveNotificationDelegate ReceiveNotification;
         private static NotificationReceiver instance;
 
         public static NotificationReceiver Instance
         {
+            // RVA: 0x1E9CE34
             get
             {
-                if (instance == null)
-                {
-                    instance = new GameObject("NotificationReceiver").AddComponent<NotificationReceiver>();
-                    UnityEngine.Object.DontDestroyOnLoad(instance);
-                }
+                    if (instance == null)
+                    {
+                        instance = new GameObject("NotificationReceiver").AddComponent<NotificationReceiver>();
+                        UnityEngine.Object.DontDestroyOnLoad(instance);
+                    }
 
-                return instance;
+                    return instance;
             }
-        }
-
-        // RVA: 0x1E9CBA4
-        public void add_LaunchedWithNotification(LaunchedWithNotificationDelegate value)
-        {
-            LaunchedWithNotificationDelegate launchedWithNotificationDelegate;
-            LaunchedWithNotificationDelegate value2;
-            do
-            {
-                launchedWithNotificationDelegate = LaunchedWithNotification;
-                value2 = (LaunchedWithNotificationDelegate)Delegate.Combine(launchedWithNotificationDelegate, value);
-            }
-            while (Interlocked.CompareExchange(ref LaunchedWithNotification, value2, launchedWithNotificationDelegate) != launchedWithNotificationDelegate);
-        }
-
-        // RVA: 0x1E9CC48
-        public void remove_LaunchedWithNotification(LaunchedWithNotificationDelegate value)
-        {
-            LaunchedWithNotificationDelegate launchedWithNotificationDelegate;
-            LaunchedWithNotificationDelegate value2;
-            do
-            {
-                launchedWithNotificationDelegate = LaunchedWithNotification;
-                value2 = (LaunchedWithNotificationDelegate)Delegate.Remove(launchedWithNotificationDelegate, value);
-            }
-            while (Interlocked.CompareExchange(ref LaunchedWithNotification, value2, launchedWithNotificationDelegate) != launchedWithNotificationDelegate);
-        }
-
-        // RVA: 0x1E9CCEC
-        public void add_ReceiveNotification(ReceiveNotificationDelegate value)
-        {
-            ReceiveNotificationDelegate receiveNotificationDelegate;
-            ReceiveNotificationDelegate value2;
-            do
-            {
-                receiveNotificationDelegate = ReceiveNotification;
-                value2 = (ReceiveNotificationDelegate)Delegate.Combine(receiveNotificationDelegate, value);
-            }
-            while (Interlocked.CompareExchange(ref ReceiveNotification, value2, receiveNotificationDelegate) != receiveNotificationDelegate);
-        }
-
-        // RVA: 0x1E9CD90
-        public void remove_ReceiveNotification(ReceiveNotificationDelegate value)
-        {
-            ReceiveNotificationDelegate receiveNotificationDelegate;
-            ReceiveNotificationDelegate value2;
-            do
-            {
-                receiveNotificationDelegate = ReceiveNotification;
-                value2 = (ReceiveNotificationDelegate)Delegate.Remove(receiveNotificationDelegate, value);
-            }
-            while (Interlocked.CompareExchange(ref ReceiveNotification, value2, receiveNotificationDelegate) != receiveNotificationDelegate);
-        }
-
-        // RVA: 0x1E9CE34
-        public static NotificationReceiver get_Instance()
-        {
-            return Instance;
         }
 
         // RVA: 0x1E9CF9C

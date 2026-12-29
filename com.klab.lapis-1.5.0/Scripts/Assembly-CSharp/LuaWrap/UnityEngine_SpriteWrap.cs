@@ -9,7 +9,7 @@ public class UnityEngine_SpriteWrap
     // RVA: 0x16DCD58
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Sprite), typeof(UnityEngine.Object));
+        L.BeginClass(typeof(Sprite), typeof(UnityEngine.Object), null);
         L.RegFunction("GetPhysicsShapeCount", GetPhysicsShapeCount);
         L.RegFunction("GetPhysicsShapePointCount", GetPhysicsShapePointCount);
         L.RegFunction("GetPhysicsShape", GetPhysicsShape);

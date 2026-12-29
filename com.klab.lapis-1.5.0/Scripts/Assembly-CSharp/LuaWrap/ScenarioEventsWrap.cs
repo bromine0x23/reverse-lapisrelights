@@ -11,7 +11,7 @@ public class ScenarioEventsWrap
     // RVA: 0x1B7F3A0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScenarioEvents), typeof(Module));
+        L.BeginClass(typeof(ScenarioEvents), typeof(Module), null);
         L.RegFunction("ShowEvents", ShowEvents);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

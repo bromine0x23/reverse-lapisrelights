@@ -8,7 +8,7 @@ public class UnityEngine_AnimatorStateInfoWrap
     // RVA: 0x1EF6D20
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AnimatorStateInfo), null);
+        L.BeginClass(typeof(AnimatorStateInfo), null, null);
         L.RegFunction("IsName", IsName);
         L.RegFunction("IsTag", IsTag);
         L.RegFunction("New", _CreateUnityEngine_AnimatorStateInfo);

@@ -8,7 +8,7 @@ public class Oz_Framework_SceneModule_SceneManagerWrap
     // RVA: 0x25BF210
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SceneManager), null);
+        L.BeginClass(typeof(SceneManager), null, null);
         L.RegFunction("LoadSceneAsync", LoadSceneAsync);
         L.RegFunction("UnloadSceneAsync", UnloadSceneAsync);
         L.RegFunction("SetActiveScene", SetActiveScene);

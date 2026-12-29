@@ -9,7 +9,7 @@ public class UnityEngine_UI_LayoutRebuilderWrap
     // RVA: 0x21A501C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(LayoutRebuilder), typeof(object));
+        L.BeginClass(typeof(LayoutRebuilder), typeof(object), null);
         L.RegFunction("IsDestroyed", IsDestroyed);
         L.RegFunction("ForceRebuildLayoutImmediate", ForceRebuildLayoutImmediate);
         L.RegFunction("Rebuild", Rebuild);

@@ -10,7 +10,7 @@ public class UnityEngine_UI_ScrollbarWrap
     // RVA: 0x21B46FC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Scrollbar), typeof(Selectable));
+        L.BeginClass(typeof(Scrollbar), typeof(Selectable), null);
         L.RegFunction("SetValueWithoutNotify", SetValueWithoutNotify);
         L.RegFunction("Rebuild", Rebuild);
         L.RegFunction("LayoutComplete", LayoutComplete);

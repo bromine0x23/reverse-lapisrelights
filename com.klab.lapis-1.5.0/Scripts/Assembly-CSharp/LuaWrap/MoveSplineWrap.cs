@@ -8,7 +8,7 @@ public class MoveSplineWrap
     // RVA: 0x16A0D38
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(MoveSpline), typeof(HermiteSpline));
+        L.BeginClass(typeof(MoveSpline), typeof(HermiteSpline), null);
         L.RegFunction("StartMove", StartMove);
         L.RegFunction("SetComplete", SetComplete);
         L.RegFunction("__eq", op_Equality);

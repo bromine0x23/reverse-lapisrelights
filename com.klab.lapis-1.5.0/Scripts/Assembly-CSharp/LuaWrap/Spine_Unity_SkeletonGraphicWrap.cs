@@ -11,7 +11,7 @@ public class Spine_Unity_SkeletonGraphicWrap
     // RVA: 0x1D6C1B0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SkeletonGraphic), typeof(MaskableGraphic));
+        L.BeginClass(typeof(SkeletonGraphic), typeof(MaskableGraphic), null);
         L.RegFunction("NewSkeletonGraphicGameObject", NewSkeletonGraphicGameObject);
         L.RegFunction("AddSkeletonGraphicComponent", AddSkeletonGraphicComponent);
         L.RegFunction("Rebuild", Rebuild);

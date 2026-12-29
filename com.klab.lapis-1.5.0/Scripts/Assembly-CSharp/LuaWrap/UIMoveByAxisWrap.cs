@@ -9,7 +9,7 @@ public class UIMoveByAxisWrap
     // RVA: 0x172FD2C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIMoveByAxis), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIMoveByAxis), typeof(MonoBehaviour), null);
         L.RegFunction("SetParam", SetParam);
         L.RegFunction("SetParamForDelayPlay", SetParamForDelayPlay);
         L.RegFunction("MoveBackwards", MoveBackwards);

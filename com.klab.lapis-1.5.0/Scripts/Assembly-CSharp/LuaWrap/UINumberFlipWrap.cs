@@ -7,7 +7,7 @@ public class UINumberFlipWrap
     // RVA: 0x17314EC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UINumberFlip), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UINumberFlip), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Play", Play);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

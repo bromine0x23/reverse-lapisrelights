@@ -4,6 +4,7 @@
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
 // =============================================================================
 
+using System.Xml;
 using System;
 using System.Text;
 using System.IO;

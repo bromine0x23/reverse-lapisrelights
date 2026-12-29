@@ -7,7 +7,7 @@ public class Phone_SwitchController_LuaCaseWrap
     // RVA: 0x19B8984
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Phone_SwitchController.LuaCase), typeof(object));
+        L.BeginClass(typeof(Phone_SwitchController.LuaCase), typeof(object), null);
         L.RegFunction("New", _CreatePhone_SwitchController_LuaCase);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("Text", get_Text, set_Text);

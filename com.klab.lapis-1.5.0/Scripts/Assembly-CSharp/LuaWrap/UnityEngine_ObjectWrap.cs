@@ -8,7 +8,7 @@ public class UnityEngine_ObjectWrap
     // RVA: 0x2329808
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Object), typeof(object));
+        L.BeginClass(typeof(Object), typeof(object), null);
         L.RegFunction("FindObjectsOfType", FindObjectsOfType);
         L.RegFunction("DontDestroyOnLoad", DontDestroyOnLoad);
         L.RegFunction("ToString", ToString);

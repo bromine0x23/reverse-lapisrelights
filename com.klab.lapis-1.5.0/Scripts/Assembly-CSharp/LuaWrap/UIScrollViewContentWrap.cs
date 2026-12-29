@@ -9,7 +9,7 @@ public class UIScrollViewContentWrap
     // RVA: 0x1B30D68
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIScrollViewContent), typeof(UIBehaviour));
+        L.BeginClass(typeof(UIScrollViewContent), typeof(UIBehaviour), null);
         L.RegFunction("OnInitializePotentialDrag", OnInitializePotentialDrag);
         L.RegFunction("OnBeginDrag", OnBeginDrag);
         L.RegFunction("OnDrag", OnDrag);

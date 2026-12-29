@@ -9,7 +9,7 @@ public class UIObjectInteractiveEffectWrap
     // RVA: 0x1732F20
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIObjectInteractiveEffect), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIObjectInteractiveEffect), typeof(MonoBehaviour), null);
         L.RegFunction("OnPointerDown", OnPointerDown);
         L.RegFunction("OnPointerClick", OnPointerClick);
         L.RegFunction("OnPointerExit", OnPointerExit);

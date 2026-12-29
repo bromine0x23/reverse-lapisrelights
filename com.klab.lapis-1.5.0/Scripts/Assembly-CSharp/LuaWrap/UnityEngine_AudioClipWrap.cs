@@ -8,7 +8,7 @@ public class UnityEngine_AudioClipWrap
     // RVA: 0x1415BE0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AudioClip), typeof(UnityEngine.Object));
+        L.BeginClass(typeof(AudioClip), typeof(UnityEngine.Object), null);
         L.RegFunction("LoadAudioData", LoadAudioData);
         L.RegFunction("UnloadAudioData", UnloadAudioData);
         L.RegFunction("GetData", GetData);
@@ -302,13 +302,13 @@ public class UnityEngine_AudioClipWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                AudioClip.PCMReaderCallback arg0 = DelegateTraits<AudioClip.PCMReaderCallback>.Create(func);
+                AudioClip.PCMReaderCallback arg0 = (AudioClip.PCMReaderCallback)DelegateTraits<AudioClip.PCMReaderCallback>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                AudioClip.PCMReaderCallback arg0 = DelegateTraits<AudioClip.PCMReaderCallback>.Create(func, table);
+                AudioClip.PCMReaderCallback arg0 = (AudioClip.PCMReaderCallback)DelegateTraits<AudioClip.PCMReaderCallback>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -326,13 +326,13 @@ public class UnityEngine_AudioClipWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                AudioClip.PCMSetPositionCallback arg0 = DelegateTraits<AudioClip.PCMSetPositionCallback>.Create(func);
+                AudioClip.PCMSetPositionCallback arg0 = (AudioClip.PCMSetPositionCallback)DelegateTraits<AudioClip.PCMSetPositionCallback>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                AudioClip.PCMSetPositionCallback arg0 = DelegateTraits<AudioClip.PCMSetPositionCallback>.Create(func, table);
+                AudioClip.PCMSetPositionCallback arg0 = (AudioClip.PCMSetPositionCallback)DelegateTraits<AudioClip.PCMSetPositionCallback>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;

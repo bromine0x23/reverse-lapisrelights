@@ -7,7 +7,7 @@ public class ScenarioKitWrap
     // RVA: 0x1B8372C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScenarioKit), typeof(ModuleManager));
+        L.BeginClass(typeof(ScenarioKit), typeof(ModuleManager), null);
         L.RegFunction("Init", Init);
         L.RegFunction("IsScenarioEditMode", IsScenarioEditMode);
         L.RegFunction("__eq", op_Equality);

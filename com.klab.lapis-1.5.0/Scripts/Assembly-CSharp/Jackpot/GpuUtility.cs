@@ -36,7 +36,7 @@ namespace Jackpot
                             return GpuKind.Unknown;
                         }
 
-                        if (Platform.IsIos)
+                        if (Platform.IsIos())
                         {
                             if (graphicsDeviceName.StartsWith("PowerVR"))
                             {
@@ -51,7 +51,7 @@ namespace Jackpot
                             return GpuKind.Other;
                         }
 
-                        if (Platform.IsAndroid)
+                        if (Platform.IsAndroid())
                         {
                             int openGlESVersion = GetOpenGlESVersion(graphicsDeviceVersion);
                             if (graphicsDeviceName.StartsWith("PowerVR"))
@@ -73,7 +73,7 @@ namespace Jackpot
 
                             if (graphicsDeviceName.StartsWith("Mali"))
                             {
-                                string text = regex.Replace(graphicsDeviceName, string.Empty);
+                                string text = Reg.Replace(graphicsDeviceName, string.Empty);
                                 if (string.IsNullOrEmpty(text))
                                 {
                                     return GpuKind.Mali;
@@ -126,7 +126,7 @@ namespace Jackpot
         // RVA: 0x19F1B14
         static GpuUtility()
         {
-                        regex = new Regex("[^T0-9]");
+                        Reg = new Regex("[^T0-9]");
         }
     }
 }

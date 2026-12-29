@@ -90,13 +90,13 @@ namespace Jackpot
                         switch (kind)
                         {
                             case 1:
-                                defaultNeedExplainPermission?.Invoke(1, NeedExplainNormalOkAction, NeedExplainCancelAction);
+                                defaultNeedExplainPermission?.Invoke(PermissionExplainType.Normal, NeedExplainNormalOkAction, NeedExplainCancelAction);
                                 break;
                             case 2:
-                                defaultNeedExplainPermission?.Invoke(2, NeedExplainAppFinishOkAction, NeedExplainCancelAction);
+                                defaultNeedExplainPermission?.Invoke(PermissionExplainType.AppFinish, NeedExplainAppFinishOkAction, NeedExplainCancelAction);
                                 break;
                             case 3:
-                                defaultNeedExplainPermission?.Invoke(3, NeedExplainOpenSettingsOkAction, NeedExplainCancelAction);
+                                defaultNeedExplainPermission?.Invoke(PermissionExplainType.OpenSettings, NeedExplainOpenSettingsOkAction, NeedExplainCancelAction);
                                 break;
                         }
         }
@@ -135,7 +135,7 @@ namespace Jackpot
         // dump: <HandleRequestPermissionDenied>b__10_0
         private void HandleRequestPermissionDenied_b__10_0()
         {
-                        defaultNeedExplainPermission?.Invoke(2, NeedExplainAppFinishOkAction, NeedExplainCancelAction);
+                        defaultNeedExplainPermission?.Invoke(PermissionExplainType.AppFinish, NeedExplainAppFinishOkAction, NeedExplainCancelAction);
         }
     }
 }

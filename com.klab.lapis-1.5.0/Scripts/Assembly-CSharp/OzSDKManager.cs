@@ -30,8 +30,6 @@ public class OzSDKManager : MonoBehaviour
     public string order_sign;
     public string productId;
 
-
-
     private void Awake()
     {
         if (Instance == null)
@@ -340,7 +338,7 @@ public class OzSDKManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        Debug.Log("当前进程名：" + Process.GetCurrentProcess().ProcessName);
+        UnityEngine.Debug.Log("当前进程名：" + Process.GetCurrentProcess().ProcessName);
         Process.GetCurrentProcess().Kill();
     }
 

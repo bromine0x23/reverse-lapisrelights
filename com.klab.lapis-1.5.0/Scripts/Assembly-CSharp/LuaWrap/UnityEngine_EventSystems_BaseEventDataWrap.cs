@@ -9,7 +9,7 @@ public class UnityEngine_EventSystems_BaseEventDataWrap
     // RVA: 0x23E0A78
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(BaseEventData), typeof(AbstractEventData));
+        L.BeginClass(typeof(BaseEventData), typeof(AbstractEventData), null);
         L.RegFunction("New", _CreateUnityEngine_EventSystems_BaseEventData);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("currentInputModule", get_currentInputModule, null);

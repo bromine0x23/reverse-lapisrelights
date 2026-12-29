@@ -11,7 +11,7 @@ public class UnityEngine_CoroutineWrap
     // RVA: 0x23DF338
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UnityEngine.Coroutine), null);
+        L.BeginClass(typeof(UnityEngine.Coroutine), null, null);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
     }

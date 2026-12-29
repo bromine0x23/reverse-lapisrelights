@@ -23,11 +23,6 @@ namespace Jackpot.Social.GameService
         public SuccessReportAchievementDelegate SuccessReport { get; private set; }
         public FailureReportAchievementDelegate FailureReport { get; private set; }
 
-
-
-
-
-
         // RVA: 0x16B5F90
         private ReportAchievementContext(ReportingAchievement reportingAchievement, SuccessReportAchievementDelegate successReport, FailureReportAchievementDelegate failureReport)
         {
@@ -49,8 +44,7 @@ namespace Jackpot.Social.GameService
         public static ReportAchievementContext CreateStepReportContext(string achievementId, int numStepBefore, int numStepAfter)
         {
                         ReportingAchievement reportingAchievement = new ReportingAchievement(achievementId);
-                        reportingAchievement.NumStepBefore = numStepBefore;
-                        reportingAchievement.NumStepAfter = numStepAfter;
+                        reportingAchievement.SetReportNumSetp(numStepBefore, numStepAfter);
                         return new ReportAchievementContext(reportingAchievement, null, null);
         }
 
@@ -58,7 +52,7 @@ namespace Jackpot.Social.GameService
         public static ReportAchievementContext CreateUnlockContext(string achievementId)
         {
                         ReportingAchievement reportingAchievement = new ReportingAchievement(achievementId);
-                        reportingAchievement.UnlockFlag = true;
+                        reportingAchievement.SetUnlockFlag(true);
                         return new ReportAchievementContext(reportingAchievement, null, null);
         }
 
@@ -66,7 +60,7 @@ namespace Jackpot.Social.GameService
         public static ReportAchievementContext CreateRevealContext(string achievementId)
         {
                         ReportingAchievement reportingAchievement = new ReportingAchievement(achievementId);
-                        reportingAchievement.RevealFlag = true;
+                        reportingAchievement.SetRevealFlag(true);
                         return new ReportAchievementContext(reportingAchievement, null, null);
         }
 

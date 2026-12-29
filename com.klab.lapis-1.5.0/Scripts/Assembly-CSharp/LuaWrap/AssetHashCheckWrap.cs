@@ -14,7 +14,7 @@ public class AssetHashCheckWrap
     // RVA: 0x198C1C0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AssetHashCheck), typeof(MonoBehaviour));
+        L.BeginClass(typeof(AssetHashCheck), typeof(MonoBehaviour), null);
         L.RegFunction("CheckAssetHash", CheckAssetHash);
         L.RegFunction("DelectAll", DelectAll);
         L.RegFunction("__eq", op_Equality);

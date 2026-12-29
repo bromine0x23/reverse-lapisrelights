@@ -10,7 +10,7 @@ public class UnityEngine_EventSystems_BaseRaycasterWrap
     // RVA: 0x23E3348
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(BaseRaycaster), typeof(UIBehaviour));
+        L.BeginClass(typeof(BaseRaycaster), typeof(UIBehaviour), null);
         L.RegFunction("Raycast", Raycast);
         L.RegFunction("ToString", ToString);
         L.RegFunction("__eq", op_Equality);

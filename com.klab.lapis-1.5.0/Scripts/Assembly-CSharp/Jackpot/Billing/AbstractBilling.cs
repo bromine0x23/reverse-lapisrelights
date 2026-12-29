@@ -41,23 +41,10 @@ namespace Jackpot.Billing
         protected ILogger Logger { get; private set; }
         protected QueryContext CurrentQueryContext { get; private set; }
         protected PurchaseContext CurrentPurchaseContext { get; private set; }
-        protected PurchasedProduct CurrentPurchasedProduct { get; protected set; }
+        protected PurchasedProduct CurrentPurchasedProduct { get; set; }
         protected RestoreContext CurrentRestoreContext { get; private set; }
         protected ResumeContext CurrentResumeContext { get; private set; }
-        protected bool Disposed { get; protected set; }
-
-
-
-
-
-
-
-
-
-
-
-
-
+        protected bool Disposed { get; set; }
 
         // RVA: 0x176CF28
         protected AbstractBilling(ILogger logger, PrePurchaseRequestDelegate defaultPrePurchaseRequest, PurchasedRequestDelegate defaultPurchasedRequest, SuccessPurchaseDelegate defaultSuccessPurchase, FailurePurchaseDelegate defaultFailurePurchase, RefreshReceiptDelegate defaultRefreshReceipt)
@@ -271,7 +258,7 @@ namespace Jackpot.Billing
                             return;
                         }
 
-                        Logger.Warn("FailureQueryDelegate was not set. Error:", error);
+                        Logger.Warn("FailureQueryDelegate was not set. Error:", new object[] { error });
         }
 
         // RVA: 0x176E1A4
@@ -398,7 +385,7 @@ namespace Jackpot.Billing
                             return;
                         }
 
-                        Logger.Warn("FailureRestoreDelegate was not set. Error:", error);
+                        Logger.Warn("FailureRestoreDelegate was not set. Error:", new object[] { error });
         }
 
         // RVA: 0x176ED60
@@ -428,7 +415,7 @@ namespace Jackpot.Billing
                             return;
                         }
 
-                        Logger.Warn("FailureResumeDelegate was not set. Error:", error);
+                        Logger.Warn("FailureResumeDelegate was not set. Error:", new object[] { error });
         }
 
         // RVA: 0x176F0D4

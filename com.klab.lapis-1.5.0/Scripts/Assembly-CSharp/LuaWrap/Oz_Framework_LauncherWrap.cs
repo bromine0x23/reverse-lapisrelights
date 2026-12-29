@@ -9,7 +9,7 @@ public class Oz_Framework_LauncherWrap
     // RVA: 0x239D3B4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Launcher), null);
+        L.BeginClass(typeof(Launcher), null, null);
         L.RegFunction("Awake", Awake);
         L.RegFunction("GetVer", GetVer);
         L.RegFunction("GetResVer", GetResVer);

@@ -24,18 +24,15 @@ namespace Jackpot
         public float Delay { get; private set; }
         public float TotalDeltaTime { get; private set; }
 
-
-
-
         // RVA: 0x16BC67C
         public TimeoutScheduler(float seconds, Action action)
-            : this(DefaultName, seconds, delegate { action(); }, DefaultIsFollowTimeScale)
+            : this(DefaultName, seconds, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x16BC7E8
         public TimeoutScheduler(float seconds, Action action, bool isFollowTimeScale)
-            : this(DefaultName, seconds, delegate { action(); }, isFollowTimeScale)
+            : this(DefaultName, seconds, delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 
@@ -53,13 +50,13 @@ namespace Jackpot
 
         // RVA: 0x16BCA58
         public TimeoutScheduler(string name, float seconds, Action action)
-            : this(name, seconds, delegate { action(); }, DefaultIsFollowTimeScale)
+            : this(name, seconds, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x16BC710
         public TimeoutScheduler(string name, float seconds, Action action, bool isFollowTimeScale)
-            : this(name, seconds, delegate { action(); }, isFollowTimeScale)
+            : this(name, seconds, delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 
@@ -81,13 +78,13 @@ namespace Jackpot
 
         // RVA: 0x16BCBF4
         public TimeoutScheduler(int milliSeconds, Action action)
-            : this(DefaultName, milliSeconds / 1000f, delegate { action(); }, DefaultIsFollowTimeScale)
+            : this(DefaultName, milliSeconds / 1000f, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x16BCD5C
         public TimeoutScheduler(int milliSeconds, Action action, bool isFollowTimeScale)
-            : this(DefaultName, milliSeconds / 1000f, delegate { action(); }, isFollowTimeScale)
+            : this(DefaultName, milliSeconds / 1000f, delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 
@@ -105,13 +102,13 @@ namespace Jackpot
 
         // RVA: 0x16BCF50
         public TimeoutScheduler(string name, int milliSeconds, Action action)
-            : this(name, milliSeconds / 1000f, delegate { action(); }, DefaultIsFollowTimeScale)
+            : this(name, milliSeconds / 1000f, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x16BCC80
         public TimeoutScheduler(string name, int milliSeconds, Action action, bool isFollowTimeScale)
-            : this(name, milliSeconds / 1000f, delegate { action(); }, isFollowTimeScale)
+            : this(name, milliSeconds / 1000f, delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 

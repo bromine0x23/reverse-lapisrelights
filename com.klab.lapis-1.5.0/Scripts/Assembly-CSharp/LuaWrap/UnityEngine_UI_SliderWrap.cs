@@ -10,7 +10,7 @@ public class UnityEngine_UI_SliderWrap
     // RVA: 0x21BEB68
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Slider), typeof(Selectable));
+        L.BeginClass(typeof(Slider), typeof(Selectable), null);
         L.RegFunction("SetValueWithoutNotify", SetValueWithoutNotify);
         L.RegFunction("Rebuild", Rebuild);
         L.RegFunction("LayoutComplete", LayoutComplete);

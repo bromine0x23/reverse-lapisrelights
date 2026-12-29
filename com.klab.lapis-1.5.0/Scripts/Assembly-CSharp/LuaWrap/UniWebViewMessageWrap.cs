@@ -12,7 +12,7 @@ public class UniWebViewMessageWrap
     // RVA: 0x18AA194
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UniWebViewMessage), null);
+        L.BeginClass(typeof(UniWebViewMessage), null, null);
         L.RegFunction("New", _CreateUniWebViewMessage);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("RawMessage", get_RawMessage, null);

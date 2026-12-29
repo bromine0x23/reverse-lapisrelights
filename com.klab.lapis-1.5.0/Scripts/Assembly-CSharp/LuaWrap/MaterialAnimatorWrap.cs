@@ -8,7 +8,7 @@ public class MaterialAnimatorWrap
     // RVA: 0x1F87AC8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(MaterialAnimator), typeof(MonoBehaviour));
+        L.BeginClass(typeof(MaterialAnimator), typeof(MonoBehaviour), null);
         L.RegFunction("ChangeMatTo", ChangeMatTo);
         L.RegFunction("ApplyProperties", ApplyProperties);
         L.RegFunction("Play", Play);
@@ -200,7 +200,7 @@ public class MaterialAnimatorWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            ((MaterialAnimator)o).controller = ToLua.CheckObject<MaterialStateController>(L, 2);
+            ((MaterialAnimator)o).controller = (MaterialStateController)ToLua.CheckObject<MaterialStateController>(L, 2);
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e, o, "attempt to index controller on a nil value"); }
@@ -228,7 +228,7 @@ public class MaterialAnimatorWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            ((MaterialAnimator)o).Current = ToLua.CheckObject<MaterialState>(L, 2);
+            ((MaterialAnimator)o).Current = (MaterialState)ToLua.CheckObject<MaterialState>(L, 2);
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e, o, "attempt to index Current on a nil value"); }

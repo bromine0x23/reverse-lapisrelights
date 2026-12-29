@@ -12,7 +12,7 @@ public class GestureWrap
     // RVA: 0x1930FA8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Gesture), typeof(object));
+        L.BeginClass(typeof(Gesture), typeof(object), null);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("Fingers", get_Fingers, null);
         L.RegVar("Recognizer", get_Recognizer, null);
@@ -161,7 +161,7 @@ public class GestureWrap
             {
                 return LuaDLL.toluaL_exception(L, new LuaException("attempt to index State on a nil value"));
             }
-            GestureRecognitionState arg1 = ToLua.CheckObject<GestureRecognitionState>(L, 2);
+            GestureRecognitionState arg1 = (GestureRecognitionState)ToLua.CheckObject(L, 2, typeof(GestureRecognitionState));
             arg0.State = arg1;
             return 0;
         }
@@ -330,8 +330,8 @@ public class GestureWrap
         try
         {
             ToLua.CheckArgsCount(L, 1);
-            LuaFunction func = ToLua.CheckObject<LuaFunction>(L, 1);
-            Gesture.EventHandler d = DelegateTraits<Gesture.EventHandler>.Create(func);
+            LuaFunction func = (LuaFunction)ToLua.CheckObject<LuaFunction>(L, 1);
+            Gesture.EventHandler d = (Gesture.EventHandler)DelegateTraits<Gesture.EventHandler>.Create(func);
             ToLua.PushObject(L, d);
             return 1;
         }

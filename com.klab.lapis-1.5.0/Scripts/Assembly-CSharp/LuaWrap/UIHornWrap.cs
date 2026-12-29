@@ -8,7 +8,7 @@ public class UIHornWrap
     // RVA: 0x1722BE4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIHorn), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIHorn), typeof(MonoBehaviour), null);
         L.RegFunction("Init", Init);
         L.RegFunction("InitByRectWidth", InitByRectWidth);
         L.RegFunction("__eq", op_Equality);

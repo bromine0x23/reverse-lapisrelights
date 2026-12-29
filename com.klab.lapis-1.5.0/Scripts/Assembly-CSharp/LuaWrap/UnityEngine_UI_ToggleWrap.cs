@@ -10,7 +10,7 @@ public class UnityEngine_UI_ToggleWrap
     // RVA: 0x24C9AD0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Toggle), typeof(Selectable));
+        L.BeginClass(typeof(Toggle), typeof(Selectable), null);
         L.RegFunction("Rebuild", Rebuild);
         L.RegFunction("LayoutComplete", LayoutComplete);
         L.RegFunction("GraphicUpdateComplete", GraphicUpdateComplete);

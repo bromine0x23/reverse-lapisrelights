@@ -8,7 +8,7 @@ public class UnityEngine_GameObjectWrap
     // RVA: 0x24BF6C4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(GameObject), typeof(UnityEngine.Object));
+        L.BeginClass(typeof(GameObject), typeof(UnityEngine.Object), null);
         L.RegFunction("CreatePrimitive", CreatePrimitive);
         L.RegFunction("GetComponent", GetComponent);
         L.RegFunction("GetComponentInChildren", GetComponentInChildren);

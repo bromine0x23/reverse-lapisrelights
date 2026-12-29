@@ -15,11 +15,11 @@ namespace Oz.Timeline
         [SerializeField]
         private AnimationIndex index;
         [SerializeField]
-        private string originWord = "ん";
+        private string originWord;
         [SerializeField]
         private int volume;
         [SerializeField, Range(0f, 1f)]
-        private float weight = 1f;
+        private float weight;
 
         // RVA: 0x13DA8FC
         public AnimationIndex Index => index;
@@ -62,6 +62,8 @@ namespace Oz.Timeline
         // RVA: 0x13DAA28
         public LipsyncAsset()
         {
+            originWord = "ん";
+            weight = 1f;
         }
     }
 }

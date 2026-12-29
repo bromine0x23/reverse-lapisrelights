@@ -7,7 +7,7 @@ public class ScenarioSaveLoadStringDataWrap
     // RVA: 0x1B88950
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScenarioSaveLoadStringData), typeof(object));
+        L.BeginClass(typeof(ScenarioSaveLoadStringData), typeof(object), null);
         L.RegFunction("New", _CreateScenarioSaveLoadStringData);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("ActorId", get_ActorId, set_ActorId);

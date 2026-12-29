@@ -12,7 +12,7 @@ public class AppleIdSupportWrap
     // RVA: 0x1CC16C4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AppleIdSupport), typeof(BasePlatformSupport<AppleIdSupport>));
+        L.BeginClass(typeof(AppleIdSupport), typeof(BasePlatformSupport<AppleIdSupport>), null);
         L.RegFunction("Initialize", Initialize);
         L.RegFunction("Login", Login);
         L.RegFunction("AttRequest", AttRequest);

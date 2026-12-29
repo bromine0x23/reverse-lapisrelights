@@ -4,6 +4,8 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Threading;
+using System.IO;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,6 +16,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
+
+using System.Linq;
 
 namespace Jackpot
 {
@@ -36,9 +40,30 @@ namespace Jackpot
         private FileSystemToc toc;
         private StreamWriter streamWriter;
         public static FileSystem Default { get { return Create(DefaultFileSystemId); } }
-        public string Id { get { return id; } }
-        public string BasePath { get { return basePath; } }
-        public string TocFilePath { get { return tocFilePath; } }
+        public string Id
+        {
+            // RVA: 0x19EA0F8
+            get
+            {
+                return id;
+            }
+        }
+        public string BasePath
+        {
+            // RVA: 0x19EA100
+            get
+            {
+                return basePath;
+            }
+        }
+        public string TocFilePath
+        {
+            // RVA: 0x19EA108
+            get
+            {
+                return tocFilePath;
+            }
+        }
         // RVA: 0x19E9BAC
         public static FileSystem Create(string id)
         {
@@ -63,24 +88,6 @@ namespace Jackpot
                                 pool.Remove(id);
                             }
                         }
-        }
-
-        // RVA: 0x19EA0F8
-        public string get_Id()
-        {
-            return id;
-        }
-
-        // RVA: 0x19EA100
-        public string get_BasePath()
-        {
-            return basePath;
-        }
-
-        // RVA: 0x19EA108
-        public string get_TocFilePath()
-        {
-            return tocFilePath;
         }
 
         // RVA: 0x19E9DD0
@@ -429,11 +436,7 @@ namespace Jackpot
                                 FileInfo fileInfo = new FileInfo(text);
                                 if (fileInfo.Exists)
                                 {
-                                    list.Add(new LastAccessTimePathSet
-                                    {
-                                        Path = item.Path,
-                                        LastAccessTime = fileInfo.LastAccessTimeUtc
-                                    });
+                                    list.Add(new LastAccessTimePathSet(item.Path, fileInfo.LastAccessTimeUtc));
                                 }
                                 else
                                 {
@@ -463,11 +466,7 @@ namespace Jackpot
                                 FileInfo fileInfo = new FileInfo(text);
                                 if (fileInfo.Exists)
                                 {
-                                    list.Add(new LastAccessTimePathSet
-                                    {
-                                        Path = item.Path,
-                                        LastAccessTime = fileInfo.LastAccessTimeUtc
-                                    });
+                                    list.Add(new LastAccessTimePathSet(item.Path, fileInfo.LastAccessTimeUtc));
                                 }
                                 else
                                 {
@@ -995,7 +994,7 @@ namespace Jackpot
                         LifecycleLock = new object();
                         pool = new Dictionary<string, FileSystem>();
                         DefaultTag = string.Empty;
-                        Logger = Logger.Get<FileSystem>();
+                        Logger = Jackpot.Logger.Get<FileSystem>();
                         TocFileName = "toc";
                         backupFileName = "toc.bak";
         }

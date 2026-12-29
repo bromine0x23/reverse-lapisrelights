@@ -7,7 +7,7 @@ public class HistoryLine_DataWrap
     // RVA: 0x17582F0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(HistoryLine.Data), typeof(object));
+        L.BeginClass(typeof(HistoryLine.Data), typeof(object), null);
         L.RegFunction("New", _CreateHistoryLine_Data);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("actorId", get_actorId, set_actorId);

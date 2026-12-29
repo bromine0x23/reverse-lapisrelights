@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -35,32 +29,87 @@ namespace Game
         private string resVersion_;
         public const int UrlsPayloadFieldNumber = 5;
         private ByteString urlsPayload_;
-        public static MessageParser<AssetUrlsResponse> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public StatusCode Status { get; set; }
-        public RepeatedField<SignedURL> Urls { get; }
-        public string HostName { get; set; }
-        public string ResVersion { get; set; }
-        public ByteString UrlsPayload { get; set; }
-
-        // RVA: 0x1A3A19C
-        public static MessageParser<AssetUrlsResponse> get_Parser()
+        public static MessageParser<AssetUrlsResponse> Parser
         {
-            return _parser;
+            // RVA: 0x1A3A19C
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x1A3A204
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[5];
+            }
+        }
+        public StatusCode Status
+        {
+            // RVA: 0x1A3A578
+            get
+            {
+                return status_;
+            }
+            // RVA: 0x1A3A580
+            set
+            {
+                status_ = value;
+            }
+        }
+        public RepeatedField<SignedURL> Urls
+        {
+            // RVA: 0x1A3A588
+            get
+            {
+                return urls_;
+            }
+        }
+        public string HostName
+        {
+            // RVA: 0x1A3A590
+            get
+            {
+                return hostName_;
+            }
+            // RVA: 0x1A3A598
+            set
+            {
+                hostName_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string ResVersion
+        {
+            // RVA: 0x1A3A608
+            get
+            {
+                return resVersion_;
+            }
+            // RVA: 0x1A3A610
+            set
+            {
+                resVersion_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public ByteString UrlsPayload
+        {
+            // RVA: 0x1A3A680
+            get
+            {
+                return urlsPayload_;
+            }
+            // RVA: 0x1A3A688
+            set
+            {
+                urlsPayload_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
         }
 
-        // RVA: 0x1A3A204
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[5];
-        }
-
-        // RVA: 0x1A3A320
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1A3A320
+            get { return Descriptor; }
         }
 
         // RVA: 0x1A3A37C
@@ -90,60 +139,6 @@ namespace Game
         public AssetUrlsResponse Clone()
         {
             return new AssetUrlsResponse(this);
-        }
-
-        // RVA: 0x1A3A578
-        public StatusCode get_Status()
-        {
-            return status_;
-        }
-
-        // RVA: 0x1A3A580
-        public void set_Status(StatusCode value)
-        {
-            status_ = value;
-        }
-
-        // RVA: 0x1A3A588
-        public RepeatedField<SignedURL> get_Urls()
-        {
-            return urls_;
-        }
-
-        // RVA: 0x1A3A590
-        public string get_HostName()
-        {
-            return hostName_;
-        }
-
-        // RVA: 0x1A3A598
-        public void set_HostName(string value)
-        {
-            hostName_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3A608
-        public string get_ResVersion()
-        {
-            return resVersion_;
-        }
-
-        // RVA: 0x1A3A610
-        public void set_ResVersion(string value)
-        {
-            resVersion_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3A680
-        public ByteString get_UrlsPayload()
-        {
-            return urlsPayload_;
-        }
-
-        // RVA: 0x1A3A688
-        public void set_UrlsPayload(ByteString value)
-        {
-            urlsPayload_ = ProtoPreconditions.CheckNotNull(value, "value");
         }
 
         // RVA: 0x1A3A6F8

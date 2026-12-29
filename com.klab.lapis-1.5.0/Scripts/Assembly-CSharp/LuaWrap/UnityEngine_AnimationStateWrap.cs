@@ -8,7 +8,7 @@ public class UnityEngine_AnimationStateWrap
     // RVA: 0x1EECED4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AnimationState), typeof(TrackedReference));
+        L.BeginClass(typeof(AnimationState), typeof(TrackedReference), null);
         L.RegFunction("AddMixingTransform", AddMixingTransform);
         L.RegFunction("RemoveMixingTransform", RemoveMixingTransform);
         L.RegFunction("New", _CreateUnityEngine_AnimationState);

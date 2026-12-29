@@ -10,7 +10,7 @@ public class UnityEngine_UI_SelectableWrap
     // RVA: 0x21B90C0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Selectable), typeof(UIBehaviour));
+        L.BeginClass(typeof(Selectable), typeof(UIBehaviour), null);
         L.RegFunction("AllSelectablesNoAlloc", AllSelectablesNoAlloc);
         L.RegFunction("IsInteractable", IsInteractable);
         L.RegFunction("FindSelectable", FindSelectable);

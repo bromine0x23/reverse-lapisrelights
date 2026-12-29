@@ -8,7 +8,7 @@ public class UIHistoryWrap
     // RVA: 0x1721D5C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIHistory), typeof(UIView));
+        L.BeginClass(typeof(UIHistory), typeof(UIView), null);
         L.RegFunction("AddData", AddData);
         L.RegFunction("Refresh", Refresh);
         L.RegFunction("Show", Show);

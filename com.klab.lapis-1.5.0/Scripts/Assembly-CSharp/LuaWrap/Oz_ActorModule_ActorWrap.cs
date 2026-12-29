@@ -9,7 +9,7 @@ public class Oz_ActorModule_ActorWrap
     // RVA: 0x208A1D4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Actor), null);
+        L.BeginClass(typeof(Actor), null, null);
         L.RegFunction("Init", Init);
         L.RegFunction("Create", Create);
         L.RegFunction("Destroy", Destroy);

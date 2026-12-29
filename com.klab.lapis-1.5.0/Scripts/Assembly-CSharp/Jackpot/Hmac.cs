@@ -15,6 +15,8 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
 
+using System.Security.Cryptography;
+
 namespace Jackpot
 {
     public static class Hmac

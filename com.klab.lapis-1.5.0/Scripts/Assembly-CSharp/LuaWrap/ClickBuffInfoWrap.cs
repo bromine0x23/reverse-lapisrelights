@@ -16,7 +16,7 @@ public class ClickBuffInfoWrap
     // RVA: 0x20F8454
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ClickBuffInfo), typeof(MonoBehaviour));
+        L.BeginClass(typeof(ClickBuffInfo), typeof(MonoBehaviour), null);
         L.RegFunction("SetFunction", SetFunction);
         L.RegFunction("OnPointerEnter", OnPointerEnter);
         L.RegFunction("OnPointerExit", OnPointerExit);

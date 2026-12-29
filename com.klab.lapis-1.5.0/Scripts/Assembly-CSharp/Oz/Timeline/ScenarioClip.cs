@@ -18,7 +18,7 @@ namespace Oz.Timeline
         public override ClipCaps clipCaps
         {
             // RVA: 0x13DBEF0
-            get { return ClipCaps.ClipIn; }
+            get { return ClipCaps.SpeedMultiplier; }
         }
 
         // RVA: 0x13DBEF8

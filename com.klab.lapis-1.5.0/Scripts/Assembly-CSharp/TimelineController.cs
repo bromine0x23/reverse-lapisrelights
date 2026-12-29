@@ -83,7 +83,7 @@ public class TimelineController : UIController
         }
 
         LuaTable table = Kit.Lua.GetEmptyTable();
-        table.set_Item("summary", Kit.Language.Get(summaryKey));
+        table["summary"] = Kit.Language.Get(summaryKey);
         Kit.Lua.Call("ToEnd", table);
     }
 
@@ -96,7 +96,7 @@ public class TimelineController : UIController
         }
 
         LuaTable table = Kit.Lua.GetEmptyTable();
-        table.set_Item("summary", Kit.Language.Get(summaryKey));
+        table["summary"] = Kit.Language.Get(summaryKey);
         Kit.Lua.Call("ToEnd", table);
     }
 
@@ -148,7 +148,7 @@ public class TimelineController : UIController
     // RVA: 0x144F2B8
     private void animIdle(Animator obj)
     {
-        foreach (GameObject actor in Kit.Actors.Actors)
+        foreach (var actor in Kit.Actors.Actors)
         {
             Animator animator = actor.GetComponentInChildren<Animator>();
             if (animator != null && animator.gameObject.activeInHierarchy && !animator.GetBool("IdleState"))

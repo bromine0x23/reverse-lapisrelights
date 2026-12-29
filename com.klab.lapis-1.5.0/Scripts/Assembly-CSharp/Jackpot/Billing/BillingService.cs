@@ -15,6 +15,8 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
 
+using Jackpot.Extensions;
+
 namespace Jackpot.Billing
 {
     public class BillingService : MonoBehaviour
@@ -39,8 +41,6 @@ namespace Jackpot.Billing
             }
         }
         public bool IsInitialized { get; private set; }
-
-
 
         // RVA: 0x1776C44
         private void Awake()
@@ -122,7 +122,7 @@ namespace Jackpot.Billing
                                 billing = new BillingAndroid(prePurchaseRequest, purchasedRequest, successPurchase, failurePurchase, refreshReceiptPurchase, enableClientAcknowledge);
                                 break;
                             case RuntimePlatform.IPhonePlayer:
-                                billing = new BillingIos(prePurchaseRequest, purchasedRequest, successPurchase, failurePurchase, refreshReceiptPurchase);
+                                billing = new BillingIos(prePurchaseRequest, purchasedRequest, successPurchase, failurePurchase, refreshReceiptPurchase, shouldAddStorePayment);
                                 break;
                             default:
                                 billing = new BillingEditor(prePurchaseRequest, purchasedRequest, successPurchase, failurePurchase, refreshReceiptPurchase);
@@ -141,7 +141,7 @@ namespace Jackpot.Billing
         {
                         if (IsInitialized)
                         {
-                            billing.Resume();
+                            billing.Resume(null);
                         }
                         else
                         {

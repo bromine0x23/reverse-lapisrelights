@@ -8,7 +8,7 @@ public class CodeStage_AntiCheat_ObscuredTypes_ObscuredStringWrap
     // RVA: 0x2107058
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ObscuredString), null);
+        L.BeginClass(typeof(ObscuredString), null, null);
         L.RegFunction("Encrypt", Encrypt);
         L.RegFunction("Decrypt", Decrypt);
         L.RegFunction("FromEncrypted", FromEncrypted);

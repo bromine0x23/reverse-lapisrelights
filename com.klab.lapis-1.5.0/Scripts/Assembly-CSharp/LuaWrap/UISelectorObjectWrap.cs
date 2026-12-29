@@ -9,7 +9,7 @@ public class UISelectorObjectWrap
     // RVA: 0x1DF7278
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UISelectorObject), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UISelectorObject), typeof(MonoBehaviour), null);
         L.RegFunction("SetAlpha", SetAlpha);
         L.RegFunction("SetScale", SetScale);
         L.RegFunction("SetAngleY", SetAngleY);

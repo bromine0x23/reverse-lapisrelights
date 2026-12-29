@@ -4,20 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
-using pb = global::Google.Protobuf;
 
 namespace Game
 {
@@ -34,31 +27,74 @@ namespace Game
         private readonly RepeatedField<string> assetKeys_;
         public const int ResVersionFieldNumber = 4;
         private string resVersion_;
-        public static MessageParser<AssetUrlsRequest> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public string Platform { get; set; }
-        public string Lang { get; set; }
-        public RepeatedField<string> AssetKeys { get; }
-        public string ResVersion { get; set; }
-
-        // RVA: 0x1A39390
-        public static MessageParser<AssetUrlsRequest> get_Parser()
+        public static MessageParser<AssetUrlsRequest> Parser
         {
-            return _parser;
+            // RVA: 0x1A39390
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x1A393F8
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[2];
+            }
+        }
+        public string Platform
+        {
+            // RVA: 0x1A396FC
+            get
+            {
+                return platform_;
+            }
+            // RVA: 0x1A39704
+            set
+            {
+                platform_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string Lang
+        {
+            // RVA: 0x1A39774
+            get
+            {
+                return lang_;
+            }
+            // RVA: 0x1A3977C
+            set
+            {
+                lang_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public RepeatedField<string> AssetKeys
+        {
+            // RVA: 0x1A397EC
+            get
+            {
+                return assetKeys_;
+            }
+        }
+        public string ResVersion
+        {
+            // RVA: 0x1A397F4
+            get
+            {
+                return resVersion_;
+            }
+            // RVA: 0x1A397FC
+            set
+            {
+                resVersion_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
         }
 
-        // RVA: 0x1A393F8
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[2];
-        }
-
-        // RVA: 0x1A39514
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1A39514
+            get { return Descriptor; }
         }
 
         // RVA: 0x1A39570
@@ -87,48 +123,6 @@ namespace Game
         public AssetUrlsRequest Clone()
         {
             return new AssetUrlsRequest(this);
-        }
-
-        // RVA: 0x1A396FC
-        public string get_Platform()
-        {
-            return platform_;
-        }
-
-        // RVA: 0x1A39704
-        public void set_Platform(string value)
-        {
-            platform_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A39774
-        public string get_Lang()
-        {
-            return lang_;
-        }
-
-        // RVA: 0x1A3977C
-        public void set_Lang(string value)
-        {
-            lang_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A397EC
-        public RepeatedField<string> get_AssetKeys()
-        {
-            return assetKeys_;
-        }
-
-        // RVA: 0x1A397F4
-        public string get_ResVersion()
-        {
-            return resVersion_;
-        }
-
-        // RVA: 0x1A397FC
-        public void set_ResVersion(string value)
-        {
-            resVersion_ = ProtoPreconditions.CheckNotNull(value, "value");
         }
 
         // RVA: 0x1A3986C

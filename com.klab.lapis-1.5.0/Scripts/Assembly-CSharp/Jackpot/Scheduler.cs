@@ -23,23 +23,25 @@ namespace Jackpot
         private List<IScheduler> addWorkers;
         private static Scheduler instance;
         private static object syncRoot;
-        private static Scheduler Instance { get { return get_Instance(); } }
-        // RVA: 0x1EA21A0
-        private static Scheduler get_Instance()
+        private static Scheduler Instance
         {
-            if (instance == null)
+            // RVA: 0x1EA21A0
+            get
             {
-                lock (syncRoot)
+                if (instance == null)
                 {
-                    if (instance == null)
+                    lock (syncRoot)
                     {
-                        instance = new GameObject("Scheduler").AddComponent<Scheduler>();
-                        UnityEngine.Object.DontDestroyOnLoad(instance.gameObject);
+                        if (instance == null)
+                        {
+                            instance = new GameObject("Scheduler").AddComponent<Scheduler>();
+                            UnityEngine.Object.DontDestroyOnLoad(instance.gameObject);
+                        }
                     }
                 }
-            }
 
-            return instance;
+                return instance;
+            }
         }
 
         // RVA: 0x1EA242C
@@ -50,7 +52,7 @@ namespace Jackpot
                             Instance.workers.Clear();
                             Instance.addWorkers.Clear();
                             UnityEngine.Object.Destroy(Instance.gameObject);
-                            Instance = null;
+                            instance = null;
                         }
         }
 

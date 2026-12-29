@@ -16,6 +16,8 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
 
+using System.Linq;
+
 namespace Oz.GameKit.Version
 {
     public partial class VersionControl
@@ -41,628 +43,88 @@ namespace Oz.GameKit.Version
             // RVA: 0x1891E3C
             private set;
         }
-        private Action onFetchVersionBegin;
-        private Action onFetchVersionSuccess;
-        private Action onFetchVersionFailed;
-        private Action<Action<bool>> onUpdateApplication;
-        private Action<ulong, Action<bool>> onSelectVersion;
-        private Action onCheckExtractBegin;
-        private Action<bool> onCheckExtractSuccess;
-        private Action onCheckExtractSkip;
-        private Action<StateCheckExtract.FailedReason> onCheckExtractFailed;
-        private Action onExtractBegin;
-        private Action<string> onExtractError;
-        private Action onExtractSuccess;
-        private Action<float> onExtractProgress;
-        private Action onCheckUpdateBegin;
-        private Action<long> onCheckUpdateSuccess;
-        private Action<bool> onCheckUpdateSkip;
-        private Action<StateCheckUpdate.FailedReason> onCheckUpdateFailed;
-        private Action onUpdateBegin;
-        private Action<string> onUpdateError;
-        private Action onUpdateSuccess;
-        private Action onUpdateFailed;
-        private Action<ulong> onUpdateChangeCarrierDataNetwork;
-        private Action<ulong, ulong> onUpdateProgress;
-        private Action<ulong> onUpdateSpeed;
-        private Action onCleanResourceBegin;
-        private Action onCleanSuccess;
-        private Action onComplete;
+        // RVA: 0x188C970 add
+        // RVA: 0x188EA20 remove
+        public event Action onFetchVersionBegin;
+        // RVA: 0x188CA14 add
+        // RVA: 0x188EAC4 remove
+        public event Action onFetchVersionSuccess;
+        // RVA: 0x188CAB8 add
+        // RVA: 0x188EB68 remove
+        public event Action onFetchVersionFailed;
+        // RVA: 0x188CB5C add
+        // RVA: 0x1891E44 remove
+        public event Action<Action<bool>> onUpdateApplication;
+        // RVA: 0x188CC00 add
+        // RVA: 0x188EC0C remove
+        public event Action<ulong, Action<bool>> onSelectVersion;
+        // RVA: 0x188CCA4 add
+        // RVA: 0x188ECB0 remove
+        public event Action onCheckExtractBegin;
+        // RVA: 0x188CD48 add
+        // RVA: 0x188ED54 remove
+        public event Action<bool> onCheckExtractSuccess;
+        // RVA: 0x188CDEC add
+        // RVA: 0x1891EE8 remove
+        public event Action onCheckExtractSkip;
+        // RVA: 0x188CE90 add
+        // RVA: 0x188EDF8 remove
+        public event Action<StateCheckExtract.FailedReason> onCheckExtractFailed;
+        // RVA: 0x188CF34 add
+        // RVA: 0x188EE9C remove
+        public event Action onExtractBegin;
+        // RVA: 0x188D07C add
+        // RVA: 0x188EFE4 remove
+        public event Action<string> onExtractError;
+        // RVA: 0x188CFD8 add
+        // RVA: 0x188EF40 remove
+        public event Action onExtractSuccess;
+        // RVA: 0x188D120 add
+        // RVA: 0x188F088 remove
+        public event Action<float> onExtractProgress;
+        // RVA: 0x188D1C4 add
+        // RVA: 0x188F12C remove
+        public event Action onCheckUpdateBegin;
+        // RVA: 0x188D268 add
+        // RVA: 0x188F1D0 remove
+        public event Action<long> onCheckUpdateSuccess;
+        // RVA: 0x188D30C add
+        // RVA: 0x188F274 remove
+        public event Action<bool> onCheckUpdateSkip;
+        // RVA: 0x188D3B0 add
+        // RVA: 0x188F318 remove
+        public event Action<StateCheckUpdate.FailedReason> onCheckUpdateFailed;
+        // RVA: 0x188D454 add
+        // RVA: 0x188F3BC remove
+        public event Action onUpdateBegin;
+        // RVA: 0x188D59C add
+        // RVA: 0x188F504 remove
+        public event Action<string> onUpdateError;
+        // RVA: 0x188D4F8 add
+        // RVA: 0x188F460 remove
+        public event Action onUpdateSuccess;
+        // RVA: 0x188D640 add
+        // RVA: 0x188F5A8 remove
+        public event Action onUpdateFailed;
+        // RVA: 0x188D82C add
+        // RVA: 0x1891F8C remove
+        public event Action<ulong> onUpdateChangeCarrierDataNetwork;
+        // RVA: 0x188D6E4 add
+        // RVA: 0x188F64C remove
+        public event Action<ulong, ulong> onUpdateProgress;
+        // RVA: 0x188D788 add
+        // RVA: 0x188F6F0 remove
+        public event Action<ulong> onUpdateSpeed;
+        // RVA: 0x188D8D0 add
+        // RVA: 0x1892030 remove
+        public event Action onCleanResourceBegin;
+        // RVA: 0x188D974 add
+        // RVA: 0x18920D4 remove
+        public event Action onCleanSuccess;
+        // RVA: 0x188BA34 add
+        // RVA: 0x1892178 remove
+        public event Action onComplete;
         private StateMachine<eProcedure, eCommand> m_Procedure;
-
-        // RVA: 0x188C970
-        public void add_onFetchVersionBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onFetchVersionBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onFetchVersionBegin, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188EA20
-        public void remove_onFetchVersionBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onFetchVersionBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onFetchVersionBegin, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CA14
-        public void add_onFetchVersionSuccess(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onFetchVersionSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onFetchVersionSuccess, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188EAC4
-        public void remove_onFetchVersionSuccess(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onFetchVersionSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onFetchVersionSuccess, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CAB8
-        public void add_onFetchVersionFailed(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onFetchVersionFailed;
-            }
-            while (current != Interlocked.CompareExchange(ref onFetchVersionFailed, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188EB68
-        public void remove_onFetchVersionFailed(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onFetchVersionFailed;
-            }
-            while (current != Interlocked.CompareExchange(ref onFetchVersionFailed, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CB5C
-        public void add_onUpdateApplication(Action<Action<bool>> value)
-        {
-            Action<Action<bool>> current;
-            do
-            {
-                current = onUpdateApplication;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateApplication, (Action<Action<bool>>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x1891E44
-        public void remove_onUpdateApplication(Action<Action<bool>> value)
-        {
-            Action<Action<bool>> current;
-            do
-            {
-                current = onUpdateApplication;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateApplication, (Action<Action<bool>>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CC00
-        public void add_onSelectVersion(Action<ulong, Action<bool>> value)
-        {
-            Action<ulong, Action<bool>> current;
-            do
-            {
-                current = onSelectVersion;
-            }
-            while (current != Interlocked.CompareExchange(ref onSelectVersion, (Action<ulong, Action<bool>>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188EC0C
-        public void remove_onSelectVersion(Action<ulong, Action<bool>> value)
-        {
-            Action<ulong, Action<bool>> current;
-            do
-            {
-                current = onSelectVersion;
-            }
-            while (current != Interlocked.CompareExchange(ref onSelectVersion, (Action<ulong, Action<bool>>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CCA4
-        public void add_onCheckExtractBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCheckExtractBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckExtractBegin, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188ECB0
-        public void remove_onCheckExtractBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCheckExtractBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckExtractBegin, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CD48
-        public void add_onCheckExtractSuccess(Action<bool> value)
-        {
-            Action<bool> current;
-            do
-            {
-                current = onCheckExtractSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckExtractSuccess, (Action<bool>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188ED54
-        public void remove_onCheckExtractSuccess(Action<bool> value)
-        {
-            Action<bool> current;
-            do
-            {
-                current = onCheckExtractSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckExtractSuccess, (Action<bool>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CDEC
-        public void add_onCheckExtractSkip(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCheckExtractSkip;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckExtractSkip, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x1891EE8
-        public void remove_onCheckExtractSkip(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCheckExtractSkip;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckExtractSkip, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CE90
-        public void add_onCheckExtractFailed(Action<StateCheckExtract.FailedReason> value)
-        {
-            Action<StateCheckExtract.FailedReason> current;
-            do
-            {
-                current = onCheckExtractFailed;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckExtractFailed, (Action<StateCheckExtract.FailedReason>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188EDF8
-        public void remove_onCheckExtractFailed(Action<StateCheckExtract.FailedReason> value)
-        {
-            Action<StateCheckExtract.FailedReason> current;
-            do
-            {
-                current = onCheckExtractFailed;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckExtractFailed, (Action<StateCheckExtract.FailedReason>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CF34
-        public void add_onExtractBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onExtractBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onExtractBegin, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188EE9C
-        public void remove_onExtractBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onExtractBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onExtractBegin, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D07C
-        public void add_onExtractError(Action<string> value)
-        {
-            Action<string> current;
-            do
-            {
-                current = onExtractError;
-            }
-            while (current != Interlocked.CompareExchange(ref onExtractError, (Action<string>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188EFE4
-        public void remove_onExtractError(Action<string> value)
-        {
-            Action<string> current;
-            do
-            {
-                current = onExtractError;
-            }
-            while (current != Interlocked.CompareExchange(ref onExtractError, (Action<string>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188CFD8
-        public void add_onExtractSuccess(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onExtractSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onExtractSuccess, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188EF40
-        public void remove_onExtractSuccess(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onExtractSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onExtractSuccess, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D120
-        public void add_onExtractProgress(Action<float> value)
-        {
-            Action<float> current;
-            do
-            {
-                current = onExtractProgress;
-            }
-            while (current != Interlocked.CompareExchange(ref onExtractProgress, (Action<float>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F088
-        public void remove_onExtractProgress(Action<float> value)
-        {
-            Action<float> current;
-            do
-            {
-                current = onExtractProgress;
-            }
-            while (current != Interlocked.CompareExchange(ref onExtractProgress, (Action<float>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D1C4
-        public void add_onCheckUpdateBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCheckUpdateBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckUpdateBegin, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F12C
-        public void remove_onCheckUpdateBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCheckUpdateBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckUpdateBegin, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D268
-        public void add_onCheckUpdateSuccess(Action<long> value)
-        {
-            Action<long> current;
-            do
-            {
-                current = onCheckUpdateSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckUpdateSuccess, (Action<long>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F1D0
-        public void remove_onCheckUpdateSuccess(Action<long> value)
-        {
-            Action<long> current;
-            do
-            {
-                current = onCheckUpdateSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckUpdateSuccess, (Action<long>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D30C
-        public void add_onCheckUpdateSkip(Action<bool> value)
-        {
-            Action<bool> current;
-            do
-            {
-                current = onCheckUpdateSkip;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckUpdateSkip, (Action<bool>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F274
-        public void remove_onCheckUpdateSkip(Action<bool> value)
-        {
-            Action<bool> current;
-            do
-            {
-                current = onCheckUpdateSkip;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckUpdateSkip, (Action<bool>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D3B0
-        public void add_onCheckUpdateFailed(Action<StateCheckUpdate.FailedReason> value)
-        {
-            Action<StateCheckUpdate.FailedReason> current;
-            do
-            {
-                current = onCheckUpdateFailed;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckUpdateFailed, (Action<StateCheckUpdate.FailedReason>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F318
-        public void remove_onCheckUpdateFailed(Action<StateCheckUpdate.FailedReason> value)
-        {
-            Action<StateCheckUpdate.FailedReason> current;
-            do
-            {
-                current = onCheckUpdateFailed;
-            }
-            while (current != Interlocked.CompareExchange(ref onCheckUpdateFailed, (Action<StateCheckUpdate.FailedReason>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D454
-        public void add_onUpdateBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onUpdateBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateBegin, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F3BC
-        public void remove_onUpdateBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onUpdateBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateBegin, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D59C
-        public void add_onUpdateError(Action<string> value)
-        {
-            Action<string> current;
-            do
-            {
-                current = onUpdateError;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateError, (Action<string>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F504
-        public void remove_onUpdateError(Action<string> value)
-        {
-            Action<string> current;
-            do
-            {
-                current = onUpdateError;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateError, (Action<string>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D4F8
-        public void add_onUpdateSuccess(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onUpdateSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateSuccess, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F460
-        public void remove_onUpdateSuccess(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onUpdateSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateSuccess, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D640
-        public void add_onUpdateFailed(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onUpdateFailed;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateFailed, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F5A8
-        public void remove_onUpdateFailed(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onUpdateFailed;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateFailed, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D82C
-        public void add_onUpdateChangeCarrierDataNetwork(Action<ulong> value)
-        {
-            Action<ulong> current;
-            do
-            {
-                current = onUpdateChangeCarrierDataNetwork;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateChangeCarrierDataNetwork, (Action<ulong>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x1891F8C
-        public void remove_onUpdateChangeCarrierDataNetwork(Action<ulong> value)
-        {
-            Action<ulong> current;
-            do
-            {
-                current = onUpdateChangeCarrierDataNetwork;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateChangeCarrierDataNetwork, (Action<ulong>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D6E4
-        public void add_onUpdateProgress(Action<ulong, ulong> value)
-        {
-            Action<ulong, ulong> current;
-            do
-            {
-                current = onUpdateProgress;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateProgress, (Action<ulong, ulong>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F64C
-        public void remove_onUpdateProgress(Action<ulong, ulong> value)
-        {
-            Action<ulong, ulong> current;
-            do
-            {
-                current = onUpdateProgress;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateProgress, (Action<ulong, ulong>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D788
-        public void add_onUpdateSpeed(Action<ulong> value)
-        {
-            Action<ulong> current;
-            do
-            {
-                current = onUpdateSpeed;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateSpeed, (Action<ulong>)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x188F6F0
-        public void remove_onUpdateSpeed(Action<ulong> value)
-        {
-            Action<ulong> current;
-            do
-            {
-                current = onUpdateSpeed;
-            }
-            while (current != Interlocked.CompareExchange(ref onUpdateSpeed, (Action<ulong>)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D8D0
-        public void add_onCleanResourceBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCleanResourceBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onCleanResourceBegin, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x1892030
-        public void remove_onCleanResourceBegin(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCleanResourceBegin;
-            }
-            while (current != Interlocked.CompareExchange(ref onCleanResourceBegin, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188D974
-        public void add_onCleanSuccess(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCleanSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onCleanSuccess, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x18920D4
-        public void remove_onCleanSuccess(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onCleanSuccess;
-            }
-            while (current != Interlocked.CompareExchange(ref onCleanSuccess, (Action)Delegate.Remove(current, value), current));
-        }
-
-        // RVA: 0x188BA34
-        public void add_onComplete(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onComplete;
-            }
-            while (current != Interlocked.CompareExchange(ref onComplete, (Action)Delegate.Combine(current, value), current));
-        }
-
-        // RVA: 0x1892178
-        public void remove_onComplete(Action value)
-        {
-            Action current;
-            do
-            {
-                current = onComplete;
-            }
-            while (current != Interlocked.CompareExchange(ref onComplete, (Action)Delegate.Remove(current, value), current));
-        }
 
         // RVA: 0x18875CC
         internal void OnBeginFetchVersion()

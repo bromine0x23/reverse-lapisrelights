@@ -12,7 +12,7 @@ public class ContinuousGestureWrap
     // RVA: 0x21E4120
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ContinuousGesture), typeof(Gesture));
+        L.BeginClass(typeof(ContinuousGesture), typeof(Gesture), null);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("Phase", get_Phase, null);
         L.EndClass();
@@ -49,7 +49,7 @@ public class DiscreteGestureWrap
     // RVA: 0x1744184
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(DiscreteGesture), typeof(Gesture));
+        L.BeginClass(typeof(DiscreteGesture), typeof(Gesture), null);
         L.RegFunction("New", _CreateDiscreteGesture);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();

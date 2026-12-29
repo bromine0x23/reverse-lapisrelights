@@ -24,10 +24,10 @@ namespace Jackpot.Network
         private const float DefaultMaxTimeout = 60;
         private const int DefaultRetryCount = 0;
         private const int DefaultMaxRetryCount = 3;
-        private const float DefaultProgressInterval = 0.5;
+        private const float DefaultProgressInterval = 0.5f;
         private const int DefaultBundleVersion = 1;
-        private const bool DefaultSyncRequest = False;
-        private const bool DefaultStubRequest = False;
+        private const bool DefaultSyncRequest = false;
+        private const bool DefaultStubRequest = false;
         private static readonly HTTPRequestType[] DefaultHTTPRequestTypesUsingWebClient;
         public static int WebConnectionPoolSize { get; set; }
         public static float Timeout { get; set; }
@@ -41,29 +41,6 @@ namespace Jackpot.Network
         public static Func<HTTPRequest, StubRequestResult> StubRequestProviderFunc { get; set; }
         public static HTTPRequestType[] HTTPRequestTypesUsingWebClient { get; set; }
         public static bool isCertificationSkip { get; set; }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         // RVA: 0x19F8334
         public static void Clean()

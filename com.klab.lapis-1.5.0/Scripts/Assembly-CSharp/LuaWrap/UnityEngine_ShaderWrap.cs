@@ -10,7 +10,7 @@ public class UnityEngine_ShaderWrap
     // RVA: 0x241E034
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Shader), typeof(Object));
+        L.BeginClass(typeof(Shader), typeof(Object), null);
         L.RegFunction("Find", Find);
         L.RegFunction("EnableKeyword", EnableKeyword);
         L.RegFunction("DisableKeyword", DisableKeyword);

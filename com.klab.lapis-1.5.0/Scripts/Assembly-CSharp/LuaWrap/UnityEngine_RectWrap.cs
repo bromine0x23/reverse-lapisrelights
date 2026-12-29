@@ -8,7 +8,7 @@ public class UnityEngine_RectWrap
     // RVA: 0x23BC1BC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Rect), null);
+        L.BeginClass(typeof(Rect), null, null);
         L.RegFunction("MinMaxRect", MinMaxRect);
         L.RegFunction("Set", Set);
         L.RegFunction("Contains", Contains);

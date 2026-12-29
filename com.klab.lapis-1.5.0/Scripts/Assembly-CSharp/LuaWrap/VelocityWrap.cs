@@ -8,7 +8,7 @@ public class VelocityWrap
     // RVA: 0x2C70AB0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Velocity), typeof(MonoBehaviour));
+        L.BeginClass(typeof(Velocity), typeof(MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("velocity", get_velocity, set_velocity);

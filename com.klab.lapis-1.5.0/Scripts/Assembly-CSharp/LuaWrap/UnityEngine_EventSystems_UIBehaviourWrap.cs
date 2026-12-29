@@ -9,7 +9,7 @@ public class UnityEngine_EventSystems_UIBehaviourWrap
     // RVA: 0x24B186C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIBehaviour), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UIBehaviour), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("IsActive", IsActive);
         L.RegFunction("IsDestroyed", IsDestroyed);
         L.RegFunction("__eq", op_Equality);

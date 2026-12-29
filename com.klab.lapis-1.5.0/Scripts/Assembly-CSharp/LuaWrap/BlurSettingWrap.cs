@@ -7,7 +7,7 @@ public class BlurSettingWrap
     // RVA: 0x19A2184
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(BlurSetting), typeof(EffectSetting<BlurSetting>));
+        L.BeginClass(typeof(BlurSetting), typeof(EffectSetting<BlurSetting>), null);
         L.RegFunction("Clone", Clone);
         L.RegFunction("New", _CreateBlurSetting);
         L.RegFunction("__tostring", ToLua.op_ToString);

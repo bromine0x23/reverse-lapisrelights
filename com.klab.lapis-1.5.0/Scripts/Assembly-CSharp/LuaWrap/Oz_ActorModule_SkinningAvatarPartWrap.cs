@@ -9,7 +9,7 @@ public class Oz_ActorModule_SkinningAvatarPartWrap
     // RVA: 0x2393D44
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SkinningAvatarPart), typeof(AvatarPart));
+        L.BeginClass(typeof(SkinningAvatarPart), typeof(AvatarPart), null);
         L.RegFunction("Equip", Equip);
         L.RegFunction("Unequip", Unequip);
         L.RegFunction("SetVisible", SetVisible);

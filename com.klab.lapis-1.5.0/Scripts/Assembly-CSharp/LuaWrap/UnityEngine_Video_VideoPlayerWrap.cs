@@ -8,7 +8,7 @@ public class UnityEngine_Video_VideoPlayerWrap
     // RVA: 0x24D967C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(VideoPlayer), typeof(Behaviour));
+        L.BeginClass(typeof(VideoPlayer), typeof(Behaviour), null);
         L.RegFunction("Prepare", Prepare);
         L.RegFunction("Play", Play);
         L.RegFunction("Pause", Pause);

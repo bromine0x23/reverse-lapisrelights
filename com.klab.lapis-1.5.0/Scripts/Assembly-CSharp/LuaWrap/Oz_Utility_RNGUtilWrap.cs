@@ -8,7 +8,7 @@ public class Oz_Utility_RNGUtilWrap
     // RVA: 0x19AC550
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RNGUtil), typeof(object));
+        L.BeginClass(typeof(RNGUtil), typeof(object), null);
         L.RegFunction("ResetSeed", ResetSeed);
         L.RegFunction("GetSeed", GetSeed);
         L.RegFunction("SetCurPos", SetCurPos);

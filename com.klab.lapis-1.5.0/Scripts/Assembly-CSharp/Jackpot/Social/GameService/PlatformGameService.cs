@@ -37,8 +37,6 @@ namespace Jackpot.Social.GameService
         }
         public bool IsInitialized { get; private set; }
 
-
-
         // RVA: 0x16B5320
         private void Awake()
         {
@@ -70,7 +68,7 @@ namespace Jackpot.Social.GameService
         }
 
         // RVA: 0x16B54A4
-        public void Initialize(SuccessAuthenticationDelegate successAuthentication, FailureAuthenticationDelegate failureAuthentication, bool showDefaultAchievementCompletionBanner, bool enableSharedData = False)
+        public void Initialize(SuccessAuthenticationDelegate successAuthentication, FailureAuthenticationDelegate failureAuthentication, bool showDefaultAchievementCompletionBanner, bool enableSharedData = false)
         {
             if (IsInitialized)
             {

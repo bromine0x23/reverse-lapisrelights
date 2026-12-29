@@ -13,7 +13,7 @@ public class UnityEngine_UI_Button_ButtonClickedEventWrap
     public static void Register(LuaState L)
     {
         L.BeginClass(typeof(UnityEngine.UI.Button.ButtonClickedEvent),
-            typeof(UnityEngine.Events.UnityEvent));
+            typeof(UnityEngine.Events.UnityEvent), null);
         L.RegFunction("New", _CreateUnityEngine_UI_Button_ButtonClickedEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -49,7 +49,7 @@ public class UnityEngine_UI_Dropdown_DropdownEventWrap
     public static void Register(LuaState L)
     {
         L.BeginClass(typeof(UnityEngine.UI.Dropdown.DropdownEvent),
-            typeof(UnityEngine.Events.UnityEvent<int>));
+            typeof(UnityEngine.Events.UnityEvent<int>), null);
         L.RegFunction("New", _CreateUnityEngine_UI_Dropdown_DropdownEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -85,7 +85,7 @@ public class UnityEngine_UI_InputField_OnChangeEventWrap
     public static void Register(LuaState L)
     {
         L.BeginClass(typeof(UnityEngine.UI.InputField.OnChangeEvent),
-            typeof(UnityEngine.Events.UnityEvent<string>));
+            typeof(UnityEngine.Events.UnityEvent<string>), null);
         L.RegFunction("New", _CreateUnityEngine_UI_InputField_OnChangeEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -121,7 +121,7 @@ public class UnityEngine_UI_ScrollRect_ScrollRectEventWrap
     public static void Register(LuaState L)
     {
         L.BeginClass(typeof(UnityEngine.UI.ScrollRect.ScrollRectEvent),
-            typeof(UnityEngine.Events.UnityEvent<UnityEngine.Vector2>));
+            typeof(UnityEngine.Events.UnityEvent<UnityEngine.Vector2>), null);
         L.RegFunction("New", _CreateUnityEngine_UI_ScrollRect_ScrollRectEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -157,7 +157,7 @@ public class UnityEngine_UI_Slider_SliderEventWrap
     public static void Register(LuaState L)
     {
         L.BeginClass(typeof(UnityEngine.UI.Slider.SliderEvent),
-            typeof(UnityEngine.Events.UnityEvent<float>));
+            typeof(UnityEngine.Events.UnityEvent<float>), null);
         L.RegFunction("New", _CreateUnityEngine_UI_Slider_SliderEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -193,7 +193,7 @@ public class UnityEngine_UI_Toggle_ToggleEventWrap
     public static void Register(LuaState L)
     {
         L.BeginClass(typeof(UnityEngine.UI.Toggle.ToggleEvent),
-            typeof(UnityEngine.Events.UnityEvent<bool>));
+            typeof(UnityEngine.Events.UnityEvent<bool>), null);
         L.RegFunction("New", _CreateUnityEngine_UI_Toggle_ToggleEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -229,7 +229,7 @@ public class UnityEngine_UI_InputField_SubmitEventWrap
     public static void Register(LuaState L)
     {
         L.BeginClass(typeof(UnityEngine.UI.InputField.SubmitEvent),
-            typeof(UnityEngine.Events.UnityEvent<string>));
+            typeof(UnityEngine.Events.UnityEvent<string>), null);
         L.RegFunction("New", _CreateUnityEngine_UI_InputField_SubmitEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();

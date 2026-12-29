@@ -159,6 +159,7 @@ namespace Oz.Timeline
         // RVA: 0x13DF0FC
         public VowelTrackBehaviour()
         {
+            linkList = new LinkedList<VowelScriptObject.VowelClipInfo>();
         }
     }
 }

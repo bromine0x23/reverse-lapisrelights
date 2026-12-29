@@ -33,32 +33,25 @@ namespace Jackpot.Network
 
         public bool IsConnected
         {
-            get { return Request != null; }
+            // RVA: 0x1E972B0
+            get
+            {
+                return Request != null;
+            }
         }
 
         public string Url
         {
+            // RVA: 0x1E972C0
             get
             {
-                if (Request != null)
-                {
-                    return Request.Uri.ToString();
-                }
+                    if (Request != null)
+                    {
+                        return Request.Uri.ToString();
+                    }
 
-                return string.Empty;
+                    return string.Empty;
             }
-        }
-
-        // RVA: 0x1E972B0
-        public bool get_IsConnected()
-        {
-            return IsConnected;
-        }
-
-        // RVA: 0x1E972C0
-        public string get_Url()
-        {
-            return Url;
         }
 
         // RVA: 0x1E9734C

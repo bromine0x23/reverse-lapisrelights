@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据（MulticastDelegate，Invoke 签名）
 // =============================================================================
 
+using System.ComponentModel;
 using System;
 
 namespace Jackpot.Network

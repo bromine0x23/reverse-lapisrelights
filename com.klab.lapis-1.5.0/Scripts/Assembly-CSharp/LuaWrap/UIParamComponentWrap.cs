@@ -8,7 +8,7 @@ public class UIParamComponentWrap
     // RVA: 0x1733C7C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIParamComponent), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UIParamComponent), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("paramList", get_paramList, set_paramList);

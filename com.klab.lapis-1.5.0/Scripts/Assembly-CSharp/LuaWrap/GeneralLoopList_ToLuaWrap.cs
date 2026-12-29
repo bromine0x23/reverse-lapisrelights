@@ -9,7 +9,7 @@ public class GeneralLoopList_ToLuaWrap
     // RVA: 0x192DF6C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(GeneralLoopList_ToLua), typeof(MonoBehaviour));
+        L.BeginClass(typeof(GeneralLoopList_ToLua), typeof(MonoBehaviour), null);
         L.RegFunction("RefreshView", RefreshView);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
@@ -96,7 +96,7 @@ public class GeneralLoopList_ToLuaWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            ((GeneralLoopList_ToLua)o).scrollView = ToLua.CheckObject<LoopListView2>(L, 2);
+            ((GeneralLoopList_ToLua)o).scrollView = (LoopListView2)ToLua.CheckObject<LoopListView2>(L, 2);
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e, o, "attempt to index scrollView on a nil value"); }

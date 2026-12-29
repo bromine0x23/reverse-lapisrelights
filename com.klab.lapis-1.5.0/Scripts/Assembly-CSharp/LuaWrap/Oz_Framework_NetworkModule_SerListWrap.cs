@@ -8,7 +8,7 @@ public class Oz_Framework_NetworkModule_SerListWrap
     // RVA: 0x25BB2A4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SerList), typeof(object));
+        L.BeginClass(typeof(SerList), typeof(object), null);
         L.RegFunction("New", _CreateOz_Framework_NetworkModule_SerList);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("id", get_id, set_id);

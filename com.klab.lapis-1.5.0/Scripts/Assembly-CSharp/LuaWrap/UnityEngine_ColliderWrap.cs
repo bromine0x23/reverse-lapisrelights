@@ -8,7 +8,7 @@ public class UnityEngine_ColliderWrap
     // RVA: 0x23D96F4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Collider), typeof(Component));
+        L.BeginClass(typeof(Collider), typeof(Component), null);
         L.RegFunction("ClosestPoint", ClosestPoint);
         L.RegFunction("Raycast", Raycast);
         L.RegFunction("ClosestPointOnBounds", ClosestPointOnBounds);

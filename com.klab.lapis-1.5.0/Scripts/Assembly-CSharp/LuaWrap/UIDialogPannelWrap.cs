@@ -10,7 +10,7 @@ public class UIDialogPannelWrap
     // RVA: 0x19D3074
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIDialogPannel), typeof(UIView));
+        L.BeginClass(typeof(UIDialogPannel), typeof(UIView), null);
         L.RegFunction("RegistEvent", RegistEvent);
         L.RegFunction("UnRegistEvent", UnRegistEvent);
         L.RegFunction("OnClickDialog", OnClickDialog);

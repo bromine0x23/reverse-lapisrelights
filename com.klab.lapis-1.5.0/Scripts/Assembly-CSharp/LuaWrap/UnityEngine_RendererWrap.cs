@@ -10,7 +10,7 @@ public class UnityEngine_RendererWrap
     // RVA: 0x2402DB4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Renderer), typeof(Component));
+        L.BeginClass(typeof(Renderer), typeof(Component), null);
         L.RegFunction("HasPropertyBlock", HasPropertyBlock);
         L.RegFunction("SetPropertyBlock", SetPropertyBlock);
         L.RegFunction("GetPropertyBlock", GetPropertyBlock);

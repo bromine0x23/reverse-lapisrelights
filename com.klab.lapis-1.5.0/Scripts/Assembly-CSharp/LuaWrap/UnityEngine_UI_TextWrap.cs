@@ -9,7 +9,7 @@ public class UnityEngine_UI_TextWrap
     // RVA: 0x21C48A4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Text), typeof(MaskableGraphic));
+        L.BeginClass(typeof(Text), typeof(MaskableGraphic), null);
         L.RegFunction("FontTextureChanged", FontTextureChanged);
         L.RegFunction("GetGenerationSettings", GetGenerationSettings);
         L.RegFunction("GetTextAnchorPivot", GetTextAnchorPivot);

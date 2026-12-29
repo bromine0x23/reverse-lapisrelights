@@ -8,7 +8,7 @@ public class Oz_Framework_NetworkModule_ProtocolWrap
     // RVA: 0x25B5A8C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Protocol), typeof(object));
+        L.BeginClass(typeof(Protocol), typeof(object), null);
         L.RegFunction("SetEncryptType", SetEncryptType);
         L.RegFunction("Pack", Pack);
         L.RegFunction("Parser", Parser);

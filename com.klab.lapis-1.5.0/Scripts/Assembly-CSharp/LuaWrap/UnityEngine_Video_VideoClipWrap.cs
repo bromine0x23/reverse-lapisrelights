@@ -9,7 +9,7 @@ public class UnityEngine_Video_VideoClipWrap
     // RVA: 0x24CCDAC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(VideoClip), typeof(UnityEngine.Object));
+        L.BeginClass(typeof(VideoClip), typeof(UnityEngine.Object), null);
         L.RegFunction("GetAudioChannelCount", GetAudioChannelCount);
         L.RegFunction("GetAudioSampleRate", GetAudioSampleRate);
         L.RegFunction("GetAudioLanguage", GetAudioLanguage);

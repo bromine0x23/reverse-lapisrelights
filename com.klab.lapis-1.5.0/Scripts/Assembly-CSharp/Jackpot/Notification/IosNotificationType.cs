@@ -31,13 +31,13 @@ namespace Jackpot.Notification
         }
 
         // RVA: 0x1E9C238
-        public static IosNotificationType op_BitwiseAnd(IosNotificationType x, IosNotificationType y)
+        public static IosNotificationType operator &(IosNotificationType x, IosNotificationType y)
         {
             return new IosNotificationType(x.Value & y.Value, "NotificationType");
         }
 
         // RVA: 0x1E9C2C8
-        public static IosNotificationType op_BitwiseOr(IosNotificationType x, IosNotificationType y)
+        public static IosNotificationType operator |(IosNotificationType x, IosNotificationType y)
         {
             return new IosNotificationType(x.Value | y.Value, "NotificationType");
         }

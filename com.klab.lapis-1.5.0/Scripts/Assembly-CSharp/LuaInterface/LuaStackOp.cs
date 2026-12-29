@@ -635,7 +635,7 @@ namespace LuaInterface
         // RVA: 0x18F5B48
         public Type[] ToTypeArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<Type>(L, stackPos);
+            return ToLua.ToObjectArray<Type>(L, stackPos);
         }
 
         // RVA: 0x18F5BC8
@@ -941,7 +941,7 @@ namespace LuaInterface
         // RVA: 0x18F77B8
         public Type[] CheckTypeArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<Type>(L, stackPos);
+            return ToLua.CheckObjectArray<Type>(L, stackPos);
         }
 
         // RVA: 0x18F7838

@@ -13,7 +13,7 @@ public class AppsFlyerServiceWrap
     // RVA: 0x1CC9C18
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AppsFlyerService), typeof(object));
+        L.BeginClass(typeof(AppsFlyerService), typeof(object), null);
         L.RegFunction("Initialize", Initialize);
         L.RegFunction("TrackPurchaseEvent", TrackPurchaseEvent);
         L.RegFunction("TrackStartUpComplete", TrackStartUpComplete);

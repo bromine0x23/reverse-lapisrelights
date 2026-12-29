@@ -8,7 +8,7 @@ public class CodeStage_AntiCheat_ObscuredTypes_ObscuredDoubleWrap
     // RVA: 0x2100DC0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ObscuredDouble), null);
+        L.BeginClass(typeof(ObscuredDouble), null, null);
         L.RegFunction("Encrypt", Encrypt);
         L.RegFunction("Decrypt", Decrypt);
         L.RegFunction("MigrateEncrypted", MigrateEncrypted);

@@ -8,7 +8,7 @@ public class UnityEngine_RectTransformWrap
     // RVA: 0x23B6514
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RectTransform), typeof(Transform));
+        L.BeginClass(typeof(RectTransform), typeof(Transform), null);
         L.RegFunction("ForceUpdateRectTransforms", ForceUpdateRectTransforms);
         L.RegFunction("GetLocalCorners", GetLocalCorners);
         L.RegFunction("GetWorldCorners", GetWorldCorners);
@@ -426,7 +426,7 @@ public class UnityEngine_RectTransformWrap
     {
         try
         {
-            if (LuaDLL.lua_isuserdata(L, 2))
+            if (LuaDLL.lua_isuserdata(L, 2) != 0)
             {
                 EventObject ev = ToLua.ToObject(L, 2) as EventObject;
                 if (ev != null)
@@ -453,13 +453,13 @@ public class UnityEngine_RectTransformWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                RectTransform.ReapplyDrivenProperties arg0 = DelegateTraits<RectTransform.ReapplyDrivenProperties>.Create(func);
+                RectTransform.ReapplyDrivenProperties arg0 = (RectTransform.ReapplyDrivenProperties)DelegateTraits<RectTransform.ReapplyDrivenProperties>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                RectTransform.ReapplyDrivenProperties arg0 = DelegateTraits<RectTransform.ReapplyDrivenProperties>.Create(func, table);
+                RectTransform.ReapplyDrivenProperties arg0 = (RectTransform.ReapplyDrivenProperties)DelegateTraits<RectTransform.ReapplyDrivenProperties>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;

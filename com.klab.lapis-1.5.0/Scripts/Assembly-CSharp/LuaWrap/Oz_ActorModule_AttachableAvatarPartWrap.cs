@@ -9,7 +9,7 @@ public class Oz_ActorModule_AttachableAvatarPartWrap
     // RVA: 0x208B10C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AttachableAvatarPart), typeof(AvatarPart));
+        L.BeginClass(typeof(AttachableAvatarPart), typeof(AvatarPart), null);
         L.RegFunction("Equip", Equip);
         L.RegFunction("Unequip", Unequip);
         L.RegFunction("SetVisible", SetVisible);

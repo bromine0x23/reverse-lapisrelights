@@ -10,7 +10,7 @@ public class DG_Tweening_DOTweenWrap
     // RVA: 0x2067C18
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(DOTween), typeof(object));
+        L.BeginClass(typeof(DOTween), typeof(object), null);
         L.RegFunction("Init", Init);
         L.RegFunction("SetTweensCapacity", SetTweensCapacity);
         L.RegFunction("Clear", Clear);

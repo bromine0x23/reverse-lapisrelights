@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Threading;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -23,9 +24,8 @@ namespace Jackpot
         private ReaderWriterLockSlim slim;
 
         // RVA: 0x1789F54
-        public ConcurrentMemory()
+        public ConcurrentMemory() : this(new Dictionary<string, object>())
         {
-                        this(new Dictionary<string, object>());
         }
 
         // RVA: 0x1789FC0

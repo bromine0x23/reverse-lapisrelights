@@ -25,36 +25,31 @@ namespace Jackpot
         private const string PrevSceneNameKey = "SceneTransitionSupport.PrevSceneName";
 
         // RVA: 0x1EA18C0
-        [Extension]
-        public static void ChangeScene(ISceneTransitionSupport self, string sceneName, IMemory parameter)
+        public static void ChangeScene(this ISceneTransitionSupport self, string sceneName, IMemory parameter)
         {
                         ChangeSceneCore(sceneName, parameter);
         }
 
         // RVA: 0x1EA194C
-        [Extension]
-        public static AsyncOperation ChangeSceneAsync(ISceneTransitionSupport self, string sceneName, IMemory parameter)
+        public static AsyncOperation ChangeSceneAsync(this ISceneTransitionSupport self, string sceneName, IMemory parameter)
         {
                         return ChangeSceneAsyncCore(sceneName, parameter);
         }
 
         // RVA: 0x1EA19D8
-        [Extension]
-        public static IMemory GetSceneParameter(ISceneTransitionSupport self, string sceneName)
+        public static IMemory GetSceneParameter(this ISceneTransitionSupport self, string sceneName)
         {
                         return GetSceneParameterCore(sceneName);
         }
 
         // RVA: 0x1EA1AF4
-        [Extension]
-        public static void StoreSceneParameter(ISceneTransitionSupport self, string sceneName, IMemory parameter)
+        public static void StoreSceneParameter(this ISceneTransitionSupport self, string sceneName, IMemory parameter)
         {
                         StoreSceneParameterCore(sceneName, parameter);
         }
 
         // RVA: 0x1EA1D44
-        [Extension]
-        public static void DeleteSceneParameter(ISceneTransitionSupport self, string sceneName)
+        public static void DeleteSceneParameter(this ISceneTransitionSupport self, string sceneName)
         {
                         if (string.IsNullOrEmpty(sceneName))
                         {
@@ -65,39 +60,33 @@ namespace Jackpot
         }
 
         // RVA: 0x1EA1E84
-        [Extension]
-        public static string GetPrevSceneName(ISceneTransitionSupport self)
+        public static string GetPrevSceneName(this ISceneTransitionSupport self)
         {
                         return GetSceneParameterCore(null).Get<string>("SceneTransitionSupport.PrevSceneName");
         }
 
         // RVA: 0x1EA1FBC
-        [Extension]
-        public static int GetPrevScene(ISceneTransitionSupport self)
+        public static int GetPrevScene(this ISceneTransitionSupport self)
         {
                         return GetSceneParameterCore(null).Get<int>("SceneTransitionSupport.PrevScene");
         }
 
-        [Extension]
-        public static void ChangeScene<TParam>(ISceneTransitionSupport self, string sceneName, TParam parameter) where TParam : IMemory
+        public static void ChangeScene<TParam>(this ISceneTransitionSupport self, string sceneName, TParam parameter) where TParam : IMemory
         {
             ChangeSceneCore(sceneName, parameter);
         }
 
-        [Extension]
-        public static AsyncOperation ChangeSceneAsync<TParam>(ISceneTransitionSupport self, string sceneName, TParam parameter) where TParam : IMemory
+        public static AsyncOperation ChangeSceneAsync<TParam>(this ISceneTransitionSupport self, string sceneName, TParam parameter) where TParam : IMemory
         {
             return ChangeSceneAsyncCore(sceneName, parameter);
         }
 
-        [Extension]
-        public static TParam GetSceneParameter<TParam>(ISceneTransitionSupport self, string sceneName) where TParam : IMemory
+        public static TParam GetSceneParameter<TParam>(this ISceneTransitionSupport self, string sceneName) where TParam : IMemory
         {
             return (TParam)GetSceneParameterCore(sceneName);
         }
 
-        [Extension]
-        public static void StoreSceneParameter<TParam>(ISceneTransitionSupport self, string sceneName, TParam parameter) where TParam : IMemory
+        public static void StoreSceneParameter<TParam>(this ISceneTransitionSupport self, string sceneName, TParam parameter) where TParam : IMemory
         {
             StoreSceneParameterCore(sceneName, parameter);
         }

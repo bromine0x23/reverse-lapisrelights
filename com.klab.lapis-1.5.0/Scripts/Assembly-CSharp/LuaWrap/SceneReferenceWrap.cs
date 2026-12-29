@@ -7,7 +7,7 @@ public class SceneReferenceWrap
     // RVA: 0x194B79C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SceneReference), typeof(object));
+        L.BeginClass(typeof(SceneReference), typeof(object), null);
         L.RegFunction("ClearCache", ClearCache);
         L.RegFunction("ClearTypeCache", ClearTypeCache);
         L.RegFunction("Resolve", Resolve);

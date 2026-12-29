@@ -9,7 +9,7 @@ public class Oz_Framework_NetworkModule_SerDistrictWrap
     // RVA: 0x25B7F44
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SerDistrict), typeof(object));
+        L.BeginClass(typeof(SerDistrict), typeof(object), null);
         L.RegFunction("GetSerList", GetSerList);
         L.RegFunction("New", _CreateOz_Framework_NetworkModule_SerDistrict);
         L.RegFunction("__tostring", ToLua.op_ToString);

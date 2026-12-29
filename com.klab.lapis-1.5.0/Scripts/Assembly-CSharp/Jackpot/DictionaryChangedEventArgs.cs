@@ -22,30 +22,24 @@ namespace Jackpot
         private Dictionary<TKey, TValue> oldValue;
         public DictionaryChangedEventKind Kind { get; private set; }
         public List<TKey> Keys { get; private set; }
-        public int Count { get { return get_Count(); } }
-        public Dictionary<TKey, TValue> OldValue { get { return get_OldValue(); } }
-
-
-
-
-        public int get_Count()
+        public int Count
         {
-            if (KindIsAnyOf(DictionaryChangedEventKind.ForceUpdate, new DictionaryChangedEventKind[1] { DictionaryChangedEventKind.Edit }))
+            get
             {
-                return -1;
+                if (KindIsAnyOf(DictionaryChangedEventKind.ForceUpdate, new DictionaryChangedEventKind[1] { DictionaryChangedEventKind.Edit }))
+                    return -1;
+                return Keys.Count;
             }
-
-            return Keys.Count;
         }
 
-        public Dictionary<TKey, TValue> get_OldValue()
+        public Dictionary<TKey, TValue> OldValue
         {
-            if (oldValue == null)
+            get
             {
-                throw new InvalidOperationException("Missing OldValue. Did you set BindableDictionary`1 OldValueEnabled to true?");
+                if (oldValue == null)
+                    throw new InvalidOperationException("Missing OldValue. Did you set BindableDictionary`1 OldValueEnabled to true?");
+                return oldValue;
             }
-
-            return oldValue;
         }
 
         public static DictionaryChangedEventArgs<TKey, TValue> ForceUpdate(Dictionary<TKey, TValue> oldValue)

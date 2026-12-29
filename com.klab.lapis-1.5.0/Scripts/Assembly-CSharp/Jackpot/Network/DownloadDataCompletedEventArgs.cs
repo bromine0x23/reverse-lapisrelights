@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.ComponentModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,7 +21,14 @@ namespace Jackpot.Network
     public class DownloadDataCompletedEventArgs : AsyncCompletedEventArgs
     {
         private readonly byte[] result;
-        public byte[] Result { get { return result; } }
+        public byte[] Result
+        {
+            // RVA: 0x1E8FE90
+            get
+            {
+                return result;
+            }
+        }
         // RVA: 0x1E8FE1C
         public DownloadDataCompletedEventArgs(byte[] result, Exception exception)
             : base(exception, false, null)
@@ -35,10 +43,5 @@ namespace Jackpot.Network
             this.result = result;
         }
 
-        // RVA: 0x1E8FE90
-        public byte[] get_Result()
-        {
-            return result;
-        }
     }
 }

@@ -9,7 +9,7 @@ public class Jackpot_PlatformWrap
     // RVA: 0x16CC5F0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Platform), typeof(object));
+        L.BeginClass(typeof(Platform), typeof(object), null);
         L.RegFunction("GetBundleIdentifier", GetBundleIdentifier);
         L.RegFunction("GetBundleVersion", GetBundleVersion);
         L.RegFunction("Log", Log);

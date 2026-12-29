@@ -7,7 +7,7 @@ public class ForceAtPositionWrap
     // RVA: 0x1A36F14
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ForceAtPosition), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(ForceAtPosition), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Apply", Apply);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

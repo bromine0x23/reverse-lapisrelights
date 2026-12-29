@@ -9,7 +9,7 @@ public class ScenarioSoundsWrap
     // RVA: 0x19411AC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScenarioSounds), typeof(Module));
+        L.BeginClass(typeof(ScenarioSounds), typeof(Module), null);
         L.RegFunction("Init", Init);
         L.RegFunction("LoadBanks", LoadBanks);
         L.RegFunction("Dispose", Dispose);

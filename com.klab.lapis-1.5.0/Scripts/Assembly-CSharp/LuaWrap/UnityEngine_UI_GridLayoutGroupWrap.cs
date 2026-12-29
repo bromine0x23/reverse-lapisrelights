@@ -9,7 +9,7 @@ public class UnityEngine_UI_GridLayoutGroupWrap
     // RVA: 0x1D0862C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(GridLayoutGroup), typeof(LayoutGroup));
+        L.BeginClass(typeof(GridLayoutGroup), typeof(LayoutGroup), null);
         L.RegFunction("CalculateLayoutInputHorizontal", CalculateLayoutInputHorizontal);
         L.RegFunction("CalculateLayoutInputVertical", CalculateLayoutInputVertical);
         L.RegFunction("SetLayoutHorizontal", SetLayoutHorizontal);

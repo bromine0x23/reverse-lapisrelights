@@ -8,7 +8,7 @@ public class UnityEngine_EventSystems_AbstractEventDataWrap
     // RVA: 0x23E00FC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AbstractEventData), typeof(object));
+        L.BeginClass(typeof(AbstractEventData), typeof(object), null);
         L.RegFunction("Reset", Reset);
         L.RegFunction("Use", Use);
         L.RegFunction("__tostring", ToLua.op_ToString);

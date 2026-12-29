@@ -6,6 +6,8 @@
 //        SetRequestHeader 写入 x-service-slug / x-app-version / x-app-platform。
 // =============================================================================
 
+using System.IO;
+using Oz.GameFramework.Runtime;
 using System;
 using System.Collections.Generic;
 using System.Net;

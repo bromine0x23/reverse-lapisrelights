@@ -8,7 +8,7 @@ public class Oz_Framework_TimerModule_TimerManagerWrap
     // RVA: 0x25C2B18
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(TimerManager), null);
+        L.BeginClass(typeof(TimerManager), null, null);
         L.RegFunction("AddTimer", AddTimer);
         L.RegFunction("RemoveTimer", RemoveTimer);
         L.RegFunction("__eq", op_Equality);

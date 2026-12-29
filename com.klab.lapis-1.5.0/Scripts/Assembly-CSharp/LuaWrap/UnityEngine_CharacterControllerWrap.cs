@@ -8,7 +8,7 @@ public class UnityEngine_CharacterControllerWrap
     // RVA: 0x23D7040
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CharacterController), typeof(Collider));
+        L.BeginClass(typeof(CharacterController), typeof(Collider), null);
         L.RegFunction("SimpleMove", SimpleMove);
         L.RegFunction("Move", Move);
         L.RegFunction("New", _CreateUnityEngine_CharacterController);

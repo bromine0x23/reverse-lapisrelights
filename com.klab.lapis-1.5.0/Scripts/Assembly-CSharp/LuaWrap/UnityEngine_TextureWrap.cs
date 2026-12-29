@@ -10,7 +10,7 @@ public class UnityEngine_TextureWrap
     // RVA: 0x16EC600
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Texture), typeof(UnityEngine.Object));
+        L.BeginClass(typeof(Texture), typeof(UnityEngine.Object), null);
         L.RegFunction("SetGlobalAnisotropicFilteringLimits", SetGlobalAnisotropicFilteringLimits);
         L.RegFunction("GetNativeTexturePtr", GetNativeTexturePtr);
         L.RegFunction("IncrementUpdateCount", IncrementUpdateCount);

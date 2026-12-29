@@ -8,7 +8,7 @@ public class UIEffectMoveWrap
     // RVA: 0x19E0EEC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIEffectMove), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIEffectMove), typeof(MonoBehaviour), null);
         L.RegFunction("Play", Play);
         L.RegFunction("GetGameObject", GetGameObject);
         L.RegFunction("Move", Move);
@@ -148,7 +148,7 @@ public class UIEffectMoveWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            ((UIEffectMove)o).moveCurve = ToLua.CheckObject<AnimationCurve>(L, 2);
+            ((UIEffectMove)o).moveCurve = (AnimationCurve)ToLua.CheckObject<AnimationCurve>(L, 2);
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e, o, "attempt to index moveCurve on a nil value"); }

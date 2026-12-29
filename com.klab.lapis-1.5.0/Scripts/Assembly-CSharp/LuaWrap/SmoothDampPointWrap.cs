@@ -7,7 +7,7 @@ public class SmoothDampPointWrap
     // RVA: 0x17D8A34
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SmoothDampPoint), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(SmoothDampPoint), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("SmoothDamp", SmoothDamp);
         L.RegFunction("Reset", Reset);
         L.RegFunction("__eq", op_Equality);

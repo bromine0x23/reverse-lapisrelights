@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Text;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -27,7 +28,14 @@ namespace Jackpot.Sqlite
             get { return data[name2index[column]]; }
             set { data[name2index[column]] = value; }
         }
-        public string StrWord { get { return strWord; } }
+        public string StrWord
+        {
+            // RVA: 0x16B8C7C
+            get
+            {
+                return strWord;
+            }
+        }
         public object this[int index]
         {
             get { return data[index]; }
@@ -62,12 +70,6 @@ namespace Jackpot.Sqlite
             }
 
             return array;
-        }
-
-        // RVA: 0x16B8C7C
-        public string get_StrWord()
-        {
-            return strWord;
         }
 
     }

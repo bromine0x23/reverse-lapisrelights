@@ -10,7 +10,7 @@ public class UnityEngine_EventSystems_PointerEventDataWrap
     // RVA: 0x24A9CC4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(PointerEventData), typeof(BaseEventData));
+        L.BeginClass(typeof(PointerEventData), typeof(BaseEventData), null);
         L.RegFunction("IsPointerMoving", IsPointerMoving);
         L.RegFunction("IsScrolling", IsScrolling);
         L.RegFunction("ToString", ToString);

@@ -44,8 +44,6 @@ namespace Jackpot
                         return oldValue != newValue;
         }
 
-
-
         // RVA: 0x1785764
         public static void Bind(EventHandler<PlayerPrefsChangedEventArgs> handler)
         {
@@ -147,7 +145,7 @@ namespace Jackpot
         {
                         ValidateCallStackChanging();
                         ValidateKey(key);
-                        ValidateValueType(key, PlayerPrefsValueType.Int);
+                        ValidateValueType(key, PlayerPrefsValueType.IntValue);
                         int oldValue = PlayerPrefs.GetInt(key);
                         PlayerPrefs.SetInt(key, value);
                         if (intValueChangesPolicy != null && !intValueChangesPolicy(oldValue, value))
@@ -172,7 +170,7 @@ namespace Jackpot
         {
                         ValidateCallStackChanging();
                         ValidateKey(key);
-                        ValidateValueType(key, PlayerPrefsValueType.Float);
+                        ValidateValueType(key, PlayerPrefsValueType.FloatValue);
                         float oldValue = PlayerPrefs.GetFloat(key);
                         PlayerPrefs.SetFloat(key, value);
                         if (floatValueChangesPolicy != null && !floatValueChangesPolicy(oldValue, value))
@@ -197,7 +195,7 @@ namespace Jackpot
         {
                         ValidateCallStackChanging();
                         ValidateKey(key);
-                        ValidateValueType(key, PlayerPrefsValueType.String);
+                        ValidateValueType(key, PlayerPrefsValueType.StringValue);
                         string oldValue = PlayerPrefs.GetString(key);
                         PlayerPrefs.SetString(key, value);
                         if (stringValueChangesPolicy != null && !stringValueChangesPolicy(oldValue, value))
@@ -287,21 +285,21 @@ namespace Jackpot
                         string text = PlayerPrefs.GetString(key);
                         switch (type)
                         {
-                            case PlayerPrefsValueType.Int:
+                            case PlayerPrefsValueType.IntValue:
                                 if (text.Length > 0 || !IsNearlyEquals(0f, num2))
                                 {
                                     throw new InvalidOperationException("Already different type value set");
                                 }
 
                                 break;
-                            case PlayerPrefsValueType.Float:
+                            case PlayerPrefsValueType.FloatValue:
                                 if (num != 0 || text.Length > 0)
                                 {
                                     throw new InvalidOperationException("Already different type value set");
                                 }
 
                                 break;
-                            case PlayerPrefsValueType.String:
+                            case PlayerPrefsValueType.StringValue:
                                 if (num != 0 || !IsNearlyEquals(0f, num2))
                                 {
                                     throw new InvalidOperationException("Already different type value set");

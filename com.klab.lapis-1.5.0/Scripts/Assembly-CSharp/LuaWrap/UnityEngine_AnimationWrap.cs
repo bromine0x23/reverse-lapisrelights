@@ -7,7 +7,7 @@ public class UnityEngine_AnimationWrap
     // RVA: 0x1EF2D34
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Animation), typeof(Behaviour));
+        L.BeginClass(typeof(Animation), typeof(Behaviour), null);
         L.RegFunction("Stop", Stop);
         L.RegFunction("Rewind", Rewind);
         L.RegFunction("Sample", Sample);

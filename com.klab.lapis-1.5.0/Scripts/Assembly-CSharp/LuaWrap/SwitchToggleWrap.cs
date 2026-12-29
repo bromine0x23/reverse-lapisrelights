@@ -9,7 +9,7 @@ public class SwitchToggleWrap
     // RVA: 0x1ACE37C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SwitchToggle), typeof(Toggle));
+        L.BeginClass(typeof(SwitchToggle), typeof(Toggle), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("graphicOff", get_graphicOff, set_graphicOff);

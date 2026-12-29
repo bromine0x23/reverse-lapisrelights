@@ -9,7 +9,7 @@ public class MoveCurveWrap
     // RVA: 0x169F9B8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(MoveCurve), typeof(UnityEngine.ScriptableObject));
+        L.BeginClass(typeof(MoveCurve), typeof(UnityEngine.ScriptableObject), null);
         L.RegFunction("Move", Move);
         L.RegFunction("Duration", Duration);
         L.RegFunction("New", _CreateMoveCurve);

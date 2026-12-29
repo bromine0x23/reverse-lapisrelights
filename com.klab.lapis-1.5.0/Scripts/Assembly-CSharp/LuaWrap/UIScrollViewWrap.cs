@@ -12,7 +12,7 @@ public class UIScrollViewWrap
     // RVA: 0x1B3DD30
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIScrollView), typeof(UnityEngine.EventSystems.UIBehaviour));
+        L.BeginClass(typeof(UIScrollView), typeof(UnityEngine.EventSystems.UIBehaviour), null);
         L.RegFunction("SetUIScrollParent", SetUIScrollParent);
         L.RegFunction("IsDragging", IsDragging);
         L.RegFunction("GraphicUpdateComplete", GraphicUpdateComplete);

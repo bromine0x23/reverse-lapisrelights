@@ -40,7 +40,7 @@ namespace Jackpot.Sqlite
         }
 
         // RVA: 0x16BA564
-        public void Open(string path, int flags = 6, string zVfs)
+        public void Open(string path, int flags = 6, string zVfs = null)
         {
             byte[] filename = SQLiteUtil.ToUtf8(path, true);
             byte[] zVfs2 = SQLiteUtil.ToUtf8(zVfs, true);

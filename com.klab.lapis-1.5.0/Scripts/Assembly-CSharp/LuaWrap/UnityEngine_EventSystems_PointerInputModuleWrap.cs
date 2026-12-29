@@ -8,7 +8,7 @@ public class UnityEngine_EventSystems_PointerInputModuleWrap
     // RVA: 0x24AAD48
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(PointerInputModule), typeof(BaseInputModule));
+        L.BeginClass(typeof(PointerInputModule), typeof(BaseInputModule), null);
         L.RegFunction("IsPointerOverGameObject", IsPointerOverGameObject);
         L.RegFunction("ToString", ToString);
         L.RegFunction("__eq", op_Equality);

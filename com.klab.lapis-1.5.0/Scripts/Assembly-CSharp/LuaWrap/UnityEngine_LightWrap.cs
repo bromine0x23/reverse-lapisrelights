@@ -9,7 +9,7 @@ public class UnityEngine_LightWrap
     // RVA: 0x270237C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Light), typeof(Behaviour));
+        L.BeginClass(typeof(Light), typeof(Behaviour), null);
         L.RegFunction("Reset", Reset);
         L.RegFunction("AddCommandBuffer", AddCommandBuffer);
         L.RegFunction("AddCommandBufferAsync", AddCommandBufferAsync);

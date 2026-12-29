@@ -7,7 +7,7 @@ public class UIControllsWrap
     // RVA: 0x19D09E4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIControlls), typeof(UIView));
+        L.BeginClass(typeof(UIControlls), typeof(UIView), null);
         L.RegFunction("AutoPlay", AutoPlay);
         L.RegFunction("Skip", Skip);
         L.RegFunction("SkipAll", SkipAll);

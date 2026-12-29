@@ -8,7 +8,7 @@ public class UnityEngine_AnimatorWrap
     // RVA: 0x1F09890
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Animator), typeof(Behaviour));
+        L.BeginClass(typeof(Animator), typeof(Behaviour), null);
         L.RegFunction("GetFloat", GetFloat);
         L.RegFunction("SetFloat", SetFloat);
         L.RegFunction("GetBool", GetBool);

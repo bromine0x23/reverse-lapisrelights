@@ -7,7 +7,7 @@ public class PiplineSettingWrap
     // RVA: 0x1534A20
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(PiplineSetting), typeof(EffectSetting<PiplineSetting>));
+        L.BeginClass(typeof(PiplineSetting), typeof(EffectSetting<PiplineSetting>), null);
         L.RegFunction("Clone", Clone);
         L.RegFunction("New", _CreatePiplineSetting);
         L.RegFunction("__tostring", ToLua.op_ToString);

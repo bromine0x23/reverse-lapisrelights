@@ -15,7 +15,7 @@ public class LuaDebugSupportWrap
     // RVA: 0x2288038
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(LuaDebugSupport), typeof(MonoBehaviour));
+        L.BeginClass(typeof(LuaDebugSupport), typeof(MonoBehaviour), null);
         L.RegFunction("GetInstance", GetInstance);
         L.RegFunction("StartDebug", StartDebug);
         L.RegFunction("__eq", op_Equality);

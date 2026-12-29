@@ -9,7 +9,7 @@ public class Oz_ActorModule_AvatarPartWrap
     // RVA: 0x208D41C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AvatarPart), typeof(object));
+        L.BeginClass(typeof(AvatarPart), typeof(object), null);
         L.RegFunction("Build", Build);
         L.RegFunction("FindRenderer", FindRenderer);
         L.RegFunction("Equip", Equip);

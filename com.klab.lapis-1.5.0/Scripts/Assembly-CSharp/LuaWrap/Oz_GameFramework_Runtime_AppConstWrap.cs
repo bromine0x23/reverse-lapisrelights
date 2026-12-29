@@ -9,7 +9,7 @@ public class Oz_GameFramework_Runtime_AppConstWrap
     // RVA: 0x209FB58
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AppConst), typeof(UnityEngine.ScriptableObject));
+        L.BeginClass(typeof(AppConst), typeof(UnityEngine.ScriptableObject), null);
         L.RegFunction("New", _CreateOz_GameFramework_Runtime_AppConst);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

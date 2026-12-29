@@ -9,7 +9,7 @@ public class Oz_ActorModule_EnemyWrap
     // RVA: 0x20904C4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Enemy), null);
+        L.BeginClass(typeof(Enemy), null, null);
         L.RegFunction("Build", Build);
         L.RegFunction("Create", Create);
         L.RegFunction("Destroy", Destroy);

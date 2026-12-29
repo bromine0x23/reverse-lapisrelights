@@ -9,7 +9,7 @@ public class UnityEngine_Playables_PlayableDirectorWrap
     // RVA: 0x27BFC48
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(PlayableDirector), typeof(Behaviour));
+        L.BeginClass(typeof(PlayableDirector), typeof(Behaviour), null);
         L.RegFunction("DeferredEvaluate", DeferredEvaluate);
         L.RegFunction("Play", Play);
         L.RegFunction("SetGenericBinding", SetGenericBinding);

@@ -7,7 +7,7 @@ public class NoHeelWrap
     // RVA: 0x16A1608
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(NoHeel), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(NoHeel), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("noHeel", get_noHeel, set_noHeel);

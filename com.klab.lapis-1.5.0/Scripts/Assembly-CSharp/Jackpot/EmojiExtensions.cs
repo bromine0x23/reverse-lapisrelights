@@ -4,6 +4,8 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Text;
+using System.Globalization;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -33,8 +35,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19E31A4
-        [Extension]
-        public static bool HasEmoji(string source)
+        public static bool HasEmoji(this string source)
         {
                         TextElementEnumerator textElementEnumerator = StringInfo.GetTextElementEnumerator(source);
                         while (textElementEnumerator.MoveNext())
@@ -49,8 +50,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19E3260
-        [Extension]
-        public static string RejectEmoji(string source)
+        public static string RejectEmoji(this string source)
         {
                         StringBuilder stringBuilder = new StringBuilder();
                         TextElementEnumerator textElementEnumerator = StringInfo.GetTextElementEnumerator(source);

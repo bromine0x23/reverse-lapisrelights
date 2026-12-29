@@ -8,7 +8,7 @@ public class UIWalkingLanternWrap
     // RVA: 0x189C770
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIWalkingLantern), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UIWalkingLantern), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("child", get_child, set_child);

@@ -12,7 +12,7 @@ public class DragGestureWrap
     // RVA: 0x1744E58
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(DragGesture), typeof(ContinuousGesture));
+        L.BeginClass(typeof(DragGesture), typeof(ContinuousGesture), null);
         L.RegFunction("New", _CreateDragGesture);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("DeltaMove", get_DeltaMove, null);
@@ -98,7 +98,7 @@ public class TapGestureWrap
     // RVA: 0x1444A70
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(TapGesture), typeof(DiscreteGesture));
+        L.BeginClass(typeof(TapGesture), typeof(DiscreteGesture), null);
         L.RegFunction("New", _CreateTapGesture);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("Taps", get_Taps, null);

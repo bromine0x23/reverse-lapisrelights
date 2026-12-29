@@ -8,7 +8,7 @@ public class ScenarioLanguageWrap
     // RVA: 0x1B85F94
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScenarioLanguage), typeof(Module));
+        L.BeginClass(typeof(ScenarioLanguage), typeof(Module), null);
         L.RegFunction("Init", Init);
         L.RegFunction("Remove", Remove);
         L.RegFunction("Get", Get);

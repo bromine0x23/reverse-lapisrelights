@@ -8,7 +8,7 @@ public class Jackpot_Billing_PrePurchaseProductWrap
     // RVA: 0x16C1794
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(PrePurchaseProduct), typeof(object));
+        L.BeginClass(typeof(PrePurchaseProduct), typeof(object), null);
         L.RegFunction("New", _CreateJackpot_Billing_PrePurchaseProduct);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("Id", get_Id, set_Id);

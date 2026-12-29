@@ -6,6 +6,8 @@
 
 using System;
 
+using System.Collections.Generic;
+
 namespace Jackpot.Extensions
 {
     public delegate string NamedFormatDelegate(string prefix, string formatString, Dictionary<string, string> source);

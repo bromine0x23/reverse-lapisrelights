@@ -8,7 +8,7 @@ public class ReferenceRootWrap
     // RVA: 0x1B7689C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ReferenceRoot), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(ReferenceRoot), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("CollectRefrence", CollectRefrence);
         L.RegFunction("Put", Put);
         L.RegFunction("Get", Get);

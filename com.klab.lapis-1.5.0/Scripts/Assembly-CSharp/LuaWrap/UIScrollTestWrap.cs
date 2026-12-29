@@ -10,7 +10,7 @@ public class UIScrollTestWrap
     // RVA: 0x1B277F4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIScrollTest), typeof(UnityEngine.EventSystems.UIBehaviour));
+        L.BeginClass(typeof(UIScrollTest), typeof(UnityEngine.EventSystems.UIBehaviour), null);
         L.RegFunction("IsActive", IsActive);
         L.RegFunction("StopMovement", StopMovement);
         L.RegFunction("OnScroll", OnScroll);
@@ -313,13 +313,13 @@ public class UIScrollTestWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                UIScrollTest.OnChanged arg0 = DelegateTraits<UIScrollTest.OnChanged>.Create(func);
+                UIScrollTest.OnChanged arg0 = (UIScrollTest.OnChanged)DelegateTraits<UIScrollTest.OnChanged>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                UIScrollTest.OnChanged arg0 = DelegateTraits<UIScrollTest.OnChanged>.Create(func, table);
+                UIScrollTest.OnChanged arg0 = (UIScrollTest.OnChanged)DelegateTraits<UIScrollTest.OnChanged>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;

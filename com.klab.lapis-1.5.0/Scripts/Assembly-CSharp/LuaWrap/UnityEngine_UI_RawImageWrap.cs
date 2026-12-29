@@ -9,7 +9,7 @@ public class UnityEngine_UI_RawImageWrap
     // RVA: 0x21A86D4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RawImage), typeof(MaskableGraphic));
+        L.BeginClass(typeof(RawImage), typeof(MaskableGraphic), null);
         L.RegFunction("SetNativeSize", SetNativeSize);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

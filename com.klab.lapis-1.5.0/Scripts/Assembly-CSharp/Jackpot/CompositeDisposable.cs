@@ -24,12 +24,11 @@ namespace Jackpot
         public int Count { get { return disposables.Count; } }
         public bool IsReadOnly { get { return false; } }
 
-
         // RVA: 0x1789694
         public CompositeDisposable()
         {
                         disposables = new List<IDisposable>();
-                        disposed = false;
+                        IsDisposed = false;
         }
 
         // RVA: 0x178970C
@@ -56,23 +55,23 @@ namespace Jackpot
         public CompositeDisposable(int capacity)
         {
                         disposables = new List<IDisposable>(capacity);
-                        disposed = false;
+                        IsDisposed = false;
         }
 
         // RVA: 0x1789B5C
         ~CompositeDisposable()
         {
-                        if (!disposed)
+                        if (!IsDisposed)
                         {
                             Clear();
-                            disposed = true;
+                            IsDisposed = true;
                         }
         }
 
         // RVA: 0x178996C
         public void Add(IDisposable item)
         {
-                        if (disposed)
+                        if (IsDisposed)
                         {
                             item.Dispose();
                         }
@@ -114,13 +113,13 @@ namespace Jackpot
         // RVA: 0x1789BD8
         public void Dispose()
         {
-                        if (disposed)
+                        if (IsDisposed)
                         {
                             return;
                         }
 
                         Clear();
-                        disposed = true;
+                        IsDisposed = true;
         }
 
         // RVA: 0x1789EC4
@@ -130,7 +129,7 @@ namespace Jackpot
         }
 
         // RVA: 0x1789F50
-        private IEnumerator System.Collections.IEnumerable.GetEnumerator()
+        IEnumerator System.Collections.IEnumerable.GetEnumerator()
         {
                         return GetEnumerator();
         }

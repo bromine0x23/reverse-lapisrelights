@@ -41,10 +41,7 @@ namespace Oz.GameKit.Version
         // RVA: 0x1887F9C
         public override void Enter(eProcedure previousState)
         {
-            if (m_VersionControl.onUpdateBegin != null)
-            {
-                m_VersionControl.onUpdateBegin();
-            }
+            m_VersionControl.OnBeginUpdate();
 
             DownloadManager.onDownloadProgress += OnDownloadProgress;
             DownloadManager.onDownloadResume += OnDownloadResume;
@@ -126,7 +123,7 @@ namespace Oz.GameKit.Version
         // RVA: 0x1888F68
         public override void Update()
         {
-            if (m_TaskHandles.Count != 0 && !m_bNotWifiDownload && NetworkUtil.IsCarrier())
+            if (m_TaskHandles.Count != 0 && !m_bNotWifiDownload && NetworkUtil.IsCarrier)
             {
                 OnUpdateChangeCarrierDataNetwork();
             }
@@ -136,21 +133,18 @@ namespace Oz.GameKit.Version
         {
             if (updateList.Count < 1)
             {
-                if (m_VersionControl.onUpdateSuccess != null)
-                {
-                    m_VersionControl.onUpdateSuccess();
-                }
+                m_VersionControl.OnUpdateSuccess();
                 return;
             }
 
-            m_bNotWifiDownload = NetworkUtil.IsCarrier();
+            m_bNotWifiDownload = NetworkUtil.IsCarrier;
 
             if (KcAppSetting.UseSecrityAsset)
             {
                 string[] hashes = updateList.Select(t => ((IPackageInfoKc)t).ShortHash).ToArray();
                 Dispatcher.Instance.AddCSharpObserver(
                     Dispatcher.EventType.GetAssetUrl,
-                    new Dispatcher.CshapreMessage(this, OnAssetUrlsResponse));
+                    new Dispatcher.CshapreMessage(OnAssetUrlsResponse));
                 NetworkManager.GrpcGate.SendPackUrlRequest(hashes, VersionControl.ResVersion);
                 return;
             }
@@ -240,10 +234,7 @@ namespace Oz.GameKit.Version
             m_RetryCount = 0;
             m_FinishedPackageName.Clear();
 
-            if (m_VersionControl.onUpdateSuccess != null)
-            {
-                m_VersionControl.onUpdateSuccess();
-            }
+            m_VersionControl.OnUpdateSuccess();
         }
 
         // RVA: 0x18883F8
@@ -255,10 +246,7 @@ namespace Oz.GameKit.Version
             }
             m_TaskHandles.Clear();
 
-            if (m_VersionControl.onUpdateFailed != null)
-            {
-                m_VersionControl.onUpdateFailed();
-            }
+            m_VersionControl.OnUpdateFailure();
         }
 
         // RVA: 0x1888FE0

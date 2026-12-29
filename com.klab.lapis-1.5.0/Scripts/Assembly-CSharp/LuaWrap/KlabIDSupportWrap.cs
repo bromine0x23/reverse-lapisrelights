@@ -12,7 +12,7 @@ public class KlabIDSupportWrap
     // RVA: 0x1330B6C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(KlabIDSupport), typeof(BasePlatformSupport<KlabIDSupport>));
+        L.BeginClass(typeof(KlabIDSupport), typeof(BasePlatformSupport<KlabIDSupport>), null);
         L.RegFunction("Initialize", Initialize);
         L.RegFunction("GetKlabIdAccount", GetKlabIdAccount);
         L.RegFunction("Abort", Abort);

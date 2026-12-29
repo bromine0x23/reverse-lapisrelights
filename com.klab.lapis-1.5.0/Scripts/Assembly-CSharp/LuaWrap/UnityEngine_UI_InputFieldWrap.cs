@@ -9,7 +9,7 @@ public class UnityEngine_UI_InputFieldWrap
     // RVA: 0x1D1BF34
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(InputField), typeof(Selectable));
+        L.BeginClass(typeof(InputField), typeof(Selectable), null);
         L.RegFunction("SetTextWithoutNotify", SetTextWithoutNotify);
         L.RegFunction("MoveTextEnd", MoveTextEnd);
         L.RegFunction("MoveTextStart", MoveTextStart);

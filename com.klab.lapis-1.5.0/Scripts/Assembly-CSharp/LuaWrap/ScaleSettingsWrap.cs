@@ -7,7 +7,7 @@ public class ScaleSettingsWrap
     // RVA: 0x1B78E88
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScaleSettings), typeof(UnityEngine.ScriptableObject));
+        L.BeginClass(typeof(ScaleSettings), typeof(UnityEngine.ScriptableObject), null);
         L.RegFunction("New", _CreateScaleSettings);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

@@ -8,7 +8,7 @@ public class UnityEngine_PlayerPrefsWrap
     // RVA: 0x27C2710
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(PlayerPrefs), typeof(object));
+        L.BeginClass(typeof(PlayerPrefs), typeof(object), null);
         L.RegFunction("New", _CreateUnityEngine_PlayerPrefs);
         L.RegFunction("SetInt", SetInt);
         L.RegFunction("GetInt", GetInt);

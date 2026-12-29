@@ -34,7 +34,7 @@ namespace Oz.Timeline
             int clipIndex = 0;
             foreach (TimelineClip clip in GetClips())
             {
-                LipsyncAsset asset = (LipsyncAsset)clip.asset;
+                LipsyncAsset asset = clip.asset as LipsyncAsset;
                 asset.ClipIdx = clipIndex++;
                 asset.Mixer = behaviour;
             }

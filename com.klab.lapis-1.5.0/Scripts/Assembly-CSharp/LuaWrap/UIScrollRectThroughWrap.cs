@@ -10,7 +10,7 @@ public class UIScrollRectThroughWrap
     // RVA: 0x1737EC8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIScrollRectThrough), typeof(ScrollRect));
+        L.BeginClass(typeof(UIScrollRectThrough), typeof(ScrollRect), null);
         L.RegFunction("SetEventParent", SetEventParent);
         L.RegFunction("OnBeginDrag", OnBeginDrag);
         L.RegFunction("OnDrag", OnDrag);

@@ -10,7 +10,7 @@ public class TMPro_TextMeshProUGUIWrap
     // RVA: 0x1443F04
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(TextMeshProUGUI), typeof(TMP_Text));
+        L.BeginClass(typeof(TextMeshProUGUI), typeof(TMP_Text), null);
         L.RegFunction("ComputeMarginSize", ComputeMarginSize);
         L.RegFunction("CalculateLayoutInputHorizontal", CalculateLayoutInputHorizontal);
         L.RegFunction("CalculateLayoutInputVertical", CalculateLayoutInputVertical);

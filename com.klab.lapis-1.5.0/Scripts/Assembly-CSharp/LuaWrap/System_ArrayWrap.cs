@@ -8,7 +8,7 @@ public class System_ArrayWrap
     // RVA: 0x1AD71E0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Array), typeof(object));
+        L.BeginClass(typeof(Array), typeof(object), null);
         L.RegFunction(".geti", get_Item);
         L.RegFunction(".seti", set_Item);
         L.RegFunction("ToTable", ToTable);

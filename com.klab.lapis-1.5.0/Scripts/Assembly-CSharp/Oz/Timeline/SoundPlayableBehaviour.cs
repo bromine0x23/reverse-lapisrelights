@@ -70,6 +70,7 @@ namespace Oz.Timeline
         // RVA: 0x13DC46C
         public SoundPlayableBehaviour()
         {
+            lastEventName = string.Empty;
         }
     }
 }

@@ -25,8 +25,7 @@ namespace Jackpot.Network
         private static AndroidJavaProxy listener;
         private string taskId;
         private long totalBytesToReceive;
-        private Connection Connection { get; private set; }
-
+        private Connection Connection { get; set; }
 
         // RVA: 0x1E925D8
         public static void Init()

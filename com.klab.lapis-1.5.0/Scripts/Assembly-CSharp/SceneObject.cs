@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using SeanLib.Core;
 using UnityEngine;
 using ServiceTools.Reflect;
 using UnityEngine.SceneManagement;
@@ -14,14 +15,23 @@ using UnityEngine.SceneManagement;
 [Serializable]
 public class SceneObject
 {
+    [InspectorPlus.ReadOnly, Header("Hierarchy"), InspectorPlus.Line(InspectorPlus.Line.LineType.Normal)]
     public string Name;
+    [InspectorPlus.ReadOnly]
     public string ChildPath;
+    [InspectorPlus.ReadOnly]
     public string Root;
+    [InspectorPlus.ReadOnly]
     public int Depth;
+    [InspectorPlus.ReadOnly]
     public SceneObjectState state;
+    [InspectorPlus.ReadOnly]
     public string RefType;
+    [Header("AssetData"), InspectorPlus.Line(InspectorPlus.Line.LineType.Normal)]
     public string AssetPath;
+    [InspectorPlus.GUID]
     public string GUID;
+    [Header("Transform"), InspectorPlus.Line(InspectorPlus.Line.LineType.Normal)]
     public Vector3 LocalPostion;
     public Quaternion LocalRotation;
     public Vector3 LocalScale;
@@ -29,7 +39,9 @@ public class SceneObject
     public Quaternion Rotation;
     public Vector3 Scale;
     public bool Active;
+    [Header("Control"), InspectorPlus.Line(InspectorPlus.Line.LineType.Normal)]
     public bool OverrideTransform;
+    [Tooltip("运行时绑定：这个场景对象需要在运行时根据逻辑动态绑定")]
     public bool RuntimeBind;
 
     // RVA: 0x1948988

@@ -12,7 +12,7 @@ public class RedDotNodeWrap
     // RVA: 0x1B71CF8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RedDotNode), typeof(object));
+        L.BeginClass(typeof(RedDotNode), typeof(object), null);
         L.RegFunction("GetOrAddChild", GetOrAddChild);
         L.RegFunction("RemoveChild", RemoveChild);
         L.RegFunction("RemoveAllChild", RemoveAllChild);

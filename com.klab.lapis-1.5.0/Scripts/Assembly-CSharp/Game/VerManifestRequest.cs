@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -28,29 +22,53 @@ namespace Game
         private string platform_;
         public const int LangFieldNumber = 2;
         private string lang_;
-        public static MessageParser<VerManifestRequest> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public string Platform { get; set; }
-        public string Lang { get; set; }
-
-        // RVA: 0x19297A4
-        public static MessageParser<VerManifestRequest> get_Parser()
+        public static MessageParser<VerManifestRequest> Parser
         {
-            return _parser;
+            // RVA: 0x19297A4
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x192980C
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[6];
+            }
+        }
+        public string Platform
+        {
+            // RVA: 0x1929A88
+            get
+            {
+                return platform_;
+            }
+            // RVA: 0x1929A90
+            set
+            {
+                platform_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string Lang
+        {
+            // RVA: 0x1929B00
+            get
+            {
+                return lang_;
+            }
+            // RVA: 0x1929B08
+            set
+            {
+                lang_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
         }
 
-        // RVA: 0x192980C
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[6];
-        }
-
-        // RVA: 0x1929928
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1929928
+            get { return Descriptor; }
         }
 
         // RVA: 0x1929984
@@ -75,30 +93,6 @@ namespace Game
         public VerManifestRequest Clone()
         {
             return new VerManifestRequest(this);
-        }
-
-        // RVA: 0x1929A88
-        public string get_Platform()
-        {
-            return platform_;
-        }
-
-        // RVA: 0x1929A90
-        public void set_Platform(string value)
-        {
-            platform_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1929B00
-        public string get_Lang()
-        {
-            return lang_;
-        }
-
-        // RVA: 0x1929B08
-        public void set_Lang(string value)
-        {
-            lang_ = ProtoPreconditions.CheckNotNull(value, "value");
         }
 
         // RVA: 0x1929B78

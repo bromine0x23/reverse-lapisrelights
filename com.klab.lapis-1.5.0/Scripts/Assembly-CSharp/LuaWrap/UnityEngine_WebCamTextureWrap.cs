@@ -8,7 +8,7 @@ public class UnityEngine_WebCamTextureWrap
     // RVA: 0x24DE08C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(WebCamTexture), typeof(Texture));
+        L.BeginClass(typeof(WebCamTexture), typeof(Texture), null);
         L.RegFunction("Play", Play);
         L.RegFunction("Pause", Pause);
         L.RegFunction("Stop", Stop);

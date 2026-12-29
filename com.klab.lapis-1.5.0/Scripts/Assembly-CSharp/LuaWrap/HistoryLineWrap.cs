@@ -8,7 +8,7 @@ public class HistoryLineWrap
     // RVA: 0x180C52C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(HistoryLine), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(HistoryLine), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("RefreshData", RefreshData);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

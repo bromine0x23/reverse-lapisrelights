@@ -8,7 +8,7 @@ public class UnityEngine_CanvasWrap
     // RVA: 0x23D2214
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Canvas), typeof(Behaviour));
+        L.BeginClass(typeof(Canvas), typeof(Behaviour), null);
         L.RegFunction("GetDefaultCanvasMaterial", GetDefaultCanvasMaterial);
         L.RegFunction("GetETC1SupportedCanvasMaterial", GetETC1SupportedCanvasMaterial);
         L.RegFunction("ForceUpdateCanvases", ForceUpdateCanvases);
@@ -625,7 +625,7 @@ public class UnityEngine_CanvasWrap
     {
         try
         {
-            if (LuaDLL.lua_isuserdata(L, 2))
+            if (LuaDLL.lua_isuserdata(L, 2) != 0)
             {
                 EventObject ev = ToLua.ToObject(L, 2) as EventObject;
                 if (ev != null)
@@ -660,7 +660,7 @@ public class UnityEngine_CanvasWrap
     {
         try
         {
-            if (LuaDLL.lua_isuserdata(L, 2))
+            if (LuaDLL.lua_isuserdata(L, 2) != 0)
             {
                 EventObject ev = ToLua.ToObject(L, 2) as EventObject;
                 if (ev != null)
@@ -687,13 +687,13 @@ public class UnityEngine_CanvasWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                Canvas.WillRenderCanvases arg0 = DelegateTraits<Canvas.WillRenderCanvases>.Create(func);
+                Canvas.WillRenderCanvases arg0 = (Canvas.WillRenderCanvases)DelegateTraits<Canvas.WillRenderCanvases>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                Canvas.WillRenderCanvases arg0 = DelegateTraits<Canvas.WillRenderCanvases>.Create(func, table);
+                Canvas.WillRenderCanvases arg0 = (Canvas.WillRenderCanvases)DelegateTraits<Canvas.WillRenderCanvases>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;

@@ -11,7 +11,7 @@ public class Jigbox_Components_TextViewWrap
     // RVA: 0x1EDEBE8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(TextView), typeof(MaskableGraphic));
+        L.BeginClass(typeof(TextView), typeof(MaskableGraphic), null);
         L.RegFunction("AddOverflowEvent", AddOverflowEvent);
         L.RegFunction("AddTextParseErrorEvent", AddTextParseErrorEvent);
         L.RegFunction("SetInitializer", SetInitializer);

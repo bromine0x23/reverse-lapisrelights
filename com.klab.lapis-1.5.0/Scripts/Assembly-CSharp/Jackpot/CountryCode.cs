@@ -265,18 +265,21 @@ namespace Jackpot
         private readonly string iso3166P1Alpha2;
         private readonly string iso3166P1Alpha3;
         public int Lcid { get { return Value; } }
-        public string Iso3166P1Alpha2 { get { return iso3166P1Alpha2; } }
-        public string Iso3166P1Alpha3 { get { return iso3166P1Alpha3; } }
-        // RVA: 0x178A8D0
-        public string get_Iso3166P1Alpha2()
+        public string Iso3166P1Alpha2
         {
-            return iso3166P1Alpha2;
+            // RVA: 0x178A8D0
+            get
+            {
+                return iso3166P1Alpha2;
+            }
         }
-
-        // RVA: 0x178A8D8
-        public string get_Iso3166P1Alpha3()
+        public string Iso3166P1Alpha3
         {
-            return iso3166P1Alpha3;
+            // RVA: 0x178A8D8
+            get
+            {
+                return iso3166P1Alpha3;
+            }
         }
 
         // RVA: 0x178A8E0

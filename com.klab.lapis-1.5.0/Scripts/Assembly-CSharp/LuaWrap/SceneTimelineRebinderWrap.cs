@@ -8,7 +8,7 @@ public class SceneTimelineRebinderWrap
     // RVA: 0x194D588
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SceneTimelineRebinder), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(SceneTimelineRebinder), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("ReKey", ReKey);
         L.RegFunction("Rebind", Rebind);
         L.RegFunction("RebindManually", RebindManually);

@@ -12,22 +12,27 @@ public class GUIDHelper
 // RVA: 0x194EC60
 	public static string GuidTo16String(Guid guid)
 	{
-		return null;
+		unchecked
+		{
+			long product = 1;
+			foreach (byte b in guid.ToByteArray()) product *= b + 1;
+			return string.Format("{0:x}", product - DateTime.Now.Ticks);
+		}
 	}
 // RVA: 0x194ED88
 	public static long GuidToLongID(Guid guid)
 	{
-		return default(long);
+		return BitConverter.ToInt64(guid.ToByteArray(), 0);
 	}
 // RVA: 0x194EE14
 	public static long Identity()
 	{
-		return default(long);
+		return GuidToLongID(Guid.NewGuid());
 	}
 // RVA: 0x194EECC
 	public static string NewGUID()
 	{
-		return null;
+		return Guid.NewGuid().ToString();
 	}
 // RVA: 0x194EF4C
 	public GUIDHelper()

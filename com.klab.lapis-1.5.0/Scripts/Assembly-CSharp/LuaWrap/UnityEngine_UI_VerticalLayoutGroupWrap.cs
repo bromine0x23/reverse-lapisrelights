@@ -9,7 +9,7 @@ public class UnityEngine_UI_VerticalLayoutGroupWrap
     // RVA: 0x24CABDC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(VerticalLayoutGroup), typeof(HorizontalOrVerticalLayoutGroup));
+        L.BeginClass(typeof(VerticalLayoutGroup), typeof(HorizontalOrVerticalLayoutGroup), null);
         L.RegFunction("CalculateLayoutInputHorizontal", CalculateLayoutInputHorizontal);
         L.RegFunction("CalculateLayoutInputVertical", CalculateLayoutInputVertical);
         L.RegFunction("SetLayoutHorizontal", SetLayoutHorizontal);

@@ -9,7 +9,7 @@ public class UnityEngine_TransformWrap
     // RVA: 0x1704F30
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Transform), typeof(Component));
+        L.BeginClass(typeof(Transform), typeof(Component), null);
         L.RegFunction("SetParent", SetParent);
         L.RegFunction("SetPositionAndRotation", SetPositionAndRotation);
         L.RegFunction("Translate", Translate);

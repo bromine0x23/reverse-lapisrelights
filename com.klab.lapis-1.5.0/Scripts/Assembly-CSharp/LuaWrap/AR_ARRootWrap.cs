@@ -8,7 +8,7 @@ public class AR_ARRootWrap
     // RVA: 0x1631914
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ARRoot), typeof(ModuleManager));
+        L.BeginClass(typeof(ARRoot), typeof(ModuleManager), null);
         L.RegFunction("ARReset", ARReset);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

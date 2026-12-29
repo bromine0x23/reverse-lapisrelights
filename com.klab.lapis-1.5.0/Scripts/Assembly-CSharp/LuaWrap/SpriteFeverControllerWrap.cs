@@ -8,7 +8,7 @@ public class SpriteFeverControllerWrap
     // RVA: 0x1D736EC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SpriteFeverController), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(SpriteFeverController), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("SetFever", SetFever);
         L.RegFunction("PlayFeverEffect", PlayFeverEffect);
         L.RegFunction("__eq", op_Equality);

@@ -8,7 +8,7 @@ public class ImageDownloaderWrap
     // RVA: 0x175BF84
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ImageDownloader), typeof(MonoBehaviour));
+        L.BeginClass(typeof(ImageDownloader), typeof(MonoBehaviour), null);
         L.RegFunction("Download", Download);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

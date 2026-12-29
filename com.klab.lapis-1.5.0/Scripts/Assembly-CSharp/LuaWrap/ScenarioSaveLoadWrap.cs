@@ -8,7 +8,7 @@ public class ScenarioSaveLoadWrap
     // RVA: 0x1B8A48C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScenarioSaveLoad), typeof(Module));
+        L.BeginClass(typeof(ScenarioSaveLoad), typeof(Module), null);
         L.RegFunction("RegistEvent", RegistEvent);
         L.RegFunction("UnRegistEvent", UnRegistEvent);
         L.RegFunction("AddCheckPoint", AddCheckPoint);

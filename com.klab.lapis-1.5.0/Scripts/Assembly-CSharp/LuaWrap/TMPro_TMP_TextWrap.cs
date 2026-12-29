@@ -10,7 +10,7 @@ public class TMPro_TMP_TextWrap
     // RVA: 0x1EC6470
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(TMP_Text), typeof(MaskableGraphic));
+        L.BeginClass(typeof(TMP_Text), typeof(MaskableGraphic), null);
         L.RegFunction("ForceMeshUpdate", ForceMeshUpdate);
         L.RegFunction("UpdateGeometry", UpdateGeometry);
         L.RegFunction("UpdateVertexData", UpdateVertexData);

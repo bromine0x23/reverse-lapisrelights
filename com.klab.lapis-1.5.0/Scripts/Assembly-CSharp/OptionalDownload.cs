@@ -49,18 +49,18 @@ public class OptionalDownload : MonoBehaviour
 
     private void Start()
     {
-        DownloadManager.OnDownloadSuccess += OnDownloadSuccess;
-        DownloadManager.OnDownloadProgress += OnDownloadProgress;
-        DownloadManager.OnDownloadResume += OnDownloadResume;
-        DownloadManager.OnDownloadFailure += OnDownloadError;
+        DownloadManager.onDownloadSuccess += OnDownloadSuccess;
+        DownloadManager.onDownloadProgress += OnDownloadProgress;
+        DownloadManager.onDownloadResume += OnDownloadResume;
+        DownloadManager.onDownloadFailure += OnDownloadError;
     }
 
     private void OnDestroy()
     {
-        DownloadManager.OnDownloadSuccess -= OnDownloadSuccess;
-        DownloadManager.OnDownloadProgress -= OnDownloadProgress;
-        DownloadManager.OnDownloadResume -= OnDownloadResume;
-        DownloadManager.OnDownloadFailure -= OnDownloadError;
+        DownloadManager.onDownloadSuccess -= OnDownloadSuccess;
+        DownloadManager.onDownloadProgress -= OnDownloadProgress;
+        DownloadManager.onDownloadResume -= OnDownloadResume;
+        DownloadManager.onDownloadFailure -= OnDownloadError;
     }
 
     public void Update()

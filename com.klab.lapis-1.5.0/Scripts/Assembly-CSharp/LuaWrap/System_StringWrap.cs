@@ -8,7 +8,7 @@ public class System_StringWrap
     // RVA: 0x1E8184C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(string), typeof(object));
+        L.BeginClass(typeof(string), typeof(object), null);
         L.RegFunction("Equals", Equals);
         L.RegFunction("Clone", Clone);
         L.RegFunction("GetTypeCode", GetTypeCode);

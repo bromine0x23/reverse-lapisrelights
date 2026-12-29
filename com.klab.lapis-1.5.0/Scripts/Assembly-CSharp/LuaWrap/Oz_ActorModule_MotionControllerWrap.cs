@@ -11,7 +11,7 @@ public class Oz_ActorModule_MotionControllerWrap
     // RVA: 0x238B2E8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(MotionController), typeof(object));
+        L.BeginClass(typeof(MotionController), typeof(object), null);
         L.RegFunction("GetClipLength", GetClipLength);
         L.RegFunction("GetAllStateName", GetAllStateName);
         L.RegFunction("New", _CreateOz_ActorModule_MotionController);

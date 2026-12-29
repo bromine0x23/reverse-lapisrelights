@@ -9,7 +9,7 @@ public class Oz_Framework_EventListenerModule_EventListenerManagerWrap
     // RVA: 0x239A778
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(EventListenerManager), null);
+        L.BeginClass(typeof(EventListenerManager), null, null);
         L.RegFunction("AddUIListener", AddUIListener);
         L.RegFunction("RemoveUIListener", RemoveUIListener);
         L.RegFunction("AddToggleListener", AddToggleListener);

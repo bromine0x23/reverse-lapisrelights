@@ -9,7 +9,7 @@ public class UnityEngine_EventSystems_StandaloneInputModuleWrap
     // RVA: 0x24B0CC8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(StandaloneInputModule), typeof(PointerInputModule));
+        L.BeginClass(typeof(StandaloneInputModule), typeof(PointerInputModule), null);
         L.RegFunction("UpdateModule", UpdateModule);
         L.RegFunction("IsModuleSupported", IsModuleSupported);
         L.RegFunction("ShouldActivateModule", ShouldActivateModule);

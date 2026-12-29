@@ -7,6 +7,7 @@
 //  方法体来源于 libil2cpp.so 反汇编，RVA 标注在对应方法上。
 // =============================================================================
 
+using Oz.GameFramework.Runtime.Resource;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -128,7 +129,7 @@ namespace Oz.Framework.NetworkModule
                 }
 
                 // 需要登录的协议仅在 gRPC 连接且 playerId 已设置时发送
-                if (info.NeedLogin && (!(m_ctn_gate is GrpcConnector grpc) || grpc.m_playerId == 0))
+                if (info.NeedLogin && (!(m_ctn_gate is GrpcConnector grpc) || !grpc.IsLogin))
                 {
                     continue;
                 }
@@ -161,7 +162,7 @@ namespace Oz.Framework.NetworkModule
         {
             if (m_ctn_gate is GrpcConnector grpc)
             {
-                grpc.resVersion = ver;
+                grpc.SetResVersion(ver);
             }
         }
 
@@ -237,7 +238,7 @@ namespace Oz.Framework.NetworkModule
                     {
                         BootInfo bootInfo = BootInfo.ReadFromStream(stream);
                         if (bootInfo != null
-                            && bootInfo.TryGetNotice(VersionControl.NoticeKey, out NoticeInfo noticeInfo))
+                            && bootInfo.notice_list.Find(item => item.key == VersionControl.NoticeKey) is NoticeInfo noticeInfo)
                         {
                             serInfo.code = 0;
                             serInfo.news = noticeInfo.news;
@@ -400,7 +401,7 @@ namespace Oz.Framework.NetworkModule
             {
                 AssetRef prefab = ResourceManager.LoadSync(
                     "UIVersionControl/PanelMaintain", typeof(GameObject));
-                panel = Object.Instantiate(prefab.Asset as GameObject);
+                panel = UnityEngine.Object.Instantiate(prefab.Asset as GameObject);
 
                 AssetRef fontAsset = ResourceManager.LoadSync("Font/OzST", typeof(Font));
                 Font font = fontAsset.Asset as Font;
@@ -412,8 +413,8 @@ namespace Oz.Framework.NetworkModule
             }
             else
             {
-                panel = Object.Instantiate(
-                    Resources.Load("UIVersionControl/PanelMaintain", typeof(GameObject)));
+                panel = UnityEngine.Object.Instantiate(
+                    Resources.Load("UIVersionControl/PanelMaintain", typeof(GameObject))) as GameObject;
             }
 
             UIManager.AttachToLayer(panel, "LOADING");

@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -28,29 +22,53 @@ namespace Game
         private string packHash_;
         public const int SignedSegFieldNumber = 2;
         private string signedSeg_;
-        public static MessageParser<SignedURL> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public string PackHash { get; set; }
-        public string SignedSeg { get; set; }
-
-        // RVA: 0x19283AC
-        public static MessageParser<SignedURL> get_Parser()
+        public static MessageParser<SignedURL> Parser
         {
-            return _parser;
+            // RVA: 0x19283AC
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x1928414
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[3];
+            }
+        }
+        public string PackHash
+        {
+            // RVA: 0x1928690
+            get
+            {
+                return packHash_;
+            }
+            // RVA: 0x1928698
+            set
+            {
+                packHash_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string SignedSeg
+        {
+            // RVA: 0x1928708
+            get
+            {
+                return signedSeg_;
+            }
+            // RVA: 0x1928710
+            set
+            {
+                signedSeg_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
         }
 
-        // RVA: 0x1928414
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[3];
-        }
-
-        // RVA: 0x1928530
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1928530
+            get { return Descriptor; }
         }
 
         // RVA: 0x192858C
@@ -75,30 +93,6 @@ namespace Game
         public SignedURL Clone()
         {
             return new SignedURL(this);
-        }
-
-        // RVA: 0x1928690
-        public string get_PackHash()
-        {
-            return packHash_;
-        }
-
-        // RVA: 0x1928698
-        public void set_PackHash(string value)
-        {
-            packHash_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1928708
-        public string get_SignedSeg()
-        {
-            return signedSeg_;
-        }
-
-        // RVA: 0x1928710
-        public void set_SignedSeg(string value)
-        {
-            signedSeg_ = ProtoPreconditions.CheckNotNull(value, "value");
         }
 
         // RVA: 0x1928780

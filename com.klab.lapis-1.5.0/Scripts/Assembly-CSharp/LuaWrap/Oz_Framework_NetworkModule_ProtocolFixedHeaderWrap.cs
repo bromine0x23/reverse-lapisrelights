@@ -8,7 +8,7 @@ public class Oz_Framework_NetworkModule_ProtocolFixedHeaderWrap
     // RVA: 0x25B491C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ProtocolFixedHeader), typeof(Protocol));
+        L.BeginClass(typeof(ProtocolFixedHeader), typeof(Protocol), null);
         L.RegFunction("Pack", Pack);
         L.RegFunction("ParserOutput", ParserOutput);
         L.RegFunction("Parser", Parser);

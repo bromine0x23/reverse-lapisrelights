@@ -8,7 +8,7 @@ public class Kc_Config_KcAppSettingWrap
     // RVA: 0x132BC10
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(KcAppSetting), typeof(ScriptableObject));
+        L.BeginClass(typeof(KcAppSetting), typeof(ScriptableObject), null);
         L.RegFunction("GetCurrentLang", GetCurrentLang);
         L.RegFunction("GetSqlClientKey", GetSqlClientKey);
         L.RegFunction("New", _CreateKc_Config_KcAppSetting);

@@ -10,7 +10,7 @@ public class SeanLib_PostProcessV2_SeanPostProcessLayerWrap
     // RVA: 0x17CDEF0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SeanPostProcessLayer), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(SeanPostProcessLayer), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("OutputRT", OutputRT);
         L.RegFunction("SetRuntimeSetting", SetRuntimeSetting);
         L.RegFunction("OnPreRender", OnPreRender);

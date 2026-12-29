@@ -14,7 +14,7 @@ public class UIDragLoopScrollViewWrap
     // RVA: 0x19D8944
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIDragLoopScrollView), typeof(EventTrigger));
+        L.BeginClass(typeof(UIDragLoopScrollView), typeof(EventTrigger), null);
         L.RegFunction("SetScrollView", SetScrollView);
         L.RegFunction("OnBeginDrag", OnBeginDrag);
         L.RegFunction("OnDrag", OnDrag);

@@ -12,7 +12,7 @@ public class UITextPreferredWidthCalculatorWrap
 {
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UITextPreferredWidthCalculator), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UITextPreferredWidthCalculator), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -42,7 +42,7 @@ public class UIViewWrap
 {
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIView), typeof(Module));
+        L.BeginClass(typeof(UIView), typeof(Module), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -72,7 +72,7 @@ public class Oz_UI_GradientImageWrap
 {
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Oz.UI.GradientImage), typeof(UnityEngine.UI.Image));
+        L.BeginClass(typeof(Oz.UI.GradientImage), typeof(UnityEngine.UI.Image), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -102,7 +102,7 @@ public class Oz_UI_MaskableImageWrap
 {
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Oz.UI.MaskableImage), typeof(UnityEngine.UI.Image));
+        L.BeginClass(typeof(Oz.UI.MaskableImage), typeof(UnityEngine.UI.Image), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();

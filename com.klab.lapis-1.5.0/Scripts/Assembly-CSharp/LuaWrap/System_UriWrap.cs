@@ -6,7 +6,7 @@ public class System_UriWrap
     // RVA: 0x1EAF004
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Uri), typeof(object));
+        L.BeginClass(typeof(Uri), typeof(object), null);
         L.RegFunction("CheckHostName", CheckHostName);
         L.RegFunction("GetLeftPart", GetLeftPart);
         L.RegFunction("HexEscape", HexEscape);

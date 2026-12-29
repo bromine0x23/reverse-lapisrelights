@@ -8,7 +8,7 @@ public class BlueprintWrap
     // RVA: 0x199D874
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Blueprint), typeof(Module));
+        L.BeginClass(typeof(Blueprint), typeof(Module), null);
         L.RegFunction("Init", Init);
         L.RegFunction("LoadAssets", LoadAssets);
         L.RegFunction("CreateSceneComplete", CreateSceneComplete);

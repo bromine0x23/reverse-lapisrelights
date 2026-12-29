@@ -4,6 +4,9 @@
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
 // =============================================================================
 
+using System.IO;
+using Oz.Framework.NetworkModule;
+using Kc.Config;
 using System.Collections;
 using Oz.GameFramework.Runtime;
 using Oz.GameFramework.Runtime.Coroutines;
@@ -29,10 +32,7 @@ namespace Oz.GameKit.Version
         public override void Enter(eProcedure previousState)
         {
             m_RetryCount++;
-            if (m_VersionControl.onFetchVersionBegin != null)
-            {
-                m_VersionControl.onFetchVersionBegin();
-            }
+            m_VersionControl.OnBeginFetchVersion();
             m_Coroutine = CoroutineManager.StartCoroutine(Procedure());
         }
 
@@ -81,7 +81,7 @@ namespace Oz.GameKit.Version
         {
             Dispatcher.Instance.AddCSharpObserver(
                 Dispatcher.EventType.OnFetchVersion,
-                new Dispatcher.CshapreMessage(this, OnFetchVersionResponse));
+                new Dispatcher.CshapreMessage(OnFetchVersionResponse));
             NetworkManager.GrpcGate.FetchVersion();
             yield break;
         }
@@ -111,10 +111,7 @@ namespace Oz.GameKit.Version
                 }
             }
 
-            if (m_VersionControl != null && m_VersionControl.onFetchVersionFailed != null)
-            {
-                m_VersionControl.onFetchVersionFailed();
-            }
+            m_VersionControl?.OnFetchVersionFailed();
         }
     }
 }

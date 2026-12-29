@@ -10,7 +10,7 @@ public class Oz_ActorModule_ModelSystemWrap
     // RVA: 0x238A1DC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ModelSystem), typeof(object));
+        L.BeginClass(typeof(ModelSystem), typeof(object), null);
         L.RegFunction("Create", Create);
         L.RegFunction("Destroy", Destroy);
         L.RegFunction("ApplyBoneTransform", ApplyBoneTransform);

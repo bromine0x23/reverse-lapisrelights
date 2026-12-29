@@ -8,7 +8,7 @@ public class Oz_Framework_NetworkModule_SerNoticeWrap
     // RVA: 0x25BCD08
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SerNotice), typeof(object));
+        L.BeginClass(typeof(SerNotice), typeof(object), null);
         L.RegFunction("New", _CreateOz_Framework_NetworkModule_SerNotice);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("black_start_ts", get_black_start_ts, set_black_start_ts);

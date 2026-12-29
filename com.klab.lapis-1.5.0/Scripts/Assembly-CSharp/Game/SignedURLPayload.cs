@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -27,28 +21,35 @@ namespace Game
         public const int UrlsFieldNumber = 1;
         private static readonly FieldCodec<SignedURL> _repeated_urls_codec;
         private readonly RepeatedField<SignedURL> urls_;
-        public static MessageParser<SignedURLPayload> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public RepeatedField<SignedURL> Urls { get; }
-
-        // RVA: 0x1928D90
-        public static MessageParser<SignedURLPayload> get_Parser()
+        public static MessageParser<SignedURLPayload> Parser
         {
-            return _parser;
+            // RVA: 0x1928D90
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x1928DF8
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[4];
+            }
+        }
+        public RepeatedField<SignedURL> Urls
+        {
+            // RVA: 0x19290C8
+            get
+            {
+                return urls_;
+            }
         }
 
-        // RVA: 0x1928DF8
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[4];
-        }
-
-        // RVA: 0x1928F14
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1928F14
+            get { return Descriptor; }
         }
 
         // RVA: 0x1928F70
@@ -71,12 +72,6 @@ namespace Game
         public SignedURLPayload Clone()
         {
             return new SignedURLPayload(this);
-        }
-
-        // RVA: 0x19290C8
-        public RepeatedField<SignedURL> get_Urls()
-        {
-            return urls_;
         }
 
         // RVA: 0x19290D0

@@ -7,7 +7,7 @@ public class ExpressionEventWrap
     // RVA: 0x174FD8C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ExpressionEvent), typeof(object));
+        L.BeginClass(typeof(ExpressionEvent), typeof(object), null);
         L.RegFunction("New", _CreateExpressionEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("Time", get_Time, null);

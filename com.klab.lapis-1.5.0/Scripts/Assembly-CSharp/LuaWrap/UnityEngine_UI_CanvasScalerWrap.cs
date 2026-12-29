@@ -10,7 +10,7 @@ public class UnityEngine_UI_CanvasScalerWrap
     // RVA: 0x1CFAF74
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CanvasScaler), typeof(UIBehaviour));
+        L.BeginClass(typeof(CanvasScaler), typeof(UIBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("uiScaleMode", get_uiScaleMode, set_uiScaleMode);

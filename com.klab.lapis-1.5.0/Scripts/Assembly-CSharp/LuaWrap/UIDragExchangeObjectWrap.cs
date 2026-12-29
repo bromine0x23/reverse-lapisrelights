@@ -13,7 +13,7 @@ public class UIDragExchangeObjectWrap
     // RVA: 0x19D6C38
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIDragExchangeObject), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIDragExchangeObject), typeof(MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("CanDrag", get_CanDrag, set_CanDrag);

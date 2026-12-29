@@ -8,7 +8,7 @@ public class UnityEngine_RigidbodyWrap
     // RVA: 0x2410BF4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Rigidbody), typeof(Component));
+        L.BeginClass(typeof(Rigidbody), typeof(Component), null);
         L.RegFunction("SetDensity", SetDensity);
         L.RegFunction("MovePosition", MovePosition);
         L.RegFunction("MoveRotation", MoveRotation);

@@ -7,7 +7,7 @@ public class SettingsProfileWrap
     // RVA: 0x17D68D4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SettingsProfile), typeof(UnityEngine.ScriptableObject));
+        L.BeginClass(typeof(SettingsProfile), typeof(UnityEngine.ScriptableObject), null);
         L.RegFunction("New", _CreateSettingsProfile);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

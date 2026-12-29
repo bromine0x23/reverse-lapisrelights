@@ -17,32 +17,32 @@ namespace Game
         {
             public virtual Task BidiCall(IAsyncStreamReader<CommonRequest> requestStream, IServerStreamWriter<CommonResponse> responseStream, ServerCallContext context)
             {
-                throw new RpcException(new Status(StatusCode.Unimplemented, ""));
+                throw new RpcException(new Status(Grpc.Core.StatusCode.Unimplemented, ""));
             }
 
             public virtual Task<CommonResponse> Call(CommonRequest request, ServerCallContext context)
             {
-                throw new RpcException(new Status(StatusCode.Unimplemented, ""));
+                throw new RpcException(new Status(Grpc.Core.StatusCode.Unimplemented, ""));
             }
 
             public virtual Task<AssetUrlsResponse> GetAssetUrls(AssetUrlsRequest request, ServerCallContext context)
             {
-                throw new RpcException(new Status(StatusCode.Unimplemented, ""));
+                throw new RpcException(new Status(Grpc.Core.StatusCode.Unimplemented, ""));
             }
 
             public virtual Task<VerManifestResponse> GetVerManifest(VerManifestRequest request, ServerCallContext context)
             {
-                throw new RpcException(new Status(StatusCode.Unimplemented, ""));
+                throw new RpcException(new Status(Grpc.Core.StatusCode.Unimplemented, ""));
             }
 
             public virtual Task<MaintenanceResponse> GetMaintenance(MaintenanceRequest request, ServerCallContext context)
             {
-                throw new RpcException(new Status(StatusCode.Unimplemented, ""));
+                throw new RpcException(new Status(Grpc.Core.StatusCode.Unimplemented, ""));
             }
 
             public virtual Task<RefundUrlResponse> GetRefundUrl(RefundUrlRequest request, ServerCallContext context)
             {
-                throw new RpcException(new Status(StatusCode.Unimplemented, ""));
+                throw new RpcException(new Status(Grpc.Core.StatusCode.Unimplemented, ""));
             }
 
             protected LapisBase()

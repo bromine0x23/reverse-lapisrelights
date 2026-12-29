@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -30,30 +24,66 @@ namespace Game
         private string refundUrl_;
         public const int CodeFieldNumber = 3;
         private MaintenanceResponse.Types.ResponseCode code_;
-        public static MessageParser<MaintenanceResponse> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public string Body { get; set; }
-        public string RefundUrl { get; set; }
-        public MaintenanceResponse.Types.ResponseCode Code { get; set; }
-
-        // RVA: 0x1A42440
-        public static MessageParser<MaintenanceResponse> get_Parser()
+        public static MessageParser<MaintenanceResponse> Parser
         {
-            return _parser;
+            // RVA: 0x1A42440
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x1A424A8
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[9];
+            }
+        }
+        public string Body
+        {
+            // RVA: 0x1A4272C
+            get
+            {
+                return body_;
+            }
+            // RVA: 0x1A42734
+            set
+            {
+                body_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string RefundUrl
+        {
+            // RVA: 0x1A427A4
+            get
+            {
+                return refundUrl_;
+            }
+            // RVA: 0x1A427AC
+            set
+            {
+                refundUrl_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public MaintenanceResponse.Types.ResponseCode Code
+        {
+            // RVA: 0x1A4281C
+            get
+            {
+                return code_;
+            }
+            // RVA: 0x1A42824
+            set
+            {
+                code_ = value;
+            }
         }
 
-        // RVA: 0x1A424A8
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[9];
-        }
-
-        // RVA: 0x1A425C4
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1A425C4
+            get { return Descriptor; }
         }
 
         // RVA: 0x1A42620
@@ -79,42 +109,6 @@ namespace Game
         public MaintenanceResponse Clone()
         {
             return new MaintenanceResponse(this);
-        }
-
-        // RVA: 0x1A4272C
-        public string get_Body()
-        {
-            return body_;
-        }
-
-        // RVA: 0x1A42734
-        public void set_Body(string value)
-        {
-            body_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A427A4
-        public string get_RefundUrl()
-        {
-            return refundUrl_;
-        }
-
-        // RVA: 0x1A427AC
-        public void set_RefundUrl(string value)
-        {
-            refundUrl_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A4281C
-        public MaintenanceResponse.Types.ResponseCode get_Code()
-        {
-            return code_;
-        }
-
-        // RVA: 0x1A42824
-        public void set_Code(MaintenanceResponse.Types.ResponseCode value)
-        {
-            code_ = value;
         }
 
         // RVA: 0x1A4282C

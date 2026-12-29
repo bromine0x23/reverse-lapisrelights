@@ -8,7 +8,7 @@ public class UnityEngine_ResolutionWrap
     // RVA: 0x2404A50
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Resolution), null);
+        L.BeginClass(typeof(Resolution), null, null);
         L.RegFunction("New", _CreateUnityEngine_Resolution);
         L.RegFunction("ToString", ToString);
         L.RegFunction("__tostring", ToLua.op_ToString);

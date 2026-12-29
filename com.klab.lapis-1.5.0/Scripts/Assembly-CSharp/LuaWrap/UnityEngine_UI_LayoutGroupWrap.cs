@@ -10,7 +10,7 @@ public class UnityEngine_UI_LayoutGroupWrap
     // RVA: 0x21A3754
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UnityEngine.UI.LayoutGroup), typeof(UIBehaviour));
+        L.BeginClass(typeof(UnityEngine.UI.LayoutGroup), typeof(UIBehaviour), null);
         L.RegFunction("CalculateLayoutInputHorizontal", CalculateLayoutInputHorizontal);
         L.RegFunction("CalculateLayoutInputVertical", CalculateLayoutInputVertical);
         L.RegFunction("SetLayoutHorizontal", SetLayoutHorizontal);

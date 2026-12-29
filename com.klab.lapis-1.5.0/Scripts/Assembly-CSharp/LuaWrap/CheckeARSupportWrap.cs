@@ -15,7 +15,7 @@ public class CheckeARSupportWrap
     // RVA: 0x19A6A78
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CheckeARSupport), typeof(MonoBehaviour));
+        L.BeginClass(typeof(CheckeARSupport), typeof(MonoBehaviour), null);
         L.RegFunction("StartCheck", StartCheck);
         L.RegFunction("HasCameraPermission", HasCameraPermission);
         L.RegFunction("__eq", op_Equality);

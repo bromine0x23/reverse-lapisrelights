@@ -8,7 +8,7 @@ public class SpineAspectRatioFitterWrap
     // RVA: 0x1D5EEC4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SpineAspectRatioFitter), typeof(MonoBehaviour));
+        L.BeginClass(typeof(SpineAspectRatioFitter), typeof(MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("designWidth", get_designWidth, set_designWidth);

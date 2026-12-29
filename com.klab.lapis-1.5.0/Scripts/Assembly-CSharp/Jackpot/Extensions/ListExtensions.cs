@@ -20,14 +20,12 @@ namespace Jackpot.Extensions
     public static class ListExtensions
     {
 
-        [Extension]
-        public static bool IsEmpty<T>(List<T> self)
+        public static bool IsEmpty<T>(this List<T> self)
         {
             return self.Count == 0;
         }
 
-        [Extension]
-        public static int CountBy<T>(List<T> self, Predicate<T> match)
+        public static int CountBy<T>(this List<T> self, Predicate<T> match)
         {
             int num = 0;
             for (int i = 0; i < self.Count; i++)
@@ -41,8 +39,7 @@ namespace Jackpot.Extensions
             return num;
         }
 
-        [Extension]
-        public static List<int> FindAllIndex<T>(List<T> self, Predicate<T> match)
+        public static List<int> FindAllIndex<T>(this List<T> self, Predicate<T> match)
         {
             List<int> list = new List<int>();
             for (int i = 0; i < self.Count; i++)
@@ -56,8 +53,7 @@ namespace Jackpot.Extensions
             return list;
         }
 
-        [Extension]
-        public static Tuple<List<int>, List<T>> FindAllIndexAndItem<T>(List<T> self, Predicate<T> match)
+        public static Tuple<List<int>, List<T>> FindAllIndexAndItem<T>(this List<T> self, Predicate<T> match)
         {
             List<int> list = new List<int>();
             List<T> list2 = new List<T>();
@@ -74,8 +70,7 @@ namespace Jackpot.Extensions
             return Tuple.Create(list, list2);
         }
 
-        [Extension]
-        public static void AddUnique<T>(List<T> self, T item, T[] moreItems)
+        public static void AddUnique<T>(this List<T> self, T item, T[] moreItems)
         {
             Action<T> action = delegate(T i)
             {
@@ -96,8 +91,7 @@ namespace Jackpot.Extensions
             }
         }
 
-        [Extension]
-        public static bool Contains<T>(List<T> self, Predicate<T> predicate)
+        public static bool Contains<T>(this List<T> self, Predicate<T> predicate)
         {
             for (int i = 0; i < self.Count; i++)
             {
@@ -110,8 +104,7 @@ namespace Jackpot.Extensions
             return false;
         }
 
-        [Extension]
-        public static List<T> Filter<T>(List<T> self, Predicate<T> predicate)
+        public static List<T> Filter<T>(this List<T> self, Predicate<T> predicate)
         {
             List<T> list = new List<T>();
             for (int i = 0; i < self.Count; i++)
@@ -126,8 +119,7 @@ namespace Jackpot.Extensions
             return list;
         }
 
-        [Extension]
-        public static List<T> Reject<T>(List<T> self, Predicate<T> predicate)
+        public static List<T> Reject<T>(this List<T> self, Predicate<T> predicate)
         {
             List<T> list = new List<T>();
             for (int i = 0; i < self.Count; i++)
@@ -142,14 +134,12 @@ namespace Jackpot.Extensions
             return list;
         }
 
-        [Extension]
-        public static List<T> RejectNull<T>(List<T> self)
+        public static List<T> RejectNull<T>(this List<T> self)
         {
             return Filter(self, (T item) => item != null);
         }
 
-        [Extension]
-        public static List<U> Map<T, U>(List<T> self, Func<T, U> callback)
+        public static List<U> Map<T, U>(this List<T> self, Func<T, U> callback)
         {
             List<U> list = new List<U>();
             for (int i = 0; i < self.Count; i++)
@@ -160,8 +150,7 @@ namespace Jackpot.Extensions
             return list;
         }
 
-        [Extension]
-        public static List<U> Map<T, U>(List<T> self, Func<int, T, U> callback)
+        public static List<U> Map<T, U>(this List<T> self, Func<int, T, U> callback)
         {
             List<U> list = new List<U>();
             for (int i = 0; i < self.Count; i++)
@@ -172,8 +161,7 @@ namespace Jackpot.Extensions
             return list;
         }
 
-        [Extension]
-        public static List<U> FlatMap<T, U>(List<T> self, Func<T, IEnumerable<U>> callback)
+        public static List<U> FlatMap<T, U>(this List<T> self, Func<T, IEnumerable<U>> callback)
         {
             List<U> list = new List<U>();
             for (int i = 0; i < self.Count; i++)
@@ -184,8 +172,7 @@ namespace Jackpot.Extensions
             return list;
         }
 
-        [Extension]
-        public static List<U> FlatMap<T, U>(List<T> self, Func<int, T, IEnumerable<U>> callback)
+        public static List<U> FlatMap<T, U>(this List<T> self, Func<int, T, IEnumerable<U>> callback)
         {
             List<U> list = new List<U>();
             for (int i = 0; i < self.Count; i++)

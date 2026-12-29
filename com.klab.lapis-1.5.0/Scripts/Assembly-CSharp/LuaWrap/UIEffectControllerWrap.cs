@@ -8,7 +8,7 @@ public class UIEffectControllerWrap
     // RVA: 0x19DF29C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIEffectController), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIEffectController), typeof(MonoBehaviour), null);
         L.RegFunction("StopMonitorCoroutine", StopMonitorCoroutine);
         L.RegFunction("Play", Play);
         L.RegFunction("__eq", op_Equality);

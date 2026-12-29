@@ -9,7 +9,7 @@ public class HermiteSplineWrap
     // RVA: 0x180AC08
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(HermiteSpline), typeof(MonoBehaviour));
+        L.BeginClass(typeof(HermiteSpline), typeof(MonoBehaviour), null);
         L.RegFunction("Interpolate", Interpolate);
         L.RegFunction("InsertControlPoint", InsertControlPoint);
         L.RegFunction("RemoveControlPoint", RemoveControlPoint);

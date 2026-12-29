@@ -8,7 +8,7 @@ public class SqlLiteSupportWrap
     // RVA: 0x1D7635C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SqlLiteSupport), typeof(object));
+        L.BeginClass(typeof(SqlLiteSupport), typeof(object), null);
         L.RegFunction("OpenDB", OpenDB);
         L.RegFunction("LazyCacheData", LazyCacheData);
         L.RegFunction("GetCacheData", GetCacheData);

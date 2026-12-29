@@ -10,7 +10,7 @@ public class UnityEngine_EventSystems_EventTriggerWrap
     // RVA: 0x23E8AD4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(EventTrigger), typeof(MonoBehaviour));
+        L.BeginClass(typeof(EventTrigger), typeof(MonoBehaviour), null);
         L.RegFunction("OnPointerEnter", OnPointerEnter);
         L.RegFunction("OnPointerExit", OnPointerExit);
         L.RegFunction("OnDrag", OnDrag);

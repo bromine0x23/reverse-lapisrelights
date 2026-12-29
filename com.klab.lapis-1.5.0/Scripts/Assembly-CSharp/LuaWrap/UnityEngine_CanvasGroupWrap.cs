@@ -8,7 +8,7 @@ public class UnityEngine_CanvasGroupWrap
     // RVA: 0x23CD338
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CanvasGroup), typeof(Component));
+        L.BeginClass(typeof(CanvasGroup), typeof(Component), null);
         L.RegFunction("New", _CreateUnityEngine_CanvasGroup);
         L.RegFunction("IsRaycastLocationValid", IsRaycastLocationValid);
         L.RegFunction("__eq", op_Equality);

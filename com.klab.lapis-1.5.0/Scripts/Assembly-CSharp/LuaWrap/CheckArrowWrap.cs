@@ -12,7 +12,7 @@ public class CheckArrowWrap
     // RVA: 0x19A4420
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CheckArrow), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(CheckArrow), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();

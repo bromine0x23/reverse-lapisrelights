@@ -8,7 +8,7 @@ public class DG_Tweening_TweenerWrap
     // RVA: 0x12CD3D4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Tweener), typeof(Tween));
+        L.BeginClass(typeof(Tweener), typeof(Tween), null);
         L.RegFunction("ChangeStartValue", ChangeStartValue);
         L.RegFunction("ChangeEndValue", ChangeEndValue);
         L.RegFunction("ChangeValues", ChangeValues);

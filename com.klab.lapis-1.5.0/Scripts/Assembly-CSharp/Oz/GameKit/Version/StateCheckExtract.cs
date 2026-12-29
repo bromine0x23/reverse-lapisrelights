@@ -4,6 +4,9 @@
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
 // =============================================================================
 
+using UnityEngine.Networking;
+using System.IO;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Oz.GameFramework.Runtime;
@@ -36,10 +39,7 @@ namespace Oz.GameKit.Version
         // RVA: 0x1882598
         public override void Enter(eProcedure previousState)
         {
-            if (m_VersionControl.onCheckExtractBegin != null)
-            {
-                m_VersionControl.onCheckExtractBegin();
-            }
+            m_VersionControl.OnBeginCheckExtract();
             m_Coroutine = CoroutineManager.StartCoroutine(Procedure());
         }
 

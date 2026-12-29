@@ -9,7 +9,7 @@ public class UnityEngine_UI_MaskableGraphicWrap
     // RVA: 0x21A6DB8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(MaskableGraphic), typeof(Graphic));
+        L.BeginClass(typeof(MaskableGraphic), typeof(Graphic), null);
         L.RegFunction("GetModifiedMaterial", GetModifiedMaterial);
         L.RegFunction("Cull", Cull);
         L.RegFunction("SetClipRect", SetClipRect);

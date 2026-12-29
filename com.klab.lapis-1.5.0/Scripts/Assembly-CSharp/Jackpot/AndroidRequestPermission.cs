@@ -7,7 +7,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using LuaInterface;
 using UnityEngine;
 using UnityEngine.Events;
@@ -20,88 +19,16 @@ namespace Jackpot
 {
     public class AndroidRequestPermission
     {
-        private static Action GrantedRequestPermission;
-        private static Action DeniedRequestPermission;
-        private static Action<int, string> NeedExplainRequestPermission;
+        // RVA: 0x176A7EC add
+        // RVA: 0x176A8D8 remove
+        public static event Action GrantedRequestPermission;
+        // RVA: 0x176A9C4 add
+        // RVA: 0x176AAB4 remove
+        public static event Action DeniedRequestPermission;
+        // RVA: 0x176ABA4 add
+        // RVA: 0x176AC94 remove
+        public static event Action<int, string> NeedExplainRequestPermission;
         private static AndroidJavaObject plugin;
-
-        // RVA: 0x176A7EC
-        public static void add_GrantedRequestPermission(Action value)
-        {
-                        GrantedRequestPermission b;
-                        GrantedRequestPermission c;
-                        do
-                        {
-                            b = GrantedRequestPermission;
-                            c = (Action)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref GrantedRequestPermission, c, b) != b);
-        }
-
-        // RVA: 0x176A8D8
-        public static void remove_GrantedRequestPermission(Action value)
-        {
-                        GrantedRequestPermission b;
-                        GrantedRequestPermission c;
-                        do
-                        {
-                            b = GrantedRequestPermission;
-                            c = (Action)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref GrantedRequestPermission, c, b) != b);
-        }
-
-        // RVA: 0x176A9C4
-        public static void add_DeniedRequestPermission(Action value)
-        {
-                        DeniedRequestPermission b;
-                        DeniedRequestPermission c;
-                        do
-                        {
-                            b = DeniedRequestPermission;
-                            c = (Action)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref DeniedRequestPermission, c, b) != b);
-        }
-
-        // RVA: 0x176AAB4
-        public static void remove_DeniedRequestPermission(Action value)
-        {
-                        DeniedRequestPermission b;
-                        DeniedRequestPermission c;
-                        do
-                        {
-                            b = DeniedRequestPermission;
-                            c = (Action)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref DeniedRequestPermission, c, b) != b);
-        }
-
-        // RVA: 0x176ABA4
-        public static void add_NeedExplainRequestPermission(Action<int, string> value)
-        {
-                        NeedExplainRequestPermission b;
-                        NeedExplainRequestPermission c;
-                        do
-                        {
-                            b = NeedExplainRequestPermission;
-                            c = (Action<int, string>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref NeedExplainRequestPermission, c, b) != b);
-        }
-
-        // RVA: 0x176AC94
-        public static void remove_NeedExplainRequestPermission(Action<int, string> value)
-        {
-                        NeedExplainRequestPermission b;
-                        NeedExplainRequestPermission c;
-                        do
-                        {
-                            b = NeedExplainRequestPermission;
-                            c = (Action<int, string>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref NeedExplainRequestPermission, c, b) != b);
-        }
 
         // RVA: 0x176AD84
         static AndroidRequestPermission()
@@ -138,8 +65,12 @@ namespace Jackpot
         {
         }
 
-        public class AndroidRequestPermissionListener
+        private class AndroidRequestPermissionListener : AndroidJavaProxy
         {
+            // RVA: 0x176B040
+            public AndroidRequestPermissionListener() : base("com.klab.jackpot.PermissionListener") { }
+
+            // RVA: 0x176B2C0
             public void requestPermissionGranted()
             {
                 MainThreadDispatcher.Post(delegate
@@ -148,6 +79,7 @@ namespace Jackpot
                 });
             }
 
+            // RVA: 0x176B3B4
             public void requestPermissionDenied()
             {
                 MainThreadDispatcher.Post(delegate
@@ -156,6 +88,7 @@ namespace Jackpot
                 });
             }
 
+            // RVA: 0x176B4A8
             public void requestPermissionNeedExplain(int kind, string permission)
             {
                 MainThreadDispatcher.Post(delegate

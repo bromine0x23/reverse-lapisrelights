@@ -1,6 +1,6 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
+//  签名：Cpp2IL；方法体：ARM64 libil2cpp.so
 // =============================================================================
 
 using System;
@@ -19,7 +19,7 @@ public class KuwaharaSetting : PostEffectSetting<KuwaharaSetting>
 // RVA: 0x17C1F38
 		get
 		{
-			return null;
+			return "Kuwahara";
 		}
 	}
 	public override int DebugStepCount
@@ -27,21 +27,28 @@ public class KuwaharaSetting : PostEffectSetting<KuwaharaSetting>
 // RVA: 0x17C2130
 		get
 		{
-			return default(int);
+			return 0;
 		}
 	}
 // RVA: 0x17C1F80
 	public override KuwaharaSetting Clone()
 	{
-		return null;
+		var copy = base.Clone();
+		copy.Radius = new InterpInt(Radius.value);
+		return copy;
 	}
 // RVA: 0x17C201C
 	internal override void Interp(PostEffectSetting from, PostEffectSetting to, float t)
 	{
+		base.Interp(from, to, t);
+		var a = from as KuwaharaSetting;
+		var b = to as KuwaharaSetting;
+		Radius.Interp(a.Radius, b.Radius, t);
 	}
 // RVA: 0x17C2138
 	public KuwaharaSetting()
 	{
+		Radius = new InterpInt(3);
 	}
 }
 

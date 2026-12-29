@@ -14,7 +14,7 @@ public class VirtualCameraFollowAndLookAtSkillWrap
     // RVA: 0x2C73180
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(VirtualCameraFollowAndLookAtSkill), typeof(MonoBehaviour));
+        L.BeginClass(typeof(VirtualCameraFollowAndLookAtSkill), typeof(MonoBehaviour), null);
         L.RegFunction("Register", _Register);
         L.RegFunction("ApplyLookAt", ApplyLookAt);
         L.RegFunction("__eq", op_Equality);

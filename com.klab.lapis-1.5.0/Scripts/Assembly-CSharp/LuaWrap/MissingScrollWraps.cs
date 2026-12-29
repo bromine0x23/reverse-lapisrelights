@@ -15,7 +15,7 @@ public class UITypewriterWrap
     // RVA: 0x189B380
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UITypewriter), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UITypewriter), typeof(MonoBehaviour), null);
         L.RegFunction("Play", Play);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
@@ -32,7 +32,7 @@ public class UITypewriterWrap
 
             if (count == 2)
             {
-                UITypewriter arg0 = ToLua.CheckObject<UITypewriter>(L, 1);
+                UITypewriter arg0 = (UITypewriter)ToLua.CheckObject<UITypewriter>(L, 1);
                 string arg1 = ToLua.CheckString(L, 2);
                 arg0.Play(arg1, 10f);
                 return 0;
@@ -40,7 +40,7 @@ public class UITypewriterWrap
 
             if (count == 3)
             {
-                UITypewriter arg0 = ToLua.CheckObject<UITypewriter>(L, 1);
+                UITypewriter arg0 = (UITypewriter)ToLua.CheckObject<UITypewriter>(L, 1);
                 string arg1 = ToLua.CheckString(L, 2);
                 float arg2 = (float)LuaDLL.luaL_checknumber(L, 3);
                 arg0.Play(arg1, arg2);
@@ -83,7 +83,7 @@ public class UIRayIgnoreWrap
     // RVA: 0x1735544
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIRayIgnore), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIRayIgnore), typeof(MonoBehaviour), null);
         L.RegFunction("IsRaycastLocationValid", IsRaycastLocationValid);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
@@ -97,7 +97,7 @@ public class UIRayIgnoreWrap
         try
         {
             ToLua.CheckArgsCount(L, 3);
-            UIRayIgnore arg0 = ToLua.CheckObject<UIRayIgnore>(L, 1);
+            UIRayIgnore arg0 = (UIRayIgnore)ToLua.CheckObject<UIRayIgnore>(L, 1);
             Vector2 arg1 = ToLua.ToVector2(L, 2);
             Camera arg2 = (Camera)ToLua.CheckObject(L, 3, typeof(Camera));
             LuaDLL.lua_pushboolean(L, arg0.IsRaycastLocationValid(arg1, arg2));

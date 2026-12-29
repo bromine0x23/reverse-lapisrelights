@@ -10,7 +10,7 @@ public class UnityEngine_EventSystems_EventSystemWrap
     // RVA: 0x23E5A40
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(EventSystem), typeof(UIBehaviour));
+        L.BeginClass(typeof(EventSystem), typeof(UIBehaviour), null);
         L.RegFunction("UpdateModules", UpdateModules);
         L.RegFunction("SetSelectedGameObject", SetSelectedGameObject);
         L.RegFunction("RaycastAll", RaycastAll);

@@ -11,7 +11,7 @@ public class UnityEngine_UI_DropdownWrap
     // RVA: 0x1CFEB88
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Dropdown), typeof(Selectable));
+        L.BeginClass(typeof(Dropdown), typeof(Selectable), null);
         L.RegFunction("SetValueWithoutNotify", SetValueWithoutNotify);
         L.RegFunction("RefreshShownValue", RefreshShownValue);
         L.RegFunction("AddOptions", AddOptions);

@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.ComponentModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -24,11 +25,46 @@ namespace Jackpot.Network
         private readonly long bytesSent;
         private readonly long totalBytesToReceive;
         private readonly long totalBytesToSend;
-        public HTTPProgress Progress { get { return progress; } }
-        public long BytesReceived { get { return bytesReceived; } }
-        public long TotalBytesToReceive { get { return totalBytesToReceive; } }
-        public long BytesSent { get { return bytesSent; } }
-        public long TotalBytesToSend { get { return totalBytesToSend; } }
+        public HTTPProgress Progress
+        {
+            // RVA: 0x1E9B06C
+            get
+            {
+                return progress;
+            }
+        }
+        public long BytesReceived
+        {
+            // RVA: 0x1E9B074
+            get
+            {
+                return bytesReceived;
+            }
+        }
+        public long TotalBytesToReceive
+        {
+            // RVA: 0x1E9B07C
+            get
+            {
+                return totalBytesToReceive;
+            }
+        }
+        public long BytesSent
+        {
+            // RVA: 0x1E9B084
+            get
+            {
+                return bytesSent;
+            }
+        }
+        public long TotalBytesToSend
+        {
+            // RVA: 0x1E9B08C
+            get
+            {
+                return totalBytesToSend;
+            }
+        }
         // RVA: 0x1E9AA88
         public UploadProgressChangedEventArgs(HTTPProgress progress, object userState)
             : base((progress.TotalBytesSend > 0) ? ((int)(progress.BytesSent * 100 / progress.TotalBytesSend)) : 0, userState)
@@ -66,34 +102,5 @@ namespace Jackpot.Network
             this.totalBytesToSend = totalBytesToSend;
         }
 
-        // RVA: 0x1E9B06C
-        public HTTPProgress get_Progress()
-        {
-            return progress;
-        }
-
-        // RVA: 0x1E9B074
-        public long get_BytesReceived()
-        {
-            return bytesReceived;
-        }
-
-        // RVA: 0x1E9B07C
-        public long get_TotalBytesToReceive()
-        {
-            return totalBytesToReceive;
-        }
-
-        // RVA: 0x1E9B084
-        public long get_BytesSent()
-        {
-            return bytesSent;
-        }
-
-        // RVA: 0x1E9B08C
-        public long get_TotalBytesToSend()
-        {
-            return totalBytesToSend;
-        }
     }
 }

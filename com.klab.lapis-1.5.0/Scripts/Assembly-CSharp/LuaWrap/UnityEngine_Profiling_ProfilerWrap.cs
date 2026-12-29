@@ -9,7 +9,7 @@ public class UnityEngine_Profiling_ProfilerWrap
     // RVA: 0x27C53BC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Profiler), typeof(object));
+        L.BeginClass(typeof(Profiler), typeof(object), null);
         L.RegFunction("SetAreaEnabled", SetAreaEnabled);
         L.RegFunction("GetAreaEnabled", GetAreaEnabled);
         L.RegFunction("AddFramesFromFile", AddFramesFromFile);
@@ -280,7 +280,7 @@ public class UnityEngine_Profiling_ProfilerWrap
             ToLua.CheckArgsCount(L, 3);
             Guid arg0 = StackTraits<Guid>.To(L, 1);
             int arg1 = (int)LuaDLL.luaL_checknumber(L, 2);
-            Array arg2 = ToLua.CheckObject<Array>(L, 3);
+            Array arg2 = (Array)ToLua.CheckObject<Array>(L, 3);
             return 0;
         }
         catch (Exception e) { return LuaDLL.toluaL_exception(L, e); }

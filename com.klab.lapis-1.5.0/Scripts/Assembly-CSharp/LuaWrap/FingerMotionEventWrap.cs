@@ -12,7 +12,7 @@ public class FingerMotionEventWrap
     // RVA: 0x1A3535C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(FingerMotionEvent), typeof(FingerEvent));
+        L.BeginClass(typeof(FingerMotionEvent), typeof(FingerEvent), null);
         L.RegFunction("New", _CreateFingerMotionEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("Position", get_Position, null);

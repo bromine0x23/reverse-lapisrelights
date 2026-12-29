@@ -32,6 +32,10 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
 
+using StatusCode = Game.StatusCode;
+
+using Task = System.Threading.Tasks.Task;
+
 namespace Oz.Framework.NetworkModule
 {
     public partial class GrpcConnector : Connectable
@@ -48,8 +52,8 @@ namespace Oz.Framework.NetworkModule
         public Protocol m_protocol;
         private string service_slug_value;
         private GrpcConnector.HostInfo m_host;
-        private Lapis.LapisClient conn_client;
-        private Channel m_channel;
+        private Game.Lapis.LapisClient conn_client;
+        private Grpc.Core.Channel m_channel;
         private ChannelOption[] options;
         private ChannelCredentials ssl;
         private List<GrpcConnector.RequestInfo> m_send_list;
@@ -70,25 +74,66 @@ namespace Oz.Framework.NetworkModule
         private string err_recv;
         private AsyncDuplexStreamingCall<CommonRequest, CommonResponse> m_bidi_call;
         private static int cmdNum;
-        private string ServiceSlugValue { get; }
-        public string LuaVersion { get; set; }
-        public bool IsLogin { get; }
-        public AsyncDuplexStreamingCall<CommonRequest, CommonResponse> BidiCall { get; }
-        public override string EncryptKey { get { return m_protocol.EncryptKey; } set { m_protocol.EncryptKey = value; } }
-
-        // RVA: 0x2ED938C
-        private string get_ServiceSlugValue()
+        private string ServiceSlugValue
         {
-            if (service_slug_value == null)
+            // RVA: 0x2ED938C
+            get
             {
-                service_slug_value = NetworkUtil.GetServiceSlugValue(m_host.Ip);
-                Debug.Log("prefix:" + service_slug_value);
+                if (service_slug_value == null)
+                {
+                    service_slug_value = NetworkUtil.GetServiceSlugValue(m_host.Ip);
+                    Debug.Log("prefix:" + service_slug_value);
+                }
+
+                return service_slug_value;
             }
-
-            return service_slug_value;
         }
+        public string LuaVersion { get; set; }
+        public bool IsLogin
+        {
+            // RVA: 0x2ED9458
+            get
+            {
+                return m_playerId != 0;
+            }
+        }
+        public AsyncDuplexStreamingCall<CommonRequest, CommonResponse> BidiCall
+        {
+            // RVA: 0x2ED9470
+            get
+            {
+                m_mutex_get.WaitOne();
 
+                if (m_bidi_call == null)
+                {
+                    headerStreaming = new Metadata();
+                    headerStreaming.Add(HttpConstant.X_APP_VERSION_META_KEY, m_version);
+                    headerStreaming.Add(HttpConstant.X_APP_PLATFORM_META_KEY, m_platform);
+                    headerStreaming.Add(HttpConstant.X_SERVICE_SLUG_META_KEY, ServiceSlugValue);
+                    headerStreaming.Add(HttpConstant.X_PLAYER_ID_META_KEY, m_playerId.ToString());
 
+                    string sign = GetRequestSign(
+                        Encoding.UTF8.GetBytes(
+                            m_version + m_platform + ServiceSlugValue + m_playerId),
+                        gSessionKey);
+                    headerStreaming.Add(HttpConstant.X_SIGNATURE_META_KEY, sign);
+
+                    headerStreaming.Add(HttpConstant.X_APP_LANG_META_KEY, m_lang);
+                    headerStreaming.Add(HttpConstant.X_APP_VIRTUAL_UT, m_debugTime.ToString());
+
+                    if (resVersion != null)
+                    {
+                        headerStreaming.Add(HttpConstant.X_RES_VERSION_META_KEY, resVersion);
+                    }
+
+                    m_bidi_call = conn_client.BidiCall(headerStreaming, null, default(CancellationToken));
+                }
+
+                m_mutex_get.ReleaseMutex();
+                return m_bidi_call;
+            }
+        }
+        public override string EncryptKey { get { return m_protocol.EncryptKey; } set { m_protocol.EncryptKey = value; } }
 
         // RVA: 0x2ED9450
         public void SetDebugTime(long debugTime)
@@ -96,50 +141,10 @@ namespace Oz.Framework.NetworkModule
             m_debugTime = debugTime;
         }
 
-        // RVA: 0x2ED9458
-        public bool get_IsLogin()
-        {
-            return m_playerId != 0;
-        }
-
         // RVA: 0x2ED9468
         public void SetResVersion(string ver)
         {
             resVersion = ver;
-        }
-
-        // RVA: 0x2ED9470
-        public AsyncDuplexStreamingCall<CommonRequest, CommonResponse> get_BidiCall()
-        {
-            m_mutex_get.WaitOne();
-
-            if (m_bidi_call == null)
-            {
-                headerStreaming = new Metadata();
-                headerStreaming.Add(HttpConstant.X_APP_VERSION_META_KEY, m_version);
-                headerStreaming.Add(HttpConstant.X_APP_PLATFORM_META_KEY, m_platform);
-                headerStreaming.Add(HttpConstant.X_SERVICE_SLUG_META_KEY, ServiceSlugValue);
-                headerStreaming.Add(HttpConstant.X_PLAYER_ID_META_KEY, m_playerId.ToString());
-
-                string sign = GetRequestSign(
-                    Encoding.UTF8.GetBytes(
-                        m_version + m_platform + ServiceSlugValue + m_playerId),
-                    gSessionKey);
-                headerStreaming.Add(HttpConstant.X_SIGNATURE_META_KEY, sign);
-
-                headerStreaming.Add(HttpConstant.X_APP_LANG_META_KEY, m_lang);
-                headerStreaming.Add(HttpConstant.X_APP_VIRTUAL_UT, m_debugTime.ToString());
-
-                if (resVersion != null)
-                {
-                    headerStreaming.Add(HttpConstant.X_RES_VERSION_META_KEY, resVersion);
-                }
-
-                m_bidi_call = conn_client.BidiCall(headerStreaming, null, default(CancellationToken));
-            }
-
-            m_mutex_get.ReleaseMutex();
-            return m_bidi_call;
         }
 
         // RVA: 0x2ED97AC
@@ -235,7 +240,7 @@ namespace Oz.Framework.NetworkModule
 
             string err = null;
             float sendTime = Time.realtimeSinceStartup;
-            long? requestTime = Clock.MilliTimestamp();
+            long? requestTime = Clock.MilliTimestamp;
 
             CommonRequest commonRequest = GetCommonRequest(info, ref err, requestTime);
 
@@ -321,7 +326,7 @@ namespace Oz.Framework.NetworkModule
 
                 if (Regex.IsMatch(ip, "[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}"))
                 {
-                    ssl = ChannelCredentials.InsecureInstance;
+                    ssl = ChannelCredentials.Insecure;
                 }
                 else
                 {
@@ -333,8 +338,8 @@ namespace Oz.Framework.NetworkModule
                 m_host = new HostInfo { Ip = ip, Port = port };
                 Debug.Log("start connect to " + m_host.IpPort);
 
-                m_channel = new Channel(m_host.IpPort, ssl, options);
-                conn_client = new LapisClient(m_channel);
+                m_channel = new Grpc.Core.Channel(m_host.IpPort, ssl, options);
+                conn_client = new Game.Lapis.LapisClient(m_channel);
                 m_state = CntState.Connected;
 
                 if (Application.internetReachability == NetworkReachability.NotReachable)
@@ -363,7 +368,7 @@ namespace Oz.Framework.NetworkModule
 
             if (Regex.IsMatch(ip, "[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}"))
             {
-                ssl = ChannelCredentials.InsecureInstance;
+                ssl = ChannelCredentials.Insecure;
             }
             else
             {
@@ -375,8 +380,8 @@ namespace Oz.Framework.NetworkModule
             m_host = new HostInfo { Ip = ip, Port = port };
             Debug.Log("start connect to " + m_host.IpPort);
 
-            m_channel = new Channel(m_host.IpPort, ssl, options);
-            conn_client = new LapisClient(m_channel);
+            m_channel = new Grpc.Core.Channel(m_host.IpPort, ssl, options);
+            conn_client = new Game.Lapis.LapisClient(m_channel);
             m_state = CntState.Connected;
         }
 
@@ -395,7 +400,7 @@ namespace Oz.Framework.NetworkModule
 
             if (m_bidi_call != null)
             {
-                m_bidi_call.requestStream.CompleteAsync().Wait(1000);
+                m_bidi_call.RequestStream.CompleteAsync().Wait(1000);
                 m_bidi_call.Dispose();
                 m_bidi_call = null;
             }
@@ -429,7 +434,7 @@ namespace Oz.Framework.NetworkModule
         public void Disconnect(string err)
         {
             Disconnect();
-            Dispatcher.m_inst.PushEvent(Dispatcher.EventType.OnDisconnect, true, err, null, null);
+            Dispatcher.m_inst.PushEvent(Dispatcher.EventType.Disconnect, true, err, null, null);
         }
 
         // RVA: 0x2EDB144
@@ -521,8 +526,8 @@ namespace Oz.Framework.NetworkModule
         {
             switch (status)
             {
-                case StatusCode.Cancelled:
-                case StatusCode.NotFound:
+                case StatusCode.Failed:
+                case StatusCode.ClientError:
                     Dispatcher.m_inst.PushEvent(
                         Dispatcher.EventType.ServerError,
                         false,
@@ -530,7 +535,7 @@ namespace Oz.Framework.NetworkModule
                         this,
                         null);
                     return;
-                case StatusCode.Unknown:
+                case StatusCode.SignatureError:
                     Dispatcher.m_inst.PushEvent(
                         Dispatcher.EventType.ServerError,
                         false,
@@ -538,7 +543,7 @@ namespace Oz.Framework.NetworkModule
                         this,
                         null);
                     return;
-                case StatusCode.InvalidArgument:
+                case StatusCode.KickOutLoginUser:
                     Dispatcher.m_inst.PushEvent(
                         Dispatcher.EventType.ServerError,
                         false,
@@ -546,7 +551,7 @@ namespace Oz.Framework.NetworkModule
                         this,
                         null);
                     return;
-                case StatusCode.DeadlineExceeded:
+                case StatusCode.Caution:
                     Dispatcher.m_inst.PushEvent(
                         Dispatcher.EventType.ServerError,
                         false,
@@ -611,9 +616,9 @@ namespace Oz.Framework.NetworkModule
                 {
                     do
                     {
-                        if (await BidiCall.responseStream.MoveNext())
+                        if (await BidiCall.ResponseStream.MoveNext())
                         {
-                            ProcessCommonResponse(BidiCall.responseStream.Current, false, -1f);
+                            ProcessCommonResponse(BidiCall.ResponseStream.Current, false, -1f);
                         }
                     }
                     while (m_state == CntState.Connected);
@@ -727,7 +732,7 @@ namespace Oz.Framework.NetworkModule
             request.Payload = ByteString.CopyFrom(data.requestData);
             request.Platform = m_platform;
             request.Signature = signature;
-            request.playerId_ = m_playerId;
+            request.PlayerId = m_playerId;
             request.Lang = m_lang;
             request.Id = requestId;
             request.ResVersion = resVersion;
@@ -740,7 +745,7 @@ namespace Oz.Framework.NetworkModule
 
             if (requestTimeStamp.HasValue)
             {
-                request.ts_ = requestTimeStamp.Value;
+                request.Ts = requestTimeStamp.Value;
             }
 
             return request;
@@ -750,7 +755,7 @@ namespace Oz.Framework.NetworkModule
         private void ProcessCommonResponse(CommonResponse commonRep, bool vaildSign = true, float sendTime = -1)
         {
             int offset = 0;
-            byte[] payload = commonRep.payload_.ToByteArray();
+            byte[] payload = commonRep.Payload.ToByteArray();
 
             PackData data = m_protocol.ParserOutput(null, payload, ref offset, payload.Length);
 
@@ -760,12 +765,12 @@ namespace Oz.Framework.NetworkModule
                     Dispatcher.EventType.SetServerTime,
                     false,
                     NetworkManager.ERROR_CAUTION,
-                    new ClockInfo(commonRep.ts_, sendTime),
+                    new ClockInfo(commonRep.Ts, sendTime),
                     null);
             }
 
             ProcessStatues(
-                commonRep.status_, data, commonRep.signature_, vaildSign, commonRep.resVer_);
+                commonRep.Status, data, commonRep.Signature, vaildSign, commonRep.ResVer);
         }
 
         // RVA: 0x2EDCA50
@@ -813,7 +818,7 @@ namespace Oz.Framework.NetworkModule
                 msgStr = msg,
             };
 
-            long? requestTime = Clock.MilliTimestamp();
+            long? requestTime = Clock.MilliTimestamp;
 
             Task.Run(async () =>
             {
@@ -824,7 +829,7 @@ namespace Oz.Framework.NetworkModule
 
                 string err = null;
                 CommonRequest request = GetCommonRequest(info, ref err, requestTime);
-                await BidiCall.requestStream.WriteAsync(request);
+                await BidiCall.RequestStream.WriteAsync(request);
             });
         }
 
@@ -840,7 +845,7 @@ namespace Oz.Framework.NetworkModule
             m_send_list.Clear();
 
             float sentTime = Time.realtimeSinceStartup;
-            long? requestTime = Clock.MilliTimestamp();
+            long? requestTime = Clock.MilliTimestamp;
 
             Task.Run(async () =>
             {
@@ -853,7 +858,7 @@ namespace Oz.Framework.NetworkModule
                         continue;
                     }
 
-                    lastestMsgIdCached[info.msgId] = request.id_;
+                lastestMsgIdCached[info.msgId] = request.Id;
 
                     AsyncUnaryCall<CommonResponse> call = conn_client.CallAsync(
                         request, GetMetaHeaderUnary(info.msgStr), null, default(CancellationToken));
@@ -891,7 +896,7 @@ namespace Oz.Framework.NetworkModule
             Task.Run(async () =>
             {
                 AssetUrlsRequest request = new AssetUrlsRequest();
-                request.assetKeys_.AddRange(urls);
+                request.AssetKeys.AddRange(urls);
                 request.ResVersion = buildVersion;
 
                 AsyncUnaryCall<AssetUrlsResponse> call = conn_client.GetAssetUrlsAsync(
@@ -901,8 +906,8 @@ namespace Oz.Framework.NetworkModule
                     default(CancellationToken));
                 AssetUrlsResponse response = await call;
 
-                if (response.status_ == StatusCode.Cancelled
-                    || response.status_ == StatusCode.NotFound)
+                if (response.Status == StatusCode.Failed
+                    || response.Status == StatusCode.ClientError)
                 {
                     throw new UnityException("Get Asset Api Error");
                 }
@@ -964,7 +969,7 @@ namespace Oz.Framework.NetworkModule
             Task.Run(async () =>
             {
                 MaintenanceRequest request = new MaintenanceRequest();
-                request.playerId_ = pid;
+                request.PlayerId = pid;
 
                 AsyncUnaryCall<MaintenanceResponse> call = conn_client.GetMaintenanceAsync(
                     request,
@@ -975,7 +980,7 @@ namespace Oz.Framework.NetworkModule
 
                 Jackpot.MainThreadDispatcher.Post(() =>
                 {
-                    callback?.Invoke(response.code_, response.body_, response.refundUrl_);
+                    callback?.Invoke((int)response.Code, response.Body, response.RefundUrl);
                 });
             });
         }
@@ -996,7 +1001,7 @@ namespace Oz.Framework.NetworkModule
             Task.Run(async () =>
             {
                 RefundUrlRequest request = new RefundUrlRequest();
-                request.playerId_ = pid;
+                request.PlayerId = pid;
 
                 AsyncUnaryCall<RefundUrlResponse> call = conn_client.GetRefundUrlAsync(
                     request,
@@ -1007,7 +1012,7 @@ namespace Oz.Framework.NetworkModule
 
                 Jackpot.MainThreadDispatcher.Post(() =>
                 {
-                    callback?.Invoke(response.url_);
+                    callback?.Invoke(response.Url);
                 });
             });
         }

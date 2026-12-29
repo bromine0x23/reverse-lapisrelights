@@ -20,10 +20,7 @@ namespace Oz.Timeline
         // RVA: 0x13D8164
         public override void OnBehaviourPlay(Playable playable, FrameData info)
         {
-            if (Asset != null)
-            {
-                Asset.Mixer.EnterClip(this);
-            }
+            Asset.Mixer.EnterClip(this);
         }
 
         // RVA: 0x13D818C

@@ -9,7 +9,7 @@ public class ARWebCameraWrap
     // RVA: 0x1630F94
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ARWebCamera), typeof(MonoBehaviour));
+        L.BeginClass(typeof(ARWebCamera), typeof(MonoBehaviour), null);
         L.RegFunction("InitCameraCor", InitCameraCor);
         L.RegFunction("ChangeCameraFacing", ChangeCameraFacing);
         L.RegFunction("__eq", op_Equality);

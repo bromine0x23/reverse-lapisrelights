@@ -9,7 +9,7 @@ public class UISelectorWrap
     // RVA: 0x1E028BC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UISelector), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UISelector), typeof(MonoBehaviour), null);
         L.RegFunction("GetObjectAt", GetObjectAt);
         L.RegFunction("ReGenData", ReGenData);
         L.RegFunction("Previous", Previous);

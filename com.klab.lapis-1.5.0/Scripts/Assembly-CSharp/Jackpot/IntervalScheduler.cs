@@ -29,19 +29,17 @@ namespace Jackpot
         }
         public float StackTime { get; private set; }
 
-
         // RVA: 0x19F312C
-
 
         // RVA: 0x19F312C
         public IntervalScheduler(float seconds, Action action)
-            : this(DefaultName, TimeSpan.FromSeconds(seconds), delegate { action(); }, DefaultIsFollowTimeScale)
+            : this(DefaultName, TimeSpan.FromSeconds(seconds), delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F3298
         public IntervalScheduler(float seconds, Action action, bool isFollowTimeScale)
-            : this(DefaultName, TimeSpan.FromSeconds(seconds), delegate { action(); }, isFollowTimeScale)
+            : this(DefaultName, TimeSpan.FromSeconds(seconds), delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 
@@ -59,13 +57,13 @@ namespace Jackpot
 
         // RVA: 0x19F3514
         public IntervalScheduler(string name, float seconds, Action action)
-            : this(name, TimeSpan.FromSeconds(seconds), delegate { action(); }, DefaultIsFollowTimeScale)
+            : this(name, TimeSpan.FromSeconds(seconds), delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F31C0
         public IntervalScheduler(string name, float seconds, Action action, bool isFollowTimeScale)
-            : this(name, TimeSpan.FromSeconds(seconds), delegate { action(); }, isFollowTimeScale)
+            : this(name, TimeSpan.FromSeconds(seconds), delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 
@@ -83,13 +81,13 @@ namespace Jackpot
 
         // RVA: 0x19F36B0
         public IntervalScheduler(TimeSpan interval, Action action)
-            : this(DefaultName, interval, delegate { action(); }, DefaultIsFollowTimeScale)
+            : this(DefaultName, interval, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F380C
         public IntervalScheduler(TimeSpan interval, Action action, bool isFollowTimeScale)
-            : this(DefaultName, interval, delegate { action(); }, isFollowTimeScale)
+            : this(DefaultName, interval, delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 
@@ -107,13 +105,13 @@ namespace Jackpot
 
         // RVA: 0x19F3A6C
         public IntervalScheduler(string name, TimeSpan interval, Action action)
-            : this(name, interval, delegate { action(); }, DefaultIsFollowTimeScale)
+            : this(name, interval, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F373C
         public IntervalScheduler(string name, TimeSpan interval, Action action, bool isFollowTimeScale)
-            : this(name, interval, delegate { action(); }, isFollowTimeScale)
+            : this(name, interval, delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 
@@ -157,7 +155,7 @@ namespace Jackpot
                                 }
                             }
 
-                            StackTime -= Interval.TotalSeconds;
+                            StackTime -= (float)Interval.TotalSeconds;
                         }
         }
 

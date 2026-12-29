@@ -12,7 +12,7 @@ public class AkCallbackInfoWrap
     // RVA: 0x1FC9DE4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AkCallbackInfo), typeof(object));   // 0x1FC9E88
+        L.BeginClass(typeof(AkCallbackInfo), typeof(object), null);   // 0x1FC9E88
         L.RegFunction("Dispose", Dispose);                      // 0x1FC9ED0
         L.RegFunction("New", _CreateAkCallbackInfo);            // 0x1FC9F10
         L.RegFunction("__tostring", ToLua.op_ToString);         // 0x1FC9F50
@@ -47,7 +47,7 @@ public class AkCallbackInfoWrap
         try
         {
             ToLua.CheckArgsCount(L, 1);                             // 0x1FC98F4
-            AkCallbackInfo obj = ToLua.CheckObject<AkCallbackInfo>(L, 1);   // 0x1FC990C
+            AkCallbackInfo obj = (AkCallbackInfo)ToLua.CheckObject<AkCallbackInfo>(L, 1);   // 0x1FC990C
             obj.Dispose();                                          // 0x1FC9974
             return 0;
         }

@@ -9,7 +9,7 @@ public class UnityEngine_UI_ScrollRectWrap
     // RVA: 0x21AFE28
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScrollRect), typeof(UIBehaviour));
+        L.BeginClass(typeof(ScrollRect), typeof(UIBehaviour), null);
         L.RegFunction("Rebuild", Rebuild);
         L.RegFunction("LayoutComplete", LayoutComplete);
         L.RegFunction("GraphicUpdateComplete", GraphicUpdateComplete);

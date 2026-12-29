@@ -78,7 +78,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19F1524
-        private IEnumerator System.Collections.IEnumerable.GetEnumerator()
+        IEnumerator System.Collections.IEnumerable.GetEnumerator()
         {
                         return entries.Values.GetEnumerator();
         }

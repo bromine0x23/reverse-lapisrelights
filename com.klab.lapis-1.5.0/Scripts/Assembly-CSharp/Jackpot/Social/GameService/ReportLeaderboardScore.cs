@@ -22,9 +22,6 @@ namespace Jackpot.Social.GameService
         public string LeaderboardId { get; private set; }
         public long Score { get; private set; }
 
-
-
-
         // RVA: 0x16B6438
         public ReportLeaderboardScore(string leaderboardId, long score)
         {
@@ -37,7 +34,7 @@ namespace Jackpot.Social.GameService
         {
             ILogger logger = Logger.Get<ReportLeaderboardScore>();
             logger.Info("start to report store to leaderboard.");
-            PlatformGameService.Instance.ReportLeaderboardScore(Score, BoardId,
+            PlatformGameService.Instance.ReportLeaderboardScore(Score, LeaderboardId,
                 ReportResult => logger.Info("success:" + ReportResult.BoardId + "," + ReportResult.Score),
                 Error => logger.Error(Error.Message));
         }

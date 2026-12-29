@@ -8,7 +8,7 @@ public class Oz_Framework_ConnectableWrap
     // RVA: 0x23957E8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Connectable), typeof(object));
+        L.BeginClass(typeof(Connectable), typeof(object), null);
         L.RegFunction("Connect", Connect);
         L.RegFunction("Disconnect", Disconnect);
         L.RegFunction("Send", Send);

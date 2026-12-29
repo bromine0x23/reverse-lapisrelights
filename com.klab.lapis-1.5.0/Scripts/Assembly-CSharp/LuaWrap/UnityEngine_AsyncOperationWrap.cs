@@ -8,7 +8,7 @@ public class UnityEngine_AsyncOperationWrap
     // RVA: 0x1412F48
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AsyncOperation), typeof(YieldInstruction));
+        L.BeginClass(typeof(AsyncOperation), typeof(YieldInstruction), null);
         L.RegFunction("New", _CreateUnityEngine_AsyncOperation);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("isDone", get_isDone, null);
@@ -140,7 +140,7 @@ public class UnityEngine_AsyncOperationWrap
         try
         {
             AsyncOperation obj = (AsyncOperation)ToLua.CheckObject<AsyncOperation>(L, 1);
-            if (LuaDLL.lua_isuserdata(L, 2))
+            if (LuaDLL.lua_isuserdata(L, 2) != 0)
             {
                 EventObject ev = ToLua.ToObject(L, 2) as EventObject;
                 if (ev != null)

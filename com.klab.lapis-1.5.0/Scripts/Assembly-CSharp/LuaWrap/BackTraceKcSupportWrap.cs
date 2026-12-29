@@ -12,7 +12,7 @@ public class BackTraceKcSupportWrap
     // RVA: 0x198DFF4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(BackTraceKcSupport), typeof(object));
+        L.BeginClass(typeof(BackTraceKcSupport), typeof(object), null);
         L.RegFunction("SetUserIdAndVer", SetUserIdAndVer);
         L.RegFunction("New", _CreateBackTraceKcSupport);
         L.RegFunction("__tostring", ToLua.op_ToString);

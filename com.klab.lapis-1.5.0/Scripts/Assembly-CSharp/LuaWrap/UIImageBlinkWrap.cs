@@ -7,7 +7,7 @@ public class UIImageBlinkWrap
     // RVA: 0x1723714
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIImageBlink), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UIImageBlink), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Blink", Blink);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

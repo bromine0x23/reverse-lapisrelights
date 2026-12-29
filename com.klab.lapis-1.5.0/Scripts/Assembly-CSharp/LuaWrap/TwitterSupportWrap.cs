@@ -13,7 +13,7 @@ public class TwitterSupportWrap
     // RVA: 0x19CA748
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(TwitterSupport), typeof(BasePlatformSupport<TwitterSupport>));
+        L.BeginClass(typeof(TwitterSupport), typeof(BasePlatformSupport<TwitterSupport>), null);
         L.RegFunction("Initialize", Initialize);
         L.RegFunction("Logout", Logout);
         L.RegFunction("GetState", GetState);

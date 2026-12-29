@@ -20,25 +20,20 @@ namespace Jackpot.Network
 
         public static HTTPService Instance
         {
+            // RVA: 0x1E9556C
             get
             {
-                lock (lockObject)
-                {
-                    if (instance == null)
+                    lock (lockObject)
                     {
-                        instance = new GameObject("HTTPService").AddComponent<HTTPService>();
-                        instance.Setup();
+                        if (instance == null)
+                        {
+                            instance = new GameObject("HTTPService").AddComponent<HTTPService>();
+                            instance.Setup();
+                        }
+
+                        return instance;
                     }
-
-                    return instance;
-                }
             }
-        }
-
-        // RVA: 0x1E9556C
-        public static HTTPService get_Instance()
-        {
-            return Instance;
         }
 
         // RVA: 0x1E96C48

@@ -108,7 +108,7 @@ namespace Oz.Framework
             if (Launcher.isUpdateComplete)
             {
                 AssetRef assetRef = ResourceManager.LoadSync("UIVersionControl/PanelQuit", typeof(GameObject));
-                gQuit = Object.Instantiate(assetRef.Asset as GameObject);
+                gQuit = UnityEngine.Object.Instantiate(assetRef.Asset as GameObject);
 
                 AssetRef fontRef = ResourceManager.LoadSync("Font/OzST", typeof(Font));
                 Font font = fontRef.Asset as Font;
@@ -120,7 +120,7 @@ namespace Oz.Framework
             }
             else
             {
-                gQuit = Object.Instantiate(Resources.Load("UIVersionControl/PanelQuit")) as GameObject;
+                gQuit = UnityEngine.Object.Instantiate(Resources.Load("UIVersionControl/PanelQuit")) as GameObject;
             }
 
             UIManager.AttachToLayer(gQuit, "LOADING");
@@ -151,7 +151,7 @@ namespace Oz.Framework
         private void OnClickCancel()
         {
             isShowQuit = false;
-            Object.Destroy(gQuit);
+            UnityEngine.Object.Destroy(gQuit);
             gQuit = null;
         }
 

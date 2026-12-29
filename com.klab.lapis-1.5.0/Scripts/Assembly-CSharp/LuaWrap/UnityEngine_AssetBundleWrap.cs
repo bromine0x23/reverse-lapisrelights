@@ -8,7 +8,7 @@ public class UnityEngine_AssetBundleWrap
     // RVA: 0x14117D4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AssetBundle), typeof(Object));
+        L.BeginClass(typeof(AssetBundle), typeof(Object), null);
         L.RegFunction("UnloadAllAssetBundles", UnloadAllAssetBundles);
         L.RegFunction("GetAllLoadedAssetBundles", GetAllLoadedAssetBundles);
         L.RegFunction("LoadFromFileAsync", LoadFromFileAsync);

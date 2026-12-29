@@ -9,7 +9,7 @@ public class UnityEngine_EventSystems_BaseInputModuleWrap
     // RVA: 0x23E20DC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(BaseInputModule), typeof(UIBehaviour));
+        L.BeginClass(typeof(BaseInputModule), typeof(UIBehaviour), null);
         L.RegFunction("Process", Process);
         L.RegFunction("IsPointerOverGameObject", IsPointerOverGameObject);
         L.RegFunction("ShouldActivateModule", ShouldActivateModule);

@@ -26,7 +26,7 @@ namespace Jackpot.Billing
 
         // RVA: 0x1770E30
         public BillingAndroid(PrePurchaseRequestDelegate defaultPrePurchaseRequest, PurchasedRequestDelegate defaultPurchasedRequest, SuccessPurchaseDelegate defaultSuccessPurchase, FailurePurchaseDelegate defaultFailurePurchase, RefreshReceiptDelegate defaultRefreshReceipt, bool enableClientAcknowledge)
-            : base(Logger.Get<BillingAndroid>(), defaultPrePurchaseRequest, defaultPurchasedRequest, defaultSuccessPurchase, defaultFailurePurchase, defaultRefreshReceipt)
+            : base(Jackpot.Logger.Get<BillingAndroid>(), defaultPrePurchaseRequest, defaultPurchasedRequest, defaultSuccessPurchase, defaultFailurePurchase, defaultRefreshReceipt)
         {
                         resumedProducts = new List<ResumeProduct>();
                         isBillingSupported = false;

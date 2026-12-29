@@ -8,7 +8,7 @@ public class Cinemachine_CinemachineBrainWrap
     // RVA: 0x20F64B0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CinemachineBrain), typeof(MonoBehaviour));
+        L.BeginClass(typeof(CinemachineBrain), typeof(MonoBehaviour), null);
         L.RegFunction("GetSoloGUIColor", GetSoloGUIColor);
         L.RegFunction("ManualUpdate", ManualUpdate);
         L.RegFunction("SetCameraOverride", SetCameraOverride);

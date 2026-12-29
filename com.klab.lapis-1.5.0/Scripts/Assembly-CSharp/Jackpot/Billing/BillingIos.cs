@@ -23,7 +23,7 @@ namespace Jackpot.Billing
 
         // RVA: 0x1776168
         public BillingIos(PrePurchaseRequestDelegate defaultPrePurchaseRequest, PurchasedRequestDelegate defaultPurchasedRequest, SuccessPurchaseDelegate defaultSuccessPurchase, FailurePurchaseDelegate defaultFailurePurchase, RefreshReceiptDelegate defaultRefreshReceipt, ShouldAddStorePaymentDelegate shouldAddStorePayment)
-            : base(Logger.Get<BillingIos>(), defaultPrePurchaseRequest, defaultPurchasedRequest, defaultSuccessPurchase, defaultFailurePurchase, defaultRefreshReceipt)
+            : base(Jackpot.Logger.Get<BillingIos>(), defaultPrePurchaseRequest, defaultPurchasedRequest, defaultSuccessPurchase, defaultFailurePurchase, defaultRefreshReceipt)
         {
         }
 
@@ -39,7 +39,7 @@ namespace Jackpot.Billing
         // RVA: 0x177623C
         public override void Resume(Action<List<PurchasedProduct>, Action<List<PurchasedProduct>>> onGetResumeProducts)
         {
-                        Resume(onGetResumeProducts, onFailureGetResumeProduct);
+                        Resume(onGetResumeProducts, null);
         }
 
         // RVA: 0x1776250

@@ -8,7 +8,7 @@ public class Oz_GameFramework_Runtime_Resource_ObjectRefWrap
     // RVA: 0x20A2B48
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ObjectRef), typeof(object));
+        L.BeginClass(typeof(ObjectRef), typeof(object), null);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("RefCount", get_RefCount, null);
         L.RegVar("DontDisposeOnUnloadAll", get_DontDisposeOnUnloadAll, set_DontDisposeOnUnloadAll);

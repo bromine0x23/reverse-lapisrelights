@@ -8,7 +8,7 @@ public class UnityEngine_AnimationClipWrap
     // RVA: 0x1EE97E8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AnimationClip), typeof(Motion));
+        L.BeginClass(typeof(AnimationClip), typeof(Motion), null);
         L.RegFunction("SampleAnimation", SampleAnimation);
         L.RegFunction("SetCurve", SetCurve);
         L.RegFunction("EnsureQuaternionContinuity", EnsureQuaternionContinuity);

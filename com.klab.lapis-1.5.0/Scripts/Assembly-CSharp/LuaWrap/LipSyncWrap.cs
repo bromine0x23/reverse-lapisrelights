@@ -10,7 +10,7 @@ public class LipSyncWrap
     // RVA: 0x133B4B0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(LipSync), typeof(object));
+        L.BeginClass(typeof(LipSync), typeof(object), null);
         L.RegFunction("SetBlendShapeList", SetBlendShapeList);
         L.RegFunction("OnStart", OnStart);
         L.RegFunction("OnEnd", OnEnd);

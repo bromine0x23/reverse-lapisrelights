@@ -8,7 +8,7 @@ public class Oz_ActorModule_HeelUpdateWrap
     // RVA: 0x209921C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(HeelUpdate), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(HeelUpdate), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Init", Init);
         L.RegFunction("Apply", Apply);
         L.RegFunction("ApplyFootAngle", ApplyFootAngle);

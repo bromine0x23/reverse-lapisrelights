@@ -12,7 +12,7 @@ public class GameServiceSupportWrap
     // RVA: 0x192CBC8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(GameServiceSupport), typeof(BasePlatformSupport<GameServiceSupport>));
+        L.BeginClass(typeof(GameServiceSupport), typeof(BasePlatformSupport<GameServiceSupport>), null);
         L.RegFunction("Initialize", Initialize);
         L.RegFunction("SignIn", SignIn);
         L.RegFunction("IsSignedIn", IsSignedIn);

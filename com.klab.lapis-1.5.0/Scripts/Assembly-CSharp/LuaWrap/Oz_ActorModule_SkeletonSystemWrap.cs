@@ -11,7 +11,7 @@ public class Oz_ActorModule_SkeletonSystemWrap
     // RVA: 0x2392BB4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SkeletonSystem), typeof(ModelSystem));
+        L.BeginClass(typeof(SkeletonSystem), typeof(ModelSystem), null);
         L.RegFunction("New", _CreateOz_ActorModule_SkeletonSystem);
         L.RegFunction("Create", Create);
         L.RegFunction("Destroy", Destroy);

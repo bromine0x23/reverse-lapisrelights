@@ -8,7 +8,7 @@ public class UnityEngine_SphereColliderWrap
     // RVA: 0x16D9670
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SphereCollider), typeof(Collider));
+        L.BeginClass(typeof(SphereCollider), typeof(Collider), null);
         L.RegFunction("New", _CreateUnityEngine_SphereCollider);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

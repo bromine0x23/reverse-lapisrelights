@@ -15,7 +15,7 @@ public class ToneMappingSetting : EffectSetting<ToneMappingSetting>
 // RVA: 0x1454190
 		get
 		{
-			return null;
+			return "ToneMapping";
 		}
 	}
 	public override int DebugStepCount
@@ -23,11 +23,13 @@ public class ToneMappingSetting : EffectSetting<ToneMappingSetting>
 // RVA: 0x14541D8
 		get
 		{
-			return default(int);
+			return 1;
 		}
 	}
 // RVA: 0x14541E0
 	public ToneMappingSetting()
 	{
+		ABCD = new InterpVector4(new UnityEngine.Vector4(2.51f, 0.03f, 2.43f, 0.59f));
+		E = new InterpFloat(0.14f);
 	}
 }

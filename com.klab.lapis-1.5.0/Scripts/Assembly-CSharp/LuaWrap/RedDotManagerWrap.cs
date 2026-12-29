@@ -12,7 +12,7 @@ public class RedDotManagerWrap
     // RVA: 0x154216C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RedDotManager), typeof(object));
+        L.BeginClass(typeof(RedDotManager), typeof(object), null);
         L.RegFunction("GetOrAddNode", GetOrAddNode);
         L.RegFunction("AddListener", AddListener);
         L.RegFunction("RemoveAllListener", RemoveAllListener);

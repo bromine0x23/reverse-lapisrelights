@@ -9,7 +9,7 @@ public class Oz_Timeline_EventDataWrap
     // RVA: 0x20A9F18
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(EventData), typeof(object));
+        L.BeginClass(typeof(EventData), typeof(object), null);
         L.RegFunction("ResolveEventArgs", ResolveEventArgs);
         L.RegFunction("New", _CreateOz_Timeline_EventData);
         L.RegFunction("__tostring", ToLua.op_ToString);

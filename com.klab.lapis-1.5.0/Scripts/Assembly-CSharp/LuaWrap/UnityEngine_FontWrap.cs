@@ -8,7 +8,7 @@ public class UnityEngine_FontWrap
     // RVA: 0x24B8D84
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Font), typeof(UnityEngine.Object));
+        L.BeginClass(typeof(Font), typeof(UnityEngine.Object), null);
         L.RegFunction("CreateDynamicFontFromOSFont", CreateDynamicFontFromOSFont);
         L.RegFunction("GetMaxVertsForString", GetMaxVertsForString);
         L.RegFunction("HasCharacter", HasCharacter);
@@ -406,7 +406,7 @@ public class UnityEngine_FontWrap
     {
         try
         {
-            if (LuaDLL.lua_isuserdata(L, 2))
+            if (LuaDLL.lua_isuserdata(L, 2) != 0)
             {
                 EventObject ev = ToLua.ToObject(L, 2) as EventObject;
                 if (ev != null)

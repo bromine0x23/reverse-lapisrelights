@@ -9,7 +9,7 @@ public class UnityEngine_UI_HorizontalOrVerticalLayoutGroupWrap
     // RVA: 0x1D0B87C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(HorizontalOrVerticalLayoutGroup), typeof(LayoutGroup));
+        L.BeginClass(typeof(HorizontalOrVerticalLayoutGroup), typeof(LayoutGroup), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("spacing", get_spacing, set_spacing);

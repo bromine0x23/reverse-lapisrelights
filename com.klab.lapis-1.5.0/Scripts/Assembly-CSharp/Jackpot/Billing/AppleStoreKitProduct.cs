@@ -29,21 +29,6 @@ namespace Jackpot.Billing
         public string CountryCode { get; private set; }
         public string ProductIdentifier { get; private set; }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         // RVA: 0x176FD98
         public AppleStoreKitProduct(Dictionary<string, object> dict)
         {
@@ -64,7 +49,7 @@ namespace Jackpot.Billing
                                 double num = Convert.ToDouble(dict["price"]);
                                 if (num != (double)Price)
                                 {
-                                    logger.Error("invalid price double:{0}, decimal:{1}", num.ToString("G17"), Price.ToString("G17"));
+                                    logger.Error("invalid price double:{0}, decimal:{1}", new object[] { num.ToString("G17"), Price.ToString("G17") });
                                     Price = 0m;
                                 }
                             }

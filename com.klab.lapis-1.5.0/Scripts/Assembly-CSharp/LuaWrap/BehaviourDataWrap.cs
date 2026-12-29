@@ -7,7 +7,7 @@ public class BehaviourDataWrap
     // RVA: 0x1997F34
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(BehaviourData), typeof(object));
+        L.BeginClass(typeof(BehaviourData), typeof(object), null);
         L.RegFunction("New", _CreateBehaviourData);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("ShowInVoiceList", get_ShowInVoiceList, null);

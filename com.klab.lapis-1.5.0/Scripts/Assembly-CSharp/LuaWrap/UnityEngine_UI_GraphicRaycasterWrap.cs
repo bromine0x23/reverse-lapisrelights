@@ -11,7 +11,7 @@ public class UnityEngine_UI_GraphicRaycasterWrap
     // RVA: 0x1D015E4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(GraphicRaycaster), typeof(BaseRaycaster));
+        L.BeginClass(typeof(GraphicRaycaster), typeof(BaseRaycaster), null);
         L.RegFunction("Raycast", Raycast);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

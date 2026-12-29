@@ -9,7 +9,7 @@ public class UnityEngine_ComponentWrap
     // RVA: 0x23DEAF4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Component), typeof(UnityEngine.Object));
+        L.BeginClass(typeof(Component), typeof(UnityEngine.Object), null);
         L.RegFunction("GetComponent", GetComponent);
         L.RegFunction("TryGetComponent", TryGetComponent);
         L.RegFunction("GetComponentInChildren", GetComponentInChildren);

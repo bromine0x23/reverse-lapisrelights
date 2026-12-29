@@ -8,7 +8,7 @@ public class ARLiveDanceWrap
     // RVA: 0x162EA08
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ARLiveDance), typeof(MonoBehaviour));
+        L.BeginClass(typeof(ARLiveDance), typeof(MonoBehaviour), null);
         L.RegFunction("Play", Play);
         L.RegFunction("Stop", Stop);
         L.RegFunction("__eq", op_Equality);

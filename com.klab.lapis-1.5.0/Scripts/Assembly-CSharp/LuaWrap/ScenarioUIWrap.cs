@@ -8,7 +8,7 @@ public class ScenarioUIWrap
     // RVA: 0x1946B08
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScenarioUI), typeof(Module));
+        L.BeginClass(typeof(ScenarioUI), typeof(Module), null);
         L.RegFunction("Init", Init);
         L.RegFunction("Dispose", Dispose);
         L.RegFunction("__eq", op_Equality);

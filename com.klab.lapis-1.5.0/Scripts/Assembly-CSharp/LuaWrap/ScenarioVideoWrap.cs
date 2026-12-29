@@ -9,7 +9,7 @@ public class ScenarioVideoWrap
     // RVA: 0x194865C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ScenarioVideo), typeof(UIView));
+        L.BeginClass(typeof(ScenarioVideo), typeof(UIView), null);
         L.RegFunction("Init", Init);
         L.RegFunction("Dispose", Dispose);
         L.RegFunction("Play", Play);

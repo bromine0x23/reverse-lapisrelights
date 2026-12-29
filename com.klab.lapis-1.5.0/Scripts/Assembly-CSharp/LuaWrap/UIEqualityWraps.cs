@@ -12,7 +12,7 @@ public class UIEmpty4RaycastWrap
     // RVA: 0x17207D8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIEmpty4Raycast), typeof(UnityEngine.UI.MaskableGraphic));
+        L.BeginClass(typeof(UIEmpty4Raycast), typeof(UnityEngine.UI.MaskableGraphic), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();

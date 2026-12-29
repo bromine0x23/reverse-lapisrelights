@@ -9,7 +9,7 @@ public class UnityEngine_AnimatorOverrideControllerWrap
     // RVA: 0x1EF54FC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AnimatorOverrideController), typeof(RuntimeAnimatorController));
+        L.BeginClass(typeof(AnimatorOverrideController), typeof(RuntimeAnimatorController), null);
         L.RegFunction("get_Item", get_Item);
         L.RegFunction("set_Item", set_Item);
         L.RegFunction("GetOverrides", GetOverrides);
@@ -211,7 +211,7 @@ public class UnityEngine_AnimatorOverrideControllerWrap
             AnimatorOverrideController obj =
                 (AnimatorOverrideController)ToLua.CheckObject<AnimatorOverrideController>(L, 1);
             IList<KeyValuePair<AnimationClip, AnimationClip>> arg0 =
-                ToLua.CheckObject<IList<KeyValuePair<AnimationClip, AnimationClip>>>(L, 2);
+                (IList<KeyValuePair<AnimationClip, AnimationClip>>)ToLua.CheckObject<IList<KeyValuePair<AnimationClip, AnimationClip>>>(L, 2);
             obj.ApplyOverrides(arg0);
             return 0;
         }

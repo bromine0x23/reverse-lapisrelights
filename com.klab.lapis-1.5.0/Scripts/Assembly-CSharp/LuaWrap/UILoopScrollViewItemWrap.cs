@@ -14,7 +14,7 @@ public class UILoopScrollViewItemWrap
     // RVA: 0x172AD58
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UILoopScrollViewItem), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UILoopScrollViewItem), typeof(MonoBehaviour), null);
         L.RegFunction("UpdateItem", UpdateItem);
         L.RegFunction("SetSelectState", SetSelectState);
         L.RegFunction("SetPosition", SetPosition);

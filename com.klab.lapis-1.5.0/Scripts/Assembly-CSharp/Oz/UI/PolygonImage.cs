@@ -46,7 +46,7 @@ namespace Oz.UI
                 }
             }
 
-            if (image.m_Type != Image.Type.Simple)
+            if (image.type != Image.Type.Simple)
             {
                 return;
             }

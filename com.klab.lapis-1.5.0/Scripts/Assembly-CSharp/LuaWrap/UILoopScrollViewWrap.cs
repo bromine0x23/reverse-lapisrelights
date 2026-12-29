@@ -9,7 +9,7 @@ public class UILoopScrollViewWrap
     // RVA: 0x172E2F8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UILoopScrollView), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UILoopScrollView), typeof(MonoBehaviour), null);
         L.RegFunction("OnGotoNext", OnGotoNext);
         L.RegFunction("OnGotoPrevious", OnGotoPrevious);
         L.RegFunction("OnBeginDragView", OnBeginDragView);

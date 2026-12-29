@@ -59,14 +59,14 @@ namespace Oz.Timeline
             }
 
             int clipIdx = clip.Asset.ClipIdx;
-            if (playable.GetInputWeight(clipIdx) > 0f && playable.GetPlayState() == PlayState.Playing)
+            float weight = playable.GetInputWeight(clipIdx);
+            PlayState state = playable.GetPlayState();
+            if (weight > 0f && state == PlayState.Playing)
             {
-                Playable input = playable.GetInput(clipIdx);
-                if (clip.blinkCurve != null && bindingComponent != null)
-                {
-                    bindingComponent.SetBlinkRatio(
-                        clip.blinkCurve.Evaluate((float)input.GetTime() / (float)input.GetDuration()));
-                }
+                float time = (float)playable.GetInput(clipIdx).GetTime();
+                float duration = (float)playable.GetInput(clipIdx).GetDuration();
+                float ratio = clip.blinkCurve.Evaluate(time / duration);
+                if (bindingComponent != null) bindingComponent.SetBlinkRatio(ratio);
             }
             else if (bindingComponent != null)
             {

@@ -30,12 +30,6 @@ namespace Oz.Framework.LuaModule
         public LuaState luaState { get; set; }
         public string LuaDesKey { get; set; }
 
-
-
-
-
-
-
         // RVA: 0x1401334
         public void Awake()
         {
@@ -129,9 +123,9 @@ namespace Oz.Framework.LuaModule
         // RVA: 0x1401A90
         protected virtual LuaFileUtils InitLoader()
         {
-            if (LuaFileUtils.instance != null)
+            if (LuaFileUtils.Instance != null)
             {
-                return LuaFileUtils.instance;
+                return LuaFileUtils.Instance;
             }
 
             return new LuaResLoader();

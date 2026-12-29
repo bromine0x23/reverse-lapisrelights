@@ -8,7 +8,7 @@ public class BehaviourGroupWrap
     // RVA: 0x1998D1C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(BehaviourGroup), typeof(object));
+        L.BeginClass(typeof(BehaviourGroup), typeof(object), null);
         L.RegFunction("New", _CreateBehaviourGroup);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("m_RandomType", get_m_RandomType, set_m_RandomType);

@@ -37,6 +37,7 @@ namespace Oz.Timeline
         // RVA: 0x13D8D08
         public HeadTargetPlayableAsset()
         {
+            weight = new AnimationCurve();
         }
     }
 }

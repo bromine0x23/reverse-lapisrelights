@@ -13,7 +13,7 @@ public class UISpriteFontWrap
     // RVA: 0x1E052A0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UISpriteFont), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UISpriteFont), typeof(MonoBehaviour), null);
         L.RegFunction("Create", Create);
         L.RegFunction("SetText", SetText);
         L.RegFunction("__eq", op_Equality);

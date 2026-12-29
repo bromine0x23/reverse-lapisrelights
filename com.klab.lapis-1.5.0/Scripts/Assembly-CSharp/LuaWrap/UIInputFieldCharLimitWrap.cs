@@ -8,7 +8,7 @@ public class UIInputFieldCharLimitWrap
     // RVA: 0x1724A00
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIInputFieldCharLimit), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UIInputFieldCharLimit), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("Input_Field", get_Input_Field, set_Input_Field);

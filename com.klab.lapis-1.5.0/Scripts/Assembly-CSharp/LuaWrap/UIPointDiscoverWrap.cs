@@ -7,7 +7,7 @@ public class UIPointDiscoverWrap
     // RVA: 0x1734EA8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIPointDiscover), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UIPointDiscover), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("onDiscover", get_onDiscover, set_onDiscover);
@@ -68,13 +68,13 @@ public class UIPointDiscoverWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                UIPointDiscover.OnDiscover arg0 = DelegateTraits<UIPointDiscover.OnDiscover>.Create(func);
+                UIPointDiscover.OnDiscover arg0 = (UIPointDiscover.OnDiscover)DelegateTraits<UIPointDiscover.OnDiscover>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                UIPointDiscover.OnDiscover arg0 = DelegateTraits<UIPointDiscover.OnDiscover>.Create(func, table);
+                UIPointDiscover.OnDiscover arg0 = (UIPointDiscover.OnDiscover)DelegateTraits<UIPointDiscover.OnDiscover>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;

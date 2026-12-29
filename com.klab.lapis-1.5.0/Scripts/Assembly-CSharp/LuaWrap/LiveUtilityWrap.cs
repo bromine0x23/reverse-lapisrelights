@@ -9,7 +9,7 @@ public class LiveUtilityWrap
     // RVA: 0x133CEC8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(LiveUtility), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(LiveUtility), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Init", Init);
         L.RegFunction("Play", Play);
         L.RegFunction("PlayWithLipSync", PlayWithLipSync);

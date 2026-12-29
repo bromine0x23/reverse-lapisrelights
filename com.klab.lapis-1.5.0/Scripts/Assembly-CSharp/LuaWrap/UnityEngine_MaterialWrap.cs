@@ -11,7 +11,7 @@ public class UnityEngine_MaterialWrap
     // RVA: 0x23217C8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Material), typeof(Object));
+        L.BeginClass(typeof(Material), typeof(Object), null);
         L.RegFunction("HasProperty", HasProperty);
         L.RegFunction("EnableKeyword", EnableKeyword);
         L.RegFunction("DisableKeyword", DisableKeyword);

@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -28,29 +22,53 @@ namespace Game
         private string resVer_;
         public const int MainResVerFieldNumber = 2;
         private string mainResVer_;
-        public static MessageParser<VerManifestResponse> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public string ResVer { get; set; }
-        public string MainResVer { get; set; }
-
-        // RVA: 0x192A188
-        public static MessageParser<VerManifestResponse> get_Parser()
+        public static MessageParser<VerManifestResponse> Parser
         {
-            return _parser;
+            // RVA: 0x192A188
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x192A1F0
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[7];
+            }
+        }
+        public string ResVer
+        {
+            // RVA: 0x192A46C
+            get
+            {
+                return resVer_;
+            }
+            // RVA: 0x192A474
+            set
+            {
+                resVer_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string MainResVer
+        {
+            // RVA: 0x192A4E4
+            get
+            {
+                return mainResVer_;
+            }
+            // RVA: 0x192A4EC
+            set
+            {
+                mainResVer_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
         }
 
-        // RVA: 0x192A1F0
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[7];
-        }
-
-        // RVA: 0x192A30C
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x192A30C
+            get { return Descriptor; }
         }
 
         // RVA: 0x192A368
@@ -75,30 +93,6 @@ namespace Game
         public VerManifestResponse Clone()
         {
             return new VerManifestResponse(this);
-        }
-
-        // RVA: 0x192A46C
-        public string get_ResVer()
-        {
-            return resVer_;
-        }
-
-        // RVA: 0x192A474
-        public void set_ResVer(string value)
-        {
-            resVer_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x192A4E4
-        public string get_MainResVer()
-        {
-            return mainResVer_;
-        }
-
-        // RVA: 0x192A4EC
-        public void set_MainResVer(string value)
-        {
-            mainResVer_ = ProtoPreconditions.CheckNotNull(value, "value");
         }
 
         // RVA: 0x192A55C

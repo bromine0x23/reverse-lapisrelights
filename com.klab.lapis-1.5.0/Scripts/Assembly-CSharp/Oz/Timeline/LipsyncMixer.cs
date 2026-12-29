@@ -6,6 +6,7 @@
 //        SetVowelWeight: voiceVowel.SetVowelWeight(asset.Index - 1, weight * asset.Weight)
 // =============================================================================
 
+using Oz.ActorModule;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -43,19 +44,28 @@ namespace Oz.Timeline
         // RVA: 0x13DAB14
         public override void ProcessFrame(Playable playable, FrameData info, object playerData)
         {
-            // 空实现（伪代码仅有 return）
+            if (voiceVowel == null)
+            {
+                ExpressionAnimator animator = playerData as ExpressionAnimator;
+                if (animator == null)
+                {
+                    GameObject go = playerData as GameObject;
+                    if (go != null) animator = go.GetComponent<ExpressionAnimator>();
+                }
+                if (animator != null) voiceVowel = animator.Voice;
+                return;
+            }
+
+            voiceVowel.ResetVowelInfo();
+            if (clipA != null) SetVowelWeight(clipA.Asset, playable);
+            if (clipB != null) SetVowelWeight(clipB.Asset, playable);
         }
 
         // RVA: 0x13DACDC
         private void SetVowelWeight(LipsyncAsset asset, Playable playable)
         {
-            if (asset == null)
-            {
-                return;
-            }
-
             float weight = playable.GetInputWeight(asset.ClipIdx);
-            if (weight > 0f && voiceVowel != null)
+            if (weight > 0f)
             {
                 voiceVowel.SetVowelWeight((Vowel)(asset.Index - 1), weight * asset.Weight);
             }

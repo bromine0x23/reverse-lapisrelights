@@ -8,7 +8,7 @@ public class Oz_Framework_NetworkModule_SerInfoWrap
     // RVA: 0x25B9818
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SerInfo), typeof(object));
+        L.BeginClass(typeof(SerInfo), typeof(object), null);
         L.RegFunction("New", _CreateOz_Framework_NetworkModule_SerInfo);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("code", get_code, set_code);

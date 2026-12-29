@@ -7,7 +7,7 @@ public class PhoneBluePrintWrap
     // RVA: 0x19B6EF0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(PhoneBluePrint), typeof(Blueprint));
+        L.BeginClass(typeof(PhoneBluePrint), typeof(Blueprint), null);
         L.RegFunction("RegistEvent", RegistEvent);
         L.RegFunction("UnRegistEvent", UnRegistEvent);
         L.RegFunction("__eq", op_Equality);

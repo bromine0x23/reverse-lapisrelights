@@ -1,6 +1,6 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
+//  签名：Cpp2IL；方法体：ARM64 libil2cpp.so
 // =============================================================================
 
 using System;
@@ -38,7 +38,7 @@ public class RadialBlurSetting : PostEffectSetting<RadialBlurSetting>
 // RVA: 0x17C2DC0
 		get
 		{
-			return null;
+			return "RadialBlur";
 		}
 	}
 	public override int DebugStepCount
@@ -46,21 +46,46 @@ public class RadialBlurSetting : PostEffectSetting<RadialBlurSetting>
 // RVA: 0x17C3160
 		get
 		{
-			return default(int);
+			return 0;
 		}
 	}
 // RVA: 0x17C2E08
 	public override RadialBlurSetting Clone()
 	{
-		return null;
+		var copy = base.Clone();
+		copy.Strength = new InterpFloat(Strength.value);
+		copy.Samples = new InterpInt(Samples.value);
+		copy.Center = new InterpVector2(Center.value);
+		copy.Quality = Quality;
+		copy.Sharpness = new InterpFloat(Sharpness.value);
+		copy.Darkness = new InterpFloat(Darkness.value);
+		copy.EnableVignette = new InterpBool(EnableVignette.value);
+		return copy;
 	}
 // RVA: 0x17C2FA0
 	internal override void Interp(PostEffectSetting from, PostEffectSetting to, float t)
 	{
+		base.Interp(from, to, t);
+		var a = from as RadialBlurSetting;
+		var b = to as RadialBlurSetting;
+		Strength.Interp(a.Strength, b.Strength, t);
+		Samples.Interp(a.Samples, b.Samples, t);
+		Center.Interp(a.Center, b.Center, t);
+		Quality = b.Quality;
+		Sharpness.Interp(a.Sharpness, b.Sharpness, t);
+		Darkness.Interp(a.Darkness, b.Darkness, t);
+		EnableVignette.Interp(a.EnableVignette, b.EnableVignette, t);
 	}
 // RVA: 0x17C3168
 	public RadialBlurSetting()
 	{
+		Strength = new InterpFloat(0.1f);
+		Samples = new InterpInt(10);
+		Center = new InterpVector2(new Vector2(0.5f, 0.5f));
+		Quality = QualityPreset.Medium;
+		Sharpness = new InterpFloat(40f);
+		Darkness = new InterpFloat(35f);
+		EnableVignette = new InterpBool(true);
 	}
 }
 

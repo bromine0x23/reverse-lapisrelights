@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Threading;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -29,7 +30,19 @@ namespace Jackpot
         private readonly Memory memory;
         private int expireSeconds;
         public string Id { get; private set; }
-        public int ExpireSeconds { get { return expireSeconds; } set { expireSeconds = value; } }
+        public int ExpireSeconds
+        {
+            // RVA: 0x1787324
+            get
+            {
+                return expireSeconds;
+            }
+            // RVA: 0x178736C
+            set
+            {
+                expireSeconds = value;
+            }
+        }
         // RVA: 0x1786C8C
         public static ICacheAdapter Create(string id)
         {
@@ -80,20 +93,6 @@ namespace Jackpot
                         }
 
                         return instance.Get<Dictionary<string, ICacheAdapter>>("Jackpot.CacheAdapterPool");
-        }
-
-
-
-        // RVA: 0x1787324
-        public int get_ExpireSeconds()
-        {
-            return expireSeconds;
-        }
-
-        // RVA: 0x178736C
-        public void set_ExpireSeconds(int value)
-        {
-            expireSeconds = value;
         }
 
         // RVA: 0x1786FAC
@@ -288,33 +287,33 @@ namespace Jackpot
                         Default = new CacheAdapter("Jackpot.CacheAdapter.Default", 30);
                         LifecycleLock = new object();
                         CacheAdapter cacheAdapter = new CacheAdapter("fullaot", -1);
-                        cacheAdapter.Get<bool>("b");
+                        cacheAdapter.Get<bool>("b", () => default(bool));
                         cacheAdapter.TryGet<bool>("b", out bool _);
-                        cacheAdapter.GetAsync<bool>("b", () => default(bool));
-                        cacheAdapter.Get<int>("i");
+                        cacheAdapter.GetAsync<bool>("b", (success, failure) => success(default(bool)));
+                        cacheAdapter.Get<int>("i", () => default(int));
                         cacheAdapter.TryGet<int>("i", out int _);
-                        cacheAdapter.GetAsync<int>("i", () => default(int));
-                        cacheAdapter.Get<long>("l");
+                        cacheAdapter.GetAsync<int>("i", (success, failure) => success(default(int)));
+                        cacheAdapter.Get<long>("l", () => default(long));
                         cacheAdapter.TryGet<long>("l", out long _);
-                        cacheAdapter.GetAsync<long>("l", () => default(long));
-                        cacheAdapter.Get<short>("s");
+                        cacheAdapter.GetAsync<long>("l", (success, failure) => success(default(long)));
+                        cacheAdapter.Get<short>("s", () => default(short));
                         cacheAdapter.TryGet<short>("s", out short _);
-                        cacheAdapter.GetAsync<short>("s", () => default(short));
-                        cacheAdapter.Get<byte>("bs");
+                        cacheAdapter.GetAsync<short>("s", (success, failure) => success(default(short)));
+                        cacheAdapter.Get<byte>("bs", () => default(byte));
                         cacheAdapter.TryGet<byte>("bs", out byte _);
-                        cacheAdapter.GetAsync<byte>("bs", () => default(byte));
-                        cacheAdapter.Get<float>("f");
+                        cacheAdapter.GetAsync<byte>("bs", (success, failure) => success(default(byte)));
+                        cacheAdapter.Get<float>("f", () => default(float));
                         cacheAdapter.TryGet<float>("f", out float _);
-                        cacheAdapter.GetAsync<float>("f", () => default(float));
-                        cacheAdapter.Get<decimal>("d");
+                        cacheAdapter.GetAsync<float>("f", (success, failure) => success(default(float)));
+                        cacheAdapter.Get<decimal>("d", () => default(decimal));
                         cacheAdapter.TryGet<decimal>("d", out decimal _);
-                        cacheAdapter.GetAsync<decimal>("d", () => default(decimal));
-                        cacheAdapter.Get<uint>("u");
+                        cacheAdapter.GetAsync<decimal>("d", (success, failure) => success(default(decimal)));
+                        cacheAdapter.Get<uint>("u", () => default(uint));
                         cacheAdapter.TryGet<uint>("u", out uint _);
-                        cacheAdapter.GetAsync<uint>("u", () => default(uint));
-                        cacheAdapter.Get<char>("c");
+                        cacheAdapter.GetAsync<uint>("u", (success, failure) => success(default(uint)));
+                        cacheAdapter.Get<char>("c", () => default(char));
                         cacheAdapter.TryGet<char>("c", out char _);
-                        cacheAdapter.GetAsync<char>("c", () => default(char));
+                        cacheAdapter.GetAsync<char>("c", (success, failure) => success(default(char)));
         }
     }
 }

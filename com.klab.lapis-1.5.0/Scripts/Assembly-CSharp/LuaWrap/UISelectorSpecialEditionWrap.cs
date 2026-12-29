@@ -9,7 +9,7 @@ public class UISelectorSpecialEditionWrap
     // RVA: 0x1DFDD9C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UISelectorSpecialEdition), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UISelectorSpecialEdition), typeof(MonoBehaviour), null);
         L.RegFunction("ReGenData", ReGenData);
         L.RegFunction("GetObjectAt", GetObjectAt);
         L.RegFunction("Previous", Previous);

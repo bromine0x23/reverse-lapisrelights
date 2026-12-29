@@ -8,7 +8,7 @@ public class InteractSettingWrap
     // RVA: 0x1762164
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(InteractSetting), typeof(UnityEngine.ScriptableObject));
+        L.BeginClass(typeof(InteractSetting), typeof(UnityEngine.ScriptableObject), null);
         L.RegFunction("New", _CreateInteractSetting);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

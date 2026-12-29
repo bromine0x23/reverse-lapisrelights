@@ -4,6 +4,9 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Text;
+using System.Net;
+using System.ComponentModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -44,44 +47,47 @@ namespace Jackpot.Network
         public abstract void UploadDataAsync(Uri address, string method, byte[] data, object userToken);
         public abstract void DownloadFileAsync(Uri address, string fileName, object userToken);
         public abstract void CancelAsync();
-        private Encoding Encoding { get { return encoding; } set { encoding = value; } }
-        private WebProxy Proxy { get; private set; }
+        private Encoding Encoding
+        {
+            // RVA: 0x1E91D50
+            get
+            {
+                return encoding;
+            }
+            // RVA: 0x1E91D58
+            set
+            {
+                encoding = value;
+            }
+        }
+        private WebProxy Proxy { get; set; }
         private Dictionary<string, string> ResponseHeaders { get { return Response.Headers; } }
         protected string ProxyHost { get; }
         protected int ProxyPort { get; }
         protected string ContentsType { get { return (request != null) ? request.GetHeader("Content-Type") : string.Empty; } }
         protected int TimeoutMillisec { get { return (int)(((request != null) ? request.Timeout : Config.Timeout) * 1000f); } }
         protected int MaxTimeoutMillisec { get { return (int)(Config.MaxTimeout * 1000f); } }
-        public bool Completed { get { return completed; } }
+        public bool Completed
+        {
+            // RVA: 0x1E9228C
+            get
+            {
+                return completed;
+            }
+        }
         public Exception Error { get; private set; }
-        public HTTPRequest Request { get { return request; } }
+        public HTTPRequest Request
+        {
+            // RVA: 0x1E922C4
+            get
+            {
+                return request;
+            }
+        }
         public object UserState { get; set; }
         public HTTPResponse Response { get; set; }
         public HTTPProgress RequestProgress { get; private set; }
-        private byte[] Result { get; private set; }
-        // RVA: 0x1E91D50
-        private Encoding get_Encoding()
-        {
-            return encoding;
-        }
-
-        // RVA: 0x1E91D58
-        private void set_Encoding(Encoding value)
-        {
-            encoding = value;
-        }
-
-        // RVA: 0x1E9228C
-        public bool get_Completed()
-        {
-            return completed;
-        }
-
-        // RVA: 0x1E922C4
-        public HTTPRequest get_Request()
-        {
-            return request;
-        }
+        private byte[] Result { get; set; }
 
         // RVA: 0x1E9230C
         public HTTPClient(HTTPRequest request)
@@ -222,7 +228,7 @@ namespace Jackpot.Network
         // RVA: 0x1E93200
         public HTTPResponse GetResponse()
         {
-            HTTPResponse hTTPResponse = new HTTPResponse(response.Headers);
+            HTTPResponse hTTPResponse = new HTTPResponse(Response.Headers);
             switch (request.Type)
             {
                 case HTTPRequestType.Text:
@@ -261,8 +267,8 @@ namespace Jackpot.Network
                     Error,
                     Error.Message
                 });
-                hTTPResponse = ((response.Headers != null)
-                    ? new HTTPResponse(response.Headers, Error.Message)
+                hTTPResponse = ((Response.Headers != null)
+                    ? new HTTPResponse(Response.Headers, Error.Message)
                     : new HTTPResponse(HTTPStatus.InternalServerError, Error.Message));
             }
 

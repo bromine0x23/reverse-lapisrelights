@@ -45,7 +45,7 @@ public class ReferenceObject : MonoBehaviour
 
         if (string.IsNullOrEmpty(Data.RefType))
         {
-            Data.RefType = GetType().Name;
+            Data.RefType = GetType().FullName;
         }
 
         if (ReferenceRoot.Instance)
@@ -80,7 +80,7 @@ public class ReferenceObject : MonoBehaviour
 
         StringBuilder builder = new StringBuilder();
         Transform parent = transform.parent;
-        while (parent != null)
+        while (parent != null && parent.parent != null)
         {
             if (builder.Length > 0)
             {
@@ -92,7 +92,7 @@ public class ReferenceObject : MonoBehaviour
         }
 
         Data.ChildPath = builder.ToString();
-        Data.Root = parent != null ? parent.name : string.Empty;
+        Data.Root = parent ? parent.name : string.Empty;
 
         Data.LocalPostion = transform.localPosition;
         Data.LocalRotation = transform.localRotation;
@@ -126,7 +126,7 @@ public class ReferenceObject : MonoBehaviour
         transform.localPosition = localPosition;
         transform.localRotation = localRotation;
         transform.localScale = localScale;
-        gameObject.SetActive(active);
+        transform.gameObject.SetActive(active);
     }
 
     // RVA: 0x1B72CC8

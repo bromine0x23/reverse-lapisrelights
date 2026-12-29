@@ -34,10 +34,7 @@ namespace Oz.GameKit.Version
         // RVA: 0x18865E4
         public override void Enter(eProcedure previousState)
         {
-            if (m_VersionControl.onExtractBegin != null)
-            {
-                m_VersionControl.onExtractBegin();
-            }
+            m_VersionControl.OnBeginExtract();
 
             DownloadManager.onDownloadSuccess += OnExtractSuccess;
             DownloadManager.onDownloadProgress += OnExtractProgress;
@@ -133,12 +130,9 @@ namespace Oz.GameKit.Version
             {
             }
 
-            VersionControl.ExtractList.Clear();
+            m_VersionControl.ExtractList.Clear();
 
-            if (m_VersionControl.onExtractSuccess != null)
-            {
-                m_VersionControl.onExtractSuccess();
-            }
+            m_VersionControl.OnExtractSuccess();
         }
     }
 }

@@ -8,7 +8,7 @@ public class Oz_Framework_NetworkModule_WebNoticeDetailWrap
     // RVA: 0x25BE7C4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(WebNoticeDetail), typeof(object));
+        L.BeginClass(typeof(WebNoticeDetail), typeof(object), null);
         L.RegFunction("New", _CreateOz_Framework_NetworkModule_WebNoticeDetail);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("delete", get_delete, set_delete);

@@ -25,12 +25,6 @@ namespace Jackpot.Network
         public bool Passed { get; private set; }
         public HTTPResponse Response { get; private set; }
 
-
-
-
-
-
-
         // RVA: 0x1E9A218
         public static StubRequestResult Success(string responseText)
         {
@@ -42,23 +36,13 @@ namespace Jackpot.Network
         // RVA: 0x1E9A2A4
         public static StubRequestResult Success(HTTPResponse response)
         {
-            return new StubRequestResult
-            {
-                IsSuccess = true,
-                Passed = false,
-                Response = response
-            };
+            return new StubRequestResult(response, true, false);
         }
 
         // RVA: 0x1E9A35C
         public static StubRequestResult Failure(HTTPResponse response)
         {
-            return new StubRequestResult
-            {
-                IsSuccess = false,
-                Passed = false,
-                Response = response
-            };
+            return new StubRequestResult(response, false, false);
         }
 
         // RVA: 0x1E9A3C4

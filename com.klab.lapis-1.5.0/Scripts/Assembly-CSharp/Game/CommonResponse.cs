@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -34,32 +28,92 @@ namespace Game
         private string resVer_;
         public const int TsFieldNumber = 5;
         private long ts_;
-        public static MessageParser<CommonResponse> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public ByteString Payload { get; set; }
-        public string Signature { get; set; }
-        public StatusCode Status { get; set; }
-        public string ResVer { get; set; }
-        public long Ts { get; set; }
-
-        // RVA: 0x1A3E3B8
-        public static MessageParser<CommonResponse> get_Parser()
+        public static MessageParser<CommonResponse> Parser
         {
-            return _parser;
+            // RVA: 0x1A3E3B8
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x1A3E420
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[1];
+            }
+        }
+        public ByteString Payload
+        {
+            // RVA: 0x1A3E72C
+            get
+            {
+                return payload_;
+            }
+            // RVA: 0x1A3E734
+            set
+            {
+                payload_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string Signature
+        {
+            // RVA: 0x1A3E7A4
+            get
+            {
+                return signature_;
+            }
+            // RVA: 0x1A3E7AC
+            set
+            {
+                signature_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public StatusCode Status
+        {
+            // RVA: 0x1A3E81C
+            get
+            {
+                return status_;
+            }
+            // RVA: 0x1A3E824
+            set
+            {
+                status_ = value;
+            }
+        }
+        public string ResVer
+        {
+            // RVA: 0x1A3E82C
+            get
+            {
+                return resVer_;
+            }
+            // RVA: 0x1A3E834
+            set
+            {
+                resVer_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public long Ts
+        {
+            // RVA: 0x1A3E8A4
+            get
+            {
+                return ts_;
+            }
+            // RVA: 0x1A3E8AC
+            set
+            {
+                ts_ = value;
+            }
         }
 
-        // RVA: 0x1A3E420
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[1];
-        }
-
-        // RVA: 0x1A3E53C
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1A3E53C
+            get { return Descriptor; }
         }
 
         // RVA: 0x1A3E598
@@ -88,66 +142,6 @@ namespace Game
         public CommonResponse Clone()
         {
             return new CommonResponse(this);
-        }
-
-        // RVA: 0x1A3E72C
-        public ByteString get_Payload()
-        {
-            return payload_;
-        }
-
-        // RVA: 0x1A3E734
-        public void set_Payload(ByteString value)
-        {
-            payload_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3E7A4
-        public string get_Signature()
-        {
-            return signature_;
-        }
-
-        // RVA: 0x1A3E7AC
-        public void set_Signature(string value)
-        {
-            signature_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3E81C
-        public StatusCode get_Status()
-        {
-            return status_;
-        }
-
-        // RVA: 0x1A3E824
-        public void set_Status(StatusCode value)
-        {
-            status_ = value;
-        }
-
-        // RVA: 0x1A3E82C
-        public string get_ResVer()
-        {
-            return resVer_;
-        }
-
-        // RVA: 0x1A3E834
-        public void set_ResVer(string value)
-        {
-            resVer_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3E8A4
-        public long get_Ts()
-        {
-            return ts_;
-        }
-
-        // RVA: 0x1A3E8AC
-        public void set_Ts(long value)
-        {
-            ts_ = value;
         }
 
         // RVA: 0x1A3E8B4

@@ -7,7 +7,7 @@ public class OptionalDownloadWrap
     // RVA: 0x16ACDDC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(OptionalDownload), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(OptionalDownload), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Update", Update);
         L.RegFunction("RequestOptionalDownload", RequestOptionalDownload);
         L.RegFunction("ContinueDownload", ContinueDownload);

@@ -27,9 +27,6 @@ namespace Jackpot.Network
         public HTTPClient Client { get; private set; }
         public bool NotifiedProgress { get; protected set; }
 
-
-
-
         // RVA: 0x19F8968
         public Connection(HTTPClient client)
         {
@@ -38,7 +35,6 @@ namespace Jackpot.Network
         }
 
         // RVA: 0x19F89F8
-        [IteratorStateMachine]
         private IEnumerator WaitResponse()
         {
                         while (Client.Response == null)

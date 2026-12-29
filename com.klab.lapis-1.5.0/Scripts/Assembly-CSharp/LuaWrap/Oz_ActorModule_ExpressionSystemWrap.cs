@@ -9,7 +9,7 @@ public class Oz_ActorModule_ExpressionSystemWrap
     // RVA: 0x2098108
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ExpressionSystem), typeof(object));
+        L.BeginClass(typeof(ExpressionSystem), typeof(object), null);
         L.RegFunction("New", _CreateOz_ActorModule_ExpressionSystem);
         L.RegFunction("Create", Create);
         L.RegFunction("Destroy", Destroy);

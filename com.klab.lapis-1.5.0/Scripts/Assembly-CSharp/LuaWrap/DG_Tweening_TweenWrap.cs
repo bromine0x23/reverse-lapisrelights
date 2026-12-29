@@ -7,7 +7,7 @@ public class DG_Tweening_TweenWrap
     // RVA: 0x207B30C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Tween), typeof(object));
+        L.BeginClass(typeof(Tween), typeof(object), null);
         L.RegFunction("PathLength", PathLength);
         L.RegFunction("PathGetDrawPoints", PathGetDrawPoints);
         L.RegFunction("PathGetPoint", PathGetPoint);

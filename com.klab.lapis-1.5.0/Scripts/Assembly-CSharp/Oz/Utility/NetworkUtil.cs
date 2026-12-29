@@ -19,26 +19,29 @@ namespace Oz.Utility
 {
     public class NetworkUtil
     {
-        public static bool IsCarrier { get; }
-        public static bool IsWifi { get; }
-        public static bool NetAvailable { get; }
-
-        // RVA: 0x13E8168
-        public static bool get_IsCarrier()
+        public static bool IsCarrier
         {
-            return Application.internetReachability == NetworkReachability.ReachableViaCarrierDataNetwork;
+            // RVA: 0x13E8168
+            get
+            {
+                return Application.internetReachability == NetworkReachability.ReachableViaCarrierDataNetwork;
+            }
         }
-
-        // RVA: 0x13E8188
-        public static bool get_IsWifi()
+        public static bool IsWifi
         {
-            return Application.internetReachability == NetworkReachability.ReachableViaLocalAreaNetwork;
+            // RVA: 0x13E8188
+            get
+            {
+                return Application.internetReachability == NetworkReachability.ReachableViaLocalAreaNetwork;
+            }
         }
-
-        // RVA: 0x13E81A8
-        public static bool get_NetAvailable()
+        public static bool NetAvailable
         {
-            return Application.internetReachability != NetworkReachability.NotReachable;
+            // RVA: 0x13E81A8
+            get
+            {
+                return Application.internetReachability != NetworkReachability.NotReachable;
+            }
         }
 
         // RVA: 0x13E81C8

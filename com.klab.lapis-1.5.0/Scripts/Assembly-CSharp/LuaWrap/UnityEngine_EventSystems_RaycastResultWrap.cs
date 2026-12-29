@@ -9,7 +9,7 @@ public class UnityEngine_EventSystems_RaycastResultWrap
     // RVA: 0x24AE0DC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RaycastResult), null);
+        L.BeginClass(typeof(RaycastResult), null, null);
         L.RegFunction("Clear", Clear);
         L.RegFunction("ToString", ToString);
         L.RegFunction("New", _CreateUnityEngine_EventSystems_RaycastResult);

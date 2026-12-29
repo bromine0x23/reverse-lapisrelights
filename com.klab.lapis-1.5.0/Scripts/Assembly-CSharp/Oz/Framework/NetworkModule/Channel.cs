@@ -349,7 +349,7 @@ namespace Oz.Framework.NetworkModule
             m_mutex.WaitOne();
 
             string error = null;
-            int errorCode = 0;
+            SocketError errorCode;
             if (m_state != ChannelState.Build)
             {
                 error = string.Format("Channel isn't build.");

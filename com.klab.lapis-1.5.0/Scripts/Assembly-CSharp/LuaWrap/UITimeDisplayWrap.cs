@@ -8,7 +8,7 @@ public class UITimeDisplayWrap
     // RVA: 0x1E06EF4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UITimeDisplay), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UITimeDisplay), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Refresh", Refresh);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

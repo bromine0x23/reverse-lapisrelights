@@ -27,10 +27,7 @@ namespace Oz.GameKit.Version
         // RVA: 0x1885FE8
         public override void Enter(eProcedure previousState)
         {
-            if (m_VersionControl.onCleanResourceBegin != null)
-            {
-                m_VersionControl.onCleanResourceBegin();
-            }
+            m_VersionControl.OnBeginClearResource();
             m_Coroutine = CoroutineManager.StartCoroutine(Procedure());
         }
 
@@ -62,10 +59,7 @@ namespace Oz.GameKit.Version
                 }
             }
 
-            if (m_VersionControl.onCleanSuccess != null)
-            {
-                m_VersionControl.onCleanSuccess();
-            }
+            m_VersionControl.OnCleanSuccess();
         }
     }
 }

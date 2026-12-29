@@ -7,7 +7,7 @@ public class Oz_Framework_Utility_SystemInfoUtilWrap
     // RVA: 0x25CA580
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SystemInfoUtil), typeof(object));
+        L.BeginClass(typeof(SystemInfoUtil), typeof(object), null);
         L.RegFunction("IsFormatSupported", IsFormatSupported);
         L.RegFunction("SupportsBlendingOnRenderTextureFormat", SupportsBlendingOnRenderTextureFormat);
         L.RegFunction("SupportsRenderTextureFormat", SupportsRenderTextureFormat);

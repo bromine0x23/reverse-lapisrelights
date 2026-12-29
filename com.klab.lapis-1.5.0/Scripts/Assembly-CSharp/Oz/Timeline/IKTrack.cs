@@ -21,20 +21,14 @@ namespace Oz.Timeline
         // RVA: 0x13D9A50
         public override Playable CreateTrackMixer(PlayableGraph graph, GameObject go, int inputCount)
         {
-            if (go != null)
+            PlayableDirector director = go.GetComponent<PlayableDirector>();
+            Actor actor = TrackAssetExtensions.GetBindingComponent<Actor>(this, director);
+            if (actor != null)
             {
-                PlayableDirector director = go.GetComponent<PlayableDirector>();
-                Actor actor = TrackAssetExtensions.GetBindingComponent<Actor>(this, director);
-                if (actor != null)
+                foreach (TimelineClip clip in GetClips())
                 {
-                    foreach (TimelineClip clip in GetClips())
-                    {
-                        IKBaseAsset asset = clip.asset as IKBaseAsset;
-                        if (asset != null)
-                        {
-                            asset.ikController = actor.MotionSystem.IKTimelineController;
-                        }
-                    }
+                    IKBaseAsset asset = clip.asset as IKBaseAsset;
+                    if (asset != null) asset.ikController = actor.MotionSystem.IKTimelineController;
                 }
             }
             return base.CreateTrackMixer(graph, go, inputCount);

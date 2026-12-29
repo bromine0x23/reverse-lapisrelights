@@ -11,13 +11,6 @@ using Grpc.Core;
 using Google.Protobuf;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -40,12 +33,13 @@ namespace Game
         private static readonly Method<VerManifestRequest, VerManifestResponse> __Method_GetVerManifest;
         private static readonly Method<MaintenanceRequest, MaintenanceResponse> __Method_GetMaintenance;
         private static readonly Method<RefundUrlRequest, RefundUrlResponse> __Method_GetRefundUrl;
-        public static ServiceDescriptor Descriptor { get; }
-
-        // RVA: 0x1A3F1B4
-        public static ServiceDescriptor get_Descriptor()
+        public static ServiceDescriptor Descriptor
         {
-            return CommonReflection.Descriptor.Services[0];
+            // RVA: 0x1A3F1B4
+            get
+            {
+                return CommonReflection.Descriptor.Services[0];
+            }
         }
 
         // RVA: 0x1A3F2D0

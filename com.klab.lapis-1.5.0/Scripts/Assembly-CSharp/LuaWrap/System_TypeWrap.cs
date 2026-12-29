@@ -8,7 +8,7 @@ public class System_TypeWrap
     // RVA: 0x1E8D510
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Type), typeof(object));
+        L.BeginClass(typeof(Type), typeof(object), null);
         L.RegFunction("Equals", Equals);
         L.RegFunction("GetType", GetType);
         L.RegFunction("GetTypeArray", GetTypeArray);

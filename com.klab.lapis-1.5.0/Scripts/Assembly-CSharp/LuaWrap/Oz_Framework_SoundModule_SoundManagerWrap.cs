@@ -8,7 +8,7 @@ public class Oz_Framework_SoundModule_SoundManagerWrap
     // RVA: 0x25C1DFC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SoundManager), null);
+        L.BeginClass(typeof(SoundManager), null, null);
         L.RegFunction("Initialize", Initialize);
         L.RegFunction("LoadBank", LoadBank);
         L.RegFunction("LoadBankAsync", LoadBankAsync);

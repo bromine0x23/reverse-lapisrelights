@@ -9,7 +9,7 @@ public class UIDragBaseWrap
     // RVA: 0x19D5648
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIDragBase), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIDragBase), typeof(MonoBehaviour), null);
         L.RegFunction("Start", Start);
         L.RegFunction("OnBeginDrag", OnBeginDrag);
         L.RegFunction("OnDrag", OnDrag);

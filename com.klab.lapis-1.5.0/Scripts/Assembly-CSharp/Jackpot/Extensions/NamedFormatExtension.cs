@@ -169,8 +169,7 @@ namespace Jackpot.Extensions
         private static readonly string EscapedRightLiteral;
 
         // RVA: 0x19E7F58
-        [Extension]
-        public static string NamedFormat(string self, object source)
+        public static string NamedFormat(this string self, object source)
         {
             if (string.IsNullOrEmpty(self))
             {
@@ -191,8 +190,7 @@ namespace Jackpot.Extensions
         }
 
         // RVA: 0x19E8144
-        [Extension]
-        public static string NamedFormat(string self, Dictionary<string, string> source)
+        public static string NamedFormat(this string self, Dictionary<string, string> source)
         {
             if (string.IsNullOrEmpty(self))
             {

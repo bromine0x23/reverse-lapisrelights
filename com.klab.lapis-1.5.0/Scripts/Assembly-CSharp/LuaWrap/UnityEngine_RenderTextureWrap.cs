@@ -9,7 +9,7 @@ public class UnityEngine_RenderTextureWrap
     // RVA: 0x23CA190
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RenderTexture), typeof(Texture));
+        L.BeginClass(typeof(RenderTexture), typeof(Texture), null);
         L.RegFunction("GetNativeDepthBufferPtr", GetNativeDepthBufferPtr);
         L.RegFunction("DiscardContents", DiscardContents);
         L.RegFunction("MarkRestoreExpected", MarkRestoreExpected);

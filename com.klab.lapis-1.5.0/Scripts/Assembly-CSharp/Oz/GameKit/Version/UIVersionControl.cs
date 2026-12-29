@@ -15,6 +15,8 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
 
+using Oz.GameFramework.Runtime;
+
 namespace Oz.GameKit.Version
 {
     public class UIVersionControl : MonoBehaviour
@@ -53,17 +55,17 @@ namespace Oz.GameKit.Version
                     yield break;
                 }
 
-                int index = Random.Range(0, m_BackgroundUIPath.Count);
+                int index = UnityEngine.Random.Range(0, m_BackgroundUIPath.Count);
                 ResourceRequest request = Resources.LoadAsync<GameObject>(
                     "UIVersionControl/" + m_BackgroundUIPath[index]);
                 yield return request;
 
-                m_BackgroundUI = Object.Instantiate(request.asset) as GameObject;
+                m_BackgroundUI = UnityEngine.Object.Instantiate(request.asset) as GameObject;
                 m_BackgroundUI.transform.SetParent(m_BackgroundRoot, false);
 
                 yield return new WaitForSeconds(10f);
 
-                Object.Destroy(m_BackgroundUI);
+                UnityEngine.Object.Destroy(m_BackgroundUI);
                 m_BackgroundUI = null;
             }
         }
@@ -689,15 +691,15 @@ namespace Oz.GameKit.Version
             }
             if (m_ChoiceCancel != null)
             {
-                m_ChoiceCancel.SetActive(true);
+                m_ChoiceCancel.gameObject.SetActive(true);
             }
             if (m_ChoiceOk != null)
             {
-                m_ChoiceOk.SetActive(false);
+                m_ChoiceOk.gameObject.SetActive(false);
             }
             if (m_ChoiceRetry != null)
             {
-                m_ChoiceRetry.SetActive(true);
+                m_ChoiceRetry.gameObject.SetActive(true);
             }
         }
 
@@ -718,15 +720,15 @@ namespace Oz.GameKit.Version
             }
             if (m_ChoiceCancel != null)
             {
-                m_ChoiceCancel.SetActive(true);
+                m_ChoiceCancel.gameObject.SetActive(true);
             }
             if (m_ChoiceOk != null)
             {
-                m_ChoiceOk.SetActive(true);
+                m_ChoiceOk.gameObject.SetActive(true);
             }
             if (m_ChoiceRetry != null)
             {
-                m_ChoiceRetry.SetActive(false);
+                m_ChoiceRetry.gameObject.SetActive(false);
             }
         }
 
@@ -747,15 +749,15 @@ namespace Oz.GameKit.Version
             }
             if (m_ChoiceCancel != null)
             {
-                m_ChoiceCancel.SetActive(false);
+                m_ChoiceCancel.gameObject.SetActive(false);
             }
             if (m_ChoiceOk != null)
             {
-                m_ChoiceOk.SetActive(true);
+                m_ChoiceOk.gameObject.SetActive(true);
             }
             if (m_ChoiceRetry != null)
             {
-                m_ChoiceRetry.SetActive(false);
+                m_ChoiceRetry.gameObject.SetActive(false);
             }
         }
 
@@ -776,15 +778,15 @@ namespace Oz.GameKit.Version
             }
             if (m_ChoiceCancel != null)
             {
-                m_ChoiceCancel.SetActive(false);
+                m_ChoiceCancel.gameObject.SetActive(false);
             }
             if (m_ChoiceOk != null)
             {
-                m_ChoiceOk.SetActive(true);
+                m_ChoiceOk.gameObject.SetActive(true);
             }
             if (m_ChoiceRetry != null)
             {
-                m_ChoiceRetry.SetActive(true);
+                m_ChoiceRetry.gameObject.SetActive(true);
             }
         }
 

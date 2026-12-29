@@ -23,24 +23,19 @@ namespace Jackpot.Billing
         public string Message { get; private set; }
         public List<string> SkippedTransactionIds { get; private set; }
 
-
-
-
-
-
         // RVA: 0x17823C0
         public PurchasedResponse(Dictionary<string, object> responseDic)
         {
-                        ResultCode = (dict.ContainsKey("result_code") ? ((PurchasedResponseKind)int.Parse(dict["result_code"].ToString())) : PurchasedResponseKind.Unknown);
-                        if (dict.ContainsKey("message"))
+                        ResultCode = (responseDic.ContainsKey("result_code") ? ((PurchasedResponseKind)int.Parse(responseDic["result_code"].ToString())) : PurchasedResponseKind.Unknown);
+                        if (responseDic.ContainsKey("message"))
                         {
-                            Message = dict["message"] as string;
+                            Message = responseDic["message"] as string;
                         }
 
                         SkippedTransactionIds = new List<string>();
-                        if (dict.ContainsKey("skipped_transaction_ids"))
+                        if (responseDic.ContainsKey("skipped_transaction_ids"))
                         {
-                            foreach (object item in (List<object>)dict["skipped_transaction_ids"])
+                            foreach (object item in (List<object>)responseDic["skipped_transaction_ids"])
                             {
                                 SkippedTransactionIds.Add(item as string);
                             }

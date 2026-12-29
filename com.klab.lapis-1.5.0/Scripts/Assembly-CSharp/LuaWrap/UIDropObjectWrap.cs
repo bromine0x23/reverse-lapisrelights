@@ -9,7 +9,7 @@ public class UIDropObjectWrap
     // RVA: 0x19DDA64
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIDropObject), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIDropObject), typeof(MonoBehaviour), null);
         L.RegFunction("OnPointerEnter", OnPointerEnter);
         L.RegFunction("OnDrop", OnDrop);
         L.RegFunction("OnPointerExit", OnPointerExit);
@@ -76,7 +76,7 @@ public class UIDropObjectWrap
             ToLua.CheckArgsCount(L, 2);
             UIDropObject obj = (UIDropObject)ToLua.CheckObject<UIDropObject>(L, 1);
             Action<GameObject, GameObject> arg0 =
-                ToLua.CheckDelegate<Action<GameObject, GameObject>>(L, 2);
+                (Action<GameObject, GameObject>)ToLua.CheckDelegate<Action<GameObject, GameObject>>(L, 2);
             obj.SetDropCallback(arg0);
             return 0;
         }
@@ -92,7 +92,7 @@ public class UIDropObjectWrap
             ToLua.CheckArgsCount(L, 2);
             UIDropObject obj = (UIDropObject)ToLua.CheckObject<UIDropObject>(L, 1);
             Action<GameObject, GameObject> arg0 =
-                ToLua.CheckDelegate<Action<GameObject, GameObject>>(L, 2);
+                (Action<GameObject, GameObject>)ToLua.CheckDelegate<Action<GameObject, GameObject>>(L, 2);
             obj.SetDropCallbackWithNoColor(arg0);
             return 0;
         }
@@ -107,8 +107,8 @@ public class UIDropObjectWrap
         {
             ToLua.CheckArgsCount(L, 3);
             UIDropObject obj = (UIDropObject)ToLua.CheckObject<UIDropObject>(L, 1);
-            Action<GameObject> arg0 = ToLua.CheckDelegate<Action<GameObject>>(L, 2);
-            Action<GameObject> arg1 = ToLua.CheckDelegate<Action<GameObject>>(L, 3);
+            Action<GameObject> arg0 = (Action<GameObject>)ToLua.CheckDelegate<Action<GameObject>>(L, 2);
+            Action<GameObject> arg1 = (Action<GameObject>)ToLua.CheckDelegate<Action<GameObject>>(L, 3);
             obj.SetEnterAndLeaveCallback(arg0, arg1);
             return 0;
         }

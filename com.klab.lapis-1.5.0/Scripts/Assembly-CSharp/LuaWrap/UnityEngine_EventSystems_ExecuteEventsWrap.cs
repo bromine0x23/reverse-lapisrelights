@@ -278,13 +278,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<ICancelHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<ICancelHandler>>.Create(func);
+                ExecuteEvents.EventFunction<ICancelHandler> arg0 = (ExecuteEvents.EventFunction<ICancelHandler>)DelegateTraits<ExecuteEvents.EventFunction<ICancelHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<ICancelHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<ICancelHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<ICancelHandler> arg0 = (ExecuteEvents.EventFunction<ICancelHandler>)DelegateTraits<ExecuteEvents.EventFunction<ICancelHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -302,13 +302,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<ISubmitHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<ISubmitHandler>>.Create(func);
+                ExecuteEvents.EventFunction<ISubmitHandler> arg0 = (ExecuteEvents.EventFunction<ISubmitHandler>)DelegateTraits<ExecuteEvents.EventFunction<ISubmitHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<ISubmitHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<ISubmitHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<ISubmitHandler> arg0 = (ExecuteEvents.EventFunction<ISubmitHandler>)DelegateTraits<ExecuteEvents.EventFunction<ISubmitHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -326,13 +326,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IMoveHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IMoveHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IMoveHandler> arg0 = (ExecuteEvents.EventFunction<IMoveHandler>)DelegateTraits<ExecuteEvents.EventFunction<IMoveHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IMoveHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IMoveHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IMoveHandler> arg0 = (ExecuteEvents.EventFunction<IMoveHandler>)DelegateTraits<ExecuteEvents.EventFunction<IMoveHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -350,13 +350,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IDeselectHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IDeselectHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IDeselectHandler> arg0 = (ExecuteEvents.EventFunction<IDeselectHandler>)DelegateTraits<ExecuteEvents.EventFunction<IDeselectHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IDeselectHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IDeselectHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IDeselectHandler> arg0 = (ExecuteEvents.EventFunction<IDeselectHandler>)DelegateTraits<ExecuteEvents.EventFunction<IDeselectHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -374,13 +374,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<ISelectHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<ISelectHandler>>.Create(func);
+                ExecuteEvents.EventFunction<ISelectHandler> arg0 = (ExecuteEvents.EventFunction<ISelectHandler>)DelegateTraits<ExecuteEvents.EventFunction<ISelectHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<ISelectHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<ISelectHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<ISelectHandler> arg0 = (ExecuteEvents.EventFunction<ISelectHandler>)DelegateTraits<ExecuteEvents.EventFunction<ISelectHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -398,13 +398,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IUpdateSelectedHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IUpdateSelectedHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IUpdateSelectedHandler> arg0 = (ExecuteEvents.EventFunction<IUpdateSelectedHandler>)DelegateTraits<ExecuteEvents.EventFunction<IUpdateSelectedHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IUpdateSelectedHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IUpdateSelectedHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IUpdateSelectedHandler> arg0 = (ExecuteEvents.EventFunction<IUpdateSelectedHandler>)DelegateTraits<ExecuteEvents.EventFunction<IUpdateSelectedHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -422,13 +422,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IScrollHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IScrollHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IScrollHandler> arg0 = (ExecuteEvents.EventFunction<IScrollHandler>)DelegateTraits<ExecuteEvents.EventFunction<IScrollHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IScrollHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IScrollHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IScrollHandler> arg0 = (ExecuteEvents.EventFunction<IScrollHandler>)DelegateTraits<ExecuteEvents.EventFunction<IScrollHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -446,13 +446,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IDropHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IDropHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IDropHandler> arg0 = (ExecuteEvents.EventFunction<IDropHandler>)DelegateTraits<ExecuteEvents.EventFunction<IDropHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IDropHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IDropHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IDropHandler> arg0 = (ExecuteEvents.EventFunction<IDropHandler>)DelegateTraits<ExecuteEvents.EventFunction<IDropHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -470,13 +470,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IEndDragHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IEndDragHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IEndDragHandler> arg0 = (ExecuteEvents.EventFunction<IEndDragHandler>)DelegateTraits<ExecuteEvents.EventFunction<IEndDragHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IEndDragHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IEndDragHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IEndDragHandler> arg0 = (ExecuteEvents.EventFunction<IEndDragHandler>)DelegateTraits<ExecuteEvents.EventFunction<IEndDragHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -494,13 +494,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IDragHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IDragHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IDragHandler> arg0 = (ExecuteEvents.EventFunction<IDragHandler>)DelegateTraits<ExecuteEvents.EventFunction<IDragHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IDragHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IDragHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IDragHandler> arg0 = (ExecuteEvents.EventFunction<IDragHandler>)DelegateTraits<ExecuteEvents.EventFunction<IDragHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -518,13 +518,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IBeginDragHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IBeginDragHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IBeginDragHandler> arg0 = (ExecuteEvents.EventFunction<IBeginDragHandler>)DelegateTraits<ExecuteEvents.EventFunction<IBeginDragHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IBeginDragHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IBeginDragHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IBeginDragHandler> arg0 = (ExecuteEvents.EventFunction<IBeginDragHandler>)DelegateTraits<ExecuteEvents.EventFunction<IBeginDragHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -542,13 +542,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IInitializePotentialDragHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IInitializePotentialDragHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IInitializePotentialDragHandler> arg0 = (ExecuteEvents.EventFunction<IInitializePotentialDragHandler>)DelegateTraits<ExecuteEvents.EventFunction<IInitializePotentialDragHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IInitializePotentialDragHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IInitializePotentialDragHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IInitializePotentialDragHandler> arg0 = (ExecuteEvents.EventFunction<IInitializePotentialDragHandler>)DelegateTraits<ExecuteEvents.EventFunction<IInitializePotentialDragHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -566,13 +566,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IPointerClickHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerClickHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IPointerClickHandler> arg0 = (ExecuteEvents.EventFunction<IPointerClickHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerClickHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IPointerClickHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerClickHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IPointerClickHandler> arg0 = (ExecuteEvents.EventFunction<IPointerClickHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerClickHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -590,13 +590,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IPointerUpHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerUpHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IPointerUpHandler> arg0 = (ExecuteEvents.EventFunction<IPointerUpHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerUpHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IPointerUpHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerUpHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IPointerUpHandler> arg0 = (ExecuteEvents.EventFunction<IPointerUpHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerUpHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -614,13 +614,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IPointerDownHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerDownHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IPointerDownHandler> arg0 = (ExecuteEvents.EventFunction<IPointerDownHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerDownHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IPointerDownHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerDownHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IPointerDownHandler> arg0 = (ExecuteEvents.EventFunction<IPointerDownHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerDownHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -638,13 +638,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IPointerExitHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerExitHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IPointerExitHandler> arg0 = (ExecuteEvents.EventFunction<IPointerExitHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerExitHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IPointerExitHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerExitHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IPointerExitHandler> arg0 = (ExecuteEvents.EventFunction<IPointerExitHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerExitHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;
@@ -662,13 +662,13 @@ public class UnityEngine_EventSystems_ExecuteEventsWrap
             LuaFunction func = ToLua.CheckLuaFunction(L, 1);
             if (count == 1)
             {
-                ExecuteEvents.EventFunction<IPointerEnterHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerEnterHandler>>.Create(func);
+                ExecuteEvents.EventFunction<IPointerEnterHandler> arg0 = (ExecuteEvents.EventFunction<IPointerEnterHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerEnterHandler>>.Create(func);
                 ToLua.Push(L, arg0);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
-                ExecuteEvents.EventFunction<IPointerEnterHandler> arg0 = DelegateTraits<ExecuteEvents.EventFunction<IPointerEnterHandler>>.Create(func, table);
+                ExecuteEvents.EventFunction<IPointerEnterHandler> arg0 = (ExecuteEvents.EventFunction<IPointerEnterHandler>)DelegateTraits<ExecuteEvents.EventFunction<IPointerEnterHandler>>.Create(func, table);
                 ToLua.Push(L, arg0);
             }
             return 1;

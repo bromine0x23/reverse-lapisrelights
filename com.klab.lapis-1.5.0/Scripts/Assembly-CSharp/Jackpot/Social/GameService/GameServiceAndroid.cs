@@ -25,8 +25,8 @@ namespace Jackpot.Social.GameService
     {
 
         // RVA: 0x1EA661C
-        public GameServiceAndroid(SuccessAuthenticationDelegate successAuthentication, FailureAuthenticationDelegate failureAuthentication, bool enableSharedData = False)
-            : base(Logger.Get<GameServiceAndroid>(), successAuthentication, failureAuthentication)
+        public GameServiceAndroid(SuccessAuthenticationDelegate successAuthentication, FailureAuthenticationDelegate failureAuthentication, bool enableSharedData = false)
+            : base(Jackpot.Logger.Get<GameServiceAndroid>(), successAuthentication, failureAuthentication)
         {
             RegisterHandler();
             PlayGamesPlatform.DebugLogEnabled = Debug.isDebugBuild;
@@ -53,25 +53,25 @@ namespace Jackpot.Social.GameService
         // RVA: 0x1EA67C4
         public override void Authenticate()
         {
-            Social.localUser.Authenticate(success => AuthenticationFinishedEvent(success));
+            UnityEngine.Social.localUser.Authenticate(success => AuthenticationFinishedEvent(success));
         }
 
         // RVA: 0x1EA68C0
         public override bool IsSignedIn()
         {
-            return Social.localUser.authenticated;
+            return UnityEngine.Social.localUser.authenticated;
         }
 
         // RVA: 0x1EA6978
         public override string PlayerIdentifier()
         {
-            return Social.localUser.id;
+            return UnityEngine.Social.localUser.id;
         }
 
         // RVA: 0x1EA6A2C
         public override void ShowAchievements()
         {
-            Social.ShowAchievementsUI();
+            ShowAchievements(null);
         }
 
         // RVA: 0x1EA6A40
@@ -89,13 +89,13 @@ namespace Jackpot.Social.GameService
         // RVA: 0x1EA6B24
         public override void ShowLeaderboards()
         {
-            Social.ShowLeaderboardUI();
+            UnityEngine.Social.ShowLeaderboardUI();
         }
 
         // RVA: 0x1EA6B2C
         public override void ShowLeaderboards(Action signOutCallback)
         {
-            PlayGamesPlatform.Instance.ShowLeaderboardUI(status =>
+            PlayGamesPlatform.Instance.ShowLeaderboardUI(null, status =>
             {
                 if (status == UIStatus.NotAuthorized && signOutCallback != null)
                 {
@@ -107,7 +107,7 @@ namespace Jackpot.Social.GameService
         // RVA: 0x1EA6C14
         public override void ReportLeaderboardScore(long score, string boardId, Action<ReportingLeaderboard> onSuccess, Action<GameServiceError> onError)
         {
-            Social.ReportScore(score, boardId, success =>
+            UnityEngine.Social.ReportScore(score, boardId, success =>
             {
                 if (success)
                 {
@@ -126,7 +126,7 @@ namespace Jackpot.Social.GameService
         // RVA: 0x1EA6CE0
         public override void UnlockAchievement(string achievementId)
         {
-            Social.ReportProgress(achievementId, 100.0, success => ReportAchievementFinishedEvent(success));
+            UnityEngine.Social.ReportProgress(achievementId, 100.0, success => ReportAchievementFinishedEvent(success));
         }
 
         // RVA: 0x1EA6D74
@@ -138,7 +138,7 @@ namespace Jackpot.Social.GameService
         // RVA: 0x1EA6E50
         public override void RevealAchievement(string achievementId)
         {
-            Social.ReportProgress(achievementId, 0.0, success => ReportAchievementFinishedEvent(success));
+            UnityEngine.Social.ReportProgress(achievementId, 0.0, success => ReportAchievementFinishedEvent(success));
         }
 
         // RVA: 0x1EA6EE0
@@ -194,17 +194,17 @@ namespace Jackpot.Social.GameService
                             {
                                 Logger.Info("save snapshot success");
                                 sharedData.MetaData = metaData;
-                                if (OnSuccess != null)
+                                if (onSuccess != null)
                                 {
-                                    OnSuccess();
+                                    onSuccess();
                                 }
                             }
                             else
                             {
                                 Logger.Warn("save snapshot error:" + status);
-                                if (OnError != null)
+                                if (onError != null)
                                 {
-                                    OnError(GameServiceError.FailedSaveSharedData("failed to save : " + status));
+                                    onError(GameServiceError.FailedSaveSharedData("failed to save : " + status));
                                 }
                             }
                         });

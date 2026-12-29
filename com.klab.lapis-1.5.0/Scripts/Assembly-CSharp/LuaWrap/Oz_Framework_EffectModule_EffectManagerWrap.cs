@@ -10,7 +10,7 @@ public class Oz_Framework_EffectModule_EffectManagerWrap
     // RVA: 0x2397BA4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(EffectManager), null);
+        L.BeginClass(typeof(EffectManager), null, null);
         L.RegFunction("Prewarm", Prewarm);
         L.RegFunction("PrewarmInternal", PrewarmInternal);
         L.RegFunction("Clear", Clear);

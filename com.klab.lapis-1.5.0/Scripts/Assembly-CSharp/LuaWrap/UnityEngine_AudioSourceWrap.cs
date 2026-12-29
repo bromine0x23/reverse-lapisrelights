@@ -9,7 +9,7 @@ public class UnityEngine_AudioSourceWrap
     // RVA: 0x1420A4C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(AudioSource), typeof(AudioBehaviour));
+        L.BeginClass(typeof(AudioSource), typeof(AudioBehaviour), null);
         L.RegFunction("Play", Play);
         L.RegFunction("PlayDelayed", PlayDelayed);
         L.RegFunction("PlayScheduled", PlayScheduled);

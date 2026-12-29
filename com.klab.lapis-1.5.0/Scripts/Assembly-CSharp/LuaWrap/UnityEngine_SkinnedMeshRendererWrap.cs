@@ -8,7 +8,7 @@ public class UnityEngine_SkinnedMeshRendererWrap
     // RVA: 0x16D852C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SkinnedMeshRenderer), typeof(Renderer));
+        L.BeginClass(typeof(SkinnedMeshRenderer), typeof(Renderer), null);
         L.RegFunction("GetBlendShapeWeight", GetBlendShapeWeight);
         L.RegFunction("SetBlendShapeWeight", SetBlendShapeWeight);
         L.RegFunction("BakeMesh", BakeMesh);

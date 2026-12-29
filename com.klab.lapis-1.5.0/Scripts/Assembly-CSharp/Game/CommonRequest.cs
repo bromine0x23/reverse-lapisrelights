@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -44,37 +38,157 @@ namespace Game
         private string resVersion_;
         public const int MainResVersionFieldNumber = 10;
         private string mainResVersion_;
-        public static MessageParser<CommonRequest> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public ByteString Payload { get; set; }
-        public string Signature { get; set; }
-        public long PlayerId { get; set; }
-        public string Platform { get; set; }
-        public string Id { get; set; }
-        public string Lang { get; set; }
-        public long Ts { get; set; }
-        public string LuaHash { get; set; }
-        public string ResVersion { get; set; }
-        public string MainResVersion { get; set; }
-
-        // RVA: 0x1A3CE9C
-        public static MessageParser<CommonRequest> get_Parser()
+        public static MessageParser<CommonRequest> Parser
         {
-            return _parser;
+            // RVA: 0x1A3CE9C
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x1A3CF04
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[0];
+            }
+        }
+        public ByteString Payload
+        {
+            // RVA: 0x1A3D244
+            get
+            {
+                return payload_;
+            }
+            // RVA: 0x1A3D24C
+            set
+            {
+                payload_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string Signature
+        {
+            // RVA: 0x1A3D2BC
+            get
+            {
+                return signature_;
+            }
+            // RVA: 0x1A3D2C4
+            set
+            {
+                signature_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public long PlayerId
+        {
+            // RVA: 0x1A3D334
+            get
+            {
+                return playerId_;
+            }
+            // RVA: 0x1A3D33C
+            set
+            {
+                playerId_ = value;
+            }
+        }
+        public string Platform
+        {
+            // RVA: 0x1A3D344
+            get
+            {
+                return platform_;
+            }
+            // RVA: 0x1A3D34C
+            set
+            {
+                platform_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string Id
+        {
+            // RVA: 0x1A3D3BC
+            get
+            {
+                return id_;
+            }
+            // RVA: 0x1A3D3C4
+            set
+            {
+                id_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string Lang
+        {
+            // RVA: 0x1A3D434
+            get
+            {
+                return lang_;
+            }
+            // RVA: 0x1A3D43C
+            set
+            {
+                lang_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public long Ts
+        {
+            // RVA: 0x1A3D4AC
+            get
+            {
+                return ts_;
+            }
+            // RVA: 0x1A3D4B4
+            set
+            {
+                ts_ = value;
+            }
+        }
+        public string LuaHash
+        {
+            // RVA: 0x1A3D4BC
+            get
+            {
+                return luaHash_;
+            }
+            // RVA: 0x1A3D4C4
+            set
+            {
+                luaHash_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string ResVersion
+        {
+            // RVA: 0x1A3D534
+            get
+            {
+                return resVersion_;
+            }
+            // RVA: 0x1A3D53C
+            set
+            {
+                resVersion_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+        public string MainResVersion
+        {
+            // RVA: 0x1A3D5AC
+            get
+            {
+                return mainResVersion_;
+            }
+            // RVA: 0x1A3D5B4
+            set
+            {
+                mainResVersion_ = ProtoPreconditions.CheckNotNull(value, "value");
+            }
         }
 
-        // RVA: 0x1A3CF04
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[0];
-        }
-
-        // RVA: 0x1A3D020
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1A3D020
+            get { return Descriptor; }
         }
 
         // RVA: 0x1A3D07C
@@ -113,126 +227,6 @@ namespace Game
         public CommonRequest Clone()
         {
             return new CommonRequest(this);
-        }
-
-        // RVA: 0x1A3D244
-        public ByteString get_Payload()
-        {
-            return payload_;
-        }
-
-        // RVA: 0x1A3D24C
-        public void set_Payload(ByteString value)
-        {
-            payload_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3D2BC
-        public string get_Signature()
-        {
-            return signature_;
-        }
-
-        // RVA: 0x1A3D2C4
-        public void set_Signature(string value)
-        {
-            signature_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3D334
-        public long get_PlayerId()
-        {
-            return playerId_;
-        }
-
-        // RVA: 0x1A3D33C
-        public void set_PlayerId(long value)
-        {
-            playerId_ = value;
-        }
-
-        // RVA: 0x1A3D344
-        public string get_Platform()
-        {
-            return platform_;
-        }
-
-        // RVA: 0x1A3D34C
-        public void set_Platform(string value)
-        {
-            platform_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3D3BC
-        public string get_Id()
-        {
-            return id_;
-        }
-
-        // RVA: 0x1A3D3C4
-        public void set_Id(string value)
-        {
-            id_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3D434
-        public string get_Lang()
-        {
-            return lang_;
-        }
-
-        // RVA: 0x1A3D43C
-        public void set_Lang(string value)
-        {
-            lang_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3D4AC
-        public long get_Ts()
-        {
-            return ts_;
-        }
-
-        // RVA: 0x1A3D4B4
-        public void set_Ts(long value)
-        {
-            ts_ = value;
-        }
-
-        // RVA: 0x1A3D4BC
-        public string get_LuaHash()
-        {
-            return luaHash_;
-        }
-
-        // RVA: 0x1A3D4C4
-        public void set_LuaHash(string value)
-        {
-            luaHash_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3D534
-        public string get_ResVersion()
-        {
-            return resVersion_;
-        }
-
-        // RVA: 0x1A3D53C
-        public void set_ResVersion(string value)
-        {
-            resVersion_ = ProtoPreconditions.CheckNotNull(value, "value");
-        }
-
-        // RVA: 0x1A3D5AC
-        public string get_MainResVersion()
-        {
-            return mainResVersion_;
-        }
-
-        // RVA: 0x1A3D5B4
-        public void set_MainResVersion(string value)
-        {
-            mainResVersion_ = ProtoPreconditions.CheckNotNull(value, "value");
         }
 
         // RVA: 0x1A3D624

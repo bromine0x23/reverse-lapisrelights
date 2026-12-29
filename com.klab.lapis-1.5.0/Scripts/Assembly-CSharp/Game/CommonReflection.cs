@@ -11,25 +11,19 @@ using Google.Protobuf.Reflection;
 using pbr = Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
     public static class CommonReflection
     {
         private static FileDescriptor descriptor;
-        public static FileDescriptor Descriptor { get; }
-
-        // RVA: 0x1A3B1B0
-        public static FileDescriptor get_Descriptor()
+        public static FileDescriptor Descriptor
         {
-            return descriptor;
+            // RVA: 0x1A3B1B0
+            get
+            {
+                return descriptor;
+            }
         }
 
         // RVA: 0x1A3B218
@@ -78,7 +72,7 @@ namespace Game
                     ));
             descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
                 new pbr::FileDescriptor[] { },
-                new pbr::GeneratedClrTypeInfo[] {
+                new pbr::GeneratedClrTypeInfo(new[] { typeof(global::Game.StatusCode) }, new pbr::GeneratedClrTypeInfo[] {
                     new pbr::GeneratedClrTypeInfo(typeof(global::Game.CommonRequest), global::Game.CommonRequest.Parser, new[]{ "Payload", "Signature", "PlayerId", "Platform", "Id", "Lang", "Ts", "LuaHash", "ResVersion", "MainResVersion" }, null, null, null),
                     new pbr::GeneratedClrTypeInfo(typeof(global::Game.CommonResponse), global::Game.CommonResponse.Parser, new[]{ "Payload", "Signature", "Status", "ResVer", "Ts" }, null, null, null),
                     new pbr::GeneratedClrTypeInfo(typeof(global::Game.AssetUrlsRequest), global::Game.AssetUrlsRequest.Parser, new[]{ "Platform", "Lang", "AssetKeys", "ResVersion" }, null, null, null),
@@ -91,7 +85,7 @@ namespace Game
                     new pbr::GeneratedClrTypeInfo(typeof(global::Game.MaintenanceResponse), global::Game.MaintenanceResponse.Parser, new[]{ "Body", "RefundUrl", "Code" }, null, new[] { typeof(global::Game.MaintenanceResponse.Types.ResponseCode) }, null),
                     new pbr::GeneratedClrTypeInfo(typeof(global::Game.RefundUrlRequest), global::Game.RefundUrlRequest.Parser, new[]{ "PlayerId" }, null, null, null),
                     new pbr::GeneratedClrTypeInfo(typeof(global::Game.RefundUrlResponse), global::Game.RefundUrlResponse.Parser, new[]{ "Url" }, null, null, null)
-                });
+                }));
         }
     }
 }

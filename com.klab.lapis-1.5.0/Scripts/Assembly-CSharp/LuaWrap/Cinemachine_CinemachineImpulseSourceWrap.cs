@@ -9,7 +9,7 @@ public class Cinemachine_CinemachineImpulseSourceWrap
     // RVA: 0x20F7954
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CinemachineImpulseSource), typeof(MonoBehaviour));
+        L.BeginClass(typeof(CinemachineImpulseSource), typeof(MonoBehaviour), null);
         L.RegFunction("GenerateImpulseAt", GenerateImpulseAt);
         L.RegFunction("GenerateImpulse", GenerateImpulse);
         L.RegFunction("__eq", op_Equality);

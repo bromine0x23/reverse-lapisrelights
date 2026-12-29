@@ -21,7 +21,14 @@ namespace Jackpot.Sqlite
     {
         private IntPtr handle;
         private bool disposed;
-        public IntPtr Handle { get { return handle; } }
+        public IntPtr Handle
+        {
+            // RVA: 0x16BBE98
+            get
+            {
+                return handle;
+            }
+        }
         // RVA: 0x16BAA58
         public SQLiteStatement(IntPtr handle)
         {
@@ -32,12 +39,6 @@ namespace Jackpot.Sqlite
         ~SQLiteStatement()
         {
             Dispose(false);
-        }
-
-        // RVA: 0x16BBE98
-        public IntPtr get_Handle()
-        {
-            return handle;
         }
 
         // RVA: 0x16BB950

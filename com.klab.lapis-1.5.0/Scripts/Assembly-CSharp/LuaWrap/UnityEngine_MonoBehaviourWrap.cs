@@ -9,7 +9,7 @@ public class UnityEngine_MonoBehaviourWrap
     // RVA: 0x2326700
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(MonoBehaviour), typeof(Behaviour));
+        L.BeginClass(typeof(MonoBehaviour), typeof(Behaviour), null);
         L.RegFunction("IsInvoking", IsInvoking);
         L.RegFunction("CancelInvoke", CancelInvoke);
         L.RegFunction("Invoke", Invoke);

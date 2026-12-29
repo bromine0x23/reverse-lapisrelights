@@ -13,7 +13,7 @@ public class UIRedDotWrap
     // RVA: 0x17367D8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIRedDot), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UIRedDot), typeof(MonoBehaviour), null);
         L.RegFunction("InitNode", InitNode);
         L.RegFunction("SetDotEnable", SetDotEnable);
         L.RegFunction("__eq", op_Equality);

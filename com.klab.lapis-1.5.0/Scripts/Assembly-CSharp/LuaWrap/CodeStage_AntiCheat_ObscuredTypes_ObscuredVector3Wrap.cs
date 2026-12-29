@@ -8,7 +8,7 @@ public class CodeStage_AntiCheat_ObscuredTypes_ObscuredVector3Wrap
     // RVA: 0x210C510
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ObscuredVector3), null);
+        L.BeginClass(typeof(ObscuredVector3), null, null);
         L.RegFunction(".geti", get_Item);
         L.RegFunction("get_Item", get_Item);
         L.RegFunction(".seti", set_Item);

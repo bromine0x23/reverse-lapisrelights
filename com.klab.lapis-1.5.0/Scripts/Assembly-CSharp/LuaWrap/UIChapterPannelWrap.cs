@@ -10,7 +10,7 @@ public class UIChapterPannelWrap
     // RVA: 0x19CFA04
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIChapterPannel), typeof(UIView));
+        L.BeginClass(typeof(UIChapterPannel), typeof(UIView), null);
         L.RegFunction("Init", Init);
         L.RegFunction("HideTitleNum", HideTitleNum);
         L.RegFunction("RefreshView", RefreshView);

@@ -22,7 +22,7 @@ namespace Jackpot.Social.GameService
 
         // RVA: 0x16B4FB4
         public GameServiceIos(SuccessAuthenticationDelegate successAuthentication, FailureAuthenticationDelegate failureAuthentication, bool showDefaultAchievementCompletionBanner)
-            : base(Logger.Get<GameServiceIos>(), successAuthentication, failureAuthentication)
+            : base(Jackpot.Logger.Get<GameServiceIos>(), successAuthentication, failureAuthentication)
         {
         }
 

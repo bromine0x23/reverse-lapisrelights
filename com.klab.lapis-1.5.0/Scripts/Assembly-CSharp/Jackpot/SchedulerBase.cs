@@ -25,7 +25,7 @@ namespace Jackpot
         public SchedulerState State { get; protected set; }
         public bool IsFollowTimeScale { get; protected set; }
         public string Name { get; protected set; }
-        protected Action<Exception> ExceptionCallback { get; set; }
+        public Action<Exception> ExceptionCallback { protected get; set; }
 
         // RVA: 0x1EA4900
         public SchedulerBase()

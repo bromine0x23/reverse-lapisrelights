@@ -8,7 +8,7 @@ public class UnityEngine_Events_UnityEventWrap
     // RVA: 0x24B3134
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UnityEvent), typeof(UnityEventBase));
+        L.BeginClass(typeof(UnityEvent), typeof(UnityEventBase), null);
         L.RegFunction("AddListener", AddListener);
         L.RegFunction("RemoveListener", RemoveListener);
         L.RegFunction("Invoke", Invoke);

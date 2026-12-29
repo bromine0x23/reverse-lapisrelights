@@ -8,7 +8,7 @@ public class UnityEngine_MeshColliderWrap
     // RVA: 0x2323C58
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(MeshCollider), typeof(Collider));
+        L.BeginClass(typeof(MeshCollider), typeof(Collider), null);
         L.RegFunction("New", _CreateUnityEngine_MeshCollider);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

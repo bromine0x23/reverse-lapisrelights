@@ -8,7 +8,7 @@ public class UnityEngine_Playables_PlayableWrap
     // RVA: 0x27C11D4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Playable), null);
+        L.BeginClass(typeof(Playable), null, null);
         L.RegFunction("Create", Create);
         L.RegFunction("GetHandle", GetHandle);
         L.RegFunction("GetPlayableType", GetPlayableType);

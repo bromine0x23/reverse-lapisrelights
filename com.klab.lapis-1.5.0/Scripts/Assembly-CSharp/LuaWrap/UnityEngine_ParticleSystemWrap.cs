@@ -9,7 +9,7 @@ public class UnityEngine_ParticleSystemWrap
     // RVA: 0x2331D34
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ParticleSystem), typeof(Component));
+        L.BeginClass(typeof(ParticleSystem), typeof(Component), null);
         L.RegFunction("SetParticles", SetParticles);
         L.RegFunction("GetParticles", GetParticles);
         L.RegFunction("SetCustomParticleData", SetCustomParticleData);

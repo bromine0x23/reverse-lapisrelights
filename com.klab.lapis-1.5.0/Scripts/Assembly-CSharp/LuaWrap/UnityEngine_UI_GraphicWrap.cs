@@ -11,7 +11,7 @@ public class UnityEngine_UI_GraphicWrap
     // RVA: 0x1D05D8C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Graphic), typeof(UIBehaviour));
+        L.BeginClass(typeof(Graphic), typeof(UIBehaviour), null);
         L.RegFunction("SetAllDirty", SetAllDirty);
         L.RegFunction("SetLayoutDirty", SetLayoutDirty);
         L.RegFunction("SetVerticesDirty", SetVerticesDirty);

@@ -5,6 +5,8 @@
 // =============================================================================
 
 using System.IO;
+using System.Xml;
+using Oz.GameFramework.Runtime.Resource;
 using Kc.Config;
 using Kc.Utility;
 using Oz.GameFramework.Runtime;
@@ -28,6 +30,7 @@ namespace Oz.GameKit.Version
         // RVA: 0x187D218
         public AssetBundleInfo()
         {
+            Dependencies = new int[0];
         }
 
         /// <summary>当前语言路径：{lang}/AssetBundles/{Name}.bdl。</summary>
@@ -96,6 +99,25 @@ namespace Oz.GameKit.Version
             {
                 Flags &= ~(int)flag;
             }
+        }
+
+        // RVA: 0x187D5E8
+        public XmlElement ToXmlElement(XmlDocument xmlDocument, IAssetBundleManifest manifest)
+        {
+            XmlElement info = xmlDocument.CreateElement("Info");
+            info.SetAttribute("Type", "AssetBundle");
+            info.SetAttribute("Name", Name);
+            info.SetAttribute("Size", Size.ToString());
+            info.SetAttribute("Hash", Hash);
+            info.SetAttribute("Flags", Flags.ToString());
+            info.SetAttribute("EncKey", EncryptKey.ToString());
+            foreach (int index in Dependencies)
+            {
+                var dependency = xmlDocument.CreateElement("Dependency");
+                dependency.SetAttribute("Name", manifest.GetAssetBundleName(index));
+                info.AppendChild(dependency);
+            }
+            return info;
         }
     }
 }

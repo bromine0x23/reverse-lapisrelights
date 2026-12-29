@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Net;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -49,13 +50,13 @@ namespace Jackpot.Network
         public string FileName { get; set; }
 
         // RVA: 0x1E90ED0
-        public HTTPRequest(string url, HTTPMethod method = 1, HTTPRequestType type = 0)
+        public HTTPRequest(string url, HTTPMethod method = HTTPMethod.Get, HTTPRequestType type = 0)
             : this(new Uri(url), method, type)
         {
         }
 
         // RVA: 0x1E9488C
-        public HTTPRequest(Uri uri, HTTPMethod method = 1, HTTPRequestType type = 0)
+        public HTTPRequest(Uri uri, HTTPMethod method = HTTPMethod.Get, HTTPRequestType type = 0)
         {
             Uri = uri;
             Method = method;
@@ -71,13 +72,13 @@ namespace Jackpot.Network
         }
 
         // RVA: 0x1E94B14
-        public HTTPRequest(string url, HTTPRequestType type, HTTPMethod method = 1)
+        public HTTPRequest(string url, HTTPRequestType type, HTTPMethod method = HTTPMethod.Get)
             : this(new Uri(url), method, type)
         {
         }
 
         // RVA: 0x1E94BA0
-        public HTTPRequest(Uri url, HTTPRequestType type, HTTPMethod method = 1)
+        public HTTPRequest(Uri url, HTTPRequestType type, HTTPMethod method = HTTPMethod.Get)
             : this(url, method, type)
         {
         }
@@ -245,7 +246,7 @@ namespace Jackpot.Network
         // RVA: 0x1E95428
         public void RemoveAllAttributes()
         {
-            attributes.Clear();
+            attributes.RemoveAll();
         }
 
         // RVA: 0x1E954DC

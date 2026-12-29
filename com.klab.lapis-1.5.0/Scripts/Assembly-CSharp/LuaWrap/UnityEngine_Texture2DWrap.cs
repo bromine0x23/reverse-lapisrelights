@@ -10,7 +10,7 @@ public class UnityEngine_Texture2DWrap
     // RVA: 0x16E63A0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Texture2D), typeof(Texture));
+        L.BeginClass(typeof(Texture2D), typeof(Texture), null);
         L.RegFunction("Compress", Compress);
         L.RegFunction("ClearRequestedMipmapLevel", ClearRequestedMipmapLevel);
         L.RegFunction("IsRequestedMipmapLevelLoaded", IsRequestedMipmapLevelLoaded);

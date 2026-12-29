@@ -8,7 +8,7 @@ public class Jackpot_Billing_PurchaseErrorWrap
     // RVA: 0x16C5598
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(PurchaseError), typeof(object));
+        L.BeginClass(typeof(PurchaseError), typeof(object), null);
         L.RegFunction("BillingNotSupported", BillingNotSupported);
         L.RegFunction("FailedOnPrePurchase", FailedOnPrePurchase);
         L.RegFunction("DeferredOnPlatformPurchase", DeferredOnPlatformPurchase);

@@ -49,21 +49,18 @@ namespace Oz.GameKit.Version
         {
             if (updateList.Count < 1)
             {
-                if (m_VersionControl.onUpdateSuccess != null)
-                {
-                    m_VersionControl.onUpdateSuccess();
-                }
+                m_VersionControl.OnUpdateSuccess();
                 return;
             }
 
-            m_bNotWifiDownload = NetworkUtil.IsCarrier();
+            m_bNotWifiDownload = NetworkUtil.IsCarrier;
 
             if (KcAppSetting.UseSecrityAsset)
             {
                 string[] hashes = updateList.Select(t => ((IPackageInfoKc)t).ShortHash).ToArray();
                 Dispatcher.Instance.AddCSharpObserver(
                     Dispatcher.EventType.GetAssetUrl,
-                    new Dispatcher.CshapreMessage(this, OnAssetUrlsResponse));
+                    new Dispatcher.CshapreMessage(OnAssetUrlsResponse));
                 NetworkManager.GrpcGate.SendPackUrlRequest(hashes, VersionControl.ResVersion);
                 return;
             }

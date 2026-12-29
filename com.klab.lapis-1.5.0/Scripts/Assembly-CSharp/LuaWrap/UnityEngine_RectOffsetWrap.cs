@@ -8,7 +8,7 @@ public class UnityEngine_RectOffsetWrap
     // RVA: 0x23B0F54
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RectOffset), typeof(object));
+        L.BeginClass(typeof(RectOffset), typeof(object), null);
         L.RegFunction("ToString", ToString);
         L.RegFunction("Add", Add);
         L.RegFunction("Remove", Remove);

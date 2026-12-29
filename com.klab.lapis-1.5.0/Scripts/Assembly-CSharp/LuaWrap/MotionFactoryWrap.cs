@@ -8,7 +8,7 @@ public class MotionFactoryWrap
     // RVA: 0x169E28C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(MotionFactory), typeof(object));
+        L.BeginClass(typeof(MotionFactory), typeof(object), null);
         L.RegFunction("ApplyOverride", ApplyOverride);
         L.RegFunction("CacheSync", CacheSync);
         L.RegFunction("Cache", Cache);

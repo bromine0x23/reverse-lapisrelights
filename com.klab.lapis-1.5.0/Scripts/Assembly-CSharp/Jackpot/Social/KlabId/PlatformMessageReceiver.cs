@@ -15,6 +15,8 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
 
+using Jackpot.PlatformMessage;
+
 namespace Jackpot.Social.KlabId
 {
     public class PlatformMessageReceiver : PlatformMessageReceiverBase

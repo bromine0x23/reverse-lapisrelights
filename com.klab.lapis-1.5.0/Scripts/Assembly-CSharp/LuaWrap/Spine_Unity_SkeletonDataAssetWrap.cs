@@ -11,7 +11,7 @@ public class Spine_Unity_SkeletonDataAssetWrap
     // RVA: 0x1D62BAC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SkeletonDataAsset), typeof(ScriptableObject));
+        L.BeginClass(typeof(SkeletonDataAsset), typeof(ScriptableObject), null);
         L.RegFunction("CreateRuntimeInstance", CreateRuntimeInstance);
         L.RegFunction("Clear", Clear);
         L.RegFunction("GetAnimationStateData", GetAnimationStateData);

@@ -16,12 +16,16 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
 
+using Jackpot;
+
+using Jackpot.Notification;
+
 namespace JackpotExamples
 {
     public class LocalNotificationTest : MonoBehaviour
     {
         private string attachmentName;
-        private readonly ILogger logger;
+        private readonly Jackpot.ILogger logger;
         private Dictionary<string, string> userInfo;
 
         // RVA: 0x16BE750
@@ -100,14 +104,12 @@ namespace JackpotExamples
 
                         NotificationReceiver.Instance.LaunchedWithNotification += delegate(string message, Dictionary<string, string> userInfo)
                         {
-                            NotificationMessageExample notificationMessageExample = new NotificationMessageExample();
-                            JsonUtility.FromJsonOverwrite(message, notificationMessageExample);
+                            NotificationMessageExample notificationMessageExample = new NotificationMessageExample(message);
                             logger.Info("Launched With Notification:{0}", new object[1] { notificationMessageExample });
                         };
                         NotificationReceiver.Instance.ReceiveNotification += delegate(string message, Dictionary<string, string> userInfo)
                         {
-                            NotificationMessageExample notificationMessageExample = new NotificationMessageExample();
-                            JsonUtility.FromJsonOverwrite(message, notificationMessageExample);
+                            NotificationMessageExample notificationMessageExample = new NotificationMessageExample(message);
                             logger.Info("Receive Notification:{0}", new object[1] { notificationMessageExample });
                         };
                         NotificationReceiver.Instance.Register(IosNotificationType.Badge | IosNotificationType.Sound | IosNotificationType.Alert);
@@ -142,7 +144,6 @@ namespace JackpotExamples
         }
 
         // RVA: 0x16BF5B0
-        [IteratorStateMachine]
         private IEnumerator LoadImage(string path)
         {
                         WWW www = new WWW("jar:file://" + Application.dataPath + "!/assets/Jackpot/Jackpot.Social.Invitation/320px-Kepler11_public-domain.png");
@@ -164,7 +165,7 @@ namespace JackpotExamples
         // RVA: 0x16BF658
         public LocalNotificationTest()
         {
-                        logger = Logger.Get<LocalNotificationTest>();
+                        logger = Jackpot.Logger.Get<LocalNotificationTest>();
                         userInfo = new Dictionary<string, string>
                         {
                             { "custom_key_01", "aka" },

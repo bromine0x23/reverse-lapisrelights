@@ -10,7 +10,7 @@ public class UnityEngine_CameraWrap
     // RVA: 0x143C948
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Camera), typeof(Behaviour));
+        L.BeginClass(typeof(Camera), typeof(Behaviour), null);
         L.RegFunction("Reset", Reset);
         L.RegFunction("ResetTransparencySortSettings", ResetTransparencySortSettings);
         L.RegFunction("ResetAspect", ResetAspect);

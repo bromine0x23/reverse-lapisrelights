@@ -9,7 +9,7 @@ public class AR_ARUIWrap
     // RVA: 0x16335A4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ARUI), typeof(ModuleManager));
+        L.BeginClass(typeof(ARUI), typeof(ModuleManager), null);
         L.RegFunction("SetState", SetState);
         L.RegFunction("ShowVisualARPlane", ShowVisualARPlane);
         L.RegFunction("HideVisualARPlane", HideVisualARPlane);

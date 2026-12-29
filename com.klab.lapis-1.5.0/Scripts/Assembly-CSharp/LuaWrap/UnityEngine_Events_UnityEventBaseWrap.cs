@@ -10,7 +10,7 @@ public class UnityEngine_Events_UnityEventBaseWrap
     // RVA: 0x24B2760
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UnityEventBase), typeof(object));
+        L.BeginClass(typeof(UnityEventBase), typeof(object), null);
         L.RegFunction("GetPersistentEventCount", GetPersistentEventCount);
         L.RegFunction("GetPersistentTarget", GetPersistentTarget);
         L.RegFunction("GetPersistentMethodName", GetPersistentMethodName);

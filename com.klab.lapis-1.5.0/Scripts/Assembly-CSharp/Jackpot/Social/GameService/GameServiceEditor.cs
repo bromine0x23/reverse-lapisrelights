@@ -22,9 +22,8 @@ namespace Jackpot.Social.GameService
 
         // RVA: 0x16B4C18
         public GameServiceEditor(SuccessAuthenticationDelegate successAuthentication, FailureAuthenticationDelegate failureAuthentication, bool showDefaultAchievementCompletionBanner)
-            : base(Logger.Get<GameServiceEditor>(), successAuthentication, failureAuthentication)
+            : base(Jackpot.Logger.Get<GameServiceEditor>(), successAuthentication, failureAuthentication)
         {
-                        Logger = Logger.Get<GameServiceEditor>();
         }
 
         // RVA: 0x16B4CAC

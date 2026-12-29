@@ -9,7 +9,7 @@ public class Jackpot_Billing_QueryErrorWrap
     // RVA: 0x16C87B8
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(QueryError), typeof(object));
+        L.BeginClass(typeof(QueryError), typeof(object), null);
         L.RegFunction("FailedOnQueryRequest", FailedOnQueryRequest);
         L.RegFunction("MaintenanceAppServer", MaintenanceAppServer);
         L.RegFunction("StillPurchasing", StillPurchasing);

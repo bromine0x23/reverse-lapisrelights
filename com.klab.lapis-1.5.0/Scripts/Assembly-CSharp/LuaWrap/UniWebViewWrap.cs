@@ -7,7 +7,7 @@ public class UniWebViewWrap
     // RVA: 0x18B9300
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UniWebView), typeof(MonoBehaviour));
+        L.BeginClass(typeof(UniWebView), typeof(MonoBehaviour), null);
         L.RegFunction("UpdateFrame", UpdateFrame);
         L.RegFunction("Load", Load);
         L.RegFunction("LoadHTMLString", LoadHTMLString);

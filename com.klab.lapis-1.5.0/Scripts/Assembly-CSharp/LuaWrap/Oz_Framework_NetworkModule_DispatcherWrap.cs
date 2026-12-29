@@ -493,14 +493,14 @@ public class Oz_Framework_NetworkModule_DispatcherWrap
             if (count == 1)
             {
                 Dispatcher.DgtMessage d =
-                    DelegateTraits<Dispatcher.DgtMessage>.Create(func);
+                    (Dispatcher.DgtMessage)DelegateTraits<Dispatcher.DgtMessage>.Create(func);
                 ToLua.Push(L, d);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
                 Dispatcher.DgtMessage d =
-                    DelegateTraits<Dispatcher.DgtMessage>.Create(func, table);
+                    (Dispatcher.DgtMessage)DelegateTraits<Dispatcher.DgtMessage>.Create(func, table);
                 ToLua.Push(L, d);
             }
             return 1;
@@ -522,14 +522,14 @@ public class Oz_Framework_NetworkModule_DispatcherWrap
             if (count == 1)
             {
                 Dispatcher.CshapreMessage d =
-                    DelegateTraits<Dispatcher.CshapreMessage>.Create(func);
+                    (Dispatcher.CshapreMessage)DelegateTraits<Dispatcher.CshapreMessage>.Create(func);
                 ToLua.Push(L, d);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
                 Dispatcher.CshapreMessage d =
-                    DelegateTraits<Dispatcher.CshapreMessage>.Create(func, table);
+                    (Dispatcher.CshapreMessage)DelegateTraits<Dispatcher.CshapreMessage>.Create(func, table);
                 ToLua.Push(L, d);
             }
             return 1;
@@ -551,14 +551,14 @@ public class Oz_Framework_NetworkModule_DispatcherWrap
             if (count == 1)
             {
                 Dispatcher.DgtServerError d =
-                    DelegateTraits<Dispatcher.DgtServerError>.Create(func);
+                    (Dispatcher.DgtServerError)DelegateTraits<Dispatcher.DgtServerError>.Create(func);
                 ToLua.Push(L, d);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
                 Dispatcher.DgtServerError d =
-                    DelegateTraits<Dispatcher.DgtServerError>.Create(func, table);
+                    (Dispatcher.DgtServerError)DelegateTraits<Dispatcher.DgtServerError>.Create(func, table);
                 ToLua.Push(L, d);
             }
             return 1;
@@ -580,14 +580,14 @@ public class Oz_Framework_NetworkModule_DispatcherWrap
             if (count == 1)
             {
                 Dispatcher.DgtDisconnect d =
-                    DelegateTraits<Dispatcher.DgtDisconnect>.Create(func);
+                    (Dispatcher.DgtDisconnect)DelegateTraits<Dispatcher.DgtDisconnect>.Create(func);
                 ToLua.Push(L, d);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
                 Dispatcher.DgtDisconnect d =
-                    DelegateTraits<Dispatcher.DgtDisconnect>.Create(func, table);
+                    (Dispatcher.DgtDisconnect)DelegateTraits<Dispatcher.DgtDisconnect>.Create(func, table);
                 ToLua.Push(L, d);
             }
             return 1;
@@ -609,14 +609,14 @@ public class Oz_Framework_NetworkModule_DispatcherWrap
             if (count == 1)
             {
                 Dispatcher.DgtConnect d =
-                    DelegateTraits<Dispatcher.DgtConnect>.Create(func);
+                    (Dispatcher.DgtConnect)DelegateTraits<Dispatcher.DgtConnect>.Create(func);
                 ToLua.Push(L, d);
             }
             else
             {
                 LuaTable table = ToLua.CheckLuaTable(L, 2);
                 Dispatcher.DgtConnect d =
-                    DelegateTraits<Dispatcher.DgtConnect>.Create(func, table);
+                    (Dispatcher.DgtConnect)DelegateTraits<Dispatcher.DgtConnect>.Create(func, table);
                 ToLua.Push(L, d);
             }
             return 1;

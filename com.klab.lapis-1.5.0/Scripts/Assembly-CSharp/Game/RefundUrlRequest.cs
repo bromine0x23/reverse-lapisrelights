@@ -4,19 +4,13 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.Diagnostics;
 using System;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
 using Google.Protobuf.Reflection;
 using System.Collections;
 using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace Game
 {
@@ -26,28 +20,40 @@ namespace Game
         private UnknownFieldSet _unknownFields;
         public const int PlayerIdFieldNumber = 1;
         private long playerId_;
-        public static MessageParser<RefundUrlRequest> Parser { get; }
-        private static MessageDescriptor _Descriptor;
-        public static MessageDescriptor Descriptor { get { return _Descriptor; } }
-        private MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor { get; }
-        public long PlayerId { get; set; }
-
-        // RVA: 0x19273D0
-        public static MessageParser<RefundUrlRequest> get_Parser()
+        public static MessageParser<RefundUrlRequest> Parser
         {
-            return _parser;
+            // RVA: 0x19273D0
+            get
+            {
+                return _parser;
+            }
+        }
+        public static MessageDescriptor Descriptor
+        {
+            // RVA: 0x1927438
+            get
+            {
+                return CommonReflection.Descriptor.MessageTypes[10];
+            }
+        }
+        public long PlayerId
+        {
+            // RVA: 0x1927660
+            get
+            {
+                return playerId_;
+            }
+            // RVA: 0x1927668
+            set
+            {
+                playerId_ = value;
+            }
         }
 
-        // RVA: 0x1927438
-        public static MessageDescriptor get_Descriptor()
+        MessageDescriptor IMessage.Descriptor
         {
-            return CommonReflection.Descriptor.MessageTypes[10];
-        }
-
-        // RVA: 0x1927554
-        private MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor()
-        {
-            return _Descriptor;
+            // RVA: 0x1927554
+            get { return Descriptor; }
         }
 
         // RVA: 0x19275B0
@@ -70,18 +76,6 @@ namespace Game
         public RefundUrlRequest Clone()
         {
             return new RefundUrlRequest(this);
-        }
-
-        // RVA: 0x1927660
-        public long get_PlayerId()
-        {
-            return playerId_;
-        }
-
-        // RVA: 0x1927668
-        public void set_PlayerId(long value)
-        {
-            playerId_ = value;
         }
 
         // RVA: 0x1927670

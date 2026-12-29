@@ -8,7 +8,7 @@ public class Oz_Framework_UIModule_UIManagerWrap
     // RVA: 0x25C48D0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIManager), null);
+        L.BeginClass(typeof(UIManager), null, null);
         L.RegFunction("GetResoulutionX", GetResoulutionX);
         L.RegFunction("GetResoulutionY", GetResoulutionY);
         L.RegFunction("AddLayer", AddLayer);

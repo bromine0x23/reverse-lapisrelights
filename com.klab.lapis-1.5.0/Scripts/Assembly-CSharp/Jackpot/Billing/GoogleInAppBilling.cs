@@ -7,7 +7,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using LuaInterface;
 using UnityEngine;
 using UnityEngine.Events;
@@ -20,384 +19,155 @@ namespace Jackpot.Billing
 {
     public class GoogleInAppBilling
     {
-        private static Action<GoogleIabResult> SetupFailed;
-        private static Action SetupSucceeded;
-        private static Action<GoogleIabResult> QueryInventoryFailed;
-        private static Action<List<GoogleIabSkuDetail>> QueryInventorySucceeded;
-        private static Action<GoogleIabResult> PurchaseFailed;
-        private static Action<GoogleIabPurchase> PurchaseSucceeded;
-        private static Action<GoogleIabResult> ConsumeFailed;
-        private static Action<GoogleIabPurchase> ConsumeSucceeded;
-        private static Action<GoogleIabResult> AcknowledgeFailed;
-        private static Action<GoogleIabPurchase> AcknowledgeSucceeded;
-        private static Action<GoogleIabResult> RestoreFailed;
-        private static Action<List<GoogleIabPurchase>> RestoreSucceeded;
-        private static Action<GoogleIabResult> QueryPurchasesFailed;
-        private static Action<List<GoogleIabPurchase>, List<GoogleIabSkuDetail>> QueryPurchasesSucceeded;
+        // RVA: 0x177B5F0 add
+        // RVA: 0x177B6DC remove
+        public static event Action<GoogleIabResult> SetupFailed;
+        // RVA: 0x177B7C8 add
+        // RVA: 0x177B8B8 remove
+        public static event Action SetupSucceeded;
+        // RVA: 0x177B9A8 add
+        // RVA: 0x177BA98 remove
+        public static event Action<GoogleIabResult> QueryInventoryFailed;
+        // RVA: 0x177BB88 add
+        // RVA: 0x177BC78 remove
+        public static event Action<List<GoogleIabSkuDetail>> QueryInventorySucceeded;
+        // RVA: 0x177BD68 add
+        // RVA: 0x177BE58 remove
+        public static event Action<GoogleIabResult> PurchaseFailed;
+        // RVA: 0x177BF48 add
+        // RVA: 0x177C038 remove
+        public static event Action<GoogleIabPurchase> PurchaseSucceeded;
+        // RVA: 0x177C128 add
+        // RVA: 0x177C218 remove
+        public static event Action<GoogleIabResult> ConsumeFailed;
+        // RVA: 0x177C308 add
+        // RVA: 0x177C3F8 remove
+        public static event Action<GoogleIabPurchase> ConsumeSucceeded;
+        // RVA: 0x177C4E8 add
+        // RVA: 0x177C5D8 remove
+        public static event Action<GoogleIabResult> AcknowledgeFailed;
+        // RVA: 0x177C6C8 add
+        // RVA: 0x177C7B8 remove
+        public static event Action<GoogleIabPurchase> AcknowledgeSucceeded;
+        // RVA: 0x177C8A8 add
+        // RVA: 0x177C998 remove
+        public static event Action<GoogleIabResult> RestoreFailed;
+        // RVA: 0x177CA88 add
+        // RVA: 0x177CB78 remove
+        public static event Action<List<GoogleIabPurchase>> RestoreSucceeded;
+        // RVA: 0x177CC68 add
+        // RVA: 0x177CD58 remove
+        public static event Action<GoogleIabResult> QueryPurchasesFailed;
+        // RVA: 0x177CE48 add
+        // RVA: 0x177CF38 remove
+        public static event Action<List<GoogleIabPurchase>, List<GoogleIabSkuDetail>> QueryPurchasesSucceeded;
         private static AndroidJavaObject plugin;
 
-        // RVA: 0x177B5F0
-        public static void add_SetupFailed(Action<GoogleIabResult> value)
+        private class GoogleInAppBillingListener : AndroidJavaProxy
         {
-                        SetupFailed b;
-                        SetupFailed c;
-                        do
-                        {
-                            b = SetupFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref SetupFailed, c, b) != b);
-        }
+            // RVA: 0x177D2C0
+            public GoogleInAppBillingListener() : base("com.klab.jackpot.billing.BillingListener") { }
 
-        // RVA: 0x177B6DC
-        public static void remove_SetupFailed(Action<GoogleIabResult> value)
-        {
-                        SetupFailed b;
-                        SetupFailed c;
-                        do
-                        {
-                            b = SetupFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref SetupFailed, c, b) != b);
-        }
+            // RVA: 0x177E310
+            public void setupFailed(int response, string message)
+            {
+                var result = new GoogleIabResult(response, message);
+                MainThreadDispatcher.Post(() => SetupFailed?.Invoke(result));
+            }
 
-        // RVA: 0x177B7C8
-        public static void add_SetupSucceeded(Action value)
-        {
-                        SetupSucceeded b;
-                        SetupSucceeded c;
-                        do
-                        {
-                            b = SetupSucceeded;
-                            c = (Action)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref SetupSucceeded, c, b) != b);
-        }
+            // RVA: 0x177E400
+            public void setupSucceeded()
+            {
+                MainThreadDispatcher.Post(() => SetupSucceeded?.Invoke());
+            }
 
-        // RVA: 0x177B8B8
-        public static void remove_SetupSucceeded(Action value)
-        {
-                        SetupSucceeded b;
-                        SetupSucceeded c;
-                        do
-                        {
-                            b = SetupSucceeded;
-                            c = (Action)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref SetupSucceeded, c, b) != b);
-        }
+            // RVA: 0x177E4F4
+            public void queryInventoryFailed(int response, string message)
+            {
+                var result = new GoogleIabResult(response, message);
+                MainThreadDispatcher.Post(() => QueryInventoryFailed?.Invoke(result));
+            }
 
-        // RVA: 0x177B9A8
-        public static void add_QueryInventoryFailed(Action<GoogleIabResult> value)
-        {
-                        QueryInventoryFailed b;
-                        QueryInventoryFailed c;
-                        do
-                        {
-                            b = QueryInventoryFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref QueryInventoryFailed, c, b) != b);
-        }
+            // RVA: 0x177E5E4
+            public void queryInventorySucceeded(string json)
+            {
+                var skus = new List<GoogleIabSkuDetail>();
+                var data = MiniJSON.Json.Deserialize(json) as Dictionary<string, object>;
+                if (data.ContainsKey("Skus"))
+                    foreach (Dictionary<string, object> sku in (List<object>)data["Skus"])
+                        skus.Add(new GoogleIabSkuDetail(sku));
+                MainThreadDispatcher.Post(() => QueryInventorySucceeded?.Invoke(skus));
+            }
 
-        // RVA: 0x177BA98
-        public static void remove_QueryInventoryFailed(Action<GoogleIabResult> value)
-        {
-                        QueryInventoryFailed b;
-                        QueryInventoryFailed c;
-                        do
-                        {
-                            b = QueryInventoryFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref QueryInventoryFailed, c, b) != b);
-        }
+            // RVA: 0x177E8D0
+            public void purchaseFailed(int response, string message)
+            {
+                var result = new GoogleIabResult(response, message);
+                MainThreadDispatcher.Post(() => PurchaseFailed?.Invoke(result));
+            }
 
-        // RVA: 0x177BB88
-        public static void add_QueryInventorySucceeded(Action<List<GoogleIabSkuDetail>> value)
-        {
-                        QueryInventorySucceeded b;
-                        QueryInventorySucceeded c;
-                        do
-                        {
-                            b = QueryInventorySucceeded;
-                            c = (Action<List<GoogleIabSkuDetail>>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref QueryInventorySucceeded, c, b) != b);
-        }
+            // RVA: 0x177E9C0
+            public void purchaseSucceeded(string json)
+            {
+                var purchase = new GoogleIabPurchase(MiniJSON.Json.Deserialize(json) as Dictionary<string, object>);
+                MainThreadDispatcher.Post(() => PurchaseSucceeded?.Invoke(purchase));
+            }
 
-        // RVA: 0x177BC78
-        public static void remove_QueryInventorySucceeded(Action<List<GoogleIabSkuDetail>> value)
-        {
-                        QueryInventorySucceeded b;
-                        QueryInventorySucceeded c;
-                        do
-                        {
-                            b = QueryInventorySucceeded;
-                            c = (Action<List<GoogleIabSkuDetail>>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref QueryInventorySucceeded, c, b) != b);
-        }
+            // RVA: 0x177EAF4
+            public void purchaseSucceeded()
+            {
+                MainThreadDispatcher.Post(() => PurchaseSucceeded?.Invoke(null));
+            }
 
-        // RVA: 0x177BD68
-        public static void add_PurchaseFailed(Action<GoogleIabResult> value)
-        {
-                        PurchaseFailed b;
-                        PurchaseFailed c;
-                        do
-                        {
-                            b = PurchaseFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref PurchaseFailed, c, b) != b);
-        }
+            // RVA: 0x177EBE8
+            public void consumeFailed(int response, string message)
+            {
+                var result = new GoogleIabResult(response, message);
+                MainThreadDispatcher.Post(() => ConsumeFailed?.Invoke(result));
+            }
 
-        // RVA: 0x177BE58
-        public static void remove_PurchaseFailed(Action<GoogleIabResult> value)
-        {
-                        PurchaseFailed b;
-                        PurchaseFailed c;
-                        do
-                        {
-                            b = PurchaseFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref PurchaseFailed, c, b) != b);
-        }
+            // RVA: 0x177ECD8
+            public void consumeSucceeded(string json)
+            {
+                var purchase = new GoogleIabPurchase(MiniJSON.Json.Deserialize(json) as Dictionary<string, object>);
+                MainThreadDispatcher.Post(() => ConsumeSucceeded?.Invoke(purchase));
+            }
 
-        // RVA: 0x177BF48
-        public static void add_PurchaseSucceeded(Action<GoogleIabPurchase> value)
-        {
-                        PurchaseSucceeded b;
-                        PurchaseSucceeded c;
-                        do
-                        {
-                            b = PurchaseSucceeded;
-                            c = (Action<GoogleIabPurchase>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref PurchaseSucceeded, c, b) != b);
-        }
+            // RVA: 0x177EE0C
+            public void acknowledgeFailed(int response, string message)
+            {
+                var result = new GoogleIabResult(response, message);
+                MainThreadDispatcher.Post(() => AcknowledgeFailed?.Invoke(result));
+            }
 
-        // RVA: 0x177C038
-        public static void remove_PurchaseSucceeded(Action<GoogleIabPurchase> value)
-        {
-                        PurchaseSucceeded b;
-                        PurchaseSucceeded c;
-                        do
-                        {
-                            b = PurchaseSucceeded;
-                            c = (Action<GoogleIabPurchase>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref PurchaseSucceeded, c, b) != b);
-        }
+            // RVA: 0x177EEFC
+            public void acknowledgeSucceeded(string json)
+            {
+                var purchase = new GoogleIabPurchase(MiniJSON.Json.Deserialize(json) as Dictionary<string, object>);
+                MainThreadDispatcher.Post(() => AcknowledgeSucceeded?.Invoke(purchase));
+            }
 
-        // RVA: 0x177C128
-        public static void add_ConsumeFailed(Action<GoogleIabResult> value)
-        {
-                        ConsumeFailed b;
-                        ConsumeFailed c;
-                        do
-                        {
-                            b = ConsumeFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref ConsumeFailed, c, b) != b);
-        }
+            // RVA: 0x177F030
+            public void queryPurchasesFailed(int response, string message)
+            {
+                var result = new GoogleIabResult(response, message);
+                MainThreadDispatcher.Post(() => QueryPurchasesFailed?.Invoke(result));
+            }
 
-        // RVA: 0x177C218
-        public static void remove_ConsumeFailed(Action<GoogleIabResult> value)
-        {
-                        ConsumeFailed b;
-                        ConsumeFailed c;
-                        do
-                        {
-                            b = ConsumeFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref ConsumeFailed, c, b) != b);
-        }
-
-        // RVA: 0x177C308
-        public static void add_ConsumeSucceeded(Action<GoogleIabPurchase> value)
-        {
-                        ConsumeSucceeded b;
-                        ConsumeSucceeded c;
-                        do
-                        {
-                            b = ConsumeSucceeded;
-                            c = (Action<GoogleIabPurchase>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref ConsumeSucceeded, c, b) != b);
-        }
-
-        // RVA: 0x177C3F8
-        public static void remove_ConsumeSucceeded(Action<GoogleIabPurchase> value)
-        {
-                        ConsumeSucceeded b;
-                        ConsumeSucceeded c;
-                        do
-                        {
-                            b = ConsumeSucceeded;
-                            c = (Action<GoogleIabPurchase>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref ConsumeSucceeded, c, b) != b);
-        }
-
-        // RVA: 0x177C4E8
-        public static void add_AcknowledgeFailed(Action<GoogleIabResult> value)
-        {
-                        AcknowledgeFailed b;
-                        AcknowledgeFailed c;
-                        do
-                        {
-                            b = AcknowledgeFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref AcknowledgeFailed, c, b) != b);
-        }
-
-        // RVA: 0x177C5D8
-        public static void remove_AcknowledgeFailed(Action<GoogleIabResult> value)
-        {
-                        AcknowledgeFailed b;
-                        AcknowledgeFailed c;
-                        do
-                        {
-                            b = AcknowledgeFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref AcknowledgeFailed, c, b) != b);
-        }
-
-        // RVA: 0x177C6C8
-        public static void add_AcknowledgeSucceeded(Action<GoogleIabPurchase> value)
-        {
-                        AcknowledgeSucceeded b;
-                        AcknowledgeSucceeded c;
-                        do
-                        {
-                            b = AcknowledgeSucceeded;
-                            c = (Action<GoogleIabPurchase>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref AcknowledgeSucceeded, c, b) != b);
-        }
-
-        // RVA: 0x177C7B8
-        public static void remove_AcknowledgeSucceeded(Action<GoogleIabPurchase> value)
-        {
-                        AcknowledgeSucceeded b;
-                        AcknowledgeSucceeded c;
-                        do
-                        {
-                            b = AcknowledgeSucceeded;
-                            c = (Action<GoogleIabPurchase>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref AcknowledgeSucceeded, c, b) != b);
-        }
-
-        // RVA: 0x177C8A8
-        public static void add_RestoreFailed(Action<GoogleIabResult> value)
-        {
-                        RestoreFailed b;
-                        RestoreFailed c;
-                        do
-                        {
-                            b = RestoreFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref RestoreFailed, c, b) != b);
-        }
-
-        // RVA: 0x177C998
-        public static void remove_RestoreFailed(Action<GoogleIabResult> value)
-        {
-                        RestoreFailed b;
-                        RestoreFailed c;
-                        do
-                        {
-                            b = RestoreFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref RestoreFailed, c, b) != b);
-        }
-
-        // RVA: 0x177CA88
-        public static void add_RestoreSucceeded(Action<List<GoogleIabPurchase>> value)
-        {
-                        RestoreSucceeded b;
-                        RestoreSucceeded c;
-                        do
-                        {
-                            b = RestoreSucceeded;
-                            c = (Action<List<GoogleIabPurchase>>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref RestoreSucceeded, c, b) != b);
-        }
-
-        // RVA: 0x177CB78
-        public static void remove_RestoreSucceeded(Action<List<GoogleIabPurchase>> value)
-        {
-                        RestoreSucceeded b;
-                        RestoreSucceeded c;
-                        do
-                        {
-                            b = RestoreSucceeded;
-                            c = (Action<List<GoogleIabPurchase>>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref RestoreSucceeded, c, b) != b);
-        }
-
-        // RVA: 0x177CC68
-        public static void add_QueryPurchasesFailed(Action<GoogleIabResult> value)
-        {
-                        QueryPurchasesFailed b;
-                        QueryPurchasesFailed c;
-                        do
-                        {
-                            b = QueryPurchasesFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref QueryPurchasesFailed, c, b) != b);
-        }
-
-        // RVA: 0x177CD58
-        public static void remove_QueryPurchasesFailed(Action<GoogleIabResult> value)
-        {
-                        QueryPurchasesFailed b;
-                        QueryPurchasesFailed c;
-                        do
-                        {
-                            b = QueryPurchasesFailed;
-                            c = (Action<GoogleIabResult>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref QueryPurchasesFailed, c, b) != b);
-        }
-
-        // RVA: 0x177CE48
-        public static void add_QueryPurchasesSucceeded(Action<List<GoogleIabPurchase>, List<GoogleIabSkuDetail>> value)
-        {
-                        QueryPurchasesSucceeded b;
-                        QueryPurchasesSucceeded c;
-                        do
-                        {
-                            b = QueryPurchasesSucceeded;
-                            c = (Action<List<GoogleIabPurchase>, List<GoogleIabSkuDetail>>)Delegate.Combine(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref QueryPurchasesSucceeded, c, b) != b);
-        }
-
-        // RVA: 0x177CF38
-        public static void remove_QueryPurchasesSucceeded(Action<List<GoogleIabPurchase>, List<GoogleIabSkuDetail>> value)
-        {
-                        QueryPurchasesSucceeded b;
-                        QueryPurchasesSucceeded c;
-                        do
-                        {
-                            b = QueryPurchasesSucceeded;
-                            c = (Action<List<GoogleIabPurchase>, List<GoogleIabSkuDetail>>)Delegate.Remove(b, value);
-                        }
-                        while (Interlocked.CompareExchange(ref QueryPurchasesSucceeded, c, b) != b);
+            // RVA: 0x177F120
+            public void queryPurchasesSucceeded(string json)
+            {
+                var data = MiniJSON.Json.Deserialize(json) as Dictionary<string, object>;
+                var purchases = new List<GoogleIabPurchase>();
+                if (data.ContainsKey("Purchases"))
+                    foreach (Dictionary<string, object> purchase in (List<object>)data["Purchases"])
+                        purchases.Add(new GoogleIabPurchase(purchase));
+                var skus = new List<GoogleIabSkuDetail>();
+                if (data.ContainsKey("Skus"))
+                    foreach (Dictionary<string, object> sku in (List<object>)data["Skus"])
+                        skus.Add(new GoogleIabSkuDetail(sku));
+                MainThreadDispatcher.Post(() => QueryPurchasesSucceeded?.Invoke(purchases, skus));
+            }
         }
 
         // RVA: 0x177D028

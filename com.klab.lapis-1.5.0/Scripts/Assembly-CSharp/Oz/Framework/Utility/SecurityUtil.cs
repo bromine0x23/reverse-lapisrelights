@@ -43,7 +43,7 @@ namespace Oz.Framework.Utility
             buffer.Write(CryptographyUtil.GetSHA1(requestId + values.ToString(), 0));
             buffer.Write(keyHashes.ToString());
 
-            string result = Convert.ToBase64String(buffer.m_ms.ToArray());
+            string result = Convert.ToBase64String(buffer.ToByteArray());
             buffer.Dispose();
             return result;
         }

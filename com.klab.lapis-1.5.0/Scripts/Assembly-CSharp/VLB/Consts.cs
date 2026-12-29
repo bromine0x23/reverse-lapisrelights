@@ -39,13 +39,13 @@ public static class Consts
 	public const float NoiseScaleMin = 0.01f;
 	public const float NoiseScaleMax = 2f;
 	public const float NoiseScaleDefault = 0.5f;
-	public static Vector3 NoiseVelocityDefault;
+	public static Vector3 NoiseVelocityDefault = new Vector3(0.07f, 0.18f, 0.05f);
 	public static HideFlags ProceduralObjectsHideFlags
 	{
 // RVA: 0x2C69A94
 		get
 		{
-			return default(HideFlags);
+			return HideFlags.NotEditable;
 		}
 	}
 }

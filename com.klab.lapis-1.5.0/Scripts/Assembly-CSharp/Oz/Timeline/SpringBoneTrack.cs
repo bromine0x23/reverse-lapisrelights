@@ -21,23 +21,17 @@ namespace Oz.Timeline
         // RVA: 0x13DCA44
         public override Playable CreateTrackMixer(PlayableGraph graph, GameObject go, int inputCount)
         {
-            if (go != null)
+            PlayableDirector director = go.GetComponent<PlayableDirector>();
+            GameObject bindingGo = TrackAssetExtensions.GetBindingGameObject(this, director);
+            if (bindingGo != null)
             {
-                PlayableDirector director = go.GetComponent<PlayableDirector>();
-                GameObject bindingGo = TrackAssetExtensions.GetBindingGameObject(this, director);
-                if (bindingGo != null)
+                SpringManager component = bindingGo.GetComponentInChildren<SpringManager>();
+                if (component != null)
                 {
-                    SpringManager component = bindingGo.GetComponentInChildren<SpringManager>();
-                    if (component != null)
+                    foreach (TimelineClip clip in GetClips())
                     {
-                        foreach (TimelineClip clip in GetClips())
-                        {
-                            SpringBoneBaseAsset asset = clip.asset as SpringBoneBaseAsset;
-                            if (asset != null)
-                            {
-                                asset.springMgr = component;
-                            }
-                        }
+                        SpringBoneBaseAsset asset = clip.asset as SpringBoneBaseAsset;
+                        if (asset != null) asset.springMgr = component;
                     }
                 }
             }

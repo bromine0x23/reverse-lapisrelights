@@ -23,9 +23,6 @@ namespace Jackpot
         public int Delay { get; private set; }
         public int FrameCount { get; private set; }
 
-
-
-
         // RVA: 0x19E261C
         public DelayFrameScheduler(Action action)
             : this(1, action)
@@ -40,7 +37,7 @@ namespace Jackpot
 
         // RVA: 0x19E2628
         public DelayFrameScheduler(int frameCount, Action action)
-            : this(DefaultName, frameCount, delegate { action(); })
+            : this(DefaultName, frameCount, delegate(IScheduler _) { action(); })
         {
         }
 
@@ -52,7 +49,7 @@ namespace Jackpot
 
         // RVA: 0x19E28A4
         public DelayFrameScheduler(string name, Action action)
-            : this(name, 1, delegate { action(); })
+            : this(name, 1, delegate(IScheduler _) { action(); })
         {
         }
 
@@ -64,7 +61,7 @@ namespace Jackpot
 
         // RVA: 0x19E2744
         public DelayFrameScheduler(string name, int frameCount, Action action)
-            : this(name, frameCount, delegate { action(); })
+            : this(name, frameCount, delegate(IScheduler _) { action(); })
         {
         }
 

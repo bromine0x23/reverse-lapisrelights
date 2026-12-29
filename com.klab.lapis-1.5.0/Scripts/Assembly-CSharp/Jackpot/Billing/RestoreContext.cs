@@ -21,24 +21,26 @@ namespace Jackpot.Billing
     {
         private readonly SuccessRestoreDelegate successRestore;
         private readonly FailureRestoreDelegate failureRestore;
-        public SuccessRestoreDelegate SuccessRestore { get { return successRestore; } }
-        public FailureRestoreDelegate FailureRestore { get { return failureRestore; } }
-        // RVA: 0x1783B44
-        public SuccessRestoreDelegate get_SuccessRestore()
+        public SuccessRestoreDelegate SuccessRestore
         {
-            return successRestore;
+            // RVA: 0x1783B44
+            get
+            {
+                return successRestore;
+            }
         }
-
-        // RVA: 0x1783B4C
-        public FailureRestoreDelegate get_FailureRestore()
+        public FailureRestoreDelegate FailureRestore
         {
-            return failureRestore;
+            // RVA: 0x1783B4C
+            get
+            {
+                return failureRestore;
+            }
         }
 
         // RVA: 0x1783B54
-        public RestoreContext()
+        public RestoreContext() : this(null, null)
         {
-                        this(null, null);
         }
 
         // RVA: 0x1783B60

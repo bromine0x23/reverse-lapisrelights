@@ -25,19 +25,16 @@ namespace Jackpot
         public static readonly string CommandRemove;
         public string Path { get; private set; }
         public string Tag { get; private set; }
-        public int Version { get { return _Version; } }
-        public string VersionString { get; private set; }
-
-
-
-
-        // RVA: 0x19EAD14
-        public int get_Version()
+        public int Version
         {
-            return _Version;
+            // RVA: 0x19EAD14
+            get
+            {
+                if (int.TryParse(VersionString, out int version)) return version;
+                throw new InvalidOperationException(string.Format("Version cannot parse to integer. Version is {0}", VersionString));
+            }
         }
-
-
+        public string VersionString { get; private set; }
 
         // RVA: 0x19F1390
         public FileSystemEntry(string path, string tag, int version)

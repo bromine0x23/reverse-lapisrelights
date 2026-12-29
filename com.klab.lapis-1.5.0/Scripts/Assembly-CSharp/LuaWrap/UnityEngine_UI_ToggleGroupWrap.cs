@@ -11,7 +11,7 @@ public class UnityEngine_UI_ToggleGroupWrap
     // RVA: 0x24C76F4
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ToggleGroup), typeof(UIBehaviour));
+        L.BeginClass(typeof(ToggleGroup), typeof(UIBehaviour), null);
         L.RegFunction("NotifyToggleOn", NotifyToggleOn);
         L.RegFunction("UnregisterToggle", UnregisterToggle);
         L.RegFunction("RegisterToggle", RegisterToggle);

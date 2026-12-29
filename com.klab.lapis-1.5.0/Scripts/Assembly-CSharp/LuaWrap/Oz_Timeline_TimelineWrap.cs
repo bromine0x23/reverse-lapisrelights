@@ -10,7 +10,7 @@ public class Oz_Timeline_TimelineWrap
     // RVA: 0x20AEA80
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Timeline), typeof(object));
+        L.BeginClass(typeof(Timeline), typeof(object), null);
         L.RegFunction("Create", Create);
         L.RegFunction("Destroy", Destroy);
         L.RegFunction("ClearGenericBinding", ClearGenericBinding);

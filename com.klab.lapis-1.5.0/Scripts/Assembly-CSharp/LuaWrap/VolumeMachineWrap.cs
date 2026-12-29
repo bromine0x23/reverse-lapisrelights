@@ -8,7 +8,7 @@ public class VolumeMachineWrap
     // RVA: 0x2C7689C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(VolumeMachine), typeof(object));
+        L.BeginClass(typeof(VolumeMachine), typeof(object), null);
         L.RegFunction("SetStates", SetStates);
         L.RegFunction("OnPreRender", OnPreRender);
         L.RegFunction("RefreshPostFX", RefreshPostFX);

@@ -14,16 +14,19 @@ public class LoadPath
 // RVA: 0x1951518
 	static LoadPath()
 	{
+		saveLoadPath = UnityEngine.Application.persistentDataPath + "/";
+		readLoadPath = "jar:file://" + UnityEngine.Application.persistentDataPath + "/";
+		streamingAssetsPath = "jar:file://" + UnityEngine.Application.dataPath + "!/assets/";
 	}
 // RVA: 0x19515F4
 	public static string replace(string FilePath)
 	{
-		return null;
+		return FilePath;
 	}
 // RVA: 0x19515F8
 	public static string replaceToUnity(string FilePath)
 	{
-		return null;
+		return FilePath;
 	}
 // RVA: 0x19515FC
 	public LoadPath()

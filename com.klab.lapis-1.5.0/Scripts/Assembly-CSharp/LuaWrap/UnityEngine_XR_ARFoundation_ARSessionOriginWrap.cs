@@ -9,7 +9,7 @@ public class UnityEngine_XR_ARFoundation_ARSessionOriginWrap
     // RVA: 0x24DFD88
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ARSessionOrigin), typeof(MonoBehaviour));
+        L.BeginClass(typeof(ARSessionOrigin), typeof(MonoBehaviour), null);
         L.RegFunction("MakeContentAppearAt", MakeContentAppearAt);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

@@ -8,7 +8,7 @@ public class OzSDKManagerWrap
     // RVA: 0x2086858
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(OzSDKManager), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(OzSDKManager), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("GetSdkAntiData", GetSdkAntiData);
         L.RegFunction("Init", Init);
         L.RegFunction("InitSDK", InitSDK);

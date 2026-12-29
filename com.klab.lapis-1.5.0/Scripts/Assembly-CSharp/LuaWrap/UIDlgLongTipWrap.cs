@@ -7,7 +7,7 @@ public class UIDlgLongTipWrap
     // RVA: 0x19D4070
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIDlgLongTip), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UIDlgLongTip), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.RegVar("onEndTween", get_onEndTween, set_onEndTween);

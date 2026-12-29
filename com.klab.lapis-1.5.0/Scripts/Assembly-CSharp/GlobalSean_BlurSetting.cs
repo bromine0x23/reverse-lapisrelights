@@ -31,7 +31,7 @@ public class BlurSetting : EffectSetting<BlurSetting>
 // RVA: 0x199F7DC
 		get
 		{
-			return default(int);
+			return 2;
 		}
 	}
 	public override string EffectName
@@ -39,20 +39,47 @@ public class BlurSetting : EffectSetting<BlurSetting>
 // RVA: 0x199F7E4
 		get
 		{
-			return null;
+			return "Blur";
 		}
 	}
 // RVA: 0x199F82C
 	internal override void Interp(BlurSetting from, BlurSetting to, float t)
 	{
+		base.Interp(from, to, t);
+		if (blurType != to.blurType)
+		{
+			blurType = to.blurType;
+			Changed = true;
+		}
+		BlurSize.Interp(from.BlurSize, to.BlurSize, t);
+		BlurLevel.Interp(from.BlurLevel, to.BlurLevel, t);
+		BlurDistance.Interp(from.BlurDistance, to.BlurDistance, t);
+		focalLength.Interp(from.focalLength, to.focalLength, t);
+		DofFocal = to.DofFocal;
+		focalSize.Interp(from.focalSize, to.focalSize, t);
+		aperture.Interp(from.aperture, to.aperture, t);
 	}
 // RVA: 0x199F994
 	public override BlurSetting Clone()
 	{
-		return null;
+		var copy = base.Clone();
+		copy.BlurSize = BlurSize.Clone<InterpFloat>();
+		copy.BlurLevel = BlurLevel.Clone<InterpFloat>();
+		copy.BlurDistance = BlurDistance.Clone<InterpFloat>();
+		copy.focalLength = focalLength.Clone<InterpFloat>();
+		copy.DofFocal = DofFocal.Clone();
+		copy.focalSize = focalSize.Clone<InterpFloat>();
+		copy.aperture = aperture.Clone<InterpFloat>();
+		return copy;
 	}
 // RVA: 0x199FB58
 	public BlurSetting()
 	{
+		BlurSize = new InterpFloat(2f);
+		BlurLevel = new InterpFloat(2f);
+		BlurDistance = new InterpFloat(1.5f);
+		focalLength = new InterpFloat(10f);
+		focalSize = new InterpFloat(0.05f);
+		aperture = new InterpFloat(11.5f);
 	}
 }

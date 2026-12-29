@@ -8,7 +8,7 @@ public class UnityEngine_CapsuleColliderWrap
     // RVA: 0x23D3F24
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CapsuleCollider), typeof(Collider));
+        L.BeginClass(typeof(CapsuleCollider), typeof(Collider), null);
         L.RegFunction("New", _CreateUnityEngine_CapsuleCollider);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

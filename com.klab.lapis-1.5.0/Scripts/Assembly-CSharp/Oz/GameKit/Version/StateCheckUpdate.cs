@@ -4,6 +4,7 @@
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
 // =============================================================================
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -41,10 +42,7 @@ namespace Oz.GameKit.Version
         public override void Enter(eProcedure previousState)
         {
             m_OverrideManifestImmediately = false;
-            if (m_VersionControl.onCheckUpdateBegin != null)
-            {
-                m_VersionControl.onCheckUpdateBegin();
-            }
+            m_VersionControl.OnBeginCheckUpdate();
             m_Coroutine = CoroutineManager.StartCoroutine(Procedure());
         }
 

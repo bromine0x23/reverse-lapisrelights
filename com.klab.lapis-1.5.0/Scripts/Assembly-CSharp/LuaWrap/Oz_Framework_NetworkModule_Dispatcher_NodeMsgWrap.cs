@@ -37,7 +37,7 @@ public class Oz_Framework_NetworkModule_Dispatcher_NodeMsgWrap
             }
             if (top == 4)
             {
-                Channel chl = ToLua.CheckObject<Channel>(L, 1);
+                Channel chl = (Channel)ToLua.CheckObject<Channel>(L, 1);
                 int key = (int)LuaDLL.luaL_checknumber(L, 2);
                 byte[] body = ToLua.CheckByteBuffer(L, 3);
                 int group = (int)LuaDLL.luaL_checknumber(L, 4);
@@ -164,7 +164,7 @@ public class Oz_Framework_NetworkModule_Dispatcher_NodeMsgWrap
         try
         {
             o = ToLua.ToObject(L, 1);
-            ((Dispatcher.NodeMsg)o).Channel = ToLua.CheckObject<Channel>(L, 2);
+            ((Dispatcher.NodeMsg)o).Channel = (Channel)ToLua.CheckObject<Channel>(L, 2);
             return 0;
         }
         catch (Exception e)

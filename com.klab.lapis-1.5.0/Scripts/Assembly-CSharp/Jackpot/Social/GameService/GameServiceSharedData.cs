@@ -15,22 +15,17 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using UnityEngine.UI;
 
+using GooglePlayGames.BasicApi.SavedGame;
+
 namespace Jackpot.Social.GameService
 {
     public class GameServiceSharedData
     {
         private AbstractGameService gameService;
         public BindableDictionary<string, object> Dictionary { get; private set; }
-        internal ISavedGameMetadata MetaData { get; internal set; }
+        internal ISavedGameMetadata MetaData { get; set; }
         public string Description { get; set; }
         public string Name { get; set; }
-
-
-
-
-
-
-
 
         // RVA: 0x16B5120
         private GameServiceSharedData(AbstractGameService gameService, string name)
@@ -55,7 +50,7 @@ namespace Jackpot.Social.GameService
         // RVA: 0x16B51A8
         public void Save(Action OnSuccess, Action<GameServiceError> OnError)
         {
-                        gameService.Save(Name, this, OnSuccess, OnError);
+                        gameService.SaveSharedData(Name, this, OnSuccess, OnError);
         }
 
         // RVA: 0x16B51DC

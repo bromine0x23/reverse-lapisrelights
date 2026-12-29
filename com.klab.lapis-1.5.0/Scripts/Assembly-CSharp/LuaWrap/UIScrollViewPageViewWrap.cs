@@ -8,7 +8,7 @@ public class UIScrollViewPageViewWrap
     // RVA: 0x1B33644
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIScrollViewPageView), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(UIScrollViewPageView), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("OnInitializePotentialDrag", OnInitializePotentialDrag);
         L.RegFunction("PageTo", PageTo);
         L.RegFunction("OnBeginDrag", OnBeginDrag);

@@ -9,7 +9,7 @@ public class UnityEngine_UI_ShadowWrap
     // RVA: 0x21BAA7C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Shadow), typeof(BaseMeshEffect));
+        L.BeginClass(typeof(Shadow), typeof(BaseMeshEffect), null);
         L.RegFunction("ModifyMesh", ModifyMesh);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);

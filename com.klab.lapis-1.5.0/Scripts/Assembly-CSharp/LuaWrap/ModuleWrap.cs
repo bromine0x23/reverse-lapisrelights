@@ -7,7 +7,7 @@ public class ModuleWrap
     // RVA: 0x169C8BC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Module), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(Module), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Init", Init);
         L.RegFunction("Dispose", Dispose);
         L.RegFunction("RegistEvent", RegistEvent);

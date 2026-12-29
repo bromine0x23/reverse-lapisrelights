@@ -8,7 +8,7 @@ public class Oz_Graphics_ShadowSettingsWrap
     // RVA: 0x20A87A0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ShadowSettings), typeof(object));
+        L.BeginClass(typeof(ShadowSettings), typeof(object), null);
         L.RegFunction("ApplyToScene", ApplyToScene);
         L.RegFunction("Reset", Reset);
         L.RegFunction("New", _CreateOz_Graphics_ShadowSettings);

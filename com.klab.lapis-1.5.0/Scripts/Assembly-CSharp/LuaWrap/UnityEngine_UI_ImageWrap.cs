@@ -9,7 +9,7 @@ public class UnityEngine_UI_ImageWrap
     // RVA: 0x1D1118C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Image), typeof(MaskableGraphic));
+        L.BeginClass(typeof(Image), typeof(MaskableGraphic), null);
         L.RegFunction("DisableSpriteOptimizations", DisableSpriteOptimizations);
         L.RegFunction("OnBeforeSerialize", OnBeforeSerialize);
         L.RegFunction("OnAfterDeserialize", OnAfterDeserialize);

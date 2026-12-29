@@ -9,7 +9,7 @@ public class Oz_Graphics_SceneEnvironmentWrap
     // RVA: 0x20A6498
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(SceneEnvironment), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(SceneEnvironment), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("Apply", Apply);
         L.RegFunction("ApplyPostProcess", ApplyPostProcess);
         L.RegFunction("__eq", op_Equality);

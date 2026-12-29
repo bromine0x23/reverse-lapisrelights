@@ -31,7 +31,7 @@ namespace Jackpot
         public static GuiLogHandler Instance { get { return instance; } }
 
         // RVA: 0x19F1FB8
-        public void StartLog(bool ignoreBuildConfiguration = False)
+        public void StartLog(bool ignoreBuildConfiguration = false)
         {
                         if (!ignoreBuildConfiguration && !Debug.isDebugBuild)
                         {

@@ -1,6 +1,6 @@
 // =============================================================================
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
-//  由 Cpp2IL Assembly-CSharp.dll + ICSharpCode.Decompiler 还原
+//  签名：Cpp2IL；等待条件：ARM64 libil2cpp.so 0x21E4278–0x21E4538
 // =============================================================================
 
 using UnityEngine;
@@ -17,12 +17,13 @@ public static class DOTweenCYInstruction
 // RVA: 0x21E4278
 			get
 			{
-				return default(bool);
+				return t.active && !t.IsComplete();
 			}
 		}
 // RVA: 0x21E42AC
 		public WaitForCompletion(Tween tween)
 		{
+			t = tween;
 		}
 	}
 	public class WaitForRewind : CustomYieldInstruction
@@ -33,12 +34,13 @@ public static class DOTweenCYInstruction
 // RVA: 0x21E4448
 			get
 			{
-				return default(bool);
+				return t.active && (!t.playedOnce || t.position * (t.CompletedLoops() + 1) > 0f);
 			}
 		}
 // RVA: 0x21E44AC
 		public WaitForRewind(Tween tween)
 		{
+			t = tween;
 		}
 	}
 	public class WaitForKill : CustomYieldInstruction
@@ -49,12 +51,13 @@ public static class DOTweenCYInstruction
 // RVA: 0x21E4360
 			get
 			{
-				return default(bool);
+				return t.active;
 			}
 		}
 // RVA: 0x21E437C
 		public WaitForKill(Tween tween)
 		{
+			t = tween;
 		}
 	}
 	public class WaitForElapsedLoops : CustomYieldInstruction
@@ -66,12 +69,14 @@ public static class DOTweenCYInstruction
 // RVA: 0x21E42D8
 			get
 			{
-				return default(bool);
+				return t.active && t.CompletedLoops() < elapsedLoops;
 			}
 		}
 // RVA: 0x21E4324
 		public WaitForElapsedLoops(Tween tween, int elapsedLoops)
 		{
+			t = tween;
+			this.elapsedLoops = elapsedLoops;
 		}
 	}
 	public class WaitForPosition : CustomYieldInstruction
@@ -83,12 +88,14 @@ public static class DOTweenCYInstruction
 // RVA: 0x21E43A8
 			get
 			{
-				return default(bool);
+				return t.active && t.position * (t.CompletedLoops() + 1) < position;
 			}
 		}
 // RVA: 0x21E440C
 		public WaitForPosition(Tween tween, float position)
 		{
+			t = tween;
+			this.position = position;
 		}
 	}
 	public class WaitForStart : CustomYieldInstruction
@@ -99,12 +106,13 @@ public static class DOTweenCYInstruction
 // RVA: 0x21E44D8
 			get
 			{
-				return default(bool);
+				return t.active && !t.playedOnce;
 			}
 		}
 // RVA: 0x21E450C
 		public WaitForStart(Tween tween)
 		{
+			t = tween;
 		}
 	}
 }

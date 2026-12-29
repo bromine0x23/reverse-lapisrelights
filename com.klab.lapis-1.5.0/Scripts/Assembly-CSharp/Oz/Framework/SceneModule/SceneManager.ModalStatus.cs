@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据
 // =============================================================================
 
+using Jigbox.SceneTransition;
 using System.Collections.Generic;
 
 namespace Oz.Framework.SceneModule

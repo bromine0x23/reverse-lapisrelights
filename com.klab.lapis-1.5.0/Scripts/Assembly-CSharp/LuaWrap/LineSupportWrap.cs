@@ -13,7 +13,7 @@ public class LineSupportWrap
     // RVA: 0x1337A10
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(LineSupport), typeof(BasePlatformSupport<LineSupport>));
+        L.BeginClass(typeof(LineSupport), typeof(BasePlatformSupport<LineSupport>), null);
         L.RegFunction("Initialize", Initialize);
         L.RegFunction("Logout", Logout);
         L.RegFunction("Reset", Reset);

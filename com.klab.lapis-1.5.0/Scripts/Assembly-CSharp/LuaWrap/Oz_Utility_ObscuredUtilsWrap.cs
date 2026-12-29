@@ -10,7 +10,7 @@ public class Oz_Utility_ObscuredUtilsWrap
     // RVA: 0x19A9D14
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ObscuredUtils), null);
+        L.BeginClass(typeof(ObscuredUtils), null, null);
         L.RegFunction("GetObscuredInt", GetObscuredInt);
         L.RegFunction("GetObscuredDouble", GetObscuredDouble);
         L.RegFunction("GetObscuredString", GetObscuredString);

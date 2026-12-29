@@ -8,7 +8,7 @@ public class ModuleManagerWrap
     // RVA: 0x169AF5C
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(ModuleManager), typeof(Module));
+        L.BeginClass(typeof(ModuleManager), typeof(Module), null);
         L.RegFunction("InitModule", InitModule);
         L.RegFunction("Init", Init);
         L.RegFunction("ShowModuleList", ShowModuleList);

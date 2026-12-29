@@ -8,7 +8,7 @@ public class UnityEngine_RectTransformUtilityWrap
     // RVA: 0x23B3040
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(RectTransformUtility), typeof(object));
+        L.BeginClass(typeof(RectTransformUtility), typeof(object), null);
         L.RegFunction("PixelAdjustPoint", PixelAdjustPoint);
         L.RegFunction("PixelAdjustRect", PixelAdjustRect);
         L.RegFunction("RectangleContainsScreenPoint", RectangleContainsScreenPoint);

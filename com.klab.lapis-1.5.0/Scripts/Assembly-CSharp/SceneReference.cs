@@ -5,17 +5,21 @@
 // =============================================================================
 
 using System;
+using SeanLib.Core;
 using UnityEngine;
 
 [Serializable]
 public class SceneReference
 {
-    [SerializeField]
+    [InspectorPlus.ReadOnly, SerializeField]
     public string GUID;
     public string DyamicName;
     public bool Dynamic;
+    [InspectorPlus.ReadOnly]
     public string TypeName;
+    [NonSerialized, HideInInspector]
     public ReferenceObject RefObj;
+    [NonSerialized, HideInInspector]
     public UnityEngine.Object ResolvedObj;
 
     public string Identity
@@ -65,41 +69,41 @@ public class SceneReference
     // RVA: 0x1544F4C
     public virtual T Resolve<T>() where T : Component
     {
-        if (ReferenceRoot.Instance == null)
+        if (!ReferenceRoot.Instance)
         {
             return default(T);
         }
 
-        if (!Dynamic && ResolvedObj != null)
+        if (!Dynamic && ResolvedObj)
         {
-            return (T)(object)ResolvedObj;
+            return ResolvedObj as T;
         }
 
         RefObj = ReferenceRoot.Instance.Get(this);
-        if (RefObj == null)
+        if (!RefObj)
         {
             return default(T);
         }
 
         ResolvedObj = RefObj.Resolve<T>();
-        return (T)(object)ResolvedObj;
+        return ResolvedObj as T;
     }
 
     // RVA: 0x19490C4
     public virtual UnityEngine.Object Resolve()
     {
-        if (ReferenceRoot.Instance == null)
+        if (!ReferenceRoot.Instance)
         {
             return null;
         }
 
-        if (!Dynamic && ResolvedObj != null)
+        if (!Dynamic && ResolvedObj)
         {
             return ResolvedObj;
         }
 
         RefObj = ReferenceRoot.Instance.Get(this);
-        if (RefObj == null)
+        if (!RefObj)
         {
             return null;
         }

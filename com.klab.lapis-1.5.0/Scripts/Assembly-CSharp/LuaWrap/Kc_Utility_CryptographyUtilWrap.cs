@@ -8,7 +8,7 @@ public class Kc_Utility_CryptographyUtilWrap
     // RVA: 0x132F740
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(CryptographyUtil), typeof(object));
+        L.BeginClass(typeof(CryptographyUtil), typeof(object), null);
         L.RegFunction("GetFileHash", GetFileHash);
         L.RegFunction("GetSha1BytesHash", GetSha1BytesHash);
         L.RegFunction("GetSHA1Bytes", GetSHA1Bytes);

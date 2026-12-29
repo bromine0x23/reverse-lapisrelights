@@ -4,6 +4,7 @@
 //  来源：Il2CppDumper 元数据（签名精确）+ libil2cpp.so 反汇编（方法体）
 // =============================================================================
 
+using System.ComponentModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,9 +23,30 @@ namespace Jackpot.Network
         private readonly HTTPProgress progress;
         private readonly long bytesReceived;
         private readonly long totalBytesToReceive;
-        public HTTPProgress Progress { get { return progress; } }
-        public long BytesReceived { get { return bytesReceived; } }
-        public long TotalBytesToReceive { get { return totalBytesToReceive; } }
+        public HTTPProgress Progress
+        {
+            // RVA: 0x1E90D68
+            get
+            {
+                return progress;
+            }
+        }
+        public long BytesReceived
+        {
+            // RVA: 0x1E90D70
+            get
+            {
+                return bytesReceived;
+            }
+        }
+        public long TotalBytesToReceive
+        {
+            // RVA: 0x1E90D78
+            get
+            {
+                return totalBytesToReceive;
+            }
+        }
         // RVA: 0x1E90760
         public DownloadProgressChangedEventArgs(HTTPProgress progress, object userState)
             : base((progress.TotalBytesToReceive > 0) ? ((int)(progress.BytesReceived * 100 / progress.TotalBytesToReceive)) : 0, userState)
@@ -58,22 +80,5 @@ namespace Jackpot.Network
             this.totalBytesToReceive = totalBytesToReceive;
         }
 
-        // RVA: 0x1E90D68
-        public HTTPProgress get_Progress()
-        {
-            return progress;
-        }
-
-        // RVA: 0x1E90D70
-        public long get_BytesReceived()
-        {
-            return bytesReceived;
-        }
-
-        // RVA: 0x1E90D78
-        public long get_TotalBytesToReceive()
-        {
-            return totalBytesToReceive;
-        }
     }
 }

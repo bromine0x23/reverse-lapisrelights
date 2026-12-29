@@ -8,7 +8,7 @@ public class DG_Tweening_SequenceWrap
     // RVA: 0x2071FD0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(Sequence), typeof(Tween));
+        L.BeginClass(typeof(Sequence), typeof(Tween), null);
         L.RegFunction("SetSpeedBased", SetSpeedBased);
         L.RegFunction("SetRelative", SetRelative);
         L.RegFunction("SetDelay", SetDelay);

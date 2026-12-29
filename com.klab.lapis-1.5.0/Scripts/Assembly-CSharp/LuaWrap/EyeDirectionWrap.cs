@@ -9,7 +9,7 @@ public class EyeDirectionWrap
     // RVA: 0x1752CF0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(EyeDirection), typeof(UnityEngine.MonoBehaviour));
+        L.BeginClass(typeof(EyeDirection), typeof(UnityEngine.MonoBehaviour), null);
         L.RegFunction("ResetTarget", ResetTarget);
         L.RegFunction("SetTarget", SetTarget);
         L.RegFunction("SetHighlightTarget", SetHighlightTarget);

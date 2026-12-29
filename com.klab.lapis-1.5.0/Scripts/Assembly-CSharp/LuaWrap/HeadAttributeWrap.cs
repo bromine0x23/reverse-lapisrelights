@@ -8,7 +8,7 @@ public class HeadAttributeWrap
     // RVA: 0x1806828
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(HeadAttribute), typeof(MonoBehaviour));
+        L.BeginClass(typeof(HeadAttribute), typeof(MonoBehaviour), null);
         L.RegFunction("Init", Init);
         L.RegFunction("SetOffset", SetOffset);
         L.RegFunction("__eq", op_Equality);

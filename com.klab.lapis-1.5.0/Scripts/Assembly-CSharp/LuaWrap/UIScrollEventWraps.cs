@@ -16,7 +16,7 @@ public class UIScrollView_ScrollViewEventWrap
     // RVA: 0x1DF27EC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIScrollView.ScrollViewEvent), typeof(UnityEvent<UnityEngine.Vector2>));
+        L.BeginClass(typeof(UIScrollView.ScrollViewEvent), typeof(UnityEvent<UnityEngine.Vector2>), null);
         L.RegFunction("New", _CreateUIScrollView_ScrollViewEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -54,7 +54,7 @@ public class UIScrollView_ScrollViewChangedEventWrap
     public static void Register(LuaState L)
     {
         L.BeginClass(typeof(UIScrollView.ScrollViewChangedEvent),
-            typeof(UnityEvent<List<int>, bool>));
+            typeof(UnityEvent<List<int>, bool>), null);
         L.RegFunction("New", _CreateUIScrollView_ScrollViewChangedEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -91,7 +91,7 @@ public class UIScrollViewPageView_ScrollViewEventWrap
     // RVA: 0x1B33C44
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIScrollViewPageView.ScrollViewEvent), typeof(UnityEvent<int>));
+        L.BeginClass(typeof(UIScrollViewPageView.ScrollViewEvent), typeof(UnityEvent<int>), null);
         L.RegFunction("New", _CreateUIScrollViewPageView_ScrollViewEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();
@@ -128,7 +128,7 @@ public class UIScrollTest_ScrollChangeEventWrap
     // RVA: 0x1B28DE0
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(UIScrollTest.ScrollChangeEvent), typeof(UnityEvent<bool>));
+        L.BeginClass(typeof(UIScrollTest.ScrollChangeEvent), typeof(UnityEvent<bool>), null);
         L.RegFunction("New", _CreateUIScrollTest_ScrollChangeEvent);
         L.RegFunction("__tostring", ToLua.op_ToString);
         L.EndClass();

@@ -8,7 +8,7 @@ public class UnityEngine_BoxColliderWrap
     // RVA: 0x14234DC
     public static void Register(LuaState L)
     {
-        L.BeginClass(typeof(BoxCollider), typeof(Collider));
+        L.BeginClass(typeof(BoxCollider), typeof(Collider), null);
         L.RegFunction("New", _CreateUnityEngine_BoxCollider);
         L.RegFunction("__eq", op_Equality);
         L.RegFunction("__tostring", ToLua.op_ToString);
