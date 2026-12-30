@@ -7,9 +7,12 @@
 [submodule "vendor/luajit2"]
 	path = vendor/luajit2
 	url = https://github.com/openresty/luajit2.git
-[submodule "vendor/UnityCsReference"]
-	path = vendor/UnityCsReference
-	url = https://github.com/Unity-Technologies/UnityCsReference
+[submodule "vendor/SeanLib"]
+	path = vendor/SeanLib
+	url = https://github.com/SeanTongTx/SeanLib
 [submodule "vendor/twitter-kit-unity"]
 	path = vendor/twitter-kit-unity
 	url = https://github.com/twitter-archive/twitter-kit-unity.git
+[submodule "vendor/UnityCsReference"]
+	path = vendor/UnityCsReference
+	url = https://github.com/Unity-Technologies/UnityCsReference
