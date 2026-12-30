@@ -10,3 +10,6 @@
 [submodule "vendor/UnityCsReference"]
 	path = vendor/UnityCsReference
 	url = https://github.com/Unity-Technologies/UnityCsReference
+[submodule "vendor/twitter-kit-unity"]
+	path = vendor/twitter-kit-unity
+	url = https://github.com/twitter-archive/twitter-kit-unity.git
