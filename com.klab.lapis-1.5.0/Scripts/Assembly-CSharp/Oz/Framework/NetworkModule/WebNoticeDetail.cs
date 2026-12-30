@@ -8,7 +8,7 @@
 namespace Oz.Framework.NetworkModule
 {
     /// <summary>网页公告条目。</summary>
-    public class WebNoticeDetail
+    [System.Serializable] public class WebNoticeDetail
     {
         public bool delete;
         public bool expire;

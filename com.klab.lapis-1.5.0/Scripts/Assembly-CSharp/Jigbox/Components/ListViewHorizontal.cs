@@ -7,7 +7,7 @@ namespace Jigbox.Components
     {
         private static readonly Vector2 cellAnchorMin; // 0x0
         private static readonly Vector2 cellAnchorMax; // 0x8
-        private ListModelHorizontal model;             // 0x90
+        [UnityEngine.SerializeField] private ListModelHorizontal model;             // 0x90
 
         // RVA: 0x1C0CF74
         protected override IListLayout Model => model;

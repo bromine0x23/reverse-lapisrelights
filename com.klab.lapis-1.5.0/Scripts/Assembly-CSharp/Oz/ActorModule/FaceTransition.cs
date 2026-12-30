@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
-    public class FaceTransition
+    [System.Serializable] public class FaceTransition
     {
         public float weight;
         public float time;

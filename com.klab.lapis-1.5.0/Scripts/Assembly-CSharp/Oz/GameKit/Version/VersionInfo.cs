@@ -11,7 +11,7 @@ using UnityEngine;
 namespace Oz.GameKit.Version
 {
     /// <summary>某个 app 版本对应的补丁列表。</summary>
-    public class VersionInfo
+    [System.Serializable] public class VersionInfo
     {
         [SerializeField]
         public string app_version;

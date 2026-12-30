@@ -15,8 +15,9 @@ public class FacialSettings : ScriptableObject
     public float BlinkInterval;
     public float BlinkThreshold;
     public AnimationCurve BlinkCurve;
-    [field: SerializeField]
-    public List<FacialData> FacialData { get; set; }
+    [SerializeField] private List<FacialData> facialData; // 0x38
+
+    public List<FacialData> FacialData { get => facialData; set => facialData = value; }
 
     // RVA: 0x17547B8
     public FacialSettings()

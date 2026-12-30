@@ -29,7 +29,7 @@ public class AppsFlyerService
     }
 
     // RVA: 0x1CC1AE8
-    public static void Initialize(MonoBehaviour obj)
+    public static void Initialize(MonoBehaviour obj = null)
     {
         AppsFlyer.setIsDebug(false);
         AppsFlyer.initSDK(AppsFlyerDevKey, null, instance);

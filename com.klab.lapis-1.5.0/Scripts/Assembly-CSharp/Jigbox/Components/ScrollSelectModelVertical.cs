@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace Jigbox.Components
 {
-    public class ScrollSelectModelVertical : ScrollSelectModelBase
+    [System.Serializable] public class ScrollSelectModelVertical : ScrollSelectModelBase
     {
         public static readonly Vector2 DefaultViewPivot; // 0x0
-        private Vector2 viewPivot;                       // 0x7C
+        [UnityEngine.SerializeField] private Vector2 viewPivot;                       // 0x7C
 
         // RVA: 0x1C1DC3C / 0x1C1DC44
         public override Vector2 ViewPivot { get => viewPivot; set => viewPivot = value; }

@@ -18,11 +18,11 @@ namespace Jigbox.TextView
         public LineRenderingElementsPointer From { get; private set; } // 0x10
         public LineRenderingElementsPointer To { get; private set; }   // 0x18
         public int TotalSkippedCount { get; private set; }             // 0x20
-        private int? startGlyphIndex;                                  // 0x24
-        private LineRenderingElementsPointer lastCalculatedPointer;    // 0x30
-        private float lastCalculatedWidth;                             // 0x38
-        private float lastElementWidth;                                // 0x3C
-        public int MainRenderingElementsCount { get; private set; }    // 0x40
+        protected readonly int? fromGlyphIndexCache;                                  // 0x24
+        protected LineRenderingElementsPointer widthCacheState;    // 0x30
+        protected float widthCacheValue;                             // 0x38
+        protected float widthLastElementCacheValue;                                // 0x3C
+        public int MainRenderingElementsCount { get; protected set; }    // 0x40
 
         // RVA: 0x1686484
         public TextLineBuilder(LineRenderingElementsPointer FromPointer, int totalSkippedCount)
@@ -33,11 +33,11 @@ namespace Jigbox.TextView
 
             if (From.IsEndOfElements())
             {
-                startGlyphIndex = null;
+                fromGlyphIndexCache = null;
             }
             else
             {
-                startGlyphIndex = From.Element().GlyphIndex - TotalSkippedCount;
+                fromGlyphIndexCache = From.Element().GlyphIndex - TotalSkippedCount;
             }
 
             MainRenderingElementsCount = 0;
@@ -58,19 +58,19 @@ namespace Jigbox.TextView
                 float elementWidth;
                 MutableLineRenderingElementsPointer pointer;
 
-                if (lastCalculatedPointer != null)
+                if (widthCacheState != null)
                 {
-                    int compare = lastCalculatedPointer.CompareTo(To);
+                    int compare = widthCacheState.CompareTo(To);
                     if (compare == 0)
                     {
-                        return lastCalculatedWidth;
+                        return widthCacheValue;
                     }
 
                     if (compare < 0)
                     {
                         pointer = new MutableLineRenderingElementsPointer(
-                            lastCalculatedPointer.PreviousMainRenderingElement());
-                        total = lastCalculatedWidth - lastElementWidth;
+                            widthCacheState.PreviousMainRenderingElement());
+                        total = widthCacheValue - widthLastElementCacheValue;
                     }
                     else
                     {
@@ -90,7 +90,7 @@ namespace Jigbox.TextView
                     MainRenderingElementPosition position =
                         MainRenderingElementPositionExtension.PositionAtIndex(
                             MainRenderingElementPosition.LineHeadTail,
-                            element.GlyphIndex - TotalSkippedCount - startGlyphIndex.Value,
+                            element.GlyphIndex - TotalSkippedCount - fromGlyphIndexCache.Value,
                             count);
 
                     elementWidth = element.Width(position);
@@ -98,9 +98,9 @@ namespace Jigbox.TextView
                     pointer.MoveNext();
                 }
 
-                lastCalculatedWidth = total;
-                lastElementWidth = elementWidth;
-                lastCalculatedPointer = To;
+                widthCacheValue = total;
+                widthLastElementCacheValue = elementWidth;
+                widthCacheState = To;
                 return total;
             }
         }
@@ -140,7 +140,7 @@ namespace Jigbox.TextView
                 while (pointer.CompareTo(To) < 0)
                 {
                     MainRenderingElement element = pointer.Element();
-                    int index = element.GlyphIndex - TotalSkippedCount - startGlyphIndex.Value;
+                    int index = element.GlyphIndex - TotalSkippedCount - fromGlyphIndexCache.Value;
                     MainRenderingElementPosition position =
                         MainRenderingElementPositionExtension.PositionAtIndex(
                             MainRenderingElementPosition.LineHeadTail,
@@ -256,7 +256,7 @@ namespace Jigbox.TextView
             }
 
             MainRenderingElementsCount =
-                To.PreviousMainRenderingElement().Element().GlyphIndex + 1 - startGlyphIndex.Value;
+                To.PreviousMainRenderingElement().Element().GlyphIndex + 1 - fromGlyphIndexCache.Value;
         }
 
         // RVA: 0x16866E4

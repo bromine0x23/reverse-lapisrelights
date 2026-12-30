@@ -61,8 +61,8 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x22A921C
-        public AccordionListNode(AccordionListMainCell mainCellPrefab, AccordionListChildAreaCell childAreaCellPrefab,
-            AccordionListOptionalCell optionalCellPrefab, bool isDefaultExpand = false)
+        public AccordionListNode(AccordionListMainCell mainCellPrefab, AccordionListChildAreaCell childAreaCellPrefab = null,
+            AccordionListOptionalCell optionalCellPrefab = null, bool isDefaultExpand = false)
         {
             this.mainCellPrefab = mainCellPrefab;
             this.childAreaCellPrefab = childAreaCellPrefab;

@@ -8,11 +8,11 @@ namespace Jigbox.Components
     {
         protected static readonly string ClipRangePropertyName; // 0x0
 
-        protected bool isEnable = true;                          // 0xC0
-        protected Material maskMaterial;                         // 0xC8
-        protected RectTransform maskedTargetRoot;                // 0xD0
-        protected bool isAutoUpdateMaskedTargets = true;         // 0xD8
-        protected List<Material> updateTogetherMaterials = new List<Material>(); // 0xE0
+        [UnityEngine.SerializeField] protected bool isEnable = true;                          // 0xC0
+        [UnityEngine.SerializeField] protected Material maskMaterial;                         // 0xC8
+        [UnityEngine.SerializeField] protected RectTransform maskedTargetRoot;                // 0xD0
+        [UnityEngine.SerializeField] protected bool isAutoUpdateMaskedTargets = true;         // 0xD8
+        [UnityEngine.SerializeField] protected List<Material> updateTogetherMaterials = new List<Material>(); // 0xE0
         protected int lastUpdateChildCount = -1;                 // 0xE8
         protected Material defaultMaskMaterial;                  // 0xF0
         protected List<MaskedGraphic> targets = new List<MaskedGraphic>(); // 0xF8

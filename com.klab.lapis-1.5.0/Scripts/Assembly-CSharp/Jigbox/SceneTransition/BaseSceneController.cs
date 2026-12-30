@@ -11,8 +11,8 @@ namespace Jigbox.SceneTransition
         public static readonly string CallbackEscape;                         // 0x20
         public static readonly string CallBackEscapeOnModal;                  // 0x28
 
-        private string sceneName = string.Empty;    // 0x18
-        private bool isNotActivate;                 // 0x20
+        [UnityEngine.SerializeField] private string sceneName = string.Empty;    // 0x18
+        [UnityEngine.SerializeField] private bool isNotActivate;                 // 0x20
         private bool isPause;                       // 0x21
         private bool isReadyInTransition = true;    // 0x22
 

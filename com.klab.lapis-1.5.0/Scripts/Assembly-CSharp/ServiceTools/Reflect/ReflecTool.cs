@@ -16,7 +16,7 @@ namespace ServiceTools.Reflect
         private const BindingFlags NonPublicInstance = BindingFlags.NonPublic | BindingFlags.Instance;
 
         // RVA: 0x17D3A1C
-        public static List<FieldInfo> GetPublicFields(Type type, Type withAttribute)
+        public static List<FieldInfo> GetPublicFields(Type type, Type withAttribute = null)
         {
             List<FieldInfo> result = new List<FieldInfo>();
             if (type == null) return result;
@@ -28,7 +28,7 @@ namespace ServiceTools.Reflect
         }
 
         // RVA: 0x17D3BC0
-        public static List<FieldInfo> GetPrivateFields(Type type, Type withAttribute)
+        public static List<FieldInfo> GetPrivateFields(Type type, Type withAttribute = null)
         {
             List<FieldInfo> result = new List<FieldInfo>();
             if (type == null) return result;
@@ -166,7 +166,7 @@ namespace ServiceTools.Reflect
 
         // RVA: 0x17D46E8
         public static object InvokeMethod(object instance, string methodName, object[] param,
-            BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+            BindingFlags flags = BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance)
         {
             if (instance == null) return null;
             MethodInfo method = instance.GetType().GetMethod(methodName, flags);
@@ -192,7 +192,7 @@ namespace ServiceTools.Reflect
         }
 
         public static List<MemberInfo> GetAllFieldOrProperty<T>(object instance,
-            BindingFlags flag = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+            BindingFlags flag = BindingFlags.Instance)
         {
             if (instance == null) return new List<MemberInfo>();
             return GetAllFieldOrPropertyWhere(instance.GetType(), member => true, flag);
@@ -213,7 +213,7 @@ namespace ServiceTools.Reflect
 
         // RVA: 0x17D4910
         public static List<MemberInfo> GetAllFieldOrPropertyWhere(Type t, Func<MemberInfo, bool> where,
-            BindingFlags flag = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+            BindingFlags flag = BindingFlags.Public | BindingFlags.Instance)
         {
             List<MemberInfo> result = new List<MemberInfo>();
             if (t == null) return result;
@@ -230,7 +230,7 @@ namespace ServiceTools.Reflect
 
         public static List<MemberInfo> GetAllFieldOrPropertyWhere<T>(object instance,
             Func<MemberInfo, bool> where,
-            BindingFlags flag = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+            BindingFlags flag = BindingFlags.Instance)
         {
             if (instance == null) return new List<MemberInfo>();
             return GetAllFieldOrPropertyWhere(instance.GetType(), where, flag);

@@ -10,6 +10,7 @@ namespace SeanLib.PostProcessV2
 {
 [Serializable]
 [CreateAssetMenu]
+[BindEffectRender(typeof(Edge))]
 public class EdgeSetting : PostEffectSetting<EdgeSetting>
 {
 	public EdgeMethod method;

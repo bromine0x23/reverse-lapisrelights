@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Oz.GameKit.Version
 {
     /// <summary>启动公告条目。</summary>
-    public class NoticeInfo
+    [System.Serializable] public class NoticeInfo
     {
         [SerializeField]
         public string key;

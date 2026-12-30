@@ -83,9 +83,9 @@ namespace ThaiUtils.Tokenizer
         {
             private string text;               // 0x0
             private int length;                // 0x8
-            public int Index { get; set; }     // 0xC
-            public char Character { get; set; }// 0x10
-            public bool IsEnd { get; set; }    // 0x12
+            public int Index { get; private set; }     // 0xC
+            public char Character { get; private set; }// 0x10
+            public bool IsEnd { get; private set; }    // 0x12
 
             // RVA: 0x144BB5C
             public void Init(string text)

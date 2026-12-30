@@ -55,7 +55,7 @@ namespace Jigbox.TextView
         }
 
         // RVA: 0x181328C
-        public GlyphSpecGroup(IEnumerable<MainGlyphPlacementSpec> mains, IEnumerable<FontGlyphSpec> rubies, float? rubyOffset, float? rubyScale)
+        public GlyphSpecGroup(IEnumerable<MainGlyphPlacementSpec> mains, IEnumerable<FontGlyphSpec> rubies, float? rubyOffset = default, float? rubyScale = default)
         {
             if (mains == null)
             {

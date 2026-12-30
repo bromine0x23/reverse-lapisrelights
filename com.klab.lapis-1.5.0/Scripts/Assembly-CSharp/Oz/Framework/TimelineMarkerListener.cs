@@ -82,7 +82,7 @@ namespace Oz.Framework
             }
         }
 
-        public class EventMarkerEntry
+        [System.Serializable] public class EventMarkerEntry
         {
             public string eventID;
             public MarkerTriggerEvent callback;

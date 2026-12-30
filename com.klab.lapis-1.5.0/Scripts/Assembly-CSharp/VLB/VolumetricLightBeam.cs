@@ -78,7 +78,7 @@ public class VolumetricLightBeam : MonoBehaviour
 // RVA: 0x2C6C8C0
 		get
 		{
-			return Mathf.Atan2(coneRadiusEnd - coneRadiusStart, fadeEnd) * Mathf.Rad2Deg * 2f;
+			return Mathf.Atan2(coneRadiusEnd - coneRadiusStart, fadeEnd) * 57.2957802f * 2f;
 		}
 	}
 	public float coneRadiusEnd
@@ -86,7 +86,7 @@ public class VolumetricLightBeam : MonoBehaviour
 // RVA: 0x2C6CBDC
 		get
 		{
-			return fadeEnd * Mathf.Tan(spotAngle * Mathf.Deg2Rad * 0.5f);
+			return fadeEnd * Mathf.Tan(spotAngle * 0.0174532924f * 0.5f);
 		}
 	}
 	public float coneVolume
@@ -95,7 +95,7 @@ public class VolumetricLightBeam : MonoBehaviour
 		get
 		{
 			float a = coneRadiusStart, b = coneRadiusEnd;
-			return fadeEnd * ((a * a + a * b + b * b) * (Mathf.PI / 3f));
+			return fadeEnd * ((a * a + a * b + b * b) * 1.04719758f);
 		}
 	}
 	public float coneApexOffsetZ
@@ -203,7 +203,7 @@ public class VolumetricLightBeam : MonoBehaviour
 		Vector3 local = transform.InverseTransformPoint(posWS);
 		if (local.z < 0f) return -1f;
 		Vector2 direction = new Vector2(local.xy().magnitude, local.z + coneApexOffsetZ).normalized;
-		float slope = Mathf.Sin(coneAngle * Mathf.Deg2Rad * 0.5f);
+		float slope = Mathf.Sin(coneAngle * 0.0174532924f * 0.5f);
 		return Mathf.Clamp((Mathf.Abs(slope) - Mathf.Abs(direction.x)) / 0.1f, -1f, 1f);
 	}
 // RVA: 0x2C6D1BC

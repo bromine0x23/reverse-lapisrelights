@@ -92,7 +92,7 @@ public static class AkBankManager
     }
 
     // RVA: 0x1FC758C
-    public static void LoadBankAsync(string name, AkCallbackManager.BankCallback callback)
+    public static void LoadBankAsync(string name, AkCallbackManager.BankCallback callback = null)
     {
         BankHandle handle;
         bool isNew;

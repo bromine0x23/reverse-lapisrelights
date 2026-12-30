@@ -5,22 +5,24 @@
 //  构造中：Expression = eFaceExpression.USUALLY，TransitionDuration = 0.1f。
 // =============================================================================
 
+[System.Serializable]
 public class ExpressionEvent
 {
-    public float Time { get; private set; }
-    public eFaceExpression Expression { get; private set; }
-    public bool MouthOpen { get; private set; }
-    public float TransitionDuration { get; private set; }
+    [UnityEngine.SerializeField] private float m_Time; // 0x10
+    [UnityEngine.SerializeField] private eFaceExpression m_Expression; // 0x14
+    [UnityEngine.SerializeField] private bool m_MouthOpen; // 0x18
+    [UnityEngine.SerializeField] private float m_TransitionDuration; // 0x1C
 
-    public float m_Time { get { return Time; } }
-    public eFaceExpression m_Expression { get { return Expression; } }
-    public bool m_MouthOpen { get { return MouthOpen; } }
-    public float m_TransitionDuration { get { return TransitionDuration; } }
+    public float Time => m_Time;
+    public eFaceExpression Expression => m_Expression;
+    public bool MouthOpen => m_MouthOpen;
+    public float TransitionDuration => m_TransitionDuration;
+
 
     // RVA: 0x174F478
     public ExpressionEvent()
     {
-        Expression = eFaceExpression.USUALLY;
-        TransitionDuration = 0.1f;
+        m_Expression = eFaceExpression.USUALLY;
+        m_TransitionDuration = 0.1f;
     }
 }

@@ -25,6 +25,7 @@ namespace Jackpot.Sqlite
         // RVA: 0x16BA488
         public SQLiteDB(IntPtr handle)
         {
+            this.handle = handle;
         }
 
         // RVA: 0x16BA4B4

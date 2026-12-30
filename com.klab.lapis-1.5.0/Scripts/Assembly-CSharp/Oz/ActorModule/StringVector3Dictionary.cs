@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class StringVector3Dictionary : SerializableDictionary<string, Vector3>
+    [System.Serializable] public class StringVector3Dictionary : SerializableDictionary<string, Vector3>
     {
 
         // RVA: 0x13F245C

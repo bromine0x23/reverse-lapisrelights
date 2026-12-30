@@ -13,24 +13,26 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
+    [System.Serializable]
     public class MotionController
     {
         public AnimatorOverrideController OverrideAnimatorController { get; private set; }
-        [field: SerializeField]
-        public RuntimeAnimatorController RuntimeAnimatorController { get; private set; }
-        [field: SerializeField]
-        public StringFloatDictionary NameToClipLength { get; private set; }
-        [field: SerializeField]
-        public StringAnimationClipDictionary OverrideClips { get; private set; }
+        [SerializeField] private RuntimeAnimatorController m_RuntimeAnimatorController; // 0x18
+        [SerializeField] private StringFloatDictionary m_NameToClipLength; // 0x20
+        [SerializeField] private StringAnimationClipDictionary m_OverrideClips; // 0x28
+
+        public RuntimeAnimatorController RuntimeAnimatorController => m_RuntimeAnimatorController;
+        public StringFloatDictionary NameToClipLength => m_NameToClipLength;
+        public StringAnimationClipDictionary OverrideClips { get => m_OverrideClips; private set => m_OverrideClips = value; }
 
         // RVA: 0x13F36A8
         public MotionController(
             RuntimeAnimatorController controllerAsset,
             Dictionary<string, AssetRef> overrideClips)
         {
-            RuntimeAnimatorController = controllerAsset;
+            m_RuntimeAnimatorController = controllerAsset;
             OverrideAnimatorController = new AnimatorOverrideController(controllerAsset);
-            NameToClipLength = new StringFloatDictionary();
+            m_NameToClipLength = new StringFloatDictionary();
             OverrideClips = new StringAnimationClipDictionary();
 
             if (overrideClips != null)

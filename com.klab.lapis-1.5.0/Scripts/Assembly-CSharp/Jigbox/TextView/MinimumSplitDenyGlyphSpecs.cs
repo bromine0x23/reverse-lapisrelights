@@ -59,12 +59,14 @@ namespace Jigbox.TextView
             // RVA: 0x1822AB4
             public IEnumerator<IGlyphSpecGroup> GetEnumerator()
             {
+                enumerator.Reset();
                 return enumerator;
             }
 
             // RVA: 0x1822ADC
             IEnumerator IEnumerable.GetEnumerator()
             {
+                enumerator.Reset();
                 return enumerator;
             }
 
@@ -78,18 +80,15 @@ namespace Jigbox.TextView
             {
                 private static IGlyphSpecGroup[] container; // 0x0
                 private IGlyphSpecGroup current;            // 0x10
-                private int state;
 
                 public IGlyphSpecGroup Group
                 {
                     // RVA: 0x182297C
-                    get { return current; }
+                    get { return container[0]; }
                     // RVA: 0x1822A04
                     set
                     {
-                        current = value;
-                        container = null;
-                        state = -1;
+                        container[0] = value;
                     }
                 }
 
@@ -108,24 +107,15 @@ namespace Jigbox.TextView
                 // RVA: 0x1822B14
                 public bool MoveNext()
                 {
-                    if (state >= 0)
-                    {
-                        return false;
-                    }
-
-                    if (container == null)
-                    {
-                        container = new[] { current };
-                    }
-
-                    state = 0;
+                    if (current != null) return false;
+                    current = container[0];
                     return true;
                 }
 
                 // RVA: 0x1822AD4
                 public void Reset()
                 {
-                    state = -1;
+                    current = null;
                 }
 
                 // RVA: 0x1822BBC
@@ -136,12 +126,12 @@ namespace Jigbox.TextView
                 // RVA: 0x1822AFC
                 public Enumerator()
                 {
-                    state = -1;
                 }
 
                 // RVA: 0x1822BC0
                 static Enumerator()
                 {
+                    container = new IGlyphSpecGroup[1];
                 }
             }
         }

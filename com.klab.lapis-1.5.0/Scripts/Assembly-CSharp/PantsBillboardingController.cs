@@ -50,5 +50,8 @@ public class PantsBillboardingController : MonoBehaviour
     }
 
     // RVA: 0x19B64C8
-    public PantsBillboardingController() : base() { }
+    public PantsBillboardingController() : base()
+    {
+        angleFov = -0.1f;
+    }
 }

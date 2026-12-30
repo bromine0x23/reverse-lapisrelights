@@ -13,10 +13,9 @@ using UnityEngine.Timeline;
 
 namespace Oz.Timeline
 {
-    public class EyeTargetPlayableAsset : PlayableAsset, ITimelineClipAsset
+    internal class EyeTargetPlayableAsset : PlayableAsset, ITimelineClipAsset
     {
-        [SerializeField]
-        public ExposedReference<Transform> lookAtTarget;
+                public ExposedReference<Transform> lookAtTarget;
         public ExpressionSystem expressionSystem { get; set; }
         // RVA: 0x13D8610
         public ClipCaps clipCaps => ClipCaps.None;

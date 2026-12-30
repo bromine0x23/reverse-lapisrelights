@@ -17,24 +17,25 @@ namespace Oz.Graphics
     public class SceneEnvironment : MonoBehaviour
     {
         public static bool ForbidApplyOnFirstEnable;
-        [SerializeField]
-        private bool m_ApplyOnFirstEnable;
         public bool ApplyOnEnable { get; private set; }
         public bool ResetOnDisable { get; private set; }
-        [field: SerializeField]
-        public BatchSettings BatchSettings { get; private set; }
-        [field: SerializeField]
-        public RenderingSettings RenderingSettings { get; private set; }
-        [field: SerializeField]
-        public ShadowSettings ShadowSettings { get; private set; }
-        [field: SerializeField]
-        public ShaderSettings ShaderSettings { get; private set; }
-        [field: SerializeField]
-        public SettingsProfile SettingsProfile { get; private set; }
-        [field: SerializeField]
-        public SeanPostProcessLayer PostProcessLayer { get; private set; }
-        [field: SerializeField]
-        public LightSettings LightSettings { get; private set; }
+        [SerializeField]
+        private bool m_ApplyOnFirstEnable;
+        [SerializeField] private BatchSettings m_BatchSettings; // 0x20
+        [SerializeField] private RenderingSettings m_RenderingSettings; // 0x28
+        [SerializeField] private ShadowSettings m_ShadowSettings; // 0x30
+        [SerializeField] private ShaderSettings m_ShaderSettings; // 0x38
+        [SerializeField] private SettingsProfile m_SettingsProfile; // 0x40
+        private SeanPostProcessLayer m_PostProcessLayer; // 0x48
+        [SerializeField] private LightSettings m_LightSettings; // 0x50
+
+        public BatchSettings BatchSettings => m_BatchSettings;
+        public RenderingSettings RenderingSettings => m_RenderingSettings;
+        public ShadowSettings ShadowSettings => m_ShadowSettings;
+        public ShaderSettings ShaderSettings => m_ShaderSettings;
+        public SettingsProfile SettingsProfile => m_SettingsProfile;
+        public SeanPostProcessLayer PostProcessLayer => m_PostProcessLayer;
+        public LightSettings LightSettings => m_LightSettings;
 
         // RVA: 0x189318C
         private void Awake()
@@ -206,11 +207,11 @@ namespace Oz.Graphics
         // RVA: 0x1893B14
         public SceneEnvironment()
         {
-            BatchSettings = new BatchSettings();
-            RenderingSettings = new RenderingSettings();
-            ShadowSettings = new ShadowSettings();
-            ShaderSettings = new ShaderSettings();
-            LightSettings = new LightSettings();
+            m_BatchSettings = new BatchSettings();
+            m_RenderingSettings = new RenderingSettings();
+            m_ShadowSettings = new ShadowSettings();
+            m_ShaderSettings = new ShaderSettings();
+            m_LightSettings = new LightSettings();
         }
 
         // RVA: 0x1893BF8

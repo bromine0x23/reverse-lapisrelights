@@ -37,7 +37,7 @@ namespace LuaInterface
         private Dictionary<int, Type> typeMap = new Dictionary<int, Type>();
         private HashSet<Type> genericSet = new HashSet<Type>();
         private HashSet<string> moduleSet;
-        public static LuaState mainState;
+        private static LuaState mainState;
         private static LuaState injectionState;
         private static Dictionary<IntPtr, LuaState> stateMap;
         private int beginCount;
@@ -56,7 +56,13 @@ namespace LuaInterface
         public int UnpackRay { get; private set; }
         public int PackRaycastHit { get; private set; }
         public int PackTouch { get; private set; }
-        public bool LogGC { get; set; }
+        public bool LogGC
+        {
+            // RVA: 0x18F8F2C
+            get => beLogGC;
+            // RVA: 0x18F8F34
+            set { beLogGC = value; translator.LogGC = value; }
+        }
 
         // RVA: 0x18F8F58
         public LuaState()
@@ -762,7 +768,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1902630
-        public void EndPCall(int oldTop = -1)
+        public void EndPCall(int oldTop)
         {
                         LuaDLL.lua_settop(L, oldTop - 1);            
         }

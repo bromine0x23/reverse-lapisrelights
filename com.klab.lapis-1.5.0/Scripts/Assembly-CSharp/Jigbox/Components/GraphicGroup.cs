@@ -12,7 +12,7 @@ namespace Jigbox.Components
 {
     public class GraphicGroup : GraphicComponentGroup
     {
-        public enum ColorStatus
+        protected enum ColorStatus
         {
             None = 0,
             Additive = 1,

@@ -67,5 +67,8 @@ public class Phone_CompleteController : UIController
     }
 
     // RVA: 0x19B7288
-    public Phone_CompleteController() : base() { }
+    public Phone_CompleteController() : base()
+    {
+        callback = "OnComplete";
+    }
 }

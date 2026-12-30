@@ -47,7 +47,7 @@ public abstract class Module : MonoBehaviour, IScenarioEvent
     }
 
     // RVA: 0x16999DC
-    public virtual void HandleEvent(object obj)
+    public virtual void HandleEvent(object obj = null)
     {
     }
 

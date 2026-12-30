@@ -35,5 +35,8 @@ public class UIInputFieldCharLimit : MonoBehaviour
     }
 
     // RVA: 0x172402C
-    public UIInputFieldCharLimit() : base() { }
+    public UIInputFieldCharLimit() : base()
+    {
+        MaxLimitChar = 6;
+    }
 }

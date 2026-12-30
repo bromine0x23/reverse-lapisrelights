@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Oz.Framework.NetworkModule
 {
     /// <summary>单个服务器条目。</summary>
-    public class SerList
+    [System.Serializable] public class SerList
     {
         [SerializeField]
         public int id;

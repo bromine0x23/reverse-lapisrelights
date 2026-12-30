@@ -2,16 +2,16 @@ using UnityEngine;
 
 namespace Jigbox.Components
 {
-    public class BalloonModel : IBalloonLayoutProperty
+    [System.Serializable] public class BalloonModel : IBalloonLayoutProperty
     {
-        private BalloonLayout balloonLayout;          // 0x10
-        private RectTransform balloonContent;         // 0x18
-        private RectTransform autoLayoutArea;         // 0x20
-        private float balloonLayoutPositionRate;      // 0x28
-        private float spacing;                        // 0x2C
-        private BalloonLayoutCalculator calculator;   // 0x30
-        private Vector2 basePosition;                 // 0x38
-        private RectTransform basePositionRectTransform; // 0x40
+        [UnityEngine.SerializeField] private BalloonLayout balloonLayout;          // 0x10
+        [UnityEngine.SerializeField] private RectTransform balloonContent;         // 0x18
+        [UnityEngine.SerializeField] private RectTransform autoLayoutArea;         // 0x20
+        [UnityEngine.SerializeField] private float balloonLayoutPositionRate;      // 0x28
+        [UnityEngine.SerializeField] private float spacing;                        // 0x2C
+        [UnityEngine.SerializeField] private BalloonLayoutCalculator calculator;   // 0x30
+        [UnityEngine.SerializeField] private Vector2 basePosition;                 // 0x38
+        [UnityEngine.SerializeField] private RectTransform basePositionRectTransform; // 0x40
 
         // RVA: 0x22AEDD0 / 0x22AEDD8
         public virtual BalloonLayout BalloonLayout { get => balloonLayout; set => balloonLayout = value; }

@@ -13,7 +13,7 @@ using UnityEngine.Playables;
 using UnityEngine.Timeline;
 using TimeLine;
 
-public class ScenarioTrackRef
+[System.Serializable] public class ScenarioTrackRef
 {
     public PlayableDirector director;
     public DialogTack DialogLine;

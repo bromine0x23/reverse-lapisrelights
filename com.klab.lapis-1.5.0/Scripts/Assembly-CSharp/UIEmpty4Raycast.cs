@@ -11,6 +11,7 @@ public class UIEmpty4Raycast : MaskableGraphic
     // RVA: 0x1720550
     protected UIEmpty4Raycast()
     {
+        useLegacyMeshGeneration = false;
     }
 
     // RVA: 0x1720578 (Slot: 44)

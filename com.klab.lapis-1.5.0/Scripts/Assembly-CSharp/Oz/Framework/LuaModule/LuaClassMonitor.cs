@@ -19,7 +19,7 @@ namespace Oz.Framework.LuaModule
 {
     public static class LuaClassMonitor
     {
-        public static HashSet<string> AliveLuaClass { get; set; }
+        public static HashSet<string> AliveLuaClass { get; private set; }
 
 
         // RVA: 0x1400EA8

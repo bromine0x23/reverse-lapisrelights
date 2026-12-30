@@ -7,8 +7,8 @@ namespace Jigbox.Components
     public abstract class GestureUmpireBehaviour : MonoBehaviour
     {
         protected static readonly int DisablePointeId; // 0x0
-        protected bool isEnable;                       // 0x18
-        protected bool useScreenPosition;              // 0x19
+        [UnityEngine.SerializeField] protected bool isEnable;                       // 0x18
+        [UnityEngine.SerializeField] protected bool useScreenPosition;              // 0x19
 
         // RVA: 0x1E19070 / 0x1E19078
         public bool IsEnable { get => isEnable; set => isEnable = value; }

@@ -128,7 +128,7 @@ namespace Jigbox.TextView
 
         internal class RequestKey
         {
-            public string Identifier { get; set; }   // 0x10
+            public string Identifier { get; private set; }   // 0x10
 
             // RVA: 0x1818F60
             public RequestKey(string identifier)

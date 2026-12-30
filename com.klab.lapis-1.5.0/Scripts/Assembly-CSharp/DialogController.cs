@@ -12,8 +12,8 @@ using UnityEngine;
 
 public class DialogController : UIController
 {
-    public DialogBehaviour currentDialog;
-    public TimeLine.Behaviour awatingBehaviour;
+    [System.NonSerialized] public DialogBehaviour currentDialog;
+    [System.NonSerialized] public TimeLine.Behaviour awatingBehaviour;
     public string DialogText;
     public string ClickSound;
 

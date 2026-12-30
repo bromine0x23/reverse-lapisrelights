@@ -14,12 +14,18 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
-    public class ModelSystem
+    [System.Serializable] public class ModelSystem
     {
+        [SerializeField]
+        protected ScaleSettings m_ScaleSettings;
+        [SerializeField]
+        protected GameObject m_Prefab;
         [SerializeField]
         private Transform m_Parent;
         [SerializeField]
         protected Animator m_Animator;
+        [SerializeField]
+        private GameObject m_Root;
         [SerializeField]
         protected Vector3 m_OriginScale;
         [SerializeField]
@@ -28,17 +34,16 @@ namespace Oz.ActorModule
         private StringTransformDictionary m_Bones;
         [SerializeField]
         protected List<Renderer> m_Renderers;
-        [SerializeField]
-        protected ScaleSettings m_ScaleSettings;
-        [SerializeField]
-        protected GameObject m_Prefab;
-        [SerializeField]
-        private GameObject m_Root;
         private MaterialPropertyBlock m_MaterialPropertyBlock;
 
         public ScaleSettings ScaleSettings { get { return m_ScaleSettings; } }
         public GameObject Prefab { get { return m_Prefab; } }
-        public GameObject Root { get { return m_Root; } }
+        public GameObject Root
+        {
+            get { return m_Root; }
+            // RVA: 0x13F2318
+            private set { m_Root = value; }
+        }
 
         [field: SerializeField]
         public MaterialPropertyBlock MaterialPropertyBlock
@@ -108,35 +113,35 @@ namespace Oz.ActorModule
             if (Root != null)
             {
                 m_OriginScale = Root.transform.localScale;
-                Root.transform.localScale = m_OriginScale * ScaleSettings.scaleRatio;
+                Root.transform.localScale = m_OriginScale * ScaleSettings.ScaleRatio;
             }
 
-            if (ScaleSettings.listScaleData == null)
+            if (ScaleSettings.ListScaleData == null)
             {
                 return;
             }
 
-            for (int i = 0; i < ScaleSettings.listScaleData.Count; i++)
+            for (int i = 0; i < ScaleSettings.ListScaleData.Count; i++)
             {
-                ScaleData data = ScaleSettings.listScaleData[i];
+                ScaleData data = ScaleSettings.ListScaleData[i];
                 if (data == null)
                 {
                     continue;
                 }
 
-                Transform bone = GetBone(data.m_BoneName);
+                Transform bone = GetBone(data.BoneName);
                 if (bone == null)
                 {
                     continue;
                 }
 
                 Vector3 originScale;
-                if (!m_OriginBoneScales.TryGetValue(data.m_BoneName, out originScale))
+                if (!m_OriginBoneScales.TryGetValue(data.BoneName, out originScale))
                 {
                     originScale = bone.localScale;
-                    m_OriginBoneScales.Add(data.m_BoneName, originScale);
+                    m_OriginBoneScales.Add(data.BoneName, originScale);
                 }
-                bone.localScale = Vector3.Scale(originScale, data.m_Scale);
+                bone.localScale = Vector3.Scale(originScale, data.Scale);
             }
         }
 
@@ -156,27 +161,27 @@ namespace Oz.ActorModule
 
             if (Root != null)
             {
-                Root.transform.localScale = m_OriginScale * scaleSettings.scaleRatio;
+                Root.transform.localScale = m_OriginScale * scaleSettings.ScaleRatio;
             }
 
-            if (scaleSettings.listScaleData == null)
+            if (scaleSettings.ListScaleData == null)
             {
                 return;
             }
 
-            for (int i = 0; i < scaleSettings.listScaleData.Count; i++)
+            for (int i = 0; i < scaleSettings.ListScaleData.Count; i++)
             {
-                ScaleData data = scaleSettings.listScaleData[i];
+                ScaleData data = scaleSettings.ListScaleData[i];
                 if (data == null)
                 {
                     continue;
                 }
 
-                Transform bone = GetBone(data.m_BoneName);
+                Transform bone = GetBone(data.BoneName);
                 Vector3 originScale;
-                if (bone != null && m_OriginBoneScales.TryGetValue(data.m_BoneName, out originScale))
+                if (bone != null && m_OriginBoneScales.TryGetValue(data.BoneName, out originScale))
                 {
-                    bone.localScale = Vector3.Scale(originScale, data.m_Scale);
+                    bone.localScale = Vector3.Scale(originScale, data.Scale);
                 }
             }
         }
@@ -186,8 +191,8 @@ namespace Oz.ActorModule
         {
             if (ScaleSettings != null && Root != null)
             {
-                float ratio = origin ? 1f : ScaleSettings.scaleRatio;
-                if (ScaleSettings.isLoli && origin)
+                float ratio = origin ? 1f : ScaleSettings.ScaleRatio;
+                if (ScaleSettings.IsLoli && origin)
                 {
                     ratio = 0.89f;
                 }
@@ -208,24 +213,24 @@ namespace Oz.ActorModule
                 return;
             }
 
-            if (ScaleSettings == null || ScaleSettings.listScaleData == null)
+            if (ScaleSettings == null || ScaleSettings.ListScaleData == null)
             {
                 return;
             }
 
-            for (int i = 0; i < ScaleSettings.listScaleData.Count; i++)
+            for (int i = 0; i < ScaleSettings.ListScaleData.Count; i++)
             {
-                ScaleData data = ScaleSettings.listScaleData[i];
+                ScaleData data = ScaleSettings.ListScaleData[i];
                 if (data == null)
                 {
                     continue;
                 }
 
-                Transform bone = GetBone(data.m_BoneName);
+                Transform bone = GetBone(data.BoneName);
                 Vector3 originScale;
-                if (bone != null && m_OriginBoneScales.TryGetValue(data.m_BoneName, out originScale))
+                if (bone != null && m_OriginBoneScales.TryGetValue(data.BoneName, out originScale))
                 {
-                    bone.localScale = Vector3.Scale(originScale, data.m_Scale);
+                    bone.localScale = Vector3.Scale(originScale, data.Scale);
                 }
             }
         }

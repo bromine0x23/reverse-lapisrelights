@@ -15,12 +15,12 @@ namespace Oz.ActorModule
 {
     public class ExpressionEffector : MonoBehaviour
     {
-        private SkeletonSystem m_SkeletonSystem;
-        private string m_Current;
-        private StringExpressionEffectDataDictionary m_DictExpressionEffectSettings;
-        private int m_hActiveEffect;
-        private int m_requestHandle;
-        private Dictionary<string, AssetRef> m_cacheRef;
+        [UnityEngine.SerializeField] private SkeletonSystem m_SkeletonSystem;
+        [UnityEngine.SerializeField] private string m_Current;
+        [UnityEngine.SerializeField] private StringExpressionEffectDataDictionary m_DictExpressionEffectSettings;
+        [UnityEngine.SerializeField] private int m_hActiveEffect;
+        [UnityEngine.SerializeField] private int m_requestHandle;
+        [System.NonSerialized] private Dictionary<string, AssetRef> m_cacheRef;
 
         // RVA: 0x13EEEE0
         public void Init(SkeletonSystem skeletonSystem, ExpressionEffectSettings settings)

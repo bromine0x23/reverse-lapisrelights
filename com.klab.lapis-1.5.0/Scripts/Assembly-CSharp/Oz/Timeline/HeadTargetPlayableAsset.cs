@@ -13,7 +13,7 @@ using UnityEngine.Timeline;
 
 namespace Oz.Timeline
 {
-    public class HeadTargetPlayableAsset : PlayableAsset, ITimelineClipAsset
+    internal class HeadTargetPlayableAsset : PlayableAsset, ITimelineClipAsset
     {
         public IKHeadController headDirection;
         public ExposedReference<Transform> lookAtTarget;

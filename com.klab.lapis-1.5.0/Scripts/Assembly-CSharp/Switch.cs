@@ -60,7 +60,7 @@ public partial class Switch : ScenarioClip
         [HideInInspector]
         public SwitchBehaviour behaviour;
         public string GotoDialogID;
-        public bool Selected;
+        [System.NonSerialized] public bool Selected;
         public string PrizeId;
 
         // RVA: 0x1ACCF90

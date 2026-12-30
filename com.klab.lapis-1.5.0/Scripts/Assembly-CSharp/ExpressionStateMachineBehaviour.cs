@@ -60,5 +60,10 @@ public class ExpressionStateMachineBehaviour : StateMachineBehaviour
     }
 
     // RVA: 0x1750184
-    public ExpressionStateMachineBehaviour() : base() { }
+    public ExpressionStateMachineBehaviour() : base()
+    {
+        expression = eFaceExpression.USUALLY;
+        durtaion = 0.3f;
+        Exp = true;
+    }
 }

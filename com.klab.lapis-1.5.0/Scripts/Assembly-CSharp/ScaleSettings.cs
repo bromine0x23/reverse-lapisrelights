@@ -10,34 +10,28 @@ using UnityEngine;
 [CreateAssetMenu]
 public class ScaleSettings : ScriptableObject
 {
-    [field: SerializeField]
-    public bool IsLoli { get; set; }
-    [field: SerializeField]
-    public float ScaleRatio { get; set; }
-    [field: SerializeField]
-    public List<ScaleData> ListScaleData { get; private set; }
-    [field: SerializeField]
-    public int BreastUp { get; set; }
-    [field: SerializeField]
-    public int BreastDown { get; set; }
-    [field: SerializeField]
-    public int BreastLarger { get; set; }
-    [field: SerializeField]
-    public int BreastSmall { get; set; }
+    public bool IsLoli { get => isLoli; set => isLoli = value; }
+    public float ScaleRatio { get => scaleRatio; set => scaleRatio = value; }
+    [SerializeField] private List<ScaleData> listScaleData; // 0x18
+    [SerializeField] private float scaleRatio; // 0x20
+    [SerializeField] private bool isLoli; // 0x24
+    [SerializeField] private int breastUp; // 0x28
+    [SerializeField] private int breastDown; // 0x2C
+    [SerializeField] private int breastLarger; // 0x30
+    [SerializeField] private int breastSmall; // 0x34
+
+    public List<ScaleData> ListScaleData => listScaleData;
+    public int BreastUp { get => breastUp; set => breastUp = value; }
+    public int BreastDown { get => breastDown; set => breastDown = value; }
+    public int BreastLarger { get => breastLarger; set => breastLarger = value; }
+    public int BreastSmall { get => breastSmall; set => breastSmall = value; }
 
     // ActorModule 还原代码沿用字段名，这里提供只读别名。
-    public bool isLoli { get { return IsLoli; } }
-    public float scaleRatio { get { return ScaleRatio; } }
-    public System.Collections.Generic.List<ScaleData> listScaleData { get { return ListScaleData; } }
-    public int breastUp { get { return BreastUp; } }
-    public int breastDown { get { return BreastDown; } }
-    public int breastLarger { get { return BreastLarger; } }
-    public int breastSmall { get { return BreastSmall; } }
 
     // RVA: 0x1B77300
     public ScaleSettings()
     {
-        ListScaleData = new List<ScaleData>();
+        listScaleData = new List<ScaleData>();
         ScaleRatio = 1f;
     }
 }

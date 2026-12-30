@@ -7,7 +7,6 @@
 using System;
 using UnityEngine;
 
-[Serializable]
 public class AkWindowsSettings : AkWwiseInitializationSettings.PlatformSettings
 {
     public AkCommonUserSettings UserSettings;               // 0x30

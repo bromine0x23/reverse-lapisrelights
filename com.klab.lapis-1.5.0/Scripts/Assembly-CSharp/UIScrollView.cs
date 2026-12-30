@@ -28,7 +28,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     private bool mForbidDrgging;
     private Vector2 mPrevPosition;
     private Bounds mPrevContentBounds;
-    private bool mHasRebuildLayout;
+    [System.NonSerialized] private bool mHasRebuildLayout;
     private readonly Vector3[] mCorners = new Vector3[4];
     private bool mLateUpdateFirstFrame;
     private bool mLateUpdateEntryData;
@@ -57,21 +57,21 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     private static float msDisThres;
     public UnityAction<float> onScrollBottomCb;
     private RectTransform mViewRect;
-    private RectTransform m_Content;
+    [UnityEngine.SerializeField] private RectTransform m_Content;
     private Vector2 mVelocity;
-    private MovementType m_MovementType;
-    private bool m_Horizontal;
-    private bool m_Vertical;
-    private Scrollbar m_HorizontalScrollbar;
-    private Scrollbar m_VerticalScrollbar;
-    private float m_ScrollSensitivity;
-    private float m_Elasticity;
-    private bool m_Inertia;
-    private float m_DecelerationRate;
-    private ScrollViewEvent m_OnValueChanged;
-    private ScrollViewChangedEvent m_OnVisibleEntriesChanged;
-    private bool m_NeedCalcVisibleEntries;
-    private Vector3 m_EntryStartPosOffset;
+    [UnityEngine.SerializeField] private MovementType m_MovementType;
+    [UnityEngine.SerializeField] private bool m_Horizontal;
+    [UnityEngine.SerializeField] private bool m_Vertical;
+    [UnityEngine.SerializeField] private Scrollbar m_HorizontalScrollbar;
+    [UnityEngine.SerializeField] private Scrollbar m_VerticalScrollbar;
+    [UnityEngine.SerializeField] private float m_ScrollSensitivity;
+    [UnityEngine.SerializeField] private float m_Elasticity;
+    [UnityEngine.SerializeField] private bool m_Inertia;
+    [UnityEngine.SerializeField] private float m_DecelerationRate;
+    [UnityEngine.SerializeField] private ScrollViewEvent m_OnValueChanged;
+    [UnityEngine.SerializeField] private ScrollViewChangedEvent m_OnVisibleEntriesChanged;
+    [UnityEngine.SerializeField] private bool m_NeedCalcVisibleEntries;
+    [UnityEngine.SerializeField] private Vector3 m_EntryStartPosOffset;
     private Vector3 mScrollViewInitPos;
     private float mDragLimitAngle;
     private bool mCanDrag;
@@ -100,7 +100,11 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
         public int seekSeq;
 
         // RVA: 0x1B2F1A0
-        public SeekerInfo() { }
+        public SeekerInfo()
+        {
+            startIdx = -1;
+            endIdx = -1;
+        }
     }
 
     public enum MovementType
@@ -465,7 +469,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     }
 
     // RVA: 0x1B2A204
-    public void Initialize(int entryNum, RectTransform content, bool horizontal = true,
+    public void Initialize(int entryNum, RectTransform content = null, bool horizontal = true,
         bool needCalcVisibleEntries = false, AssetRef entryPrefab = null, float delayTime = 0f)
     {
         mEntryNum = entryNum;
@@ -627,7 +631,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     }
 
     // RVA: 0x1B2BE14
-    internal void SetNormalizedPosition(float fValue, int axis)
+    private void SetNormalizedPosition(float fValue, int axis)
     {
         if (m_Content == null)
         {
@@ -884,7 +888,7 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     }
 
     // RVA: 0x1B2DE2C
-    public void SetContentPos(Vector2 pos, float smoothTime, UnityAction onAutoScrollComplete)
+    public void SetContentPos(Vector2 pos, float smoothTime, UnityAction onAutoScrollComplete = null)
     {
         mAutoScrollTargetPos = pos;
         mSmoothTime = smoothTime;
@@ -1359,7 +1363,22 @@ public class UIScrollView : UIBehaviour, IInitializePotentialDragHandler, IBegin
     }
 
     // RVA: 0x1B2F5D4
-    public UIScrollView() { }
+    public UIScrollView()
+    {
+        mPrevPosition = Vector2.zero;
+        mLateUpdateFirstFrame = true;
+        mLateUpdateEntryData = true;
+        mSmoothTime = 0.1f;
+        m_MovementType = MovementType.Elastic;
+        m_ScrollSensitivity = 0.1f;
+        m_Elasticity = 0.1f;
+        m_Inertia = true;
+        m_DecelerationRate = 0.135f;
+        m_OnValueChanged = new ScrollViewEvent();
+        m_OnVisibleEntriesChanged = new ScrollViewChangedEvent();
+        mScrollViewInitPos = Vector3.zero;
+        mCanDrag = true;
+    }
 
     // RVA: 0x1B2F7AC
     static UIScrollView()

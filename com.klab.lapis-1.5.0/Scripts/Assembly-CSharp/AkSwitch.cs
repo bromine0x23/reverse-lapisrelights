@@ -97,5 +97,6 @@ public class AkSwitch : AkDragDropTriggerHandler
     // RVA: 0x1CB84E4
     public AkSwitch()
     {
+        data = new AK.Wwise.Switch();
     }
 }

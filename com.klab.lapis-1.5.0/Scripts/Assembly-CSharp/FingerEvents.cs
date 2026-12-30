@@ -129,7 +129,10 @@ public class FingerMotionEvent : FingerEvent
     public float ElapsedTime => Time.time - StartTime;
 
     // RVA: 0x1A34BC4
-    public FingerMotionEvent() : base() { }
+    public FingerMotionEvent() : base()
+    {
+        position = Vector2.zero;
+    }
 }
 
 public abstract class FingerEventDetector : MonoBehaviour
@@ -405,7 +408,7 @@ public class FingerHoverDetector : FingerEventDetector<FingerHoverEvent>
 
 public class FingerMotionDetector : FingerEventDetector<FingerMotionEvent>
 {
-    public enum EventType
+    private enum EventType
     {
         Move = 0,
         Stationary = 1,

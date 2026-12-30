@@ -222,8 +222,10 @@ public class OzSDKManager : MonoBehaviour
         }
     }
 
+    // RVA: 0x207F9EC
     public void CopyTextToClipboard(string str)
     {
+        _CopyTextToClipboard(str);
     }
 
     private void OnPhotoSaved(string result)
@@ -259,16 +261,22 @@ public class OzSDKManager : MonoBehaviour
         actionResult = _action;
     }
 
+    // RVA: 0x207FD60
     public void LoginArea(string areaId)
     {
+        _LoginArea(areaId);
     }
 
+    // RVA: 0x207FDC4
     public void ShowFloatIcon(bool isShow)
     {
+        _ShowFloatIcon(isShow);
     }
 
+    // RVA: 0x207FE28
     public void KickOff()
     {
+        _KickOff();
     }
 
     public string GetDeviceId()
@@ -301,16 +309,22 @@ public class OzSDKManager : MonoBehaviour
         return false;
     }
 
+    // RVA: 0x2080150
     private void OnApplicationPause(bool isPause)
     {
+        if (isPause) _OnApplicationPause();
     }
 
+    // RVA: 0x20801BC
     private void OnApplicationFocus(bool isFocus)
     {
+        if (isFocus) _OnApplicationFocus();
     }
 
+    // RVA: 0x2080228
     private void OnApplicationQuit()
     {
+        _OnApplicationQuit();
     }
 
     public void GoToComment()

@@ -82,7 +82,7 @@ public class DebugSocketClient
     }
 
     // RVA: 0x12D2C7C
-    public void SendMsg(string sendMsg, byte[] fileContent)
+    public void SendMsg(string sendMsg, byte[] fileContent = null)
     {
         if (connectState != State.Connected)
         {

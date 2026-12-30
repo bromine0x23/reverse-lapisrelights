@@ -18,7 +18,7 @@ public class AkEventPlayable : PlayableAsset, ITimelineClipAsset
     [SerializeField] private ExposedReference<GameObject> emitterObjectRef;   // 0x28
     public float eventDurationMax;                        // 0x38
     public float eventDurationMin;                        // 0x3C
-    public TimelineClip owningClip;                       // 0x40
+    [System.NonSerialized] public TimelineClip owningClip;                       // 0x40
     [SerializeField] private bool retriggerEvent;         // 0x48
     public bool UseWwiseEventDuration;                    // 0x49
     [SerializeField] private bool StopEventAtClipEnd;     // 0x4A

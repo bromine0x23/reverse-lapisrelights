@@ -4,7 +4,7 @@ namespace Jigbox.Components
 {
     public class SliderScaler : MonoBehaviour
     {
-        protected Slider target;            // 0x18
+        [UnityEngine.SerializeField] protected Slider target;            // 0x18
         protected Transform targetTransform; // 0x20
         protected Vector3 lastScale;        // 0x28
 

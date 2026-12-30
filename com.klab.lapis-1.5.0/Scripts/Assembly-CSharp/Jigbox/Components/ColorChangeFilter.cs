@@ -4,7 +4,7 @@ namespace Jigbox.Components
 {
     public class ColorChangeFilter : GraphicComponentGroup
     {
-        protected bool invalidInChildren; // 0x18
+        [UnityEngine.SerializeField] protected bool invalidInChildren; // 0x18
 
         // RVA: 0x1E136D0
         public override bool IsInvalid => true;

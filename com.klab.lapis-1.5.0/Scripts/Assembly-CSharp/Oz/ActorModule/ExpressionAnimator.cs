@@ -32,6 +32,7 @@ namespace Oz.ActorModule
         private float m_TimeRemaining;
         [SerializeField]
         private float m_TimeInterval;
+        [SerializeField] private bool m_IsBlinkActive; // 0x24
         private Coroutine blinkRoutine;
         [SerializeField]
         private FacialSettings m_FacialSettings;
@@ -63,9 +64,9 @@ namespace Oz.ActorModule
         private eFaceExpression m_NowExpression;
         [SerializeField]
         private bool m_NowMouthOpen;
-        private FaceTransition m_Transition;
-        [field: SerializeField]
-        public bool IsBlinkActive { get; private set; }
+        [System.NonSerialized] private FaceTransition m_Transition;
+
+        public bool IsBlinkActive { get => m_IsBlinkActive; private set => m_IsBlinkActive = value; }
         public bool IsBlinkAnimating
         {
             get { return m_TimeRemaining > 0f; }
@@ -699,7 +700,7 @@ namespace Oz.ActorModule
         }
 
         // RVA: 0x16B2E4C
-        private void OnAnimationEvent(object data)
+        private void OnAnimationEvent(UnityEngine.Object data)
         {
             ExpressionEventData eventData = data as ExpressionEventData;
             if (eventData == null)

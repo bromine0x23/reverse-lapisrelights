@@ -88,7 +88,7 @@ namespace Jigbox.Components
         }
 
         // dump 中该嵌套枚举无访问修饰符（internal），但 protected 字段要求类型可见，故提升为 public。
-        public enum DragState
+        protected enum DragState
         {
             None = 0,
             Standby = 1,

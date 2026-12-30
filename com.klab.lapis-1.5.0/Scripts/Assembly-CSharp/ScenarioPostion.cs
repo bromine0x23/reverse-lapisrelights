@@ -30,17 +30,20 @@ public class ScenarioPostion : ReferenceObject
 
 public abstract class MapAnimator : MonoBehaviour
 {
-    public class AnimClip
+    [System.Serializable] public class AnimClip
     {
         public string Name;      // 0x10
         public Texture2D Data;   // 0x18
         public float Length;     // 0x20
 
         // RVA: 0x1F85458
-        public AnimClip() { }
+        public AnimClip()
+        {
+            Length = 1f;
+        }
     }
 
-    protected int CurrentIndex;                       // 0x18
+    [System.NonSerialized] protected int CurrentIndex;                       // 0x18
     public List<AnimClip> animMaps;                   // 0x20
 
     public AnimClip Current
@@ -59,5 +62,8 @@ public abstract class MapAnimator : MonoBehaviour
     public abstract void Play(string ClipName);
 
     // RVA: 0x1F853E8
-    protected MapAnimator() : base() { }
+    protected MapAnimator() : base()
+    {
+        animMaps = new List<AnimClip>();
+    }
 }

@@ -84,7 +84,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C11F84
-        public bool Add(MarqueeState stateType, Action onEnter, Action<float> onUpdate, Action onExit,
+        public bool Add(MarqueeState stateType, Action onEnter = null, Action<float> onUpdate = null, Action onExit = null,
             int validateMask = 65535)
         {
             int key = (int)stateType;

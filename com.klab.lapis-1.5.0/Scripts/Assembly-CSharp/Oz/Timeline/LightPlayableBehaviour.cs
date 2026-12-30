@@ -10,7 +10,7 @@ using UnityEngine.Playables;
 
 namespace Oz.Timeline
 {
-    public class LightPlayableBehaviour : PlayableBehaviour
+    [System.Serializable] public class LightPlayableBehaviour : PlayableBehaviour
     {
         public float intensity;
         public Color color;

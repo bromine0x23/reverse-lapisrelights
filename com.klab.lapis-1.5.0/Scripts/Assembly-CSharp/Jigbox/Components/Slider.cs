@@ -12,8 +12,8 @@ namespace Jigbox.Components
             Vertical = 1,
         }
 
-        protected BasicButton button;            // 0x70
-        protected RectTransform handle;          // 0x78
+        [UnityEngine.SerializeField] protected BasicButton button;            // 0x70
+        [UnityEngine.SerializeField] protected RectTransform handle;          // 0x78
         protected ColumnGaugeViewBase columnView; // 0x80
         public bool press;                        // 0x88
 

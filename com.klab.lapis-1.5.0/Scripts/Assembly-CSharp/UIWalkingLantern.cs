@@ -46,5 +46,8 @@ public class UIWalkingLantern : MonoBehaviour
     }
 
     // RVA: 0x189BA34
-    public UIWalkingLantern() : base() { }
+    public UIWalkingLantern() : base()
+    {
+        speed = 10f;
+    }
 }

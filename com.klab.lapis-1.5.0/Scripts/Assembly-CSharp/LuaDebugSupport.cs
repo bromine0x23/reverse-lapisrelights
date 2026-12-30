@@ -61,7 +61,7 @@ public class LuaDebugSupport : MonoBehaviour
     {
         get
         {
-            if (_refreshFunc != null && _refreshFunc.reference > 0)
+            if (_refreshFunc != null && _refreshFunc.GetReference() > 0)
             {
                 return _refreshFunc;
             }
@@ -95,7 +95,7 @@ public class LuaDebugSupport : MonoBehaviour
                 ReSaveLuaFile(file.file, file.content);
 
                 LuaFunction function = refreshFunc;
-                if (function != null && function.reference > 0)
+                if (function != null && function.GetReference() > 0)
                 {
                     refreshFunc.Call(file.file);
                 }

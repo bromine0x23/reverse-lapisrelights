@@ -37,7 +37,7 @@ public class Sound : ScenarioClip
     {
         public float LifeTime;
         public string EventName;
-        public bool apply;
+        [System.NonSerialized] public bool apply;
 
         // RVA: 0x17D9248
         public SoundItem()

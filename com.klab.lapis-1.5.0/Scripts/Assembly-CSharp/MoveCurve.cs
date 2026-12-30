@@ -7,7 +7,7 @@
 using Oz.GameFramework.Runtime.Resource;
 using UnityEngine;
 
-public class MoveCurve : ScriptableObject
+[System.Serializable] public class MoveCurve : ScriptableObject
 {
     public float duration;              // 0x18
     public AnimationCurve moveCurve;    // 0x20

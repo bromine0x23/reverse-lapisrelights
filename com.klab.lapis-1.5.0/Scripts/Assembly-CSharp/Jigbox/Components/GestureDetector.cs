@@ -8,10 +8,10 @@ namespace Jigbox.Components
 {
     public class GestureDetector : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
-        protected bool isEnable = true;                 // 0x18
-        protected RaycastArea raycastArea;              // 0x20
-        protected SubmitColleague colleague;            // 0x28
-        protected List<GestureUmpireBehaviour> umpires; // 0x30
+        [UnityEngine.SerializeField] protected bool isEnable = true;                 // 0x18
+        [UnityEngine.SerializeField] protected RaycastArea raycastArea;              // 0x20
+        [UnityEngine.SerializeField] protected SubmitColleague colleague;            // 0x28
+        [UnityEngine.SerializeField] protected List<GestureUmpireBehaviour> umpires; // 0x30
         protected HashSet<PointerEventData> pressedPointers; // 0x38
         protected bool isRelease;                       // 0x40
 

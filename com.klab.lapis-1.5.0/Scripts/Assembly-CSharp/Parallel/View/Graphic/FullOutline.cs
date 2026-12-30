@@ -12,11 +12,15 @@ namespace Parallel.View.Graphic
 {
     public class FullOutline : Shadow
     {
-        private int drawCost;              // 0x3C
+        [UnityEngine.SerializeField] private int drawCost;              // 0x3C
         private List<UIVertex> verts;      // 0x40
 
         // RVA: 0x19B64DC
-        protected FullOutline() { }
+        protected FullOutline()
+        {
+            drawCost = 8;
+            verts = new List<UIVertex>();
+        }
 
         // RVA: 0x19B6554
         public override void ModifyMesh(VertexHelper vh)

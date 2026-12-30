@@ -33,7 +33,7 @@ namespace UnityEngine.SignInWithApple
         public UserDetectionStatus userDetectionStatus;
     }
 
-    public class SignInWithAppleEvent : UnityEvent<SignInWithApple.CallbackArgs>
+    [System.Serializable] public class SignInWithAppleEvent : UnityEvent<SignInWithApple.CallbackArgs>
     {
         // RVA: 0x1EE5BE4
         public SignInWithAppleEvent() { }

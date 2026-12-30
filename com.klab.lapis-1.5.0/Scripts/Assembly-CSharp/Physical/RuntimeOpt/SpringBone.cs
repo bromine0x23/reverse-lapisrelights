@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Physical.RuntimeOpt
 {
-    public class SpringBone
+    [System.Serializable] public class SpringBone
     {
         private class PrevColliderInfo
         {
@@ -21,8 +21,8 @@ namespace Physical.RuntimeOpt
             }
         }
 
-        private short parentIndex;
-        private short childIndex;
+        [UnityEngine.SerializeField] private short parentIndex;
+        [UnityEngine.SerializeField] private short childIndex;
         private short siblingIndex;
         private uint colliderBits;
         private List<string> disabedAngleLockSceneName;

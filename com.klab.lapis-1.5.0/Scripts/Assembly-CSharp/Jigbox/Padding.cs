@@ -7,10 +7,10 @@ namespace Jigbox
     {
         public static Padding zero; // 0x0
 
-        private int left;   // 0x0
-        private int right;  // 0x4
-        private int top;    // 0x8
-        private int bottom; // 0xC
+        [UnityEngine.SerializeField] private int left;   // 0x0
+        [UnityEngine.SerializeField] private int right;  // 0x4
+        [UnityEngine.SerializeField] private int top;    // 0x8
+        [UnityEngine.SerializeField] private int bottom; // 0xC
 
         // RVA: 0x1CAEFE4 / 0x1CAEFEC
         public int Left { get => left; set => left = value; }

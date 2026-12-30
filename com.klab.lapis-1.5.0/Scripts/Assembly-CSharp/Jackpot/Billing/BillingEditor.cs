@@ -170,6 +170,7 @@ namespace Jackpot.Billing
         // RVA: 0x1775CDC
         public override void RefreshReceipt()
         {
+            CurrentPurchasedProduct = null;
         }
 
         // RVA: 0x1775CE4

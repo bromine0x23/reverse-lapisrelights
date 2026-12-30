@@ -71,5 +71,11 @@ public class MeshTBN : MonoBehaviour
     }
 
     // RVA: 0x1F89870
-    public MeshTBN() : base() { }
+    public MeshTBN() : base()
+    {
+        tbnLen = 0.01f;
+        showNormal = true;
+        showTangent = true;
+        showBiTangent = true;
+    }
 }

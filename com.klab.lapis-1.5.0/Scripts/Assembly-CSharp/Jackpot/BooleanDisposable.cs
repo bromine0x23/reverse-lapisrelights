@@ -25,6 +25,7 @@ namespace Jackpot
         // RVA: 0x1786C58
         public BooleanDisposable()
         {
+            IsDisposed = false;
         }
 
         // RVA: 0x1786C80

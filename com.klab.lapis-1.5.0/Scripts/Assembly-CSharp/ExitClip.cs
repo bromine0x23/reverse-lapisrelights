@@ -10,7 +10,7 @@ using UnityEngine.Timeline;
 using Oz.Timeline;
 using TimeLine;
 
-public class ExitClip : ScenarioClip
+[System.Serializable] public class ExitClip : ScenarioClip
 {
     public SceneReference PlayTimeLine;   // 0x38
     public string DialogID;               // 0x40
@@ -29,5 +29,8 @@ public class ExitClip : ScenarioClip
     }
 
     // RVA: 0x174F158
-    public ExitClip() : base() { }
+    public ExitClip() : base()
+    {
+        PlayTimeLine = new SceneReference();
+    }
 }

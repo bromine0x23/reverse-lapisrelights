@@ -12,16 +12,16 @@ namespace Oz.ActorModule
 {
     public class IKHeadController : MonoBehaviour
     {
-        private Animator m_Animator;
-        private Transform m_Head;
-        public Transform m_Target;
-        public float m_TargetWeight;
+        [UnityEngine.SerializeField] private Animator m_Animator;
+        [UnityEngine.SerializeField] private Transform m_Head;
+        [UnityEngine.SerializeField] public Transform m_Target;
+        [UnityEngine.SerializeField] public float m_TargetWeight;
         public Vector4 WeightParts;
         public float m_Weight;
         public float m_WeightVelocity;
         public Vector3 m_Position;
         public Vector3 m_PositionVelocity;
-        private float m_SmoothTime;
+        [UnityEngine.SerializeField] private float m_SmoothTime;
         private float w;
         private Vector3 m_TimelineInputPosition;
         private float m_TimelineInputWeight;
@@ -174,6 +174,7 @@ namespace Oz.ActorModule
         // RVA: 0x13F2204
         public IKHeadController()
         {
+            WeightParts = new Vector4(0.3f, 1f, 1f, 0.5f);
         }
     }
 }

@@ -18,6 +18,7 @@ namespace Jigbox.TextView.Markup
         // RVA: 0x18211EC
         public MarkupParserBase()
         {
+            TreatNewLineAsLineBreak = false;
         }
 
         // RVA: 0x18214C0

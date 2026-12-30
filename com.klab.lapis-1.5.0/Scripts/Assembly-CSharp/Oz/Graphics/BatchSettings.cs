@@ -9,14 +9,16 @@ using UnityEngine;
 
 namespace Oz.Graphics
 {
+    [System.Serializable]
     public class BatchSettings
     {
-        [field: SerializeField]
-        public bool AutoBatching { get; private set; }
-        [field: SerializeField]
-        public GameObject StaticRoot { get; private set; }
-        [field: SerializeField]
-        public GameObject DynamicRoot { get; private set; }
+        [SerializeField] public bool m_AutoBatching; // 0x10
+        [SerializeField] public GameObject m_StaticRoot; // 0x18
+        [SerializeField] public GameObject m_DynamicRoot; // 0x20
+
+        public bool AutoBatching => m_AutoBatching;
+        public GameObject StaticRoot => m_StaticRoot;
+        public GameObject DynamicRoot => m_DynamicRoot;
 
         // RVA: 0x1892DE0
         public void ApplyToScene()

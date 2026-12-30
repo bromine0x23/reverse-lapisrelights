@@ -11,11 +11,11 @@ namespace Jigbox.Components
             FixMax = 2,
         }
 
-        private bool isUpdate;              // 0x18
-        protected FixedType fixWidth;       // 0x1C
-        protected FixedType fixHeight;      // 0x20
-        protected Vector2 fixedSize;        // 0x24
-        protected Vector2 baseSizeDelta;    // 0x2C
+        [UnityEngine.SerializeField] private bool isUpdate;              // 0x18
+        [UnityEngine.SerializeField] protected FixedType fixWidth;       // 0x1C
+        [UnityEngine.SerializeField] protected FixedType fixHeight;      // 0x20
+        [UnityEngine.SerializeField] protected Vector2 fixedSize;        // 0x24
+        [UnityEngine.SerializeField] protected Vector2 baseSizeDelta;    // 0x2C
         protected RectTransform rectTransform; // 0x38
 
         // RVA: 0x1C1A5D8

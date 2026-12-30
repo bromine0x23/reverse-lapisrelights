@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class OverrideInfo
+    [System.Serializable] public class OverrideInfo
     {
         public string originClip;
         public string overrideClip;

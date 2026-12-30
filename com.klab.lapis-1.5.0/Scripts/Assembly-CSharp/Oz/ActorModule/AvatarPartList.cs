@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class AvatarPartList : SerializablePolymorphicList<AvatarPart, AttachableAvatarPart, SkinningAvatarPart>
+    [System.Serializable] public class AvatarPartList : SerializablePolymorphicList<AvatarPart, AttachableAvatarPart, SkinningAvatarPart>
     {
 
         // RVA: 0x16B0338

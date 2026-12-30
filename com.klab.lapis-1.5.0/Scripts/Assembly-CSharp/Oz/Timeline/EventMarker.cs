@@ -12,7 +12,7 @@ using UnityEngine.Timeline;
 
 namespace Oz.Timeline
 {
-    public class EventMarker : Marker, INotification, INotificationOptionProvider
+    [System.Serializable] public class EventMarker : Marker, INotification, INotificationOptionProvider
     {
         [SerializeField] private bool m_Retroactive;
         [SerializeField] private bool m_EmitOnce;

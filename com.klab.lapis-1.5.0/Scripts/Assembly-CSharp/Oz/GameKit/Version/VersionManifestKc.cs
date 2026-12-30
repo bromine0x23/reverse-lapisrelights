@@ -13,7 +13,7 @@ using UnityEngine;
 namespace Oz.GameKit.Version
 {
     /// <summary>Kc 版清单（JSON），同时携带 SQLite 三段密钥与语言/平台信息。</summary>
-    public class VersionManifestKc
+    [System.Serializable] public class VersionManifestKc
     {
         public string appVersion;
         public string appUrl;

@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class IntAvatarPartDictionary : SerializablePolymorphicDictionary<int, AvatarPart, AttachableAvatarPart, SkinningAvatarPart>
+    [System.Serializable] public class IntAvatarPartDictionary : SerializablePolymorphicDictionary<int, AvatarPart, AttachableAvatarPart, SkinningAvatarPart>
     {
 
         // RVA: 0x13F2260

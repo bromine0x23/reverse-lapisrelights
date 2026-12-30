@@ -6,21 +6,33 @@
 
 using System;
 using System.Reflection;
+using System.Text;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace Jigbox.Delegatable
 {
-    public class ArgumentParameter
+    [System.Serializable] public class ArgumentParameter
     {
-        private Object referencedObject; // 0x10
-        private string fieldName;        // 0x18
-        private string typeName;         // 0x20
-        private object value;            // 0x28
-        private System.Type type;               // 0x30
-        private FieldInfo fieldInfo;     // 0x38
-        private PropertyInfo propertyInfo; // 0x40
-        private bool isCached;           // 0x48
+        [UnityEngine.SerializeField] private Object referencedObject; // 0x10
+        [UnityEngine.SerializeField] private string fieldName;        // 0x18
+        [UnityEngine.SerializeField] private string typeName;         // 0x20
+        [System.NonSerialized] private object value;            // 0x28
+        [System.NonSerialized] private System.Type type;               // 0x30
+        [System.NonSerialized] private FieldInfo fieldInfo;     // 0x38
+        [System.NonSerialized] private PropertyInfo propertyInfo; // 0x40
+        [System.NonSerialized] private bool isCached;           // 0x48
+
+        // RVA: 0x1CAA588
+        public override string ToString()
+        {
+            if (referencedObject == null) return "[field]";
+            var builder = new StringBuilder();
+            DelegatableObject.ToStringTrimNameSpace(builder, referencedObject.GetType());
+            if (string.IsNullOrEmpty(fieldName)) builder.Append("/[field]");
+            else builder.AppendFormat("/{0}", fieldName);
+            return builder.ToString();
+        }
 
         public Object ReferencedObject
         {

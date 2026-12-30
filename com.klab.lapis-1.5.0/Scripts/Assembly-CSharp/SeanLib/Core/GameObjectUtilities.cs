@@ -277,7 +277,7 @@ namespace SeanLib.Core
         // RVA: 0x1950EC8
         public static List<GameObject> FindAllGameObject(
             List<GameObject> roots,
-            Func<GameObject, bool> where)
+            Func<GameObject, bool> where = null)
         {
             List<GameObject> list = new List<GameObject>();
 

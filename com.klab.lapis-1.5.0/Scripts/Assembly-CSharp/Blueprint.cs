@@ -20,7 +20,7 @@ public class Blueprint : Module
     public List<SceneTimelineRebinder> rebinders;
     public List<int> AvatarCache;
     public string MainTimeline;
-    public bool LoadComplate;
+    [System.NonSerialized] public bool LoadComplate;
 
     // RVA: 0x19997F0
     public override void Init()
@@ -180,7 +180,7 @@ public class Blueprint : Module
     }
 
     // RVA: 0x199A8D8
-    public void Play(string saveData)
+    public void Play(string saveData = null)
     {
         if (!LoadComplate)
         {

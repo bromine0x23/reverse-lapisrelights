@@ -20,12 +20,14 @@ namespace Jackpot
     public class SchedulerBase : IScheduler
     {
         private static readonly Action<Exception> DefaultExceptionCallback;
-        protected Action<IScheduler> action;
-        private long timeTicks;
         public SchedulerState State { get; protected set; }
         public bool IsFollowTimeScale { get; protected set; }
         public string Name { get; protected set; }
-        public Action<Exception> ExceptionCallback { protected get; set; }
+        protected Action<IScheduler> action;
+        private Action<Exception> exceptionCallback; // 0x28
+        private long timeTicks;
+
+        public Action<Exception> ExceptionCallback { protected get => exceptionCallback; set => exceptionCallback = value; }
 
         // RVA: 0x1EA4900
         public SchedulerBase()

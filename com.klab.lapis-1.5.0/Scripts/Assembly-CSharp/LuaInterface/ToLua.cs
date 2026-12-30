@@ -21,7 +21,6 @@ namespace LuaInterface
 {
     public static partial class ToLua
     {
-        private static readonly LuaMatchType matchType = new LuaMatchType();
         private static Type monoType;
         public static ToLua.LuaTableToVar[] ToVarMap;
         public static Dictionary<Type, ToLua.LuaPushVarObject> VarPushMap;
@@ -45,8 +44,36 @@ namespace LuaInterface
         // RVA: 0x1F70B5C
         public static void OpenLibs(IntPtr L)
         {
-                        LuaUnityLibs.InitMathf(L);
-                        LuaUnityLibs.InitLayer(L);
+            AddLuaLoader(L);
+            LuaDLL.tolua_atpanic(L, Panic);
+            LuaDLL.tolua_pushcfunction(L, Print);
+            LuaDLL.lua_setglobal(L, "print");
+            LuaDLL.tolua_pushcfunction(L, DoFile);
+            LuaDLL.lua_setglobal(L, "dofile");
+            LuaDLL.tolua_pushcfunction(L, LoadFile);
+            LuaDLL.lua_setglobal(L, "loadfile");
+
+            LuaDLL.lua_getglobal(L, "tolua");
+            LuaDLL.lua_pushstring(L, "isnull");
+            LuaDLL.lua_pushcfunction(L, IsNull);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "typeof");
+            LuaDLL.lua_pushcfunction(L, GetClassType);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "tolstring");
+            LuaDLL.tolua_pushcfunction(L, BufferToString);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "toarray");
+            LuaDLL.tolua_pushcfunction(L, TableToArray);
+            LuaDLL.lua_rawset(L, -3);
+
+            int meta = LuaStatic.GetMetaReference(L, typeof(NullObject));
+            LuaDLL.lua_pushstring(L, "null");
+            LuaDLL.tolua_pushnewudata(L, meta, 1);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pop(L, 1);
+            LuaDLL.tolua_pushudata(L, 1);
+            LuaDLL.lua_setfield(L, LuaIndexes.LUA_GLOBALSINDEX, "null");
         }
 
         // RVA: 0x1F70F74
@@ -714,7 +741,23 @@ namespace LuaInterface
         // RVA: 0x1F73708
         public static LuaBaseRef CheckLuaBaseRef(IntPtr L, int stackPos)
         {
-                        return null;
+            LuaTypes type = LuaDLL.lua_type(L, stackPos);
+            switch (type)
+            {
+                case LuaTypes.LUA_TNIL:
+                    return null;
+                case LuaTypes.LUA_TTABLE:
+                case LuaTypes.LUA_TFUNCTION:
+                case LuaTypes.LUA_TTHREAD:
+                    LuaDLL.lua_pushvalue(L, LuaDLL.abs_index(L, stackPos));
+                    int reference = LuaDLL.toluaL_ref(L);
+                    if (type == LuaTypes.LUA_TTABLE) return LuaStatic.GetTable(L, reference);
+                    if (type == LuaTypes.LUA_TFUNCTION) return LuaStatic.GetFunction(L, reference);
+                    return LuaStatic.GetLuaThread(L, reference);
+                default:
+                    LuaDLL.luaL_typerror(L, stackPos, "function or table or thread");
+                    return null;
+            }
         }
 
         // RVA: 0x1F738EC
@@ -1348,8 +1391,33 @@ namespace LuaInterface
         // RVA: 0x1F76104
         public static bool[] CheckBoolArray(IntPtr L, int stackPos)
         {
-                        if (!matchType.CheckArray(typeof(bool[]), L, stackPos)) return null;
-                        return ToBoolArray(L, stackPos);
+            switch (LuaDLL.lua_type(L, stackPos))
+            {
+                case LuaTypes.LUA_TNIL:
+                    return null;
+                case LuaTypes.LUA_TUSERDATA:
+                    return (bool[])CheckObject(L, stackPos, typeof(bool[]));
+                case LuaTypes.LUA_TTABLE:
+                    int len = LuaDLL.lua_objlen(L, stackPos);
+                    bool[] list = new bool[len];
+                    int top = LuaDLL.lua_gettop(L) + 1;
+                    for (int i = 1; i <= len; i++)
+                    {
+                        LuaDLL.lua_rawgeti(L, stackPos, i);
+                        if (LuaDLL.lua_type(L, top) != LuaTypes.LUA_TBOOLEAN)
+                        {
+                            LuaDLL.lua_pop(L, 1);
+                            LuaDLL.luaL_typerror(L, stackPos, "bool[]");
+                            return list;
+                        }
+                        list[i - 1] = LuaDLL.lua_toboolean(L, top);
+                        LuaDLL.lua_pop(L, 1);
+                    }
+                    return list;
+                default:
+                    LuaDLL.luaL_typerror(L, stackPos, "bool[]");
+                    return null;
+            }
         }
 
         // RVA: 0x1F763F0

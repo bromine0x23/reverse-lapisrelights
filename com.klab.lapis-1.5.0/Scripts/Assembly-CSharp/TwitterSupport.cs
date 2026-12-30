@@ -76,7 +76,7 @@ public class TwitterSupport : BasePlatformSupport<TwitterSupport>
 
     // RVA: 0x19C8BFC
     public override void ShareGameScreenShot(
-        Action<string> callback, string text, string topic, Texture2D texture)
+        Action<string> callback, string text, string topic, Texture2D texture = null)
     {
         if (!LineSupport.IsAppInstalled("com.twitter.android"))
         {
@@ -104,7 +104,7 @@ public class TwitterSupport : BasePlatformSupport<TwitterSupport>
 
     // RVA: 0x19C8D98
     private void OnTwitterLoginWithComposeComplete(
-        TwitterSession session, Action<string> callback, string text, string topic, Texture2D texture)
+        TwitterSession session, Action<string> callback, string text, string topic, Texture2D texture = null)
     {
         string imageUri = LineSupport.saveTextureToPath(texture);
         string[] hashtags = new string[1];

@@ -9,7 +9,7 @@ using SeanLib.PostProcessV2;
 using SeanLib.PostProcessV2.Tools;
 using UnityEngine;
 
-public struct SMAAQualitySettings
+[System.Serializable] public struct SMAAQualitySettings
 {
     public int passes;       // 0x0
     public int renderState;  // 0x4
@@ -52,7 +52,7 @@ public class SMAAEffect : PostEffectRender<SMAASetting>
     public SMAAEffect() : base() { }
 }
 
-public class SMAASetting : PostEffectSetting<SMAASetting>
+[System.Serializable] public class SMAASetting : PostEffectSetting<SMAASetting>
 {
     public SMAAEffect.AAQuality aaQuality;   // 0x20
 

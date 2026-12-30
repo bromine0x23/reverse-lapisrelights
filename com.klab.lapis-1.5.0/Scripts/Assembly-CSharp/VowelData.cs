@@ -6,10 +6,14 @@
 
 using System.Collections.Generic;
 
+[System.Serializable]
 public class VowelData
 {
-    public List<VowelBlendData> BlendData { get; set; }
-    public Vowel Vowel { get; set; }
+    public List<VowelBlendData> BlendData { get => blendData; set => blendData = value; }
+    [UnityEngine.SerializeField] private Vowel vowel; // 0x10
+    [UnityEngine.SerializeField] private List<VowelBlendData> blendData; // 0x18
+
+    public Vowel Vowel { get => vowel; set => vowel = value; }
 
     // RVA: 0x2C76DDC
     public VowelData()

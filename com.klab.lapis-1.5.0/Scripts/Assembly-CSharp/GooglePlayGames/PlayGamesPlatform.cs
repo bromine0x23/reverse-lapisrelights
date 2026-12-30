@@ -41,7 +41,10 @@ namespace GooglePlayGames
     public class PlayGamesPlatform : ISocialPlatform
     {
         /// <summary>Singleton instance</summary>
-        private static volatile PlayGamesPlatform sInstance = null;
+        private static volatile PlayGamesPlatform sInstance;
+
+        // RVA: 0x180453C
+        static PlayGamesPlatform() { }
         /// <summary>status of nearby connection initialization.</summary>
         private static volatile bool sNearbyInitializePending;
         /// <summary>Reference to the nearby client.</summary>

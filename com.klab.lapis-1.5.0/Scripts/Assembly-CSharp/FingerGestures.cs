@@ -214,9 +214,9 @@ public partial class FingerGestures : MonoBehaviour
         }
     }
 
-    public class FingerList : IFingerList
+    [System.Serializable] public class FingerList : IFingerList
     {
-        private List<Finger> list;   // 0x10
+        [UnityEngine.SerializeField] private List<Finger> list;   // 0x10
 
         public delegate T FingerPropertyGetterDelegate<T>(Finger finger);
 

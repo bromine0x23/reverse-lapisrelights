@@ -6,10 +6,10 @@
 
 using System.Collections.Generic;
 
-public class BehaviourGroup
+[System.Serializable] public class BehaviourGroup
 {
-    public BehaviourRandomType m_RandomType;
-    public List<BehaviourData> m_Behaviours;
+    [UnityEngine.SerializeField] public BehaviourRandomType m_RandomType;
+    [UnityEngine.SerializeField] public List<BehaviourData> m_Behaviours;
 
     // RVA: 0x19983B8
     public BehaviourGroup()

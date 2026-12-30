@@ -25,11 +25,11 @@ namespace TcpServer
     public class ConcurrentDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IDictionary, ICollection
     {
 
-        private volatile Node[] m_buckets;
+        [System.NonSerialized] private volatile Node[] m_buckets;
 
-        private object[] m_locks;
+        [System.NonSerialized] private object[] m_locks;
 
-        private volatile int[] m_countPerLock;
+        [System.NonSerialized] private volatile int[] m_countPerLock;
         private IEqualityComparer<TKey> m_comparer;
 
         private KeyValuePair<TKey, TValue>[] m_serializationArray;

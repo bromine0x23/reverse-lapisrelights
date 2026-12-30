@@ -24,7 +24,7 @@ namespace Oz.Timeline
         }
 
         // RVA: 0x13D930C
-        public IKBaseAsset()
+        protected IKBaseAsset()
         {
         }
     }

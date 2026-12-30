@@ -84,7 +84,7 @@ namespace Jigbox.Components
 
         // RVA: 0x1C141C4
         protected virtual void SetTweenOnComplete(Action<ITween<float>> onComplete,
-            Action<ITween<float>> onUpdate)
+            Action<ITween<float>> onUpdate = null)
         {
             tween.RemoveAllOnComplete();
             tween.RemoveAllOnUpdate();

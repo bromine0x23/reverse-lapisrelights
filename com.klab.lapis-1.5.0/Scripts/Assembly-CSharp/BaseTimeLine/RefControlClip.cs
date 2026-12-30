@@ -51,7 +51,7 @@ namespace BaseTimeLine
             public RangeFloat LifeTime;
             public bool On;
             public bool SetAsChild;
-            public bool apply;
+            [System.NonSerialized] public bool apply;
 
             // RVA: 0x19965CC
             public ControlItem()

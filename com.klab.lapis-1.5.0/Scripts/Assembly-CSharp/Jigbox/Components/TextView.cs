@@ -25,73 +25,66 @@ namespace Jigbox.Components
         public const int UnlimitedVisibleLength = -1;
         public const float DefaultGlyphScaleX = 1f;
 
-        [SerializeField] private Font font;              // 0x138
-        [SerializeField] private int fontSize = 24;      // 0x140
-        [SerializeField] private string text = string.Empty; // 0x158
-        [SerializeField] private bool isLineHeightFixed; // 0x169
-        [SerializeField] private float characterSpacing;  // 0x160
-        [SerializeField] private SpacingUnit spacingUnit;  // 0x164
-        [SerializeField] private bool trimLineTailSpacing; // 0x168
-        [SerializeField] private float lineHeight = 1.5f; // 0x16C
-        [SerializeField] private bool treatNewLineAsLineBreak = true; // 0x17C
-        [SerializeField] private bool useBurasage;             // 0x184
-        [SerializeField] private TextLineBreakRule lineBreakRule; // 0x180
-        [SerializeField] private bool isBold;             // 0x1B0
-        [SerializeField] private bool isItalic;           // 0x1B1
-        [SerializeField] private TextLanguageType languageType; // 0x1B4
-        [SerializeField] private int visibleLength = -1;  // 0x170
-        [SerializeField] private int visibleLineStart;   // 0x1C4
-
         protected static Action<TextView> onInitialize; // 0x8
         protected static Font defaultFont; // 0x10
-        // RVA: 0x191C1BC
         private static UIVertex[] verticesToFill = new UIVertex[4];
-        [HideInInspector, SerializeField] protected TextViewLongTextExtension longTextExtension; // 0x1A8
-
-        [SerializeField] protected ExtensibilityProvider extensibilityProvider; // 0x128
-        [SerializeField] private TextViewOverflowExtension overflowExtensionComponent; // 0x188
 
         private Jigbox.TextView.Markup.MarkupParser markupParser; // 0xC0
         private TextSource textSource;            // 0xC8
         private WorkflowModel model = new WorkflowModel(); // 0xD0
-        private bool isNeedRefreshTextSource = true; // 0x108
-        private bool isNecessaryCheckSqueezeAndShrink; // 0x109
-        private bool hasDimensionChangedLayoutRebuilt; // 0x10A
-        private bool isPropertiesUpdating;        // 0x120
         private PreferredSizeMeasurer measurer;   // 0xD8
         private List<List<SplitDenyGlyphSpecs>> logicalLines = new List<List<SplitDenyGlyphSpecs>>(); // 0xE0
         private List<LineRenderingElements> assembledLogicalLines = new List<LineRenderingElements>(); // 0xE8
         private List<FontGlyphSpec> allGlyphSpecs = new List<FontGlyphSpec>(); // 0xF0
         private List<TextLine> allTextLines = new List<TextLine>(); // 0xF8
-        private Vector2 lastSize = Vector2.zero;  // 0x110
-        private Vector2 lastPivot = Vector2.zero; // 0x118
+        private float offsetY;                    // 0x100
+        private float visibleStartLineOffsetY;    // 0x104
+        [System.NonSerialized] private bool isNeedRefreshTextSource = true; // 0x108
+        private bool isNecessaryCheckSqueezeAndShrink; // 0x109
+        private bool hasDimensionChangedLayoutRebuilt; // 0x10A
         private bool? dimensionChangedAfterFirstUpdate = false; // 0x10B
         private bool isSkipRecalculate;            // 0x10D
         private bool hasDimensionChangedAfterBatched; // 0x10E
+        private Vector2 lastSize = Vector2.zero;  // 0x110
+        private Vector2 lastPivot = Vector2.zero; // 0x118
+        private bool isPropertiesUpdating;        // 0x120
+        // RVA: 0x1913DCC / 0x1913DD4
+        public bool WillUpdateVertices { get; set; }    // 0x121
         private bool enableMirror;                // 0x122
-        private TextAlign alignment;              // 0x144
-        private TextJustify justify;              // 0x150
-        private TextAlign viewAlignment;          // 0x148
-        private TextVerticalAlign verticalAlignment; // 0x14C
-        private HorizontalWrapMode horizontalOverflow;               // 0x174
-        private VerticalWrapMode verticalOverflow = VerticalWrapMode.Truncate; // 0x178
-        private HorizontalLayout horizontalLayout = new HorizontalLayout(); // 0x1A0
-
-        private float offsetY;                    // 0x100
-        private float visibleStartLineOffsetY;    // 0x104
+        [SerializeField] private ExtensibilityProvider extensibilityProvider; // 0x128
         [SerializeField] private MonoBehaviour inlineImageProvider; // 0x130
-        private TextViewLayoutElement layoutElement; // 0x190
+        [SerializeField] private Font font;              // 0x138
+        [SerializeField] private int fontSize = 24;      // 0x140
+        [UnityEngine.SerializeField] private TextAlign alignment;              // 0x144
+        private TextAlign viewAlignment;          // 0x148
+        [UnityEngine.SerializeField] private TextVerticalAlign verticalAlignment; // 0x14C
+        [UnityEngine.SerializeField] private TextJustify justify;              // 0x150
+        [SerializeField] private string text = string.Empty; // 0x158
+        [SerializeField] private float characterSpacing;  // 0x160
+        [SerializeField] private SpacingUnit spacingUnit;  // 0x164
+        [SerializeField] private bool trimLineTailSpacing; // 0x168
+        [SerializeField] private bool isLineHeightFixed; // 0x169
+        [SerializeField] private float lineHeight = 1.5f; // 0x16C
+        [SerializeField] private int visibleLength = -1;  // 0x170
+        [UnityEngine.SerializeField] private HorizontalWrapMode horizontalOverflow;               // 0x174
+        [UnityEngine.SerializeField] private VerticalWrapMode verticalOverflow = VerticalWrapMode.Truncate; // 0x178
+        [SerializeField] private bool treatNewLineAsLineBreak = true; // 0x17C
+        [SerializeField] private TextLineBreakRule lineBreakRule; // 0x180
+        [SerializeField] private bool useBurasage;             // 0x184
+        [SerializeField] private TextViewOverflowExtension overflowExtensionComponent; // 0x188
+        [UnityEngine.SerializeField] private TextViewLayoutElement layoutElement; // 0x190
         private InlineImageLayout inlineImageLayout; // 0x198
-
-        protected DelegatableList onOverflowTextLines = new DelegatableList(); // 0x1C8
-        protected DelegatableList onTextParseError = new DelegatableList();    // 0x1D0
-
+        private HorizontalLayout horizontalLayout = new HorizontalLayout(); // 0x1A0
+        [HideInInspector, SerializeField] protected TextViewLongTextExtension longTextExtension; // 0x1A8
+        [SerializeField] private bool isBold;             // 0x1B0
+        [SerializeField] private bool isItalic;           // 0x1B1
+        [SerializeField] private TextLanguageType languageType; // 0x1B4
         private int maxIndex;                     // 0x1B8
         private int visibleMinIndex;              // 0x1BC
         private int visibleMaxIndex;              // 0x1C0
-
-        // RVA: 0x1913DCC / 0x1913DD4
-        public bool WillUpdateVertices { get; set; }    // 0x121
+        [SerializeField] private int visibleLineStart;   // 0x1C4
+        [UnityEngine.SerializeField] protected DelegatableList onOverflowTextLines = new DelegatableList(); // 0x1C8
+        [UnityEngine.SerializeField] protected DelegatableList onTextParseError = new DelegatableList();    // 0x1D0
 
         // RVA: 0x1914748
         protected static TextAlign GetArabicAlign(TextAlign align)

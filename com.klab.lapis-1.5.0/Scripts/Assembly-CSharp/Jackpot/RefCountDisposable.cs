@@ -27,6 +27,8 @@ namespace Jackpot
         // RVA: 0x1EA04FC
         public RefCountDisposable(IDisposable disposable)
         {
+            this.disposable = disposable;
+            IsDisposed = false;
         }
 
         // RVA: 0x1EA052C

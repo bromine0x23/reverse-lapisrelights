@@ -22,10 +22,10 @@ namespace Physical.RuntimeOpt
         public bool enabledJobSys;
         public bool autoPaused;
         public bool SupportZLimit;
-        private List<SpringBone> originSpringBones;
-        public List<SpringBone> springBones;
-        public List<SpringBone> springBonesLod1;
-        public SpringCollider[] springColliders;
+        [UnityEngine.SerializeField] private List<SpringBone> originSpringBones;
+        [UnityEngine.SerializeField] public List<SpringBone> springBones;
+        [UnityEngine.SerializeField] public List<SpringBone> springBonesLod1;
+        [UnityEngine.SerializeField] public SpringCollider[] springColliders;
         public Quaternion hipQuaternion;
         public Vector3 hipPos;
         private static float lengthLimitMax;
@@ -33,7 +33,7 @@ namespace Physical.RuntimeOpt
         private Vector3 prevRBPos;
         private float parentScale;
         private const float SCALE_CHANGE_SPLIT = 0.05f;
-        private bool enableLod;
+        [UnityEngine.SerializeField] private bool enableLod;
         private bool updateBone;
         private bool preventUpdateBone;
         private bool paused;

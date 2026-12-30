@@ -21,8 +21,8 @@ namespace Physical.EditorDebug
             }
         }
 
-        private short parentIndex;
-        private short childIndex;
+        [UnityEngine.SerializeField] private short parentIndex;
+        [UnityEngine.SerializeField] private short childIndex;
         private short siblingIndex;
         private uint colliderBits;
         private List<string> disabedAngleLockSceneName;

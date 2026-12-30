@@ -58,7 +58,10 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x22B3280
-        public BasicButtonTransition() { }
+        public BasicButtonTransition()
+        {
+            scaleTween = new TweenVector3();
+        }
 
         // RVA: 0x22B32E8
         private void OnUpdateTween(ITween<Vector3> tween) => transform.localScale = tween.Value;

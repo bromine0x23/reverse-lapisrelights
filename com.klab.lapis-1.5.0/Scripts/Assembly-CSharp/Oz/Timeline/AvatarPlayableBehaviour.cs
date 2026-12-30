@@ -17,7 +17,9 @@ namespace Oz.Timeline
     {
         public AvatarPart avatarPart;
         private AvatarPart[] conflictAvatarParts;
-        public bool Equiped { get; set; }
+        private bool _equiped; // 0x20
+
+        public bool Equiped { get => _equiped; set => _equiped = value; }
 
         // RVA: 0x13D6690
         public override void OnBehaviourPlay(Playable playable, FrameData info)

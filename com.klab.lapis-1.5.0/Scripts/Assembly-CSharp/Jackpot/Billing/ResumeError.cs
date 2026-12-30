@@ -36,6 +36,7 @@ namespace Jackpot.Billing
         // RVA: 0x1784034
         private ResumeError(string message)
         {
+            Message = message;
         }
     }
 }

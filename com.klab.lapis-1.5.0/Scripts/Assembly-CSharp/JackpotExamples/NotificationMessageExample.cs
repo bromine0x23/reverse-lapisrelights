@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace JackpotExamples
 {
-    public class NotificationMessageExample
+    [System.Serializable] public class NotificationMessageExample
     {
         public string custom_key_01;
         public string custom_key_02;

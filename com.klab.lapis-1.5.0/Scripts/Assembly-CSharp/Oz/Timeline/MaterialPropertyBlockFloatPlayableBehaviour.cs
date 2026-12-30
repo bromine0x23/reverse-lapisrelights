@@ -10,10 +10,10 @@ using UnityEngine.Playables;
 
 namespace Oz.Timeline
 {
-    public class MaterialPropertyBlockFloatPlayableBehaviour : MaterialPropertyBlockPlayableBehaviour
+    [System.Serializable] public class MaterialPropertyBlockFloatPlayableBehaviour : MaterialPropertyBlockPlayableBehaviour
     {
-        public string propertyName;
-        public float value;
+        [System.NonSerialized] public string propertyName;
+        [UnityEngine.SerializeField] public float value;
 
         // RVA: 0x13DB094
         public override void ProcessFrame(Playable playable, FrameData info, object playerData)

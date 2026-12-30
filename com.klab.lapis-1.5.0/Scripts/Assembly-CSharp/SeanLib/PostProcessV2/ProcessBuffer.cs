@@ -38,7 +38,7 @@ public class ProcessBuffer : MonoBehaviour
 // RVA: 0x17C21AC
 		get
 		{
-			return null;
+			return Layer.OutputRT();
 		}
 	}
 	public SeanPostProcessLayer Layer
@@ -46,7 +46,8 @@ public class ProcessBuffer : MonoBehaviour
 // RVA: 0x17C21DC
 		get
 		{
-			return null;
+			if (!layer) layer = GetComponent<SeanPostProcessLayer>();
+			return layer;
 		}
 	}
 	public Camera Camera
@@ -54,7 +55,8 @@ public class ProcessBuffer : MonoBehaviour
 // RVA: 0x17C2288
 		get
 		{
-			return null;
+			if (!_camera) _camera = GetComponent<Camera>();
+			return _camera;
 		}
 	}
 	public RenderTextureManager RTManager
@@ -62,7 +64,7 @@ public class ProcessBuffer : MonoBehaviour
 // RVA: 0x17C231C
 		get
 		{
-			return null;
+			return Layer.Context.renderTextureFactory;
 		}
 	}
 	public MaterialManager MatManager
@@ -70,7 +72,7 @@ public class ProcessBuffer : MonoBehaviour
 // RVA: 0x17C2344
 		get
 		{
-			return null;
+			return Layer.Context.materialFactory;
 		}
 	}
 // RVA: 0x17C236C
@@ -80,29 +82,47 @@ public class ProcessBuffer : MonoBehaviour
 // RVA: 0x17C2370
 	private void Update()
 	{
+		if (!Layer || !Layer.enabled) return;
+		if (Layer.BuiltinFX.Contains(Process))
+			Process.Update();
+		else
+		{
+			Process.Buffer = this;
+			Layer.BuiltinFX.Add(Process);
+		}
 	}
 // RVA: 0x17C2488
 	private void OnDisable()
 	{
+		Process.Release();
+		if (Layer) Layer.BuiltinFX.Remove(Process);
 	}
 // RVA: 0x17C2554
 	[InspectorPlus.Button]
 	public void ShowRTs()
 	{
+		foreach (var entry in Layer.Context.renderTextureFactory.RenderTextureDic)
+			_ = entry.Value.Buffer;
 	}
 // RVA: 0x17C2660
 	[InspectorPlus.Button]
 	public void ShowBuffers()
 	{
+		foreach (var entry in RTManager.RenderTextureDic)
+			_ = entry.Value.Buffer;
 	}
 // RVA: 0x17C275C
 	[InspectorPlus.Button]
 	public void ShowMaterials()
 	{
+		foreach (var entry in MatManager.m_Materials) { }
 	}
 // RVA: 0x17C2848
 	public ProcessBuffer()
 	{
+		Process = new InternalProcessBuffer();
+		ScreenCapRatio = new Vector4(1f, 1f, 0f, 0f);
+		ScreenCapSize = new Vector4(1f, 1f, 0f, 0f);
 	}
 }
 

@@ -40,8 +40,13 @@ public class LipStateMachine
 
         _currentState = LipState.Close;
         _voice = voice;
-        _tween = new TweenSingle(t => { });
-        _tween.Play();
+        // RVA: 0x133877C
+        _tween = new TweenSingle(t =>
+        {
+            _currentLipSize = t.Value;
+            voice.SetLipSyncParameter(_currentLipSize);
+        });
+        _tween.MotionType = MotionType.Linear;
     }
 
     // RVA: 0x13381C0
@@ -78,13 +83,18 @@ public class LipStateMachine
             return;
         }
 
-        _tween.Stop();
         _currentState = middle;
-        _tween.Duration = _currentLipSize;
-        _tween.Value = GetStateValue(middle);
-        _currentLipSize = GetStateValue(middle);
-        _tween.OnComplete(t => Fallback(middle, final));
-        _tween.Play();
+        _tween.Kill();
+        _tween.Begin = _currentLipSize;
+        _tween.Final = GetStateValue(middle);
+        _tween.Duration = Duration;
+        // RVA: 0x1338730
+        _tween.OnComplete(t =>
+        {
+            _tween.RemoveAllOnComplete();
+            Fallback(middle, final);
+        });
+        _tween.Start();
     }
 
     // RVA: 0x13384F8
@@ -95,13 +105,14 @@ public class LipStateMachine
             return;
         }
 
-        _tween.Stop();
         _currentState = final;
-        _tween.Duration = _currentLipSize;
-        _tween.Value = GetStateValue(final);
-        _currentLipSize = GetStateValue(final);
-        _tween.OnComplete(t => { _currentLipSize = GetStateValue(final); });
-        _tween.Play();
+        _tween.Kill();
+        _tween.Begin = _currentLipSize;
+        _tween.Final = GetStateValue(final);
+        _tween.Duration = Duration;
+        // RVA: 0x133870C
+        _tween.OnComplete(t => _tween.RemoveAllOnComplete());
+        _tween.Start();
     }
 
     // RVA: 0x13384B4
@@ -121,7 +132,7 @@ public class LipStateMachine
     // RVA: 0x1338674
     public void Exit()
     {
-        _tween.Stop();
+        _tween.RemoveAllOnComplete();
         MoveNext(LipCommand.ToClose);
     }
 

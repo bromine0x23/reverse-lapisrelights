@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Oz.GameKit.Version
 {
     /// <summary>补丁包条目（按版本号排序）。</summary>
-    public class PatchInfo : IComparable<PatchInfo>
+    [System.Serializable] public class PatchInfo : IComparable<PatchInfo>
     {
         [SerializeField]
         public ulong version;

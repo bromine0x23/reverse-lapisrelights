@@ -20,13 +20,13 @@ public class BehaviourRandomTypeWrap
     }
 
     // RVA: 0x199962C
-    public static void Push(IntPtr L, BehaviourRandomType arg)
+    private static void Push(IntPtr L, BehaviourRandomType arg)
     {
         ToLua.Push(L, arg);
     }
 
     // RVA: 0x19996C8
-    public static bool CheckType(IntPtr L, int pos)
+    private static bool CheckType(IntPtr L, int pos)
     {
         return TypeChecker.CheckEnumType(typeof(BehaviourRandomType), L, pos);
     }

@@ -24,7 +24,7 @@ namespace Oz.Timeline
         }
 
         // RVA: 0x13DC544
-        public SpringBoneBaseAsset()
+        protected SpringBoneBaseAsset()
         {
         }
     }

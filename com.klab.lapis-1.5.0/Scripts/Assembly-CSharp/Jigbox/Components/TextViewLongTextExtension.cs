@@ -9,7 +9,7 @@ namespace Jigbox.Components
         public static readonly int DivideLengthLimit;   // 0x0
         protected static readonly int DefaultDivideLength; // 0x4
 
-        protected int divideLength;                          // 0x18
+        [UnityEngine.SerializeField] protected int divideLength;                          // 0x18
         protected List<TextViewExcessGlyphDrawer> drawers;   // 0x20
         protected List<IMeshModifier> modifiers;             // 0x28
         protected Material cachedTextViewMaterial;           // 0x30

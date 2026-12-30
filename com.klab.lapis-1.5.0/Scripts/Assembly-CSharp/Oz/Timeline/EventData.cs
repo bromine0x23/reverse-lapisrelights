@@ -9,14 +9,14 @@ using UnityEngine;
 
 namespace Oz.Timeline
 {
-    public class EventData
+    [System.Serializable] public class EventData
     {
         public string StringValue;
         public float FloatValue;
         public int IntValue;
         [SerializeField]
         private ExposedReference<Object> ObjectValue;
-        public Object ResolvedObjectValue;
+        [System.NonSerialized] public Object ResolvedObjectValue;
 
         // RVA: 0x13D750C
         public void ResolveEventArgs(IExposedPropertyTable resolver)

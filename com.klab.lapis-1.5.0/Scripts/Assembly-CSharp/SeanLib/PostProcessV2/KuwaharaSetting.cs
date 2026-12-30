@@ -10,6 +10,7 @@ namespace SeanLib.PostProcessV2
 {
 [Serializable]
 [CreateAssetMenu]
+[BindEffectRender(typeof(Kuwahara))]
 public class KuwaharaSetting : PostEffectSetting<KuwaharaSetting>
 {
 	[Tooltip("Larger radius will give a more abstract look but will lower performances.")]

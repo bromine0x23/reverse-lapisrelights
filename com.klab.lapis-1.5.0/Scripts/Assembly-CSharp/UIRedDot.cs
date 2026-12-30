@@ -14,8 +14,8 @@ public class UIRedDot : MonoBehaviour
     private GameObject m_DotObj;
     public string m_BranchPath;
     public bool IsEnable;
-    private int m_Value;
-    private bool m_Lock;
+    [UnityEngine.SerializeField] private int m_Value;
+    [UnityEngine.SerializeField] private bool m_Lock;
 
     // RVA: 0x17356D8
     private void Awake()

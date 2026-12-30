@@ -510,7 +510,7 @@ namespace Jigbox.TextView
             }
 
             // RVA: 0x181D32C
-            public MainRenderingElement CreateImmutable(IEnumerable<SubRenderingFontElement> pairedRubies)
+            public MainRenderingElement CreateImmutable(IEnumerable<SubRenderingFontElement> pairedRubies = null)
             {
                 return elementOption.CreateImmutable(this, pairedRubies);
             }
@@ -527,7 +527,7 @@ namespace Jigbox.TextView
 
             public abstract MainRenderingElement CreateImmutable(
                 TemporaryMainRenderingElement element,
-                IEnumerable<SubRenderingFontElement> pairedRubies);
+                IEnumerable<SubRenderingFontElement> pairedRubies = null);
 
             // RVA: 0x181D4C4
             protected TemporaryElementOption()
@@ -553,7 +553,7 @@ namespace Jigbox.TextView
             // RVA: 0x181D4F4
             public override MainRenderingElement CreateImmutable(
                 TemporaryMainRenderingElement element,
-                IEnumerable<SubRenderingFontElement> pairedRubies)
+                IEnumerable<SubRenderingFontElement> pairedRubies = null)
             {
                 MainRenderingFontElement result = new MainRenderingFontElement(
                     glyph,
@@ -599,7 +599,7 @@ namespace Jigbox.TextView
             // 0x181D730–0x181D794：s0–s4 传尺寸与间距，x6 为注音，w7 为索引，栈上传 option。
             public override MainRenderingElement CreateImmutable(
                 TemporaryMainRenderingElement element,
-                IEnumerable<SubRenderingFontElement> pairedRubies)
+                IEnumerable<SubRenderingFontElement> pairedRubies = null)
             {
                 return new MainRenderingImageElement(
                     element.width,

@@ -13,11 +13,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class UIScrollViewPageView : MonoBehaviour, IInitializePotentialDragHandler, IBeginDragHandler,
+public class UIScrollViewPageView : UIBehaviour, IInitializePotentialDragHandler, IBeginDragHandler,
     IDragHandler, IEndDragHandler, IScrollHandler
 {
-    [Serializable]
-    public class ScrollViewEvent : UnityEvent<int>
+        public class ScrollViewEvent : UnityEvent<int>
     {
         // RVA: 0x1B31A98
         public ScrollViewEvent() { }
@@ -34,7 +33,7 @@ public class UIScrollViewPageView : MonoBehaviour, IInitializePotentialDragHandl
     public float sensitivity;               // 0x44
     private float startTime;                // 0x48
     private float startDragHorizontal;      // 0x4C
-    private ScrollViewEvent m_OnPageChanged; // 0x50
+    [UnityEngine.SerializeField] private ScrollViewEvent m_OnPageChanged; // 0x50
 
     public ScrollViewEvent OnPageChanged
     {
@@ -84,7 +83,7 @@ public class UIScrollViewPageView : MonoBehaviour, IInitializePotentialDragHandl
         float t = startTime * smooting;
         float current = scrollView.horizontalNormalizedPosition;
         float value = Mathf.Lerp(current, targethorizontal, t);
-        scrollView.SetNormalizedPosition(value, 0);
+        scrollView.horizontalNormalizedPosition = value;
 
         if (t >= 1f)
         {
@@ -114,7 +113,7 @@ public class UIScrollViewPageView : MonoBehaviour, IInitializePotentialDragHandl
             return;
         }
 
-        scrollView.SetNormalizedPosition(posList[index], 0);
+        scrollView.horizontalNormalizedPosition = posList[index];
         SetPageIndex(index);
     }
 
@@ -222,5 +221,12 @@ public class UIScrollViewPageView : MonoBehaviour, IInitializePotentialDragHandl
     }
 
     // RVA: 0x1B319F0
-    public UIScrollViewPageView() : base() { }
+    public UIScrollViewPageView()
+    {
+        currentPageIndex = -1;
+        stopMove = true;
+        smooting = 4f;
+        sensitivity = 2f;
+        m_OnPageChanged = new ScrollViewEvent();
+    }
 }

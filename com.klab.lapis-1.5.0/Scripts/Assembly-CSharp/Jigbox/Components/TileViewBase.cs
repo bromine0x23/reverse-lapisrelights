@@ -5,9 +5,9 @@ namespace Jigbox.Components
 {
     public abstract class TileViewBase : VirtualCollectionView<ITilingLayout>
     {
-        private Vector2 cellSize;    // 0x80
-        private Vector2 cellPivot;   // 0x88
-        private Vector2 spacing;     // 0x90
+        [UnityEngine.SerializeField] private Vector2 cellSize;    // 0x80
+        [UnityEngine.SerializeField] private Vector2 cellPivot;   // 0x88
+        [UnityEngine.SerializeField] private Vector2 spacing;     // 0x90
 
         // RVA: 0x1921964 / 0x1921A24
         public Vector2 CellSize

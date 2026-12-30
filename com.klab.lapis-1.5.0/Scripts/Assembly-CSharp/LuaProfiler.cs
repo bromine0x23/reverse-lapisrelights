@@ -7,7 +7,7 @@
 // =============================================================================
 
 using System.Collections.Generic;
-public class LuaProfiler
+public static class LuaProfiler
 {
     public static List<string> list;   // 0x0
 

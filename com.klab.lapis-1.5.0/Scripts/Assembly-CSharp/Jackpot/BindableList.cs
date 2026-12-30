@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace Jackpot
 {
-    public class BindableList<T> : IList<T>, ICollection<T>, IEnumerable<T>, IEnumerable, IList, ICollection, ICloneable
+    [System.Serializable] public class BindableList<T> : IList<T>, ICollection<T>, IEnumerable<T>, IEnumerable, IList, ICollection, ICloneable
     {
         protected enum EditType
         {

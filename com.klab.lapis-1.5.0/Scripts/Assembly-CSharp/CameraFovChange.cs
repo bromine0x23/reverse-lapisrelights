@@ -37,5 +37,11 @@ public class CameraFovChange : MonoBehaviour
     }
 
     // RVA: 0x19A3EE4
-    public CameraFovChange() : base() { }
+    public CameraFovChange() : base()
+    {
+        width = 16f;
+        height = 9f;
+        r = 1f;
+        fov = -1f;
+    }
 }

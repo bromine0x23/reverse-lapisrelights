@@ -17,7 +17,7 @@ namespace Oz.UI
         private static readonly Vector4 s_DefaultTangent = new Vector4(1f, 0f, 0f, -1f);
         private static readonly Vector3 s_DefaultNormal = Vector3.back;
 
-        // RVA: 0x13DF16C
+        // RVA: 0x13DFED0
         protected override void OnPopulateMesh(VertexHelper toFill)
         {
             Sprite spr = overrideSprite != null ? overrideSprite : sprite;
@@ -31,7 +31,7 @@ namespace Oz.UI
             }
         }
 
-        // RVA: 0x13DF284
+        // RVA: 0x13DFFE8
         private void GenerateSimpleSprite(VertexHelper vh, bool lPreserveAspect)
         {
             Vector4 v = GetDrawingDimensions(lPreserveAspect);
@@ -70,7 +70,7 @@ namespace Oz.UI
             vh.AddTriangle(2, 3, 0);
         }
 
-        // RVA: 0x13DF8FC
+        // RVA: 0x13E0660
         private Vector4 GetDrawingDimensions(bool shouldPreserveAspect)
         {
             Sprite spr = overrideSprite != null ? overrideSprite : sprite;
@@ -123,12 +123,12 @@ namespace Oz.UI
             }
         }
 
-        // RVA: 0x13DFDB4
+        // RVA: 0x13E0B18
         public MaskableImage()
         {
         }
 
-        // RVA: 0x13DFE1C
+        // RVA: 0x13E0B80
         static MaskableImage()
         {
         }

@@ -7,7 +7,7 @@ namespace Jigbox.Components
     {
         protected static readonly string ClipTexturePropertyName; // 0x0
 
-        protected Texture texture;                                // 0x110
+        [UnityEngine.SerializeField] protected Texture texture;                                // 0x110
 
         // RVA: 0x191FAE4
         protected override string DefaultTargetMaterial => "TextureMask";

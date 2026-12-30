@@ -21,7 +21,7 @@ namespace Jackpot.PlatformMessage
     {
         public const string ReceiverName = "PlatformMessageReceiver";
         private static AndroidJavaClass bridgeClass;
-        public static GameObject Receiver { get; set; }
+        public static GameObject Receiver { get; private set; }
         public static bool Initialized { get { return Receiver != null; } }
         public static Uri LastOpenUrl
         {

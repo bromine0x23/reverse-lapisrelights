@@ -12,9 +12,9 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
-    public class AttachableAvatarPart : AvatarPart
+    [System.Serializable] public class AttachableAvatarPart : AvatarPart
     {
-        private string m_DummyNodeName;
+        [UnityEngine.SerializeField] private string m_DummyNodeName;
 
         // RVA: 0x16AF4EC
         public AttachableAvatarPart(int slot, GameObject prefab, string dummyNodeName)

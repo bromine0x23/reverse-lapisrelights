@@ -15,7 +15,7 @@ public class GetRT2UIRawImage : MonoBehaviour
     private RawImage rawImage;          // 0x28
 
     // RVA: 0x1931474
-    private void LateUpdate()
+    public void LateUpdate()
     {
         if (buffer == null)
         {
@@ -38,7 +38,10 @@ public class GetRT2UIRawImage : MonoBehaviour
     }
 
     // RVA: 0x193166C
-    public GetRT2UIRawImage() : base() { }
+    public GetRT2UIRawImage() : base()
+    {
+        bufferRef = new SceneReference();
+    }
 }
 
 public class PutGlobalTexture2RawImage : MonoBehaviour

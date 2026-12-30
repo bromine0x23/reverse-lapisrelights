@@ -10,6 +10,7 @@ namespace SeanLib.PostProcessV2
 {
 [Serializable]
 [CreateAssetMenu]
+[BindEffectRender(typeof(SplitRGB))]
 public class SplitRGBSetting : PostEffectSetting<SplitRGBSetting>
 {
 	public enum QualityPreset

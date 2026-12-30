@@ -115,7 +115,7 @@ public class BeamGeometry : MonoBehaviour
 // RVA: 0x24E120C
 	public void UpdateMaterialFast()
 	{
-		float angle = m_Master.coneAngle * Mathf.Deg2Rad * 0.5f;
+		float angle = m_Master.coneAngle * 0.0174532924f * 0.5f;
 		Vector2 radius = new Vector2(m_Master.coneRadiusStart, m_Master.coneRadiusEnd);
 		var block = MaterialPropertyBlockHelper.GetPropertyBlock(meshRenderer);
 		block.SetVector("_ConeSlopeCosSin", new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)));
@@ -143,7 +143,7 @@ public class BeamGeometry : MonoBehaviour
 		bool clipping = material.IsKeywordEnabled("VLB_CLIPPING_PLANE");
 		bool lodChanged = m_Master.lod != Lod;
 		bool textureChanged = m_Master.OverrideTexture != overrideTexture;
-		float angle = m_Master.coneAngle * Mathf.Deg2Rad * 0.5f;
+		float angle = m_Master.coneAngle * 0.0174532924f * 0.5f;
 		Vector2 radius = new Vector2(m_Master.coneRadiusStart, m_Master.coneRadiusEnd);
 		var block = MaterialPropertyBlockHelper.GetPropertyBlock(meshRenderer);
 		block.SetVector("_ConeSlopeCosSin", new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)));

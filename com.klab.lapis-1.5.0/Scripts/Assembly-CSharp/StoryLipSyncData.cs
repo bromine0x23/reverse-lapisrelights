@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 
-public class StoryLipSyncData
+[System.Serializable] public class StoryLipSyncData
 {
     public string StoryId;
     public List<DialogLipsync> dialogLip;

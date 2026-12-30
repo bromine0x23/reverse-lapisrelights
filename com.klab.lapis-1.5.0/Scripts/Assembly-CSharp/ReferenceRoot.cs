@@ -187,7 +187,7 @@ public class ReferenceRoot : MonoBehaviour
     }
 
     // RVA: 0x15449BC
-    public static T AddReference<T>(GameObject go, Type ComponentType, SceneReference sceneRef) where T : ReferenceObject
+    public static T AddReference<T>(GameObject go, Type ComponentType, SceneReference sceneRef = null) where T : ReferenceObject
     {
         return (T)(object)AddReference(typeof(T), go, ComponentType, sceneRef);
     }
@@ -197,7 +197,7 @@ public class ReferenceRoot : MonoBehaviour
         Type RefObjType,
         GameObject go,
         Type ComponentType,
-        SceneReference sceneRef)
+        SceneReference sceneRef = null)
     {
         ReferenceObject referenceObject = go.GetComponent(RefObjType) as ReferenceObject;
         if (referenceObject == null)
@@ -229,19 +229,19 @@ public class ReferenceRoot : MonoBehaviour
     }
 
     // RVA: 0x1B739F0
-    public static ReferenceObject AddReference(GameObject go, Type type, SceneReference sceneRef)
+    public static ReferenceObject AddReference(GameObject go, Type type, SceneReference sceneRef = null)
     {
         return AddReference<ReferenceObject>(go, type, sceneRef);
     }
 
     // RVA: 0x1B73A78
-    public static ReferenceObject AddReference(GameObject go, SceneReference sceneRef)
+    public static ReferenceObject AddReference(GameObject go, SceneReference sceneRef = null)
     {
         return AddReference<ReferenceObject>(go, null, sceneRef);
     }
 
     // RVA: 0x1B73AFC
-    public static string AddMissingReferenceGUID(GameObject go, SceneReference sceneRef)
+    public static string AddMissingReferenceGUID(GameObject go, SceneReference sceneRef = null)
     {
         return AddReference<ReferenceObject>(go, null, sceneRef).Data.GUID;
     }

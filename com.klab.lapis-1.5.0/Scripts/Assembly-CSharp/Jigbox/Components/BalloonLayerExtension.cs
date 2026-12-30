@@ -4,9 +4,9 @@ namespace Jigbox.Components
 {
     public class BalloonLayerExtension : MonoBehaviour, IBalloonLayerProperty
     {
-        private BalloonLayer balloonLayer;                  // 0x18
-        private bool useInputBlocker;                       // 0x20
-        private bool closeOnClickInputBlocker;              // 0x21
+        [UnityEngine.SerializeField] private BalloonLayer balloonLayer;                  // 0x18
+        [UnityEngine.SerializeField] private bool useInputBlocker;                       // 0x20
+        [UnityEngine.SerializeField] private bool closeOnClickInputBlocker;              // 0x21
         protected IBalloonLayerHandler Handler;             // 0x28
 
         // RVA: 0x22AE6BC

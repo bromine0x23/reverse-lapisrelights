@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Oz.Framework.NetworkModule
 {
     /// <summary>服务器分区。</summary>
-    public class SerDistrict
+    [System.Serializable] public class SerDistrict
     {
         [SerializeField]
         public string name;

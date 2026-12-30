@@ -11,12 +11,12 @@ using UnityEngine;
 public class ClusterObject : IClusterObject
 {
     public Color color;
-    private int index;
-    private float boundScale;
-    private Vector3 boundOffset;
-    private Vector3 localPos;
-    private Vector3 localRot;
-    private Vector3 localScale;
+    [UnityEngine.SerializeField] private int index;
+    [UnityEngine.SerializeField] private float boundScale;
+    [UnityEngine.SerializeField] private Vector3 boundOffset;
+    [UnityEngine.SerializeField] private Vector3 localPos;
+    [UnityEngine.SerializeField] private Vector3 localRot;
+    [UnityEngine.SerializeField] private Vector3 localScale;
 
     public int Index
     {

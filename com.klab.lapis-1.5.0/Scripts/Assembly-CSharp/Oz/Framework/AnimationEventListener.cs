@@ -77,7 +77,7 @@ namespace Oz.Framework
             }
         }
 
-        public class EntryEnum
+        [System.Serializable] public class EntryEnum
         {
             public eAnimEventType eventID;
             public TriggerEvent callback;
@@ -90,7 +90,7 @@ namespace Oz.Framework
             }
         }
 
-        public class EntryString
+        [System.Serializable] public class EntryString
         {
             public string eventID;
             public TriggerEvent callback;

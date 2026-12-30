@@ -9,7 +9,7 @@ using UnityEngine;
 
 public class UIParticleScale : MonoBehaviour
 {
-    public class ScaleData
+    private class ScaleData
     {
         public Transform transform;        // 0x10
         public Vector3 beginScale;         // 0x18

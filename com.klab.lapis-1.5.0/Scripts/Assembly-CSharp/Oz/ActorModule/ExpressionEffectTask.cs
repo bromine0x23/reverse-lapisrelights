@@ -3,7 +3,7 @@
 //  Oz.ActorModule.ExpressionEffectTask
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
 //        Check: Time.time >= m_TriggerTime
-//        Execute: ExpressionSystem.PlayEffect(m_Event.m_EffectName)
+//        Execute: ExpressionSystem.PlayEffect(m_Event.EffectName)
 // =============================================================================
 
 using UnityEngine;
@@ -36,7 +36,7 @@ namespace Oz.ActorModule
         // RVA: 0x13EEE14
         public void Execute()
         {
-            m_ExpressionSystem.PlayEffect(m_Event.m_EffectName);
+            m_ExpressionSystem.PlayEffect(m_Event.EffectName);
         }
     }
 }

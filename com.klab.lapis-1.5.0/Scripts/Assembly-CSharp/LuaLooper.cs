@@ -10,34 +10,31 @@ using UnityEngine;
 
 public class LuaLooper : MonoBehaviour
 {
-    private LuaBeatEvent updateEvent;     // 0x18
-    private LuaBeatEvent lateUpdateEvent; // 0x20
-    private LuaBeatEvent fixedUpdateEvent;// 0x28
-    public LuaState luaState;             // 0x30
-
     public LuaBeatEvent UpdateEvent
     {
         // RVA: 0x1F829B4
-        get { return updateEvent; }
+        get;
         // RVA: 0x1F829BC
-        private set { updateEvent = value; }
+        private set;
     }
 
     public LuaBeatEvent LateUpdateEvent
     {
         // RVA: 0x1F829C4
-        get { return lateUpdateEvent; }
+        get;
         // RVA: 0x1F829CC
-        private set { lateUpdateEvent = value; }
+        private set;
     }
 
     public LuaBeatEvent FixedUpdateEvent
     {
         // RVA: 0x1F829D4
-        get { return fixedUpdateEvent; }
+        get;
         // RVA: 0x1F829DC
-        private set { fixedUpdateEvent = value; }
+        private set;
     }
+
+    public LuaState luaState;             // 0x30
 
     // RVA: 0x1F829E4
     private void Start()

@@ -11,7 +11,7 @@ using UnityEngine.Animations;
 
 public class AutoSingleLookAtConstraint : MonoBehaviour
 {
-    private LookAtConstraint _lookAtConstraint;
+    [UnityEngine.SerializeField] private LookAtConstraint _lookAtConstraint;
     public int positionIndex;
     public string lookAtName;
 

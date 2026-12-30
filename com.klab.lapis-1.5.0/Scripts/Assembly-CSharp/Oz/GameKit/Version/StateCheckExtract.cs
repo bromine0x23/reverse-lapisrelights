@@ -58,7 +58,7 @@ namespace Oz.GameKit.Version
         /// 并 OnCheckExtractComplete。
         /// </summary>
         // RVA: 0x18825F8（迭代器 MoveNext 0x1882A94）
-        public IEnumerator Procedure()
+        private IEnumerator Procedure()
         {
             List<IPackageInfo> extractList = new List<IPackageInfo>();
             IPackageManifest manifestInStreamingAssets = null;

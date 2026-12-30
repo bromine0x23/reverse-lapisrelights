@@ -38,7 +38,7 @@ public class ScreenRaycaster : MonoBehaviour
     }
 
     // RVA: 0x194DBF0
-    public bool Raycast(Camera cam, Vector2 screenPos, out ScreenRaycastData hitData)
+    private bool Raycast(Camera cam, Vector2 screenPos, out ScreenRaycastData hitData)
     {
         Ray ray = cam.ScreenPointToRay(screenPos);
         hitData = default;

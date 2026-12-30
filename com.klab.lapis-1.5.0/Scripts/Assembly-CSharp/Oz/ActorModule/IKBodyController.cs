@@ -14,10 +14,10 @@ namespace Oz.ActorModule
 {
     public class IKBodyController : MonoBehaviour
     {
-        private Animator m_Animator;
-        private List<IKParam> m_IKParams;
-        private List<IKHintParam> m_IKHintParams;
-        private List<IKBodyPositionParam> m_IKBodyPositionParams;
+        [UnityEngine.SerializeField] private Animator m_Animator;
+        [UnityEngine.SerializeField] private List<IKParam> m_IKParams;
+        [UnityEngine.SerializeField] private List<IKHintParam> m_IKHintParams;
+        [UnityEngine.SerializeField] private List<IKBodyPositionParam> m_IKBodyPositionParams;
 
         // RVA: 0x13F1014
         private void Awake()

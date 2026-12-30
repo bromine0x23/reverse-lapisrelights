@@ -55,7 +55,7 @@ namespace Jigbox.SceneTransition
         }
 
         // RVA: 0x1CB1800
-        public BaseSceneTransitionController CreateTransition(string prefabPath)
+        public BaseSceneTransitionController CreateTransition(string prefabPath = null)
         {
             if (string.IsNullOrEmpty(prefabPath)) prefabPath = DefaultTransitionPrefabPath;
             if (string.IsNullOrEmpty(prefabPath)) return null;

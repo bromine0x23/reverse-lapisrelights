@@ -14,7 +14,7 @@ using Oz.GameFramework.Runtime;
 namespace Oz.GameKit.Version
 {
     /// <summary>AssetBundle 包信息（清单中的一项）。</summary>
-    public class AssetBundleInfo : IPackageInfoKc, IPackageInfo, IAssetBundleInfo
+    [System.Serializable] public class AssetBundleInfo : IPackageInfoKc, IPackageInfo, IAssetBundleInfo
     {
         public int ID { get; set; }
         public string Name { get; set; }

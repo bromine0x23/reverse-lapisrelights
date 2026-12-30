@@ -10,9 +10,9 @@ using UnityEngine;
 
 public class VowelScriptObject : ScriptableObject
 {
-    public double FrameRate;
-    public List<VowelScriptObject.VowelClipInfo> ClipInfos;
-    public int[] ClipInfoPos;
+    [UnityEngine.SerializeField] public double FrameRate;
+    [UnityEngine.SerializeField] public List<VowelScriptObject.VowelClipInfo> ClipInfos;
+    [UnityEngine.SerializeField] public int[] ClipInfoPos;
     private LinkedList<VowelScriptObject.VowelClipInfo> linklist;
 
     // RVA: 0x2C76DE4

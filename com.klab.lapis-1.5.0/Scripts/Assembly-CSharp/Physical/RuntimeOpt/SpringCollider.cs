@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Physical.RuntimeOpt
 {
-    public class SpringCollider
+    [System.Serializable] public class SpringCollider
     {
         public bool isDestroyed;
         public string name;
@@ -13,7 +13,7 @@ namespace Physical.RuntimeOpt
         public Vector3 offset;
         public SpringCollider sibling;
         public bool debug;
-        private int siblingIndex;
+        [UnityEngine.SerializeField] private int siblingIndex;
         private Quaternion originRotaion;
 
         public int SiblingIndex

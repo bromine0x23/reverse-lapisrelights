@@ -213,10 +213,10 @@ namespace Jigbox.Components
             }
         }
 
-        public class InputBlocker
+        [System.Serializable] public class InputBlocker
         {
-            protected GameObject back;       // 0x10
-            protected GameObject transition; // 0x18
+            [UnityEngine.SerializeField] protected GameObject back;       // 0x10
+            [UnityEngine.SerializeField] protected GameObject transition; // 0x18
 
             // RVA: 0x1C1A01C
             public GameObject Back => back;

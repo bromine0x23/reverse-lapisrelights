@@ -532,7 +532,7 @@ namespace Jackpot
         }
 
         // RVA: 0x1766C50
-        public static void ShowToastMessage(string message, bool isLong = false)
+        public static void ShowToastMessage(string message, bool isLong)
         {
                         MainThreadDispatcher.Post(delegate
                         {
@@ -647,35 +647,12 @@ namespace Jackpot
 
         public class AndroidPlatformListener : AndroidJavaProxy
         {
-            public Action<string> OnLoadResemaraDetectionIdentifierComplete;
+            // add RVA: 0x17663A8 / remove RVA: 0x176A558
+            public event Action<string> OnLoadResemaraDetectionIdentifierComplete;
 
             public AndroidPlatformListener()
                 : base("com.klab.jackpot.Listener")
             {
-            }
-
-            public void add_OnLoadResemaraDetectionIdentifierComplete(Action<string> value)
-            {
-                Action<string> action;
-                Action<string> action2;
-                do
-                {
-                    action = OnLoadResemaraDetectionIdentifierComplete;
-                    action2 = (Action<string>)Delegate.Combine(action, value);
-                }
-                while (Interlocked.CompareExchange(ref OnLoadResemaraDetectionIdentifierComplete, action2, action) != action);
-            }
-
-            public void remove_OnLoadResemaraDetectionIdentifierComplete(Action<string> value)
-            {
-                Action<string> action;
-                Action<string> action2;
-                do
-                {
-                    action = OnLoadResemaraDetectionIdentifierComplete;
-                    action2 = (Action<string>)Delegate.Remove(action, value);
-                }
-                while (Interlocked.CompareExchange(ref OnLoadResemaraDetectionIdentifierComplete, action2, action) != action);
             }
 
             public void onReceived(string id, int kind)

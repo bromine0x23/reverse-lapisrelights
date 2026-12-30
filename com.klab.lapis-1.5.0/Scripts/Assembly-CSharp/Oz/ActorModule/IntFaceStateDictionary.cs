@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class IntFaceStateDictionary : SerializableDictionary<int, FaceState>
+    [System.Serializable] public class IntFaceStateDictionary : SerializableDictionary<int, FaceState>
     {
 
         // RVA: 0x13F22B0

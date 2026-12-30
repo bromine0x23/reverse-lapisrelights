@@ -91,7 +91,7 @@ public class RPCParser
     }
 
     // RVA: 0x153FAE0
-    public string formatRequest(string method, object idAction, List<object> param)
+    public string formatRequest(string method, object idAction, List<object> param = null)
     {
         Dictionary<string, object> dict = new Dictionary<string, object>();
         dict["jsonrpc"] = "2.0";
@@ -118,7 +118,7 @@ public class RPCParser
     }
 
     // RVA: 0x153F7F8
-    public string formatResponseError(object idAction, object data, Exception e)
+    public string formatResponseError(object idAction, IDictionary<string, object> data, Exception e)
     {
         Dictionary<string, object> dict = new Dictionary<string, object>();
         dict["jsonrpc"] = "2.0";

@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class BlendWeight
+    [System.Serializable] public class BlendWeight
     {
         public BlendShapeHandle Handle;
         public float Weight;

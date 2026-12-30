@@ -109,9 +109,9 @@ namespace Jigbox.Components
         protected static readonly float DefaultFlickPermissiveTime; // 0x8
         protected static int VirtualFrameRate;                      // 0xC
 
-        protected float invalidMovement;     // 0x34
-        protected float invalidAcceleration; // 0x38
-        protected float flickPermissiveTime; // 0x3C
+        [UnityEngine.SerializeField] protected float invalidMovement;     // 0x34
+        [UnityEngine.SerializeField] protected float invalidAcceleration; // 0x38
+        [UnityEngine.SerializeField] protected float flickPermissiveTime; // 0x3C
         protected float moveBeginTime;       // 0x40
 
         // RVA: 0x1E169A8 / 0x1E169B0
@@ -298,10 +298,10 @@ namespace Jigbox.Components
         protected static readonly float DefaultTolerance;                // 0x8
         protected static readonly float DefaultDoubleClickTolerance;     // 0xC
 
-        protected float longPressTime;            // 0x34
-        protected float doubleClickPermissiveTime; // 0x38
-        protected float tolerance;                // 0x3C
-        protected float doubleClickTolerance;     // 0x40
+        [UnityEngine.SerializeField] protected float longPressTime;            // 0x34
+        [UnityEngine.SerializeField] protected float doubleClickPermissiveTime; // 0x38
+        [UnityEngine.SerializeField] protected float tolerance;                // 0x3C
+        [UnityEngine.SerializeField] protected float doubleClickTolerance;     // 0x40
         protected float pressBeginTime;           // 0x44
         protected List<float> doubleClickBeginTimes;      // 0x48
         protected List<Vector2> doubleClickBeginPositions; // 0x50
@@ -531,7 +531,7 @@ namespace Jigbox.Components
                 : base(callback) { }
         }
 
-        protected float invalidMovement; // 0x34
+        [UnityEngine.SerializeField] protected float invalidMovement; // 0x34
 
         // RVA: 0x1913384 / 0x191338C
         public float InvalidMovement { get => invalidMovement; set => invalidMovement = value; }

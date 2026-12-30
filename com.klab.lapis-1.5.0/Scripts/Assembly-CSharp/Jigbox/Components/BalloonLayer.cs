@@ -4,8 +4,8 @@ namespace Jigbox.Components
 {
     public class BalloonLayer : MonoBehaviour
     {
-        private bool destroyOnClose;                              // 0x18
-        private GameObject inputBlocker;                          // 0x20
+        [UnityEngine.SerializeField] private bool destroyOnClose;                              // 0x18
+        [UnityEngine.SerializeField] private GameObject inputBlocker;                          // 0x20
         private IBalloonLayerProperty balloonLayerProperty;       // 0x28
 
         // RVA: 0x22AE058 / 0x22AE060

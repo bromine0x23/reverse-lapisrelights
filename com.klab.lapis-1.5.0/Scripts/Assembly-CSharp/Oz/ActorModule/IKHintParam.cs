@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public struct IKHintParam
+    [System.Serializable] public struct IKHintParam
     {
         public AvatarIKHint iKHint;
         public Vector3 position;

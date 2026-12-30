@@ -38,7 +38,7 @@ namespace AK.Wwise
         }
 
         // RVA: 0x16295D8
-        public void LoadAsync(AkCallbackManager.BankCallback callback)
+        public void LoadAsync(AkCallbackManager.BankCallback callback = null)
         {
             if (IsValid())   // 0x1629620
             {

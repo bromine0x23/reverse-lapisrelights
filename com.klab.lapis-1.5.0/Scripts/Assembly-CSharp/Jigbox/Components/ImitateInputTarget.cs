@@ -101,7 +101,7 @@ namespace Jigbox.Components
     public sealed class ImitateInputTargetManager : MonoBehaviour
     {
         private static ImitateInputTargetManager instance; // 0x0
-        private Dictionary<GameObject, ImitateInputTarget> targets; // 0x18
+        [UnityEngine.SerializeField] private Dictionary<GameObject, ImitateInputTarget> targets; // 0x18
 
         // RVA: 0x1E1F500
         public static ImitateInputTargetManager Instance

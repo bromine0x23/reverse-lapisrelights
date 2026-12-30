@@ -22,7 +22,7 @@ public class PointCloudGesture : DiscreteGesture
 
 public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
 {
-    public struct Point
+    [System.Serializable] public struct Point
     {
         public int StrokeId;
         public Vector2 Position;
@@ -42,7 +42,7 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
         }
     }
 
-    public class NormalizedTemplate
+    private class NormalizedTemplate
     {
         public PointCloudGestureTemplate Source;          // 0x10
         public List<Point> Points;                        // 0x18
@@ -51,7 +51,7 @@ public class PointCloudRegognizer : DiscreteGestureRecognizer<PointCloudGesture>
         public NormalizedTemplate() { }
     }
 
-    public class GestureNormalizer
+    private class GestureNormalizer
     {
         private List<Point> normalizedPoints;   // 0x10
         private List<Point> pointBuffer;        // 0x18

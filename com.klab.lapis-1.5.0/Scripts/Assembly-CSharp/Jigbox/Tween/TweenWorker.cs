@@ -21,8 +21,7 @@ namespace Jigbox.Tween
             {
                 if (instance == null)
                 {
-                    var go = new GameObject("TweenWorker");
-                    UnityEngine.Object.DontDestroyOnLoad(go);
+                    var go = new GameObject(typeof(TweenWorker).Name);
                     instance = go.AddComponent<TweenWorker>();
                 }
                 return instance;
@@ -38,14 +37,13 @@ namespace Jigbox.Tween
         // RVA: 0x1ECC2B4 / 0x1ECC304
         public static Action<IMovement, Exception> TweenUpdateExceptionCallback
         {
-            get => tweenUpdateExceptionCallback;
+            protected get => tweenUpdateExceptionCallback;
             set => tweenUpdateExceptionCallback = value;
         }
 
         // RVA: 0x1ECC358
         public static void Add(IMovement movement)
         {
-            if (movement == null) return;
             var worker = Instance;
             if (iteratingOnUpdate) worker.movementsToBeAdded.Add(movement);
             else worker.movements.Add(movement);
@@ -94,13 +92,14 @@ namespace Jigbox.Tween
         {
             if (instance == null) return;
             UnityEngine.Object.Destroy(instance.gameObject);
+            instance.ClearTweens();
             instance = null;
         }
 
         // RVA: 0x1ECD3A4
         public static void SetDontDestroy()
         {
-            if (instance != null) UnityEngine.Object.DontDestroyOnLoad(instance.gameObject);
+            UnityEngine.Object.DontDestroyOnLoad(Instance);
         }
 
         // RVA: 0x1ECD314
@@ -115,32 +114,32 @@ namespace Jigbox.Tween
         protected virtual void Update()
         {
             iteratingOnUpdate = true;
-            float deltaTime = Time.deltaTime;
             foreach (var movement in movements)
             {
                 try
                 {
-                    movement.Update(deltaTime);
+                    movement.Update(movement.FollowTimeScale ? Time.deltaTime : Time.unscaledDeltaTime);
                 }
                 catch (Exception exception)
                 {
                     tweenUpdateExceptionCallback?.Invoke(movement, exception);
                 }
-                if (movement.State == TweenState.Done) movementsToBeRemoved.Add(movement);
             }
-            iteratingOnUpdate = false;
 
-            foreach (var movement in movementsToBeAdded) movements.Add(movement);
-            movementsToBeAdded.Clear();
+            foreach (var movement in movements)
+                if (movement.State == TweenState.Done) movementsToBeRemoved.Add(movement);
             foreach (var movement in movementsToBeRemoved) movements.Remove(movement);
             movementsToBeRemoved.Clear();
+            foreach (var movement in movementsToBeAdded) movements.Add(movement);
+            movementsToBeAdded.Clear();
+            iteratingOnUpdate = false;
         }
 
         // RVA: 0x1ECDA84
         protected virtual void OnDestroy()
         {
-            instance = null;
             ClearTweens();
+            instance = null;
         }
 
         // RVA: 0x1ECDAE4

@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class BlendShapeHandle
+    [System.Serializable] public class BlendShapeHandle
     {
         public string ShapeName;
         public int ShapeIndex;

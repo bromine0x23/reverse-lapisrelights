@@ -18,7 +18,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class StringSpringColliderDictionary : SerializableDictionary<string, SpringCollider>
+    [System.Serializable] public class StringSpringColliderDictionary : SerializableDictionary<string, SpringCollider>
     {
 
         // RVA: 0x13F6744

@@ -6,7 +6,7 @@
 
 namespace Oz.Framework.TimerModule
 {
-    public enum eTimerType
+    internal enum eTimerType
     {
         ScaleTime = 0,
         UnscaleTime = 1,

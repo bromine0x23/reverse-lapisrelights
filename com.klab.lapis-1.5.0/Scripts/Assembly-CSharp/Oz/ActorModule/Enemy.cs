@@ -13,12 +13,13 @@ namespace Oz.ActorModule
 {
     public class Enemy : MonoBehaviour, IMaterialPropertyBlockModifier, ITimelineBinding
     {
-        [field: SerializeField]
-        public ModelSystem ModelSystem { get; private set; }
-        [field: SerializeField]
-        public MotionSystem MotionSystem { get; private set; }
-        [field: SerializeField]
-        public GameObject Root { get; private set; }
+        [SerializeField] private ModelSystem m_ModelSystem; // 0x18
+        [SerializeField] private MotionSystem m_MotionSystem; // 0x20
+        [SerializeField] private GameObject m_Root; // 0x28
+
+        public ModelSystem ModelSystem => m_ModelSystem;
+        public MotionSystem MotionSystem => m_MotionSystem;
+        public GameObject Root => m_Root;
         public GameObject ModelRoot
         {
             get { return ModelSystem.Root; }
@@ -44,9 +45,9 @@ namespace Oz.ActorModule
             ScaleSettings scaleSettings,
             MotionController controller)
         {
-            Root = enemyRoot;
-            ModelSystem = new ModelSystem(enemyRoot.transform, modelPrefab, scaleSettings);
-            MotionSystem = new MotionSystem(ModelSystem, controller);
+            m_Root = enemyRoot;
+            m_ModelSystem = new ModelSystem(enemyRoot.transform, modelPrefab, scaleSettings);
+            m_MotionSystem = new MotionSystem(ModelSystem, controller);
         }
 
         // RVA: 0x16B0C6C

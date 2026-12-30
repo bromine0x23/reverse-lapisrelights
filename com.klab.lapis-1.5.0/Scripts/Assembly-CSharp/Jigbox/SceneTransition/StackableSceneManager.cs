@@ -24,7 +24,7 @@ namespace Jigbox.SceneTransition
         public int StackCount => sceneStack.Count;
 
         // RVA: 0x180DDF0
-        public override bool CloseModalScene(string transitionResourcePath)
+        public override bool CloseModalScene(string transitionResourcePath = null)
         {
             if (!base.CloseModalScene(transitionResourcePath)) return false;
             var controller = modalSceneStack.Peek().SceneController as StackableBaseSceneController;
@@ -33,7 +33,7 @@ namespace Jigbox.SceneTransition
         }
 
         // RVA: 0x180DEFC
-        public override bool CloseModalSceneAll(string transitionResourcePath)
+        public override bool CloseModalSceneAll(string transitionResourcePath = null)
         {
             bool result = base.CloseModalSceneAll(transitionResourcePath);
             if (!result) return false;
@@ -53,11 +53,11 @@ namespace Jigbox.SceneTransition
         }
 
         // RVA: 0x180E1BC
-        public virtual bool BackScene(string sceneName, object data, string transitionResourcePath)
+        public virtual bool BackScene(string sceneName = null, object data = null, string transitionResourcePath = null)
             => BackScene(sceneName, data, transitionResourcePath, true);
 
         // RVA: 0x180E1D0
-        public virtual bool BackLastScene(string sceneName, object data, string transitionResourcePath)
+        public virtual bool BackLastScene(string sceneName, object data = null, string transitionResourcePath = null)
         {
             if (string.IsNullOrEmpty(sceneName)) return false;
             return BackScene(sceneName, data, transitionResourcePath, false);

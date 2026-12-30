@@ -6,7 +6,7 @@ namespace Jigbox.Components
 {
     public class TileViewHorizontal : TileViewBase
     {
-        private TileModelHorizontal tile; // 0x98
+        [UnityEngine.SerializeField] private TileModelHorizontal tile; // 0x98
 
         // RVA: 0x1922DFC
         protected override ITilingLayout Model => tile;

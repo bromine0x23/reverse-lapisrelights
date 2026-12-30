@@ -17,12 +17,12 @@ namespace Jigbox.Components
         protected static readonly Vector2 cellPivot;  // 0x0
         protected static readonly int interpolation;  // 0x8
 
-        private ScrollRect scrollRect;                                                    // 0x18
+        [UnityEngine.SerializeField] private ScrollRect scrollRect;                                                    // 0x18
         private RectTransform viewport;                                                   // 0x20
         private RectTransform content;                                                    // 0x28
         [SerializeField] private Padding padding;                                         // 0x30
-        protected DelegatableList onUpdateCellDelegates = new DelegatableList();          // 0x40
-        protected DelegatableList onUpdateCellSizeDelegates = new DelegatableList();      // 0x48
+        [UnityEngine.SerializeField] protected DelegatableList onUpdateCellDelegates = new DelegatableList();          // 0x40
+        [UnityEngine.SerializeField] protected DelegatableList onUpdateCellSizeDelegates = new DelegatableList();      // 0x48
         private VariableListCellInfoModel model = new VariableListCellInfoModel();        // 0x50
         private Dictionary<int, VariableListCellPool> cellPools = new Dictionary<int, VariableListCellPool>(); // 0x58
         private HashSet<VariableListCell> visibleCellHashSet = new HashSet<VariableListCell>(); // 0x60

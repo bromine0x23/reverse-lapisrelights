@@ -18,7 +18,13 @@ public class UINumberFlip : MonoBehaviour
         public string strText;      // 0x20
 
         // RVA: 0x17308D0
-        public NumberInfo() { }
+        public NumberInfo()
+        {
+            idx = 0;
+            startTime = 0f;
+            endTime = 0f;
+            strText = "";
+        }
     }
 
     public float duration;          // 0x18
@@ -99,5 +105,9 @@ public class UINumberFlip : MonoBehaviour
     }
 
     // RVA: 0x1730934
-    public UINumberFlip() : base() { }
+    public UINumberFlip() : base()
+    {
+        duration = 1f;
+        startInterval = 0.2f;
+    }
 }

@@ -37,6 +37,7 @@ namespace Jackpot.Social.GameService
         // RVA: 0x16B615C
         public ReportingAchievement(string achievementId)
         {
+            AchievementId = achievementId;
         }
 
         // RVA: 0x16B6188

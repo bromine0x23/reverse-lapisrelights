@@ -14,6 +14,7 @@ namespace Jigbox.Components
         {
             scaleTween.Begin = 0f;
             scaleTween.Final = 1f;
+            scaleTween.RemoveAllOnComplete();
             scaleTween.OnComplete(OnCompleteOpen);
             NotifyOnBeginOpen();
             scaleTween.Start();
@@ -24,6 +25,7 @@ namespace Jigbox.Components
         {
             scaleTween.Begin = 1f;
             scaleTween.Final = 0f;
+            scaleTween.RemoveAllOnComplete();
             scaleTween.OnComplete(OnCompleteClose);
             NotifyOnBeginClose();
             scaleTween.Start();

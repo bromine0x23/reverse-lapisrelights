@@ -33,6 +33,7 @@ namespace Jackpot.Network
         private const string ContentTypeKey = "Content-Type";
         private Encoding encoding;
         private Dictionary<string, string> headers;
+        private WebProxy proxy; // 0x20
         private bool proxySet;
         private static readonly ILogger logger;
         public DownloadProgressChangedEventHandler DownloadProgressChanged;
@@ -40,9 +41,6 @@ namespace Jackpot.Network
         public UploadProgressChangedEventHandler UploadProgressChanged;
         public UploadDataCompletedEventHandler UploadDataCompleted;
         public AsyncCompletedEventHandler DownloadFileCompleted;
-        private HTTPRequest request;
-        private bool completed;
-        protected HTTPClient.RequestType requestType;
         public abstract void DownloadDataAsync(Uri address, object userToken);
         public abstract void UploadDataAsync(Uri address, string method, byte[] data, object userToken);
         public abstract void DownloadFileAsync(Uri address, string fileName, object userToken);
@@ -57,13 +55,22 @@ namespace Jackpot.Network
             // RVA: 0x1E91D58
             set
             {
-                encoding = value;
+                encoding = value ?? throw new ArgumentNullException();
             }
         }
-        private WebProxy Proxy { get; set; }
+        private WebProxy Proxy
+        {
+            // RVA: 0x1E91DDC
+            get => proxySet ? proxy : null;
+            // RVA: 0x1E91DF4
+            set { proxy = value; proxySet = true; }
+        }
         private Dictionary<string, string> ResponseHeaders { get { return Response.Headers; } }
-        protected string ProxyHost { get; }
-        protected int ProxyPort { get; }
+        // RVA: 0x1E92034
+        protected string ProxyHost => Proxy == null || string.IsNullOrEmpty(Proxy.Address.Host)
+            ? string.Empty : Proxy.Address.Host;
+        // RVA: 0x1E920D8
+        protected int ProxyPort => Proxy == null ? 0 : Proxy.Address.Port;
         protected string ContentsType { get { return (request != null) ? request.GetHeader("Content-Type") : string.Empty; } }
         protected int TimeoutMillisec { get { return (int)(((request != null) ? request.Timeout : Config.Timeout) * 1000f); } }
         protected int MaxTimeoutMillisec { get { return (int)(Config.MaxTimeout * 1000f); } }
@@ -72,7 +79,7 @@ namespace Jackpot.Network
             // RVA: 0x1E9228C
             get
             {
-                return completed;
+                return completed || Error != null || Result != null;
             }
         }
         public Exception Error { get; private set; }
@@ -88,6 +95,9 @@ namespace Jackpot.Network
         public HTTPResponse Response { get; set; }
         public HTTPProgress RequestProgress { get; private set; }
         private byte[] Result { get; set; }
+        private HTTPRequest request;
+        private bool completed;
+        protected HTTPClient.RequestType requestType;
 
         // RVA: 0x1E9230C
         public HTTPClient(HTTPRequest request)
@@ -101,10 +111,9 @@ namespace Jackpot.Network
             UploadProgressChanged += OnUploadProgressChanged;
             DownloadFileCompleted += OnDownloadFileCompleted;
             Result = null;
-            if (request != null && request.Proxy != null)
+            if (request.Proxy != null)
             {
                 Proxy = request.Proxy;
-                proxySet = true;
             }
         }
 

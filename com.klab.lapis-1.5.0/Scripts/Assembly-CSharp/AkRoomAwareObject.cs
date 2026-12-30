@@ -13,7 +13,7 @@ public class AkRoomAwareObject : MonoBehaviour
 {
     private static readonly Dictionary<Collider, AkRoomAwareObject> ColliderToRoomAwareObjectMap;   // 0x0
     public Collider m_Collider;                                            // 0x18
-    internal readonly AkRoom.PriorityList roomPriorityList;                // 0x20
+    private readonly AkRoom.PriorityList roomPriorityList;                // 0x20
 
     // RVA: 0x159EDD4
     public static AkRoomAwareObject GetAkRoomAwareObjectFromCollider(Collider collider)

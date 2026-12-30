@@ -13,7 +13,7 @@ public struct ApplySpringBoneEditorJob : UnityEngine.Jobs.IJobParallelForTransfo
     [ReadOnly] public NativeArray<SpringBoneTransformBuffer> BoneTransforms;   // 0x0
 
     // RVA: 0x1CC1918 (Slot: 4)
-    public void Execute(int index, TransformAccess transform)
+    void UnityEngine.Jobs.IJobParallelForTransform.Execute(int index, TransformAccess transform)
     {
         transform.rotation = BoneTransforms[index].Rotation;   // 0x1CC1938
     }

@@ -92,6 +92,16 @@ namespace SeanLib.Core.Event
             }
         }
 
+        // RVA: 0x1E45AC0
+        public string DebugString()
+        {
+            var builder = new StringBuilder().Append(GetType().Name).Append(":");
+            if (handler != null)
+                foreach (var listener in handler.GetInvocationList())
+                    builder.Append(listener.Method.Name).Append("|");
+            return builder.ToString();
+        }
+
         public Signal()
         {
         }
@@ -122,6 +132,16 @@ namespace SeanLib.Core.Event
             {
                 handler(arg, arg2, arg3);
             }
+        }
+
+        // RVA: 0x1E460A8
+        public string DebugString()
+        {
+            var builder = new StringBuilder().Append(GetType().Name).Append(":");
+            if (handler != null)
+                foreach (var listener in handler.GetInvocationList())
+                    builder.Append(listener.Method.Name).Append("|");
+            return builder.ToString();
         }
 
         public Signal()

@@ -7,19 +7,21 @@
 
 using UnityEngine;
 
+[System.Serializable]
 public class ScaleData
 {
-    public string BoneName { get; private set; }
-    public Vector3 Scale { get; private set; }
+    [UnityEngine.SerializeField] private string m_BoneName; // 0x10
+    [UnityEngine.SerializeField] private Vector3 m_Scale; // 0x18
+
+    public string BoneName => m_BoneName;
+    public Vector3 Scale => m_Scale;
 
     // ActorModule 还原代码沿用字段名，这里提供只读别名。
-    public string m_BoneName { get { return BoneName; } }
-    public Vector3 m_Scale { get { return Scale; } }
 
     // RVA: 0x1B77204
     public ScaleData()
     {
-        BoneName = string.Empty;
-        Scale = Vector3.one;
+        m_BoneName = string.Empty;
+        m_Scale = Vector3.one;
     }
 }

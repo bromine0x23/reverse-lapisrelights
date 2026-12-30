@@ -5,11 +5,11 @@ namespace Jigbox.Components
 {
     public class VirtualCollectionHeaderFooter : MonoBehaviour
     {
-        protected VirtualCollectionHeaderProxy headerProxy; // 0x18
-        protected VirtualCollectionFooterProxy footerProxy; // 0x20
-        protected Padding headerPadding;                    // 0x28
-        protected Padding footerPadding;                    // 0x38
-        protected RectTransform contentTrans;               // 0x48
+        [UnityEngine.SerializeField] protected VirtualCollectionHeaderProxy headerProxy; // 0x18
+        [UnityEngine.SerializeField] protected VirtualCollectionFooterProxy footerProxy; // 0x20
+        [UnityEngine.SerializeField] protected Padding headerPadding;                    // 0x28
+        [UnityEngine.SerializeField] protected Padding footerPadding;                    // 0x38
+        [UnityEngine.SerializeField] protected RectTransform contentTrans;               // 0x48
 
         // RVA: 0x1CA6F18 / 0x1CA6F24
         public Padding HeaderPadding { get => headerPadding; set => headerPadding = value; }
@@ -80,6 +80,10 @@ namespace Jigbox.Components
         public virtual void RemoveFooter() => footerProxy.Remove();
 
         // RVA: 0x1CA7348
-        public VirtualCollectionHeaderFooter() { }
+        public VirtualCollectionHeaderFooter()
+        {
+            headerProxy = new VirtualCollectionHeaderProxy();
+            footerProxy = new VirtualCollectionFooterProxy();
+        }
     }
 }

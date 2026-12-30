@@ -23,7 +23,10 @@ public class ScenarioControlClip : Oz.Timeline.ScenarioClip
         public bool Active;                // 0x18
 
         // RVA: 0x1B7B128
-        public Controls() { }
+        public Controls()
+        {
+            Reference = new SceneReference();
+        }
     }
 
     public SceneReference PlayTimeLine;              // 0x38
@@ -53,10 +56,14 @@ public class ScenarioControlClip : Oz.Timeline.ScenarioClip
     }
 
     // RVA: 0x1B7B098
-    public ScenarioControlClip() : base() { }
+    public ScenarioControlClip() : base()
+    {
+        ApplyOnPlay = new List<Controls>();
+        ApplyOnPause = new List<Controls>();
+    }
 }
 
-public class ScenarioControlBehaviour : TimeLine.Behaviour
+public class ScenarioControlBehaviour : Oz.Timeline.ScenarioBehaviour
 {
     // RVA: 0x1B7A70C
     private ScenarioControlClip clipData

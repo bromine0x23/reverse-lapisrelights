@@ -47,7 +47,7 @@ namespace Jigbox.VirtualPad
         OnDeactivate = 3,
     }
 
-    public class VirtualPadEventHandler : GestureEventHandler<VirtualPadEventType>
+    [System.Serializable] public class VirtualPadEventHandler : GestureEventHandler<VirtualPadEventType>
     {
         // RVA: 0x1ED48B8
         public VirtualPadEventHandler(VirtualPadEventType type) : base(type) { }

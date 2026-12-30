@@ -10,6 +10,9 @@ namespace VLB
 {
 public static class Noise3D
 {
+	// RVA: 0x2C6B540
+	static Noise3D() { }
+
 	private static bool ms_IsSupportedChecked;
 	private static bool ms_IsSupported;
 	private static Texture3D ms_NoiseTexture;

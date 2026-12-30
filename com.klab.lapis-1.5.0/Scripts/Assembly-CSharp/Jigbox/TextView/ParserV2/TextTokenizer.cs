@@ -113,7 +113,7 @@ namespace Jigbox.TextView.ParserV2
         // RVA: 0x168122C
         public static Enumerator GetTokens()
         {
-            enumerator.currentIndex = -1;
+            enumerator.Reset();
             return enumerator;
         }
 
@@ -272,7 +272,7 @@ namespace Jigbox.TextView.ParserV2
         public sealed class Enumerator : IEnumerator<Token>, IEnumerable
         {
             private List<Token> tokens;
-            internal int currentIndex;   // 外层 TextTokenizer.GetTokens 需要直接赋值
+            private int currentIndex;
             private Token current;
 
             public Token Current

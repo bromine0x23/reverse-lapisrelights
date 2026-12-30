@@ -6,10 +6,10 @@
 
 using System.Collections.Generic;
 
-public class DialogLipsync
+[System.Serializable] public class DialogLipsync
 {
-    public string PlayVoice;
-    public List<LipSync.LipsyncData> data;
+    [UnityEngine.SerializeField] public string PlayVoice;
+    [UnityEngine.SerializeField] public List<LipSync.LipsyncData> data;
 
     // RVA: 0x1743DBC
     public DialogLipsync()

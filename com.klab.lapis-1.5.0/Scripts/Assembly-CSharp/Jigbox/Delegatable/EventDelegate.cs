@@ -28,7 +28,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B257E0
-        protected EventDelegate(Callback eventDelegate)
+        public EventDelegate(Callback eventDelegate)
         {
             this.eventDelegate = eventDelegate;
         }
@@ -77,7 +77,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B271F8
-        protected EventDelegate(Callback eventDelegate)
+        public EventDelegate(Callback eventDelegate)
         {
             this.eventDelegate = eventDelegate;
         }
@@ -131,7 +131,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B279D4
-        protected EventDelegate(Callback eventDelegate)
+        public EventDelegate(Callback eventDelegate)
         {
             this.eventDelegate = eventDelegate;
         }

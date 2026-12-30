@@ -11,7 +11,7 @@ namespace UnityEngine.UI
 {
     public class UITextLetterSpacing : BaseMeshEffect
     {
-        private float m_spacing; // 0x20
+        [UnityEngine.SerializeField] private float m_spacing; // 0x20
 
         // RVA: 0x1EE5C34
         protected UITextLetterSpacing() { }

@@ -107,7 +107,7 @@ public class ToLuaModule : Module
     }
 
     // RVA: 0x145322C
-    public void Call(string functionName, string TableName)
+    public void Call(string functionName, string TableName = null)
     {
         ToLuaAPI API;
         LuaFunction func = GetFunction(functionName, out API, TableName);
@@ -325,8 +325,8 @@ public class ToLuaModule : Module
     {
         public string TableName;
         public List<string> FunctionName;
-        public LuaTable table;
-        public Dictionary<string, LuaFunction> functions;
+        [System.NonSerialized] public LuaTable table;
+        [System.NonSerialized] public Dictionary<string, LuaFunction> functions;
 
         // RVA: 0x1452AC0
         public void Require(LuaState state)

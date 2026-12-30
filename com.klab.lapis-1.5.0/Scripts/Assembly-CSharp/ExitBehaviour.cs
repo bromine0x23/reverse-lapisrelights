@@ -11,7 +11,7 @@ using TimeLine;
 
 public class ExitBehaviour : ScenarioBehaviour
 {
-    public ExitClip clipData
+    private ExitClip clipData
     {
         // RVA: 0x174EDA8
         get { return context.clip as ExitClip; }

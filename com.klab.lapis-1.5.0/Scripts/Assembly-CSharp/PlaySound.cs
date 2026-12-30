@@ -15,6 +15,7 @@ public class PlaySound : MonoBehaviour
     // RVA: 0x1535E0C
     private void Start()
     {
+        LoadBanks();
     }
 
     // RVA: 0x1535E10
@@ -31,5 +32,8 @@ public class PlaySound : MonoBehaviour
     }
 
     // RVA: 0x1535F34
-    public PlaySound() : base() { }
+    public PlaySound()
+    {
+        Banks = new List<string>();
+    }
 }

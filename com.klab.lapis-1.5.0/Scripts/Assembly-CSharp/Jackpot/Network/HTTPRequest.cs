@@ -29,10 +29,6 @@ namespace Jackpot.Network
 
         public delegate void ProgressDelegate(HTTPRequest sender, HTTPProgress progress);
 
-        private Dictionary<string, string> headers;
-        private Dictionary<string, List<string>> body;
-        private IMemory attributes;
-        private byte[] rawBody;
         public Uri Uri { get; protected set; }
         public HTTPMethod Method { get; protected set; }
         public HTTPRequestType Type { get; protected set; }
@@ -43,11 +39,20 @@ namespace Jackpot.Network
         public bool Sync { get; set; }
         public bool Stub { get; set; }
         public WebProxy Proxy { get; set; }
-        public float Timeout { get; set; }
-        public int RetryCount { get; set; }
-        public float ProgressInterval { get; set; }
-        public int BundleVersion { get; set; }
         public string FileName { get; set; }
+        private float timeout; // 0x58
+        private int retryCount; // 0x5C
+        private float progressInterval; // 0x60
+        private int bundleVersion; // 0x64
+        private Dictionary<string, string> headers;
+        private Dictionary<string, List<string>> body;
+        private IMemory attributes;
+        private byte[] rawBody;
+
+        public float Timeout { get => timeout; set => timeout = value; }
+        public int RetryCount { get => retryCount; set => retryCount = value; }
+        public float ProgressInterval { get => progressInterval; set => progressInterval = value; }
+        public int BundleVersion { get => bundleVersion; set => bundleVersion = value; }
 
         // RVA: 0x1E90ED0
         public HTTPRequest(string url, HTTPMethod method = HTTPMethod.Get, HTTPRequestType type = 0)

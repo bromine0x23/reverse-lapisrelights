@@ -11,7 +11,7 @@ namespace Physical.EditorDebug
         public Vector3 offset;
         public SpringCollider sibling;
         public bool debug;
-        private int siblingIndex;
+        [UnityEngine.SerializeField] private int siblingIndex;
         private Quaternion originRotaion;
         private SpringManager mgr;
 

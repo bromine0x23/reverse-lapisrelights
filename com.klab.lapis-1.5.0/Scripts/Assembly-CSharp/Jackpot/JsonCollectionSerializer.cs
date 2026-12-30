@@ -17,6 +17,22 @@ using UnityEngine.UI;
 
 namespace Jackpot
 {
+    [Serializable]
+    public class JsonCollectionSerializer<T>
+    {
+        [SerializeField] private List<T> target;
+
+        // RVA: 0x221BED0
+        public List<T> ToList() => target;
+
+        // RVA: 0x221BED8
+        public JsonCollectionSerializer(List<T> target)
+        {
+            this.target = target;
+        }
+    }
+
+    [Serializable]
     public class JsonCollectionSerializer<TKey, TValue> : ISerializationCallbackReceiver
     {
         [SerializeField]

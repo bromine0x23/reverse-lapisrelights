@@ -31,7 +31,7 @@ namespace Game
             {
             }
 
-            public virtual AsyncDuplexStreamingCall<CommonRequest, CommonResponse> BidiCall(Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual AsyncDuplexStreamingCall<CommonRequest, CommonResponse> BidiCall(Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return BidiCall(new CallOptions(headers, deadline, cancellationToken));
             }
@@ -41,7 +41,7 @@ namespace Game
                 return CallInvoker.AsyncDuplexStreamingCall(__Method_BidiCall, null, options);
             }
 
-            public virtual CommonResponse Call(CommonRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual CommonResponse Call(CommonRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return Call(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -51,7 +51,7 @@ namespace Game
                 return CallInvoker.BlockingUnaryCall(__Method_Call, null, options, request);
             }
 
-            public virtual AsyncUnaryCall<CommonResponse> CallAsync(CommonRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual AsyncUnaryCall<CommonResponse> CallAsync(CommonRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return CallAsync(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -61,7 +61,7 @@ namespace Game
                 return CallInvoker.AsyncUnaryCall(__Method_Call, null, options, request);
             }
 
-            public virtual AssetUrlsResponse GetAssetUrls(AssetUrlsRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual AssetUrlsResponse GetAssetUrls(AssetUrlsRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return GetAssetUrls(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -71,7 +71,7 @@ namespace Game
                 return CallInvoker.BlockingUnaryCall(__Method_GetAssetUrls, null, options, request);
             }
 
-            public virtual AsyncUnaryCall<AssetUrlsResponse> GetAssetUrlsAsync(AssetUrlsRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual AsyncUnaryCall<AssetUrlsResponse> GetAssetUrlsAsync(AssetUrlsRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return GetAssetUrlsAsync(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -81,7 +81,7 @@ namespace Game
                 return CallInvoker.AsyncUnaryCall(__Method_GetAssetUrls, null, options, request);
             }
 
-            public virtual VerManifestResponse GetVerManifest(VerManifestRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual VerManifestResponse GetVerManifest(VerManifestRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return GetVerManifest(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -91,7 +91,7 @@ namespace Game
                 return CallInvoker.BlockingUnaryCall(__Method_GetVerManifest, null, options, request);
             }
 
-            public virtual AsyncUnaryCall<VerManifestResponse> GetVerManifestAsync(VerManifestRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual AsyncUnaryCall<VerManifestResponse> GetVerManifestAsync(VerManifestRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return GetVerManifestAsync(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -101,7 +101,7 @@ namespace Game
                 return CallInvoker.AsyncUnaryCall(__Method_GetVerManifest, null, options, request);
             }
 
-            public virtual MaintenanceResponse GetMaintenance(MaintenanceRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual MaintenanceResponse GetMaintenance(MaintenanceRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return GetMaintenance(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -111,7 +111,7 @@ namespace Game
                 return CallInvoker.BlockingUnaryCall(__Method_GetMaintenance, null, options, request);
             }
 
-            public virtual AsyncUnaryCall<MaintenanceResponse> GetMaintenanceAsync(MaintenanceRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual AsyncUnaryCall<MaintenanceResponse> GetMaintenanceAsync(MaintenanceRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return GetMaintenanceAsync(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -121,7 +121,7 @@ namespace Game
                 return CallInvoker.AsyncUnaryCall(__Method_GetMaintenance, null, options, request);
             }
 
-            public virtual RefundUrlResponse GetRefundUrl(RefundUrlRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual RefundUrlResponse GetRefundUrl(RefundUrlRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return GetRefundUrl(request, new CallOptions(headers, deadline, cancellationToken));
             }
@@ -131,7 +131,7 @@ namespace Game
                 return CallInvoker.BlockingUnaryCall(__Method_GetRefundUrl, null, options, request);
             }
 
-            public virtual AsyncUnaryCall<RefundUrlResponse> GetRefundUrlAsync(RefundUrlRequest request, Metadata headers, Nullable<DateTime> deadline, CancellationToken cancellationToken)
+            public virtual AsyncUnaryCall<RefundUrlResponse> GetRefundUrlAsync(RefundUrlRequest request, Metadata headers = null, Nullable<DateTime> deadline = default, CancellationToken cancellationToken = default)
             {
                 return GetRefundUrlAsync(request, new CallOptions(headers, deadline, cancellationToken));
             }

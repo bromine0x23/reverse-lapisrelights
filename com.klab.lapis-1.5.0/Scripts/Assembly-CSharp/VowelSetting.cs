@@ -9,8 +9,9 @@ using UnityEngine;
 
 public class VowelSetting : ScriptableObject
 {
-    [field: SerializeField]
-    public List<VowelData> VowelData { get; set; }
+    [SerializeField] private List<VowelData> vowelData; // 0x18
+
+    public List<VowelData> VowelData { get => vowelData; set => vowelData = value; }
 
     // RVA: 0x2C77108
     public VowelSetting()

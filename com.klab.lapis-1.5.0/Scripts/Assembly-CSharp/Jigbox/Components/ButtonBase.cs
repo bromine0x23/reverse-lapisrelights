@@ -510,7 +510,7 @@ namespace Jigbox.Components
             pointerId = int.MinValue;
         }
 
-        public class EventEntry
+        [System.Serializable] public class EventEntry
         {
             [HideInInspector]
             [SerializeField]

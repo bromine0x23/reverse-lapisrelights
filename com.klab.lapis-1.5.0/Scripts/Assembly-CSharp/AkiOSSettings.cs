@@ -7,7 +7,6 @@
 using System;
 using UnityEngine;
 
-[Serializable]
 public class AkiOSSettings : AkWwiseInitializationSettings.PlatformSettings
 {
     // 对象初始化器在基类构造前执行（0x1CC0184–0x1CC0204）。

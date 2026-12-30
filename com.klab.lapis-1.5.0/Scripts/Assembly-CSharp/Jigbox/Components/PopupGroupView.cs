@@ -5,7 +5,7 @@ namespace Jigbox.Components
 {
     public class PopupGroupView : PopupView
     {
-        private IPopupViewSorter sorter; // 0x68
+        [UnityEngine.SerializeField] private IPopupViewSorter sorter; // 0x68
         private int backViewPopupCount;  // 0x70
         private string groupName;        // 0x78
 

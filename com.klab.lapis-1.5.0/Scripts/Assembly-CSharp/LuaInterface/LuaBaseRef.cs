@@ -12,7 +12,7 @@ namespace LuaInterface
     public abstract class LuaBaseRef : IDisposable
     {
         public string name;
-        public int reference;
+        protected int reference;
         protected LuaState luaState;
         protected ObjectTranslator translator;
         protected bool beDisposed;

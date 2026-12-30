@@ -10,7 +10,7 @@ namespace Jigbox.Components
 
         [SerializeField] protected ToggleSwitchTransitionBase transition; // 0x38
         [SerializeField] protected BasicButton button;                    // 0x40
-        [SerializeField] protected RectTransform rectTransform;           // 0x48
+        protected RectTransform rectTransform;           // 0x48
         protected bool isDragged;                                         // 0x50
         protected bool inputPointStatus;                                  // 0x51
         protected Vector3 beginDragPoint;                                 // 0x54

@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-internal static partial class AkSoundEnginePINVOKE
+internal partial class AkSoundEnginePINVOKE
 {
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_AkDurationCallbackInfo_SWIGUpcast(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_AkDynamicSequenceItemCallbackInfo_SWIGUpcast(IntPtr jarg1);

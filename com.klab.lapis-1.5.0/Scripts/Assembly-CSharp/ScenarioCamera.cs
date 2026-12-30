@@ -80,7 +80,7 @@ public class ScenarioCamera : Module, IScenarioEvent
     }
 
     // RVA: 0x1B7A264
-    public override void HandleEvent(object obj)
+    public override void HandleEvent(object obj = null)
     {
         UnPriority();
     }

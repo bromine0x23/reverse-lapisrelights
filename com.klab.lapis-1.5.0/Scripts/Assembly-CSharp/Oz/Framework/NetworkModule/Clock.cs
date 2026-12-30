@@ -83,12 +83,7 @@ namespace Oz.Framework.NetworkModule
         {
             float now = Time.realtimeSinceStartup;
 
-            long limit = responseTimestamp;
-            if (lowerLimit.HasValue)
-            {
-                limit = Math.Max(lowerLimit.Value, responseTimestamp);
-            }
-            lowerLimit = limit + 1;
+            SetLastTimestamp(responseTimestamp);
 
             if (!delta.HasValue)
             {
@@ -105,6 +100,20 @@ namespace Oz.Framework.NetworkModule
             {
                 delta = responseTimestamp * 0.001 - now;
             }
+        }
+
+        // RVA: 0x14051B8
+        public static void SetLastTimestamp(long lastTimestamp)
+        {
+            if (lowerLimit.HasValue) lastTimestamp = Math.Max(lowerLimit.Value, lastTimestamp);
+            lowerLimit = unchecked(lastTimestamp + 1);
+        }
+
+        // RVA: 0x140529C
+        public static void Reset()
+        {
+            delta = null;
+            lowerLimit = null;
         }
     }
 }

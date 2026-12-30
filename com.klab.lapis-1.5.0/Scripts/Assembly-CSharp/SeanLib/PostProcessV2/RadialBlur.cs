@@ -14,11 +14,12 @@ public class RadialBlur : PostEffectRender<RadialBlurSetting>
 // RVA: 0x17C2918
 		get
 		{
-			return default(bool);
+			return GlobleEnable && Setting.enable;
 		}
 // RVA: 0x17C29A0
 		set
 		{
+			Setting.enable = value;
 		}
 	}
 	public override Material Operation
@@ -26,12 +27,24 @@ public class RadialBlur : PostEffectRender<RadialBlurSetting>
 // RVA: 0x17C2A10
 		get
 		{
-			return null;
+			return Context.materialFactory.Get("Hidden/RadialBlur");
 		}
 	}
 // RVA: 0x17C2A74
 	public override void RenderImage()
 	{
+		if (Setting.Strength.value <= 0f)
+		{
+			Destination = Source;
+			return;
+		}
+		int samples = Setting.Quality == RadialBlurSetting.QualityPreset.Custom
+			? Setting.Samples.value : (int)Setting.Quality;
+		Operation.SetVector("_Center", Setting.Center);
+		Operation.SetVector("_Params", new Vector4(Setting.Strength.value, samples,
+			Setting.Sharpness.value * 0.01f, Setting.Darkness.value * 0.02f));
+		Context.command.Blit(Source.texture, Destination.texture, Operation, Setting.EnableVignette.value ? 1 : 0);
+		base.RenderImage();
 	}
 // RVA: 0x17C2D70
 	public RadialBlur()

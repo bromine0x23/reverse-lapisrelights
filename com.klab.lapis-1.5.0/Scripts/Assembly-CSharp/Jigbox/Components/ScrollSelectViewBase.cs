@@ -16,12 +16,12 @@ namespace Jigbox.Components
 
         protected static float DefaultVelocityToAdjustCoefficient; // 0x0
 
-        protected ScrollSelectViewTransition transition;                 // 0x80
-        protected ScrollSelectViewInputProxy inputProxy;                 // 0x88
-        protected RaycastValidator raycastValidator;                     // 0x90
-        protected DelegatableList onSelect;                              // 0x98
-        protected DelegatableList onDeselect;                            // 0xA0
-        protected DelegatableList onAdjustComplete;                      // 0xA8
+        [UnityEngine.SerializeField] protected ScrollSelectViewTransition transition;                 // 0x80
+        [UnityEngine.SerializeField] protected ScrollSelectViewInputProxy inputProxy;                 // 0x88
+        [UnityEngine.SerializeField] protected RaycastValidator raycastValidator;                     // 0x90
+        [UnityEngine.SerializeField] protected DelegatableList onSelect;                              // 0x98
+        [UnityEngine.SerializeField] protected DelegatableList onDeselect;                            // 0xA0
+        [UnityEngine.SerializeField] protected DelegatableList onAdjustComplete;                      // 0xA8
         protected Scrollbar cachedScrollBar;                             // 0xB0
         protected ScrollSelectViewScrollBarInputProxy scrollBarInputProxy; // 0xB8
 

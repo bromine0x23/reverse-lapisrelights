@@ -8,7 +8,7 @@ using UnityEngine;
 
 public class ActorStateMixer : TimeLine.Mixer
 {
-    public AnimatorOverrideController overrider;   // 0x30
+    [System.NonSerialized] public AnimatorOverrideController overrider;   // 0x30
 
     // RVA: 0x163BB4C
     public ActorStateMixer() : base() { }

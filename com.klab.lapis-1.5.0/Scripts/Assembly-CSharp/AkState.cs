@@ -91,5 +91,6 @@ public class AkState : AkDragDropTriggerHandler
     // RVA: 0x1CB60A8
     public AkState()
     {
+        data = new AK.Wwise.State();
     }
 }

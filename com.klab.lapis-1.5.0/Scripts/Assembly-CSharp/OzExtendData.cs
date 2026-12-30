@@ -5,7 +5,7 @@
 // =============================================================================
 
 /// <summary>SDK 扩展数据（角色、区服、支付等字段），供 JsonUtility 序列化。</summary>
-public class OzExtendData
+[System.Serializable] public class OzExtendData
 {
     public string roleId;
     public string roleName;

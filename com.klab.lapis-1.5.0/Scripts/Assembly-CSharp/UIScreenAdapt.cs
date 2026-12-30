@@ -40,5 +40,9 @@ public class UIScreenAdapt : MonoBehaviour
     }
 
     // RVA: 0x1736C64
-    public UIScreenAdapt() : base() { }
+    public UIScreenAdapt() : base()
+    {
+        screenBaseWidth = 1280f;
+        screenBaseHeight = 720f;
+    }
 }

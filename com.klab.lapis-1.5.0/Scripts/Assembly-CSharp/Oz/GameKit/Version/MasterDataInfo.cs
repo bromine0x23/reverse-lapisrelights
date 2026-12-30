@@ -15,7 +15,7 @@ namespace Oz.GameKit.Version
     /// 主数据库包信息（含 KlabVfs 三段密钥）。名称 "MASTERDATA" 表示主库，
     /// 其余名称视为语言库。
     /// </summary>
-    public class MasterDataInfo : IPackageInfoKc, IPackageInfo
+    [System.Serializable] public class MasterDataInfo : IPackageInfoKc, IPackageInfo
     {
         public static string MASTER_FILE_PATH;
 

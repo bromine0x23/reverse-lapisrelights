@@ -8,7 +8,7 @@ namespace Jigbox.Components
     {
         protected static readonly Vector2 CellAnchorMin; // 0x0
         protected static readonly Vector2 CellAnchorMax; // 0x8
-        private ScrollSelectModelVertical model = new ScrollSelectModelVertical(); // 0xC0
+        [UnityEngine.SerializeField] private ScrollSelectModelVertical model = new ScrollSelectModelVertical(); // 0xC0
 
         // RVA: 0x1911980
         protected override IScrollSelectLayout Model => model;

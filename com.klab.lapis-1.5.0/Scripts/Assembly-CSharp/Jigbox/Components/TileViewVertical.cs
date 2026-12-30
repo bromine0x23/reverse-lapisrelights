@@ -6,7 +6,7 @@ namespace Jigbox.Components
 {
     public class TileViewVertical : TileViewBase
     {
-        private TileModelVertical tile; // 0x98
+        [UnityEngine.SerializeField] private TileModelVertical tile; // 0x98
 
         // RVA: 0x1923C88
         protected override ITilingLayout Model => tile;

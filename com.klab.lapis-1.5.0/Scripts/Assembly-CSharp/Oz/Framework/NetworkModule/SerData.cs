@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Oz.Framework.NetworkModule
 {
     /// <summary>服务器列表响应（分区 → 服务器）。</summary>
-    public class SerData
+    [System.Serializable] public class SerData
     {
         [SerializeField]
         public int selfArea;

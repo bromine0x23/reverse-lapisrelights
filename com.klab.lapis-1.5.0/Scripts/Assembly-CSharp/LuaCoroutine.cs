@@ -177,7 +177,7 @@ public static class LuaCoroutine
     // RVA: 0x228677C
     private static IEnumerator CoWrap(LuaFunction func)
     {
-        if (func != null && func.reference >= 1)
+        if (func != null && func.GetReference() >= 1)
         {
             while (func.Invoke<bool>())
             {

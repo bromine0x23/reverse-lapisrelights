@@ -9,36 +9,38 @@ using UnityEngine;
 
 namespace Oz.Graphics
 {
+    [System.Serializable]
     public class ShadowSettings
     {
-        [field: SerializeField]
-        public float ShadowDistance { get; set; }
-        [field: SerializeField]
-        public bool UseGeometryShadow { get; private set; }
-        [field: SerializeField]
-        public bool ForceGeometryShadow { get; private set; }
-        [field: SerializeField]
-        public Mesh ShadowMesh { get; private set; }
-        [field: SerializeField]
-        public Material ShadowMaterial { get; private set; }
-        [field: SerializeField]
-        public bool UseRaycast { get; private set; }
-        [field: SerializeField]
-        public Transform RaycastOrigin { get; private set; }
-        [field: SerializeField]
-        public LayerMask CullingMask { get; private set; }
-        [field: SerializeField]
-        public float WorldHeight { get; private set; }
-        [field: SerializeField]
-        public float MaxHeight { get; private set; }
-        [field: SerializeField]
-        public Vector3 Rotation { get; private set; }
-        [field: SerializeField]
-        public AnimationCurve ScaleCurve { get; private set; }
-        [field: SerializeField]
-        public AnimationCurve OffsetCurve { get; private set; }
-        [field: SerializeField]
-        public AnimationCurve AlphaCurve { get; private set; }
+        [SerializeField] private float m_ShadowDistance; // 0x10
+        [SerializeField] private bool m_UseGeometryShadow; // 0x14
+        [SerializeField] private bool m_ForceGeometryShadow; // 0x15
+        [SerializeField] private Mesh m_ShadowMesh; // 0x18
+        [SerializeField] private Material m_ShadowMaterial; // 0x20
+        [SerializeField] private bool m_UseRaycast; // 0x28
+        [SerializeField] private Transform m_RaycastOrigin; // 0x30
+        [SerializeField] private LayerMask m_CullingMask; // 0x38
+        [SerializeField] private float m_WorldHeight; // 0x3C
+        [SerializeField] private float m_MaxHeight; // 0x40
+        [SerializeField] private Vector3 m_Rotation; // 0x44
+        [SerializeField] private AnimationCurve m_ScaleCurve; // 0x50
+        [SerializeField] private AnimationCurve m_OffsetCurve; // 0x58
+        [SerializeField] private AnimationCurve m_AlphaCurve; // 0x60
+
+        public float ShadowDistance { get => m_ShadowDistance; set => m_ShadowDistance = value; }
+        public bool UseGeometryShadow => m_UseGeometryShadow;
+        public bool ForceGeometryShadow => m_ForceGeometryShadow;
+        public Mesh ShadowMesh => m_ShadowMesh;
+        public Material ShadowMaterial => m_ShadowMaterial;
+        public bool UseRaycast => m_UseRaycast;
+        public Transform RaycastOrigin => m_RaycastOrigin;
+        public LayerMask CullingMask => m_CullingMask;
+        public float WorldHeight => m_WorldHeight;
+        public float MaxHeight => m_MaxHeight;
+        public Vector3 Rotation => m_Rotation;
+        public AnimationCurve ScaleCurve => m_ScaleCurve;
+        public AnimationCurve OffsetCurve => m_OffsetCurve;
+        public AnimationCurve AlphaCurve => m_AlphaCurve;
 
         // RVA: 0x13D5F14
         public void ApplyToScene()
@@ -56,12 +58,12 @@ namespace Oz.Graphics
         public ShadowSettings()
         {
             ShadowDistance = 15f;
-            UseGeometryShadow = true;
-            CullingMask = 0;
-            Rotation = Vector3.zero;
-            ScaleCurve = new AnimationCurve();
-            OffsetCurve = new AnimationCurve();
-            AlphaCurve = new AnimationCurve();
+            m_UseGeometryShadow = true;
+            m_CullingMask = 0;
+            m_Rotation = Vector3.zero;
+            m_ScaleCurve = new AnimationCurve();
+            m_OffsetCurve = new AnimationCurve();
+            m_AlphaCurve = new AnimationCurve();
         }
     }
 }

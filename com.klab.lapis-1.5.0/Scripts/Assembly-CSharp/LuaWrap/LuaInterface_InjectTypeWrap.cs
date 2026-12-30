@@ -24,13 +24,13 @@ public class LuaInterface_InjectTypeWrap
     }
 
     // RVA: 0x1F80B28
-    public static void Push(IntPtr L, InjectType arg)
+    private static void Push(IntPtr L, InjectType arg)
     {
         ToLua.Push(L, arg);
     }
 
     // RVA: 0x1F80BC0
-    public static bool CheckType(IntPtr L, int pos)
+    private static bool CheckType(IntPtr L, int pos)
     {
         return TypeChecker.CheckEnumType(typeof(InjectType), L, pos);
     }

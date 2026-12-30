@@ -9,10 +9,10 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
-    public class ExtraBone
+    [System.Serializable] public class ExtraBone
     {
-        private Transform m_Bone;
-        private int m_RefCount;
+        [UnityEngine.SerializeField] private Transform m_Bone;
+        [UnityEngine.SerializeField] private int m_RefCount;
 
         // RVA: 0x13F01E0
         public Transform Bone

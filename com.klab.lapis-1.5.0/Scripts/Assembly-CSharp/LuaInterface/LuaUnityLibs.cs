@@ -51,7 +51,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E8C0
-        public static void InitMathf(IntPtr L)
+        private static void InitMathf(IntPtr L)
         {
                         LuaDLL.lua_getglobal(L, "Mathf");
                         LuaDLL.lua_pushstring(L, "PerlinNoise");
@@ -61,7 +61,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190E9A8
-        public static void InitLayer(IntPtr L)
+        private static void InitLayer(IntPtr L)
         {
                         LuaDLL.tolua_createtable(L, "Layer");
 
@@ -99,7 +99,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x190EAC4
-        private static void SetOutMethods(IntPtr L, string table, LuaCSFunction getOutFunc)
+        private static void SetOutMethods(IntPtr L, string table, LuaCSFunction getOutFunc = null)
         {
                         LuaDLL.lua_getglobal(L, table);
                         IntPtr get = Marshal.GetFunctionPointerForDelegate(getOutFunc);

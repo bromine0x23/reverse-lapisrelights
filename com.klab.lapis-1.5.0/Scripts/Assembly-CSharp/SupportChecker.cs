@@ -11,7 +11,7 @@ using UnityEngine.XR.ARFoundation;
 
 public class SupportChecker : MonoBehaviour
 {
-    private ARSession m_Session;
+    [UnityEngine.SerializeField] private ARSession m_Session;
 
     public ARSession session
     {

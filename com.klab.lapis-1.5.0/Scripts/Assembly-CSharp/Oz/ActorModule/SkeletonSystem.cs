@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
-    public class SkeletonSystem : ModelSystem
+    [System.Serializable] public class SkeletonSystem : ModelSystem
     {
         [SerializeField]
         private Vector3 m_OriginHeadScale;
@@ -234,10 +234,10 @@ namespace Oz.ActorModule
                 return;
             }
 
-            breast.SetBlendShapeWeight(0, m_ScaleSettings.breastUp);
-            breast.SetBlendShapeWeight(1, m_ScaleSettings.breastDown);
-            breast.SetBlendShapeWeight(2, m_ScaleSettings.breastLarger);
-            breast.SetBlendShapeWeight(3, m_ScaleSettings.breastSmall);
+            breast.SetBlendShapeWeight(0, m_ScaleSettings.BreastUp);
+            breast.SetBlendShapeWeight(1, m_ScaleSettings.BreastDown);
+            breast.SetBlendShapeWeight(2, m_ScaleSettings.BreastLarger);
+            breast.SetBlendShapeWeight(3, m_ScaleSettings.BreastSmall);
         }
 
         // RVA: 0x13F5DE0

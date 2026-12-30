@@ -86,5 +86,9 @@ public class CinemachineBrainControll : CinemachineExtension
     }
 
     // RVA: 0x20F1800
-    public CinemachineBrainControll() : base() { }
+    public CinemachineBrainControll() : base()
+    {
+        ratioScaleRange = new RangeFloat(0.3f, 2f);
+        ratio = 0.8f;
+    }
 }

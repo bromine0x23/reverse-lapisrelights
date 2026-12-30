@@ -18,7 +18,9 @@ public class ItemPool
 	private List<LoopListViewItem2> mTmpPooledItemList = new List<LoopListViewItem2>();
 	private List<LoopListViewItem2> mPooledItemList = new List<LoopListViewItem2>();
 	// RVA: 0x1D7788C
-	private static int mCurItemIdCount = 0;
+	private static int mCurItemIdCount;
+	// RVA: 0x1D7788C
+	static ItemPool() { }
 	private RectTransform mItemParent;
 // RVA: 0x1D771A0
 	public ItemPool()

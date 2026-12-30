@@ -19,6 +19,7 @@ namespace SeanLib.Core
         // RVA: 0x1951604
         public ModuleConfig()
         {
+            RefrencesModule = new List<string>();
         }
 
         // RVA: -1（常量，无方法）

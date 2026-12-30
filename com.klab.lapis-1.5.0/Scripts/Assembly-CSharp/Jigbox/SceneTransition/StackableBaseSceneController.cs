@@ -4,8 +4,8 @@ namespace Jigbox.SceneTransition
 {
     public class StackableBaseSceneController : BaseSceneController
     {
-        protected string backTargetSceneName = string.Empty; // 0x28
-        protected bool autoRemoveStack;                      // 0x30
+        [UnityEngine.SerializeField] protected string backTargetSceneName = string.Empty; // 0x28
+        [UnityEngine.SerializeField] protected bool autoRemoveStack;                      // 0x30
 
         // RVA: 0x180D8E8 / 0x180D8F0
         public bool AutoRemoveStack { get => autoRemoveStack; set => autoRemoveStack = value; }

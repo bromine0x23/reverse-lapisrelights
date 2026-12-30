@@ -7,34 +7,34 @@
 
 using UnityEngine;
 
-public class InteractSetting : ScriptableObject
+[System.Serializable] public class InteractSetting : ScriptableObject
 {
-    public string m_SoundBank;
-    public string m_VowelAsset;
-    public string m_AvatarId;
-    public BehaviourGroup m_IdleBehaviours;
-    public BehaviourGroup m_HelloMorningBehaviours;
-    public BehaviourGroup m_HelloNightBehaviours;
-    public BehaviourGroup m_ReadySendGiftToPlayerBehaviours;
-    public BehaviourGroup m_SendGiftToPlayerBehaviours;
-    public BehaviourGroup m_SendGiftBehaviours;
-    public BehaviourGroup m_FavouriteBehaviours;
-    public BehaviourGroup m_TouchHeadBehaviours;
-    public BehaviourGroup m_TapHeadBehaviours;
-    public BehaviourGroup m_TapBodyBehaviours;
-    public BehaviourGroup m_GetGiftBehaviours;
-    public BehaviourGroup m_LevelUpBehaviours;
-    public BehaviourGroup m_RankUpBehaviours;
-    public BehaviourGroup m_SupremeBehaviours;
-    public BehaviourGroup m_ChangeSuitBehaviours;
-    public BehaviourGroup m_ChangeHeadSuitBehaviours;
-    public BehaviourGroup m_ChangeBackSuitBehaviours;
-    public BehaviourGroup m_ChangeSuitIdleBehaviours;
-    public BehaviourGroup m_BirthdayGiftBehaviours;
-    public BehaviourGroup m_BirthdaySendBehaviours;
-    public BehaviourGroup m_HelloAfternoonBehaviours;
-    public BehaviourGroup m_HelloZeroDayBehaviours;
-    public BehaviourGroup m_BirthdayPlayerSendBehaviours;
+    [UnityEngine.SerializeField] public string m_SoundBank;
+    [UnityEngine.SerializeField] public string m_VowelAsset;
+    [UnityEngine.SerializeField] public string m_AvatarId;
+    [UnityEngine.SerializeField] public BehaviourGroup m_IdleBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_HelloMorningBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_HelloNightBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_ReadySendGiftToPlayerBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_SendGiftToPlayerBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_SendGiftBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_FavouriteBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_TouchHeadBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_TapHeadBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_TapBodyBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_GetGiftBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_LevelUpBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_RankUpBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_SupremeBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_ChangeSuitBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_ChangeHeadSuitBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_ChangeBackSuitBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_ChangeSuitIdleBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_BirthdayGiftBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_BirthdaySendBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_HelloAfternoonBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_HelloZeroDayBehaviours;
+    [UnityEngine.SerializeField] public BehaviourGroup m_BirthdayPlayerSendBehaviours;
 
     // RVA: 0x175C1F0
     public InteractSetting()

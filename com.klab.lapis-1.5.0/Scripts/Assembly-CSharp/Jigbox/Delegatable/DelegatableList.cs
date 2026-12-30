@@ -12,9 +12,9 @@ using UnityEngine;
 
 namespace Jigbox.Delegatable
 {
-    public class DelegatableList
+    [System.Serializable] public class DelegatableList
     {
-        private List<DelegatableObject> delegatableList; // 0x10
+        [UnityEngine.SerializeField] private List<DelegatableObject> delegatableList; // 0x10
 
         public List<DelegatableObject> List
         {

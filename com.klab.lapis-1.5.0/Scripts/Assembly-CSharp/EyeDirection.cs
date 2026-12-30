@@ -13,16 +13,17 @@ public class EyeDirection : MonoBehaviour
 {
     private static readonly float defaultRotateAngle = -0.8f;
 
-    private Transform eyeRoot;
-    private GameObject eyeLeft;
-    private GameObject eyeRight;
-    public GameObject highlightTargetObject;
-    private EyeSettings setting;
-    private Vector3 offsetLeft;
-    private Vector3 rotateLeft;
-    private Vector3 offsetRight;
-    private Vector3 rotateRight;
-    private Renderer highlightRenderer;
+    [UnityEngine.SerializeField] private Transform eyeRoot;
+    [UnityEngine.SerializeField] private GameObject eyeLeft;
+    [UnityEngine.SerializeField] private GameObject eyeRight;
+    [UnityEngine.SerializeField] private GameObject targetObject; // 0x30
+    [UnityEngine.SerializeField] private GameObject highlightTargetObject;
+    [UnityEngine.SerializeField] private EyeSettings setting;
+    [UnityEngine.SerializeField] private Vector3 offsetLeft;
+    [UnityEngine.SerializeField] private Vector3 rotateLeft;
+    [UnityEngine.SerializeField] private Vector3 offsetRight;
+    [UnityEngine.SerializeField] private Vector3 rotateRight;
+    [UnityEngine.SerializeField] private Renderer highlightRenderer;
     private MaterialPropertyBlock m_MaterialPropertyBlock;
 
     public MaterialPropertyBlock MaterialPropertyBlock
@@ -38,9 +39,11 @@ public class EyeDirection : MonoBehaviour
         }
     }
 
-    public bool IsLooking { get; set; }
+    public bool IsLooking { get => isLooking; set => isLooking = value; }
 
-    public GameObject TargetObject { get; set; }
+    [UnityEngine.SerializeField] private bool isLooking; // 0x88
+
+    public GameObject TargetObject { get => targetObject; set => targetObject = value; }
 
     // RVA: 0x1750234
     public void ResetTarget(bool flg)

@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class FaceState
+    [System.Serializable] public class FaceState
     {
         public eFaceExpression Expression;
         public BlendParts BrowBlend;

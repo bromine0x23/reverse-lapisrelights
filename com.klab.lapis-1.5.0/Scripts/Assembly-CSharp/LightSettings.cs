@@ -8,7 +8,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LightSettings
+[System.Serializable] public class LightSettings
 {
     public const string PixelLight1 = "PIXELLIGHT1";
     public const string PixelLight2 = "PIXELLIGHT2";
@@ -17,8 +17,8 @@ public class LightSettings
     public const string PLight1_Col = "P_Light1_col";
     public const string PLight2_Col = "P_Light2_col";
 
-    public bool UsePixelLights;
-    public List<Light> PixelLights;
+    [UnityEngine.SerializeField] public bool UsePixelLights;
+    [UnityEngine.SerializeField] public List<Light> PixelLights;
 
     // RVA: 0x1336030
     public void SetLight1()

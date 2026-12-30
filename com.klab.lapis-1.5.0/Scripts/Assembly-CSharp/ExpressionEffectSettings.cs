@@ -10,7 +10,7 @@ using UnityEngine;
 [CreateAssetMenu]
 public class ExpressionEffectSettings : ScriptableObject
 {
-    public List<ExpressionEffectData> effects;
+    [UnityEngine.SerializeField] public List<ExpressionEffectData> effects;
 
     // RVA: 0x174F450
     public ExpressionEffectSettings()

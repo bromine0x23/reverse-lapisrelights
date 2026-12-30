@@ -11,7 +11,7 @@ using UnityEngine;
 
 public class ScenarioLanguage : Module
 {
-    public ScenarioLanguage.LanguageData data;
+    [System.NonSerialized] public ScenarioLanguage.LanguageData data;
     public TextAsset language;
     public string UserKeyName;
     public string testKey;

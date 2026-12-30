@@ -177,7 +177,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E205D0
-        private void Update() { }
+        private void Update() => Process();
 
         // RVA: 0x1E205E0
         public ImitateInputModule() { }

@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class StringAnimationClipDictionary : SerializableDictionary<string, AnimationClip>
+    [System.Serializable] public class StringAnimationClipDictionary : SerializableDictionary<string, AnimationClip>
     {
 
         // RVA: 0x13F39F8

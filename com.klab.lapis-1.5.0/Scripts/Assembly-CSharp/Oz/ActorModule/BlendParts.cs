@@ -8,7 +8,7 @@
 
 namespace Oz.ActorModule
 {
-    public class BlendParts
+    [System.Serializable] public class BlendParts
     {
         public eFacialParts Part;
         public BlendWeight[] BlendWeightList;

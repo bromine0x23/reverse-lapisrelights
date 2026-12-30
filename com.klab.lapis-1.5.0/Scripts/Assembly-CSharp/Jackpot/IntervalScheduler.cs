@@ -25,7 +25,7 @@ namespace Jackpot
         public float Seconds
         {
             get { return (float)Interval.TotalSeconds; }
-            set { Interval = TimeSpan.FromSeconds(value); }
+            private set { Interval = TimeSpan.FromSeconds(value); }
         }
         public float StackTime { get; private set; }
 

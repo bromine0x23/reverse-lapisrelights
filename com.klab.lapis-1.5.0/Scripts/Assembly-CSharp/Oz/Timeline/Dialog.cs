@@ -12,7 +12,7 @@ using TimeLine;
 namespace Oz.Timeline
 {
     /// <summary>对话片段数据与 Playable 创建。</summary>
-    public class Dialog : ScenarioClip
+    [System.Serializable] public class Dialog : ScenarioClip
     {
         public bool IgnoreSkip;
         public int ActorId;

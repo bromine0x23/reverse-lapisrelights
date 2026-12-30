@@ -14,5 +14,6 @@ public class SettingsProfile : ScriptableObject
 // RVA: 0x17D60F0
 	public SettingsProfile()
 	{
+		setting = new SeanPostProcessSetting();
 	}
 }

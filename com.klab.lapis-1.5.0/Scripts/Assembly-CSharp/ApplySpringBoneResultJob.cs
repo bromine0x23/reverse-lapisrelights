@@ -13,7 +13,7 @@ public struct ApplySpringBoneResultJob : UnityEngine.Jobs.IJobParallelForTransfo
     public NativeArray<SpringBoneTransformBuffer> BoneTransforms;   // 0x0
 
     // RVA: 0x1CC1954 (Slot: 4)
-    public void Execute(int index, TransformAccess transform)
+    void UnityEngine.Jobs.IJobParallelForTransform.Execute(int index, TransformAccess transform)
     {
         // 父骨骼尚未写回时跳过（0x1CC19B8–0x1CC19D4）。
         var buffer = BoneTransforms[index];

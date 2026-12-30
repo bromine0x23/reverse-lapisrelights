@@ -16,7 +16,9 @@ namespace Oz.Timeline
     public class EyeBlinkMixerPlayableBehaviour : PlayableBehaviour
     {
         private EyeBlinkPlayableBehaviour clip;
-        public ExpressionAnimator bindingComponent { get; set; }
+        private ExpressionAnimator _bindingComponent; // 0x18
+
+        public ExpressionAnimator bindingComponent { get => _bindingComponent; set => _bindingComponent = value; }
 
         // RVA: 0x13D7CEC
         public void EnterClip(EyeBlinkPlayableBehaviour behaviour)

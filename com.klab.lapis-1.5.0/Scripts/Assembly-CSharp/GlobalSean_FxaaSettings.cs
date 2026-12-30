@@ -4,7 +4,7 @@
 //  来源：dump_model.json + IDA ARM64（postfx-pipelines.json，cctor 0x1A372BC / 0x1A371E0）
 // =============================================================================
 
-public struct FxaaQualitySettings
+[System.Serializable] public struct FxaaQualitySettings
 {
     public float subpixelAliasingRemovalAmount;
     public float edgeDetectionThreshold;
@@ -33,7 +33,7 @@ public struct FxaaQualitySettings
     }
 }
 
-public struct FxaaConsoleSettings
+[System.Serializable] public struct FxaaConsoleSettings
 {
     public float subpixelSpreadAmount;
     public float edgeSharpnessAmount;

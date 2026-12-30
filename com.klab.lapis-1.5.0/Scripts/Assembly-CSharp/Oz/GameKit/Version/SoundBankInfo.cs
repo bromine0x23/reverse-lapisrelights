@@ -12,7 +12,7 @@ using Oz.GameFramework.Runtime;
 namespace Oz.GameKit.Version
 {
     /// <summary>Wwise SoundBank 包信息（清单中的一项）。</summary>
-    public class SoundBankInfo : IPackageInfoKc, IPackageInfo
+    [System.Serializable] public class SoundBankInfo : IPackageInfoKc, IPackageInfo
     {
         public int ID { get; set; }
         public string Name { get; set; }

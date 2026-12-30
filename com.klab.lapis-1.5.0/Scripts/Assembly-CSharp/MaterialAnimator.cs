@@ -11,7 +11,7 @@ using UnityEngine;
 public class MaterialAnimator : MonoBehaviour
 {
     public MaterialStateController controller;
-    private MaterialState _currentState;
+    [System.NonSerialized] private MaterialState _currentState;
     public bool Playing;
     private Renderer renderer;
 
@@ -151,7 +151,7 @@ public class MaterialAnimator : MonoBehaviour
     }
 
     // RVA: 0x1F85D4C
-    public void Play(string stateName)
+    public void Play(string stateName = null)
     {
         if (!controller)
         {

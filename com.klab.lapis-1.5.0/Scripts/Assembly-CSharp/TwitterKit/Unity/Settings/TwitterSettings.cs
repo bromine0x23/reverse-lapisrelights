@@ -11,6 +11,7 @@ namespace TwitterKit.Unity.Settings
 {
     public class TwitterSettings : ScriptableObject
     {
+        private const string SET_SETTINGS_INFO = "To Set: In the main Unity editor navigate to \'Twitter Kit -> Settings\' (make sure the Inspector tab is open).";
         public const string TWITTER_KIT_SETTINGS_ASSET_NAME = "TwitterKitSettings";
         public const string TWITTER_KIT_SETTINGS_PATH = "Twitter/Resources";
         public const string API_KEY_NOT_SET =
@@ -20,8 +21,8 @@ namespace TwitterKit.Unity.Settings
 
         private static TwitterSettings instance;                          // 0x0
         private static List<OnChangeCallback> onChangeCallbacks;          // 0x8
-        private string consumerKey;                                       // 0x18
-        private string consumerSecret;                                    // 0x20
+        [UnityEngine.SerializeField] private string consumerKey;                                       // 0x18
+        [UnityEngine.SerializeField] private string consumerSecret;                                    // 0x20
 
         public delegate void OnChangeCallback();
 
@@ -110,7 +111,11 @@ namespace TwitterKit.Unity.Settings
         }
 
         // RVA: 0x19C7A5C
-        public TwitterSettings() { }
+        public TwitterSettings()
+        {
+            consumerKey = string.Empty;
+            consumerSecret = string.Empty;
+        }
 
         // RVA: 0x19C7AC8
         static TwitterSettings()

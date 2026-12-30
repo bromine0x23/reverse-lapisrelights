@@ -15,7 +15,9 @@ namespace Oz.Timeline
 {
     public class ExpressionMixerPlayableBehaviour : PlayableBehaviour
     {
-        public ExpressionAnimator bindingAnimator { get; set; }
+        private ExpressionAnimator _bindingAnimator; // 0x10
+
+        public ExpressionAnimator bindingAnimator { get => _bindingAnimator; set => _bindingAnimator = value; }
 
         // RVA: 0x13D76B4
         public override void ProcessFrame(Playable playable, FrameData info, object playerData)

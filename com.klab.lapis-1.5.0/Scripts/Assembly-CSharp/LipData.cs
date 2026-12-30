@@ -7,9 +7,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LipData : ScriptableObject
+[System.Serializable] public class LipData : ScriptableObject
 {
-    public List<DialogLipsync> dialogLip;
+    [UnityEngine.SerializeField] public List<DialogLipsync> dialogLip;
 
     // RVA: 0x1337C64
     public LipData()

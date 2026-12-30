@@ -10,13 +10,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
-public class SerializablePolymorphicList<PARENT, CHILD1, CHILD2> : ISerializationCallbackReceiver, IEnumerable<PARENT>
+public class SerializablePolymorphicList<PARENT, CHILD1, CHILD2> : ISerializationCallbackReceiver
     where PARENT : class
     where CHILD1 : class, PARENT
     where CHILD2 : class, PARENT
 {
-    [SerializeField]
-    private List<PARENT> m_List;
+    [System.NonSerialized] private List<PARENT> m_List;
     [SerializeField]
     private List<CHILD1> m_ListChild1;
     [SerializeField]
@@ -36,8 +35,6 @@ public class SerializablePolymorphicList<PARENT, CHILD1, CHILD2> : ISerializatio
     public SerializablePolymorphicList()
     {
         m_List = new List<PARENT>();
-        m_ListChild1 = new List<CHILD1>();
-        m_ListChild2 = new List<CHILD2>();
     }
 
     public void Add(PARENT item)
@@ -55,30 +52,17 @@ public class SerializablePolymorphicList<PARENT, CHILD1, CHILD2> : ISerializatio
         m_List.Clear();
     }
 
-    public bool Contains(PARENT item)
+    // RVA: 0x1E48C08
+    public bool Remove(PARENT item)
     {
-        return m_List.Contains(item);
+        return m_List.Remove(item);
     }
 
-    public int IndexOf(PARENT item)
-    {
-        return m_List.IndexOf(item);
-    }
-
-    public void Remove(PARENT item)
-    {
-        m_List.Remove(item);
-    }
-
-    public void RemoveAt(int index)
-    {
-        m_List.RemoveAt(index);
-    }
-
+    // RVA: 0x1E488C8
     public void OnBeforeSerialize()
     {
-        m_ListChild1.Clear();
-        m_ListChild2.Clear();
+        m_ListChild1 = new List<CHILD1>();
+        m_ListChild2 = new List<CHILD2>();
 
         for (int i = 0; i < m_List.Count; i++)
         {
@@ -94,26 +78,66 @@ public class SerializablePolymorphicList<PARENT, CHILD1, CHILD2> : ISerializatio
         }
     }
 
+    // RVA: 0x1E487F8
     public void OnAfterDeserialize()
     {
         m_List.Clear();
-        for (int i = 0; i < m_ListChild1.Count; i++)
+        m_List.AddRange(m_ListChild1.ToArray());
+        m_List.AddRange(m_ListChild2.ToArray());
+        m_ListChild1 = null;
+        m_ListChild2 = null;
+    }
+
+}
+
+[Serializable]
+public class SerializablePolymorphicList<PARENT, CHILD1, CHILD2, CHILD3> : ISerializationCallbackReceiver
+    where PARENT : class
+    where CHILD1 : class, PARENT
+    where CHILD2 : class, PARENT
+    where CHILD3 : class, PARENT
+{
+    [System.NonSerialized] private List<PARENT> m_List = new List<PARENT>();
+    [SerializeField] private List<CHILD1> m_ListChild1;
+    [SerializeField] private List<CHILD2> m_ListChild2;
+    [SerializeField] private List<CHILD3> m_ListChild3;
+
+    // RVA: 0x1E48CD0
+    public void OnAfterDeserialize()
+    {
+        m_List.Clear();
+        m_List.AddRange(m_ListChild1.ToArray());
+        m_List.AddRange(m_ListChild2.ToArray());
+        m_List.AddRange(m_ListChild3.ToArray());
+        m_ListChild1 = null;
+        m_ListChild2 = null;
+        m_ListChild3 = null;
+    }
+
+    // RVA: 0x1E48DE4
+    public void OnBeforeSerialize()
+    {
+        m_ListChild1 = new List<CHILD1>();
+        m_ListChild2 = new List<CHILD2>();
+        m_ListChild3 = new List<CHILD3>();
+        for (int i = 0; i < m_List.Count; i++)
         {
-            m_List.Add(m_ListChild1[i]);
-        }
-        for (int i = 0; i < m_ListChild2.Count; i++)
-        {
-            m_List.Add(m_ListChild2[i]);
+            if (m_List[i] is CHILD1 first) m_ListChild1.Add(first);
+            else if (m_List[i] is CHILD2 second) m_ListChild2.Add(second);
+            else if (m_List[i] is CHILD3 third) m_ListChild3.Add(third);
         }
     }
 
-    public IEnumerator<PARENT> GetEnumerator()
-    {
-        return m_List.GetEnumerator();
-    }
-
-    IEnumerator IEnumerable.GetEnumerator()
-    {
-        return m_List.GetEnumerator();
-    }
+    // RVA: 0x1E4920C
+    public void Add(PARENT item) => m_List.Add(item);
+    // RVA: 0x1E49234
+    public void AddRange(IEnumerable<PARENT> collection) => m_List.AddRange(collection);
+    // RVA: 0x1E4925C
+    public bool Remove(PARENT item) => m_List.Remove(item);
+    // RVA: 0x1E49284
+    public void Clear() => m_List.Clear();
+    // RVA: 0x1E492AC
+    public int Count => m_List.Count;
+    // RVA: 0x1E492D4 / 0x1E492FC
+    public PARENT this[int index] { get => m_List[index]; set => m_List[index] = value; }
 }

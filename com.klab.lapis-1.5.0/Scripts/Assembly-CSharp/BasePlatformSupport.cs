@@ -55,7 +55,7 @@ public class BasePlatformSupport<T> where T : new()
     }
 
     // Generic shared ARM64: 0x028CD7CC
-    public virtual void ShareGameScreenShot(Action<string> callback, string text, string topic, Texture2D texture)
+    public virtual void ShareGameScreenShot(Action<string> callback, string text, string topic, Texture2D texture = null)
     {
     }
 

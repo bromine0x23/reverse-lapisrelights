@@ -36,7 +36,7 @@ namespace Jigbox.SceneTransition
             modalSceneStack.Count > 0 ? modalSceneStack.Peek().SceneName : string.Empty;
 
         // RVA: 0x1CB154C
-        public virtual bool LoadScene(string sceneName, string transitionResourcePath)
+        public virtual bool LoadScene(string sceneName, string transitionResourcePath = null)
         {
             if (SceneTransitionManager.Instance.IsTransition) return false;
             var controller = SceneTransitionManager.Instance.CreateTransition(transitionResourcePath);
@@ -55,7 +55,7 @@ namespace Jigbox.SceneTransition
         }
 
         // RVA: 0x1CB1A88
-        public virtual bool OpenModalScene(string sceneName, string transitionResourcePath)
+        public virtual bool OpenModalScene(string sceneName, string transitionResourcePath = null)
         {
             if (SceneTransitionManager.Instance.IsTransition) return false;
             var controller = SceneTransitionManager.Instance.CreateTransition(transitionResourcePath);
@@ -66,7 +66,7 @@ namespace Jigbox.SceneTransition
         }
 
         // RVA: 0x1CB1BB0
-        public virtual bool CloseModalScene(string transitionResourcePath)
+        public virtual bool CloseModalScene(string transitionResourcePath = null)
         {
             if (SceneTransitionManager.Instance.IsTransition) return false;
             if (modalSceneStack.Count == 0) return false;
@@ -85,7 +85,7 @@ namespace Jigbox.SceneTransition
         }
 
         // RVA: 0x1CB1DC0
-        public virtual bool CloseModalSceneAll(string transitionResourcePath)
+        public virtual bool CloseModalSceneAll(string transitionResourcePath = null)
         {
             if (SceneTransitionManager.Instance.IsTransition) return false;
             if (modalSceneStack.Count == 0) return false;

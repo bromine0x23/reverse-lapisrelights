@@ -184,42 +184,42 @@ namespace Jigbox.TextView
             {
                 // RVA: 0x18187E0 / setter 0x18187E8
                 get { return x; }
-                set { x = value; }
+                private set { x = value; }
             }
 
             public float Y
             {
                 // RVA: 0x18187F0 / setter 0x18187F8
                 get { return y; }
-                set { y = value; }
+                private set { y = value; }
             }
 
             public float Width
             {
                 // RVA: 0x1818800 / setter 0x1818808
                 get { return width; }
-                set { width = value; }
+                private set { width = value; }
             }
 
             public float Height
             {
                 // RVA: 0x1818810 / setter 0x1818818
                 get { return height; }
-                set { height = value; }
+                private set { height = value; }
             }
 
             public string Source
             {
                 // RVA: 0x1818820 / setter 0x1818828
                 get { return source; }
-                set { source = value; }
+                private set { source = value; }
             }
 
             public string Name
             {
                 // RVA: 0x1818830 / setter 0x1818838
                 get { return name; }
-                set { name = value; }
+                private set { name = value; }
             }
 
             // RVA: 0x1817EC8

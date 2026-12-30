@@ -23,8 +23,8 @@ namespace Jigbox.Components
         protected static readonly float DotAngle45;     // 0x14
         protected static List<UIVertex> cachedVerticesStream; // 0x18
 
-        protected QualityLevel qualityLevel;            // 0x3C
-        protected int drawCount = DrawCountLow;         // 0x40
+        [UnityEngine.SerializeField] protected QualityLevel qualityLevel;            // 0x3C
+        [UnityEngine.SerializeField] protected int drawCount = DrawCountLow;         // 0x40
 
         // RVA: 0x1C14F08
         protected virtual void CreateOutlineVertices()

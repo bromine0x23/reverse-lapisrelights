@@ -22,7 +22,9 @@ namespace Jackpot.Billing
         public string Id { get; set; }
         public string Type { get; set; }
         public string SkuToReplace { get; set; }
-        public GoogleIabProrationMode ProrationMode { get; set; }
+        private GoogleIabProrationMode prorationMode; // 0x10
+
+        public GoogleIabProrationMode ProrationMode { get => prorationMode; set => prorationMode = value; }
         public string AccountId { get; set; }
         public string ProfileId { get; set; }
 

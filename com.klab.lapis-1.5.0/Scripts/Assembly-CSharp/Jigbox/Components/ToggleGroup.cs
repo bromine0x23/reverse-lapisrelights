@@ -13,9 +13,9 @@ namespace Jigbox.Components
             public ToggleGroupDelegate(EventDelegate<int>.Callback callback) : base(callback) { }
         }
 
-        protected List<BasicToggle> toggles = new List<BasicToggle>();                          // 0x18
-        protected BasicToggle activeToggle;                                                    // 0x20
-        protected DelegatableList onActiveToggleChangedDelegates = new DelegatableList();      // 0x28
+        [UnityEngine.SerializeField] protected List<BasicToggle> toggles = new List<BasicToggle>();                          // 0x18
+        [UnityEngine.SerializeField] protected BasicToggle activeToggle;                                                    // 0x20
+        [UnityEngine.SerializeField] protected DelegatableList onActiveToggleChangedDelegates = new DelegatableList();      // 0x28
         protected IInstanceProvider<BasicToggle> toggleProvider;                               // 0x30
         protected IInstanceDisposer<BasicToggle> toggleDisposer = new ToggleInstanceDisposer(); // 0x38
 
@@ -52,7 +52,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1924CAC
-        public virtual void Add(BasicToggle toggle, Action<BasicToggle> callback)
+        public virtual void Add(BasicToggle toggle, Action<BasicToggle> callback = null)
         {
             toggle.IsOn = false;
             SetToggleUnderControl(toggle);
@@ -80,7 +80,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1924EE8
-        public virtual void Clear(Action<BasicToggle> callback)
+        public virtual void Clear(Action<BasicToggle> callback = null)
         {
             var removed = new List<BasicToggle>(toggles);
             foreach (var toggle in toggles) UnsetToggleUnderControl(toggle);

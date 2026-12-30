@@ -25,11 +25,13 @@ namespace AppsFlyerSDK
             try
             {
                 Dictionary<string, object> data = AppsFlyer.CallbackStringToDictionary(str);
-                string link = data.ContainsKey("deepLink") ? (string)data["deepLink"] : string.Empty;
-                string statusValue = data.ContainsKey("status") ? (string)data["status"] : string.Empty;
-                string errorValue = data.ContainsKey("error") ? (string)data["error"] : string.Empty;
+                string statusValue = data.ContainsKey("status") && data["status"] != null
+                    ? data["status"].ToString() : string.Empty;
+                string errorValue = data.ContainsKey("error") && data["error"] != null
+                    ? data["error"].ToString() : string.Empty;
 
-                deepLink = AppsFlyer.CallbackStringToDictionary(link);
+                if (data.ContainsKey("deepLink") && data["deepLink"] != null)
+                    deepLink = AppsFlyer.CallbackStringToDictionary(data["deepLink"].ToString());
                 if (statusValue == "FOUND") status = DeepLinkStatus.FOUND;
                 else if (statusValue == "NOT_FOUND") status = DeepLinkStatus.NOT_FOUND;
                 else status = DeepLinkStatus.ERROR;

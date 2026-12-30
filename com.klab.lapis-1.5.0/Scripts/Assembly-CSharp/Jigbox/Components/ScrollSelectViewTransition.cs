@@ -9,7 +9,7 @@ namespace Jigbox.Components
         protected static readonly float DefaultDuration; // 0x0
         protected static readonly float DefaultTolerance; // 0x4
 
-        protected float tolerance;          // 0x18
+        [UnityEngine.SerializeField] protected float tolerance;          // 0x18
         protected RectTransform content;    // 0x20
         protected TweenVector3 tween;       // 0x28
         protected Vector3 basePosition;     // 0x30
@@ -26,8 +26,7 @@ namespace Jigbox.Components
         public virtual void Init(RectTransform content, Action onCompleteAdjust)
         {
             this.content = content;
-            if (tween == null) tween = new TweenVector3();
-
+            tween.Begin = Vector3.zero;
             tween.Duration = Duration;
             tween.OnUpdate(OnUpdate);
             tween.OnComplete(OnComplete);
@@ -40,24 +39,21 @@ namespace Jigbox.Components
         // RVA: 0x191146C
         public virtual void Adjust(Vector3 delta, float duration)
         {
-            if (duration < tolerance)
+            Stop();
+            if (Mathf.Abs(delta.x) < tolerance && Mathf.Abs(delta.y) < tolerance)
             {
-                if (content != null) content.localPosition = basePosition + delta;
                 onCompleteAdjust?.Invoke();
                 return;
             }
 
-            if (content == null || tween == null) return;
-
             basePosition = content.localPosition;
             tween.Duration = duration;
-            tween.Begin = basePosition;
-            tween.Final = basePosition + delta;
-            tween.Play();
+            tween.Final = delta;
+            tween.Start();
         }
 
         // RVA: 0x19115D8
-        public virtual void Stop() => tween?.Stop();
+        public virtual void Stop() => tween.Kill();
 
         // RVA: 0x19115FC
         public virtual void UpdateBasePosition()

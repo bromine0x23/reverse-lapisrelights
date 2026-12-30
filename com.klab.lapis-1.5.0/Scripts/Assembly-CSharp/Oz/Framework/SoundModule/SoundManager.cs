@@ -97,7 +97,7 @@ namespace Oz.Framework.SoundModule
         }
 
         // RVA: 0x2EE63A4
-        public static void LoadBankAsync(string name, AkCallbackManager.BankCallback callback)
+        public static void LoadBankAsync(string name, AkCallbackManager.BankCallback callback = null)
         {
             if (!string.IsNullOrEmpty(name))
             {

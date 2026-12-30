@@ -11,13 +11,13 @@ using UnityEngine.Playables;
 
 namespace Oz.Timeline
 {
-    public class DialogBehaviour : ScenarioBehaviour
+    [System.Serializable] public class DialogBehaviour : ScenarioBehaviour
     {
         public bool RuntimeAwait;
         public bool video0Played;
         public bool videoPlayed;
         private bool played;
-        public DialogController Controller;
+        [System.NonSerialized] public DialogController Controller;
 
         public override bool Await
         {

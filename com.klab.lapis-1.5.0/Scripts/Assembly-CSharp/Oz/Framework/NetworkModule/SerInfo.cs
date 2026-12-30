@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Oz.Framework.NetworkModule
 {
     /// <summary>登录/服务器信息响应。</summary>
-    public class SerInfo
+    [System.Serializable] public class SerInfo
     {
         [SerializeField]
         public int code;

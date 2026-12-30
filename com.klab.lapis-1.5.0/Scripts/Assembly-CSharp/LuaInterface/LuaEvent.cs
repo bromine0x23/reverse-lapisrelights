@@ -24,10 +24,6 @@ namespace LuaInterface
         private LuaTable self;
         private LuaFunction _add;
         private LuaFunction _remove;
-        private int count = 1;
-        private bool IsAlive = true;
-        private int reference = -1;
-        private string name;
 
         // RVA: 0x2293154
         public LuaEvent(LuaTable table)
@@ -38,49 +34,42 @@ namespace LuaInterface
 
                         _add = self.GetLuaFunction("Add");
                         _remove = self.GetLuaFunction("Remove");
-                        //_call = self.GetLuaFunction("__call");            
         }
 
         // RVA: 0x2293210
         public void Dispose()
         {
-                        --count;
-
-                        if (count > 0)
-                        {
-                            return;
-                        }
-
-                        IsAlive = false;
-                        Dispose(true);            
+            self.Dispose();
+            _add.Dispose();
+            _remove.Dispose();
+            Clear();
         }
 
         // RVA: 0x229327C
         private void Clear()
         {
-                        //_call = null;
-                        _add = null;
-                        _remove = null;
-                        self = null;            
-                        luaState = null;
+            _add = _remove = null;
+            self = null;
+            luaState = null;
         }
 
         // RVA: 0x229328C
         public void Dispose(bool disposeManagedResources)
         {
-                        if (!beDisposed)
-                        {
-                            beDisposed = true;   
-
-                            if (reference > 0 && luaState != null)
-                            {
-                                luaState.CollectRef(reference, name, !disposeManagedResources);
-                            }
-
-                            reference = -1;
-                            luaState = null;
-                            count = 0;
-                        }            
+            if (beDisposed) return;
+            beDisposed = true;
+            if (_add != null)
+            {
+                _add.Dispose(disposeManagedResources);
+                _add = null;
+            }
+            if (_remove != null)
+            {
+                _remove.Dispose(disposeManagedResources);
+                _remove = null;
+            }
+            if (self != null) self.Dispose(disposeManagedResources);
+            Clear();
         }
 
         // RVA: 0x229334C

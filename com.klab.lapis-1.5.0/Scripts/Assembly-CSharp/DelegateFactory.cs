@@ -733,7 +733,7 @@ public class DelegateFactory
     }
 
     // RVA: 0x12E60C8
-    public static Delegate CreateDelegate(Type t, LuaFunction func)
+    public static Delegate CreateDelegate(Type t, LuaFunction func = null)
     {
         DelegateCreate create = null;
 

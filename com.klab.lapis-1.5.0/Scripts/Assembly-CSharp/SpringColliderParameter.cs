@@ -6,7 +6,7 @@
 
 using UnityEngine;
 
-public class SpringColliderParameter
+[System.Serializable] public class SpringColliderParameter
 {
     public string nodeName;
     public float radius;

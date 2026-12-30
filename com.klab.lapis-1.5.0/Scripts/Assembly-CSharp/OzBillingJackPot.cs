@@ -49,7 +49,7 @@ public static class OzBillingJackPot
     }
 
     // RVA: 0x13EBDE8
-    public static void Resume(Action callback)
+    public static void Resume(Action callback = null)
     {
         if (!IsBillingSupported())
         {

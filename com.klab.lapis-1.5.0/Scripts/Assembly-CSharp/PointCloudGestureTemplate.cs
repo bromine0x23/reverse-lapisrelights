@@ -9,10 +9,10 @@ using UnityEngine;
 
 public class PointCloudGestureTemplate : ScriptableObject
 {
-    private List<int> strokeIds;        // 0x18
-    private List<Vector2> positions;    // 0x20
-    private int strokeCount;            // 0x28
-    private Vector2 size;               // 0x2C
+    [UnityEngine.SerializeField] private List<int> strokeIds;        // 0x18
+    [UnityEngine.SerializeField] private List<Vector2> positions;    // 0x20
+    [UnityEngine.SerializeField] private int strokeCount;            // 0x28
+    [UnityEngine.SerializeField] private Vector2 size;               // 0x2C
 
     // RVA: 0x153BC48
     public Vector2 Size => size;

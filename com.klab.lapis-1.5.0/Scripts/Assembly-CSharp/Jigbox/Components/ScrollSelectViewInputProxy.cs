@@ -7,7 +7,7 @@ namespace Jigbox.Components
     {
         protected static readonly float DefaultTolerance; // 0x0
 
-        protected float tolerance;         // 0x2C
+        [UnityEngine.SerializeField] protected float tolerance;         // 0x2C
         protected Vector3 pressPosition;   // 0x30
         protected bool movedOutOfTolerance; // 0x3C
 

@@ -7,30 +7,44 @@
 
 using UnityEngine;
 
+[System.Serializable]
 public class BehaviourData
 {
-    public bool ShowInVoiceList { get; private set; }
-    public string VoiceName { get; private set; }
-    public int Level { get; private set; }
-    public int WordsID { get; private set; }
-    public string EmojiID { get; private set; }
-    public AnimationClip AnimClip { get; private set; }
-    public float CrossFadeTime { get; private set; }
-    public bool UseFixedTime { get; private set; }
-    public string SoundEvent { get; private set; }
-    public bool ShowExtraAvatar { get; private set; }
-    public ExpressionEvent[] ExpressionEvents { get; private set; }
-    public ExpressionEffectEvent[] ExpressionEffectEvents { get; private set; }
+    [UnityEngine.SerializeField] private bool m_ShowInVoiceList; // 0x10
+    [UnityEngine.SerializeField] private string m_VoiceName; // 0x18
+    [UnityEngine.SerializeField] private int m_Level; // 0x20
+    [UnityEngine.SerializeField] private int m_WordsID; // 0x24
+    [UnityEngine.SerializeField] private string m_EmojiID; // 0x28
+    [UnityEngine.SerializeField] private AnimationClip m_AnimationClip; // 0x30
+    [UnityEngine.SerializeField] private float m_CrossFadeTime; // 0x38
+    [UnityEngine.SerializeField] private bool m_UseFixedTime; // 0x3C
+    [UnityEngine.SerializeField] private string m_EventName; // 0x40
+    [UnityEngine.SerializeField] private bool m_ShowExtraAvatar; // 0x48
+    [UnityEngine.SerializeField] private ExpressionEvent[] m_ExpressionEvents; // 0x50
+    [UnityEngine.SerializeField] private ExpressionEffectEvent[] m_ExpressionEffectEvents; // 0x58
+
+    public bool ShowInVoiceList => m_ShowInVoiceList;
+    public string VoiceName => m_VoiceName;
+    public int Level => m_Level;
+    public int WordsID => m_WordsID;
+    public string EmojiID => m_EmojiID;
+    public AnimationClip AnimClip => m_AnimationClip;
+    public float CrossFadeTime => m_CrossFadeTime;
+    public bool UseFixedTime => m_UseFixedTime;
+    public string SoundEvent => m_EventName;
+    public bool ShowExtraAvatar => m_ShowExtraAvatar;
+    public ExpressionEvent[] ExpressionEvents => m_ExpressionEvents;
+    public ExpressionEffectEvent[] ExpressionEffectEvents => m_ExpressionEffectEvents;
 
     // RVA: 0x19967E0
     public BehaviourData()
     {
-        ShowInVoiceList = true;
-        VoiceName = string.Empty;
-        EmojiID = string.Empty;
-        CrossFadeTime = 0.1f;
-        SoundEvent = string.Empty;
-        ExpressionEvents = new ExpressionEvent[0];
-        ExpressionEffectEvents = new ExpressionEffectEvent[0];
+        m_ShowInVoiceList = true;
+        m_VoiceName = string.Empty;
+        m_EmojiID = string.Empty;
+        m_CrossFadeTime = 0.1f;
+        m_EventName = string.Empty;
+        m_ExpressionEvents = new ExpressionEvent[0];
+        m_ExpressionEffectEvents = new ExpressionEffectEvent[0];
     }
 }

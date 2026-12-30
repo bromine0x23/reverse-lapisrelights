@@ -25,19 +25,19 @@ namespace Jackpot
         private const string PrevSceneNameKey = "SceneTransitionSupport.PrevSceneName";
 
         // RVA: 0x1EA18C0
-        public static void ChangeScene(this ISceneTransitionSupport self, string sceneName, IMemory parameter)
+        public static void ChangeScene(this ISceneTransitionSupport self, string sceneName, IMemory parameter = null)
         {
                         ChangeSceneCore(sceneName, parameter);
         }
 
         // RVA: 0x1EA194C
-        public static AsyncOperation ChangeSceneAsync(this ISceneTransitionSupport self, string sceneName, IMemory parameter)
+        public static AsyncOperation ChangeSceneAsync(this ISceneTransitionSupport self, string sceneName, IMemory parameter = null)
         {
                         return ChangeSceneAsyncCore(sceneName, parameter);
         }
 
         // RVA: 0x1EA19D8
-        public static IMemory GetSceneParameter(this ISceneTransitionSupport self, string sceneName)
+        public static IMemory GetSceneParameter(this ISceneTransitionSupport self, string sceneName = null)
         {
                         return GetSceneParameterCore(sceneName);
         }
@@ -49,7 +49,7 @@ namespace Jackpot
         }
 
         // RVA: 0x1EA1D44
-        public static void DeleteSceneParameter(this ISceneTransitionSupport self, string sceneName)
+        public static void DeleteSceneParameter(this ISceneTransitionSupport self, string sceneName = null)
         {
                         if (string.IsNullOrEmpty(sceneName))
                         {
@@ -81,7 +81,7 @@ namespace Jackpot
             return ChangeSceneAsyncCore(sceneName, parameter);
         }
 
-        public static TParam GetSceneParameter<TParam>(this ISceneTransitionSupport self, string sceneName) where TParam : IMemory
+        public static TParam GetSceneParameter<TParam>(this ISceneTransitionSupport self, string sceneName = null) where TParam : IMemory
         {
             return (TParam)GetSceneParameterCore(sceneName);
         }
@@ -92,21 +92,21 @@ namespace Jackpot
         }
 
         // RVA: 0x1EA18CC
-        private static void ChangeSceneCore(string sceneName, IMemory parameter)
+        private static void ChangeSceneCore(string sceneName, IMemory parameter = null)
         {
                         StoreSceneParameterCore(sceneName, parameter);
                         SceneManager.LoadScene(sceneName);
         }
 
         // RVA: 0x1EA1958
-        private static AsyncOperation ChangeSceneAsyncCore(string sceneName, IMemory parameter)
+        private static AsyncOperation ChangeSceneAsyncCore(string sceneName, IMemory parameter = null)
         {
                         StoreSceneParameterCore(sceneName, parameter);
                         return SceneManager.LoadSceneAsync(sceneName);
         }
 
         // RVA: 0x1EA19E0
-        private static IMemory GetSceneParameterCore(string sceneName)
+        private static IMemory GetSceneParameterCore(string sceneName = null)
         {
                         if (string.IsNullOrEmpty(sceneName))
                         {

@@ -10,6 +10,7 @@ namespace SeanLib.PostProcessV2
 {
 [Serializable]
 [CreateAssetMenu]
+[BindEffectRender(typeof(Wiggle))]
 public class WiggleSetting : PostEffectSetting<WiggleSetting>
 {
 	public enum Algorithm

@@ -16,21 +16,21 @@ namespace Jigbox.Components
         private ScrollRect scrollRect;                                   // 0x18
         private RectTransform viewport;                                  // 0x20
         private RectTransform content;                                   // 0x28
-        private RectTransform childAreaContent;                          // 0x30
+        [UnityEngine.SerializeField] private RectTransform childAreaContent;                          // 0x30
         private AccordionListChildAreaTransitionBase childAreaTransitionBase; // 0x38
         private AccordionListTransitionBase transitionBase;              // 0x40
         private AccordionListTransitionHandlerBase transitionHandler;    // 0x48
-        private RectTransform clippingArea;                              // 0x50
-        private RectTransform notClippingArea;                           // 0x58
-        private RaycastValidator raycastValidator;                       // 0x60
-        private Padding padding;                                         // 0x68
-        private bool isSingleMode;                                       // 0x78
-        protected DelegatableList onUpdateCellDelegates;                 // 0x80
-        protected DelegatableList onUpdateCellSizeDelegates;             // 0x88
-        private DelegatableList onStartExpandDelegates;                  // 0x90
-        private DelegatableList onCompleteExpandDelegates;               // 0x98
-        private DelegatableList onStartCollapseDelegates;                // 0xA0
-        private DelegatableList onCompleteCollapseDelegates;             // 0xA8
+        [UnityEngine.SerializeField] private RectTransform clippingArea;                              // 0x50
+        [UnityEngine.SerializeField] private RectTransform notClippingArea;                           // 0x58
+        [UnityEngine.SerializeField] private RaycastValidator raycastValidator;                       // 0x60
+        [UnityEngine.SerializeField] private Padding padding;                                         // 0x68
+        [UnityEngine.SerializeField] private bool isSingleMode;                                       // 0x78
+        [UnityEngine.SerializeField] protected DelegatableList onUpdateCellDelegates;                 // 0x80
+        [UnityEngine.SerializeField] protected DelegatableList onUpdateCellSizeDelegates;             // 0x88
+        [UnityEngine.SerializeField] private DelegatableList onStartExpandDelegates;                  // 0x90
+        [UnityEngine.SerializeField] private DelegatableList onCompleteExpandDelegates;               // 0x98
+        [UnityEngine.SerializeField] private DelegatableList onStartCollapseDelegates;                // 0xA0
+        [UnityEngine.SerializeField] private DelegatableList onCompleteCollapseDelegates;             // 0xA8
         private bool isTransition;                                       // 0xB0
         private readonly Dictionary<int, AccordionListCellPool> cellPools;       // 0xB8
         private readonly HashSet<AccordionListCellBase> visibleCellHashSet;      // 0xC0

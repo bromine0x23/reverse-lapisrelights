@@ -5,7 +5,7 @@ namespace Jigbox.Components
 {
     public class BasicBalloonTransition : BalloonTransitionBase
     {
-        private float duration;              // 0x20
+        [UnityEngine.SerializeField] private float duration;              // 0x20
         protected TweenVector3 TweenScale;   // 0x28
         private Vector3 defaultScale;        // 0x30
 
@@ -17,7 +17,7 @@ namespace Jigbox.Components
         // RVA: 0x22B1998
         protected virtual void SetTween()
         {
-            if (TweenScale != null) TweenScale.Stop();
+            if (TweenScale != null) TweenScale.Complete();
             TweenScale = new TweenVector3();
             TweenScale.OnUpdate(OnUpdateTween);
             TweenScale.Duration = duration;

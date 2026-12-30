@@ -19,13 +19,13 @@ public class Jackpot_Billing_PurchaseSuccessTypesWrap
     }
 
     // RVA: 0x16C641C
-    public static void Push(IntPtr L, PurchaseSuccessTypes arg)
+    private static void Push(IntPtr L, PurchaseSuccessTypes arg)
     {
         ToLua.Push(L, arg);
     }
 
     // RVA: 0x16C64B8
-    public static bool CheckType(IntPtr L, int pos)
+    private static bool CheckType(IntPtr L, int pos)
     {
         return TypeChecker.CheckEnumType(typeof(PurchaseSuccessTypes), L, pos);
     }

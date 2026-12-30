@@ -30,6 +30,7 @@ namespace Jackpot
         // RVA: 0x19F6B28
         public Memory(Dictionary<string, object> dict)
         {
+            this.dict = dict;
         }
 
         public TValue Get<TValue>(string key)

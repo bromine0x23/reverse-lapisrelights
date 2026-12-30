@@ -16,7 +16,7 @@ public class AkAmbient : AkEvent
     public AkMultiPositionType MultiPositionType;          // 0x88
     public MultiPositionTypeLabel multiPositionTypeLabel;  // 0x8C
     public AkAmbientLargeModePositioner[] LargeModePositions;   // 0x90
-    public List<Vector3> multiPositionArray;               // 0x98
+    [UnityEngine.SerializeField] public List<Vector3> multiPositionArray;               // 0x98
 
     // RVA: 0x163C640
     private void OnEnable()

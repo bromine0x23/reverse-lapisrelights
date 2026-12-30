@@ -50,9 +50,7 @@ namespace Jackpot
 
                         if (!loggers.ContainsKey(callerName) || loggers[callerName] == null)
                         {
-                            Logger logger = new Logger();
-                            logger.callerName = callerName;
-                            loggers[callerName] = logger;
+                            loggers[callerName] = new Logger(callerName);
                         }
 
                         return loggers[callerName];
@@ -179,13 +177,10 @@ namespace Jackpot
                         Log(LogLevel.Fatal, callerName, FormatObjects(obj, moreObjects));
         }
 
-        private Logger()
-        {
-        }
-
         // RVA: 0x19F460C
         private Logger(string callerName)
         {
+            this.callerName = callerName;
         }
 
         // RVA: 0x19F4A8C

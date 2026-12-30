@@ -16,20 +16,28 @@ namespace Oz.ActorModule
 {
     public class Actor : MonoBehaviour, IMaterialPropertyBlockModifier, ITimelineBinding
     {
+        [SerializeField] private GameObject m_Root;
+        [SerializeField] private SkeletonSystem m_SkeletonSystem;
+        [SerializeField] private AvatarSystem m_AvatarSystem;
+        [SerializeField] private MotionSystem m_MotionSystem;
+        [SerializeField] private ExpressionSystem m_ExpressionSystem;
         public InteractSetting InteractSettingFile;
         private LinkedList<IBehaviourTask> m_Tasks;
-        public GameObject SkeletonRoot => SkeletonSystem.Root;
-        [field: SerializeField]
-        public GameObject Root { get; private set; }
-        [field: SerializeField]
-        public SkeletonSystem SkeletonSystem { get; private set; }
-        [field: SerializeField]
-        public AvatarSystem AvatarSystem { get; private set; }
-        [field: SerializeField]
-        public MotionSystem MotionSystem { get; private set; }
-        [field: SerializeField]
-        public ExpressionSystem ExpressionSystem { get; private set; }
-        public bool IsLoli => SkeletonSystem.ScaleSettings.isLoli;
+
+        // RVA: 0x16ADE0C
+        public GameObject SkeletonRoot => m_SkeletonSystem?.Root;
+        // RVA: 0x16ADE24
+        public GameObject Root => m_Root;
+        // RVA: 0x16ADE2C
+        public SkeletonSystem SkeletonSystem => m_SkeletonSystem;
+        // RVA: 0x16ADE34
+        public AvatarSystem AvatarSystem => m_AvatarSystem;
+        // RVA: 0x16ADE3C
+        public MotionSystem MotionSystem => m_MotionSystem;
+        // RVA: 0x16ADE44
+        public ExpressionSystem ExpressionSystem => m_ExpressionSystem;
+        // RVA: 0x16ADE4C
+        public bool IsLoli => SkeletonSystem.ScaleSettings.IsLoli;
 
         // RVA: 0x16ADE74
         public void Init(
@@ -42,11 +50,11 @@ namespace Oz.ActorModule
             VowelSetting vowelSettings,
             ExpressionEffectSettings expressionEffectSettings)
         {
-            Root = gameObject;
-            SkeletonSystem = new SkeletonSystem(Root.transform, skeletonPrefab, scaleSettings);
-            AvatarSystem = new AvatarSystem(SkeletonSystem, avatars);
-            MotionSystem = new MotionSystem(SkeletonSystem, controller);
-            ExpressionSystem = new ExpressionSystem(
+            m_Root = gameObject;
+            m_SkeletonSystem = new SkeletonSystem(Root.transform, skeletonPrefab, scaleSettings);
+            m_AvatarSystem = new AvatarSystem(SkeletonSystem, avatars);
+            m_MotionSystem = new MotionSystem(SkeletonSystem, controller);
+            m_ExpressionSystem = new ExpressionSystem(
                 SkeletonSystem,
                 AvatarSystem,
                 facialSettings,
@@ -158,7 +166,7 @@ namespace Oz.ActorModule
         }
 
         // RVA: 0x16AED9C
-        public void PlayBehaviour(BehaviourData behaviourData, Action onComplete)
+        public void PlayBehaviour(BehaviourData behaviourData, Action onComplete = null)
         {
             if (behaviourData != null && behaviourData.AnimClip != null)
             {
@@ -169,7 +177,7 @@ namespace Oz.ActorModule
         }
 
         // RVA: 0x16AF134
-        public void PlayBehaviourImmediately(BehaviourData behaviourData, Action onComplete)
+        public void PlayBehaviourImmediately(BehaviourData behaviourData, Action onComplete = null)
         {
             if (behaviourData != null && behaviourData.AnimClip != null)
             {
@@ -180,7 +188,7 @@ namespace Oz.ActorModule
         }
 
         // RVA: 0x16AEE74
-        private void PlayBehaviourInternal(BehaviourData behaviourData, Action onComplete, bool playImmediately = false)
+        private void PlayBehaviourInternal(BehaviourData behaviourData, Action onComplete = null, bool playImmediately = false)
         {
             if (behaviourData == null)
             {
@@ -208,7 +216,7 @@ namespace Oz.ActorModule
                 {
                     ExpressionEvent expressionEvent = behaviourData.ExpressionEvents[i];
                     m_Tasks.AddLast(new ExpressionTask(
-                        ExpressionSystem, expressionEvent, Time.time + length * expressionEvent.m_Time));
+                        ExpressionSystem, expressionEvent, Time.time + length * expressionEvent.Time));
                 }
             }
 
@@ -218,7 +226,7 @@ namespace Oz.ActorModule
                 {
                     ExpressionEffectEvent effectEvent = behaviourData.ExpressionEffectEvents[i];
                     m_Tasks.AddLast(new ExpressionEffectTask(
-                        ExpressionSystem, effectEvent, Time.time + length * effectEvent.m_Time));
+                        ExpressionSystem, effectEvent, Time.time + length * effectEvent.Time));
                 }
             }
 
@@ -231,6 +239,7 @@ namespace Oz.ActorModule
         // RVA: 0x16AF248
         public Actor()
         {
+            m_Tasks = new LinkedList<IBehaviourTask>();
         }
     }
 }

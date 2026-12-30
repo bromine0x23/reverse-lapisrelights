@@ -13,7 +13,9 @@ namespace Jigbox.Components
             public TweenCompleteDelegate(EventDelegate<TPeriodicMovement>.Callback callback) : base(callback) { }
         }
 
-        protected DelegatableList onComplete; // 0x20
+        [SerializeField] private bool hasBeenInitialized; // 0x18
+        [SerializeField] private bool playOnStart; // 0x19
+        [SerializeField] protected DelegatableList onComplete; // 0x20
 
         // RVA: 0x221DFC0
         public DelegatableList OnComplete => onComplete;
@@ -35,18 +37,13 @@ namespace Jigbox.Components
         // RVA: 0x221E0BC
         protected virtual void Start()
         {
-            StartPeriodicMovement();
-        }
-
-        private void StartPeriodicMovement()
-        {
-            if (PeriodicMovement is IMovement movement) movement.Start();
+            if (playOnStart) PeriodicMovement.Start();
         }
 
         // RVA: 0x221E194
         protected virtual void OnDestroy()
         {
-            if (PeriodicMovement is IMovement movement) movement.Kill();
+            PeriodicMovement.Kill();
         }
 
         // RVA: 0x221E25C
@@ -69,7 +66,7 @@ namespace Jigbox.Components
 
     public abstract class TweenTransition : TweenBase
     {
-        protected TweenVector3 tween; // 0x28
+        [UnityEngine.SerializeField] protected TweenVector3 tween; // 0x28
 
         // RVA: 0x1CA0648
         public TweenVector3 Tween => tween;
@@ -141,8 +138,8 @@ namespace Jigbox.Components
             CanvasGroup = 2,
         }
 
-        protected TweenSingle tween;        // 0x28
-        protected TargetType type;          // 0x30
+        [UnityEngine.SerializeField] protected TweenSingle tween;        // 0x28
+        [UnityEngine.SerializeField] protected TargetType type;          // 0x30
         protected ITweenAlphaTarget target; // 0x38
 
         // RVA: 0x1C9F314
@@ -209,8 +206,8 @@ namespace Jigbox.Components
             GraphicWithChildren = 2,
         }
 
-        protected Jigbox.Tween.TweenColor tween; // 0x28
-        protected TargetType type;              // 0x30
+        [UnityEngine.SerializeField] protected Jigbox.Tween.TweenColor tween; // 0x28
+        [UnityEngine.SerializeField] protected TargetType type;              // 0x30
         protected ITweenColorTarget target;     // 0x38
 
         // RVA: 0x1C9F8F0

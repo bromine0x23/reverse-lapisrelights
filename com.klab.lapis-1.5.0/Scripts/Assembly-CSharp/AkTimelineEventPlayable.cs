@@ -15,7 +15,7 @@ public class AkTimelineEventPlayable : PlayableAsset, ITimelineClipAsset
     [SerializeField] private AkCurveInterpolation blendOutCurve;  // 0x24
     public float eventDurationMax;                        // 0x28
     public float eventDurationMin;                        // 0x2C
-    public TimelineClip owningClip;                       // 0x30
+    [System.NonSerialized] public TimelineClip owningClip;                       // 0x30
     [SerializeField] private bool retriggerEvent;         // 0x38
     public bool UseWwiseEventDuration;                    // 0x39
     [SerializeField] private bool StopEventAtClipEnd;     // 0x3A

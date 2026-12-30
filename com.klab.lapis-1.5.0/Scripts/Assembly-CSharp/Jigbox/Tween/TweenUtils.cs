@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Jigbox.Tween
 {
-    public static class TweenUtils
+    public static partial class TweenUtils
     {
         // RVA: 0x1690880
         public static TweenVector3 MoveTo(Transform transform, float duration, float x, float y)
@@ -812,14 +812,6 @@ namespace Jigbox.Tween
             tween.OnUpdate(order.CreateOnUpdate(canvasGroup));
             tween.Start();
             return tween;
-        }
-        // RVA: 0x1696168
-        public static AnimationCurve MirrorAnimationCurve(AnimationCurve anim)
-        {
-            if (anim == null) return null;
-            var keys = anim.keys;
-            for (int i = 0; i < keys.Length; i++) keys[i].value = 1f - keys[i].value;
-            return new AnimationCurve(keys);
         }
     }
 }

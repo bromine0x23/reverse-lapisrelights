@@ -246,7 +246,7 @@ namespace Jackpot
         // RVA: 0x1E9EEC4
         public static void ShowToastMessage(string message)
         {
-                        AndroidPlatform.ShowToastMessage(message);
+                        AndroidPlatform.ShowToastMessage(message, false);
         }
 
         // RVA: 0x1E9EED0

@@ -8,7 +8,7 @@ using UnityEngine;
 
 public class Compass : MonoBehaviour
 {
-    public class CompassData
+    [System.Serializable] public class CompassData
     {
         public float headingAccuracy;    // 0x10
         public float magneticHeading;    // 0x14
@@ -37,5 +37,8 @@ public class Compass : MonoBehaviour
     }
 
     // RVA: 0x21E3EA4
-    public Compass() : base() { }
+    public Compass() : base()
+    {
+        LastData = new CompassData();
+    }
 }

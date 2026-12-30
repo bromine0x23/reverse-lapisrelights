@@ -51,7 +51,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         Vertical = 1,
     }
 
-    public class ItemInfo
+    private class ItemInfo
     {
         public RectTransform transform;   // 0x10
         public int virtualIndex;          // 0x18
@@ -62,13 +62,30 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         public int sortIdx;               // 0x30
 
         // RVA: 0x1B1CB98
-        public ItemInfo(RectTransform trans) { transform = trans; }
+        public ItemInfo(RectTransform trans)
+        {
+            transform = trans;
+            trans.anchorMin = Vector2.up;
+            trans.anchorMax = Vector2.up;
+            trans.pivot = Vector2.one * 0.5f;
+            trans.gameObject.SetActive(false);
+            active = false;
+            virtualIndex = actualIndex = int.MaxValue;
+            text = trans.GetComponent<Text>();
+            sortIdx = int.MaxValue;
+        }
+
+        // RVA: 0x1B1D008
+        public void Destroy()
+        {
+            if (transform != null) UnityEngine.Object.Destroy(transform.gameObject);
+        }
 
         // RVA: 0x1B1CCAC
         public Vector3 position
         {
-            get { return transform != null ? transform.anchoredPosition3D : Vector3.zero; }
-            set { if (transform != null) transform.anchoredPosition3D = value; }   // RVA: 0x1B1CCC8
+            get { return transform.position; }
+            set { if (transform != null) transform.anchoredPosition = new Vector2(value.x, value.y); }   // RVA: 0x1B1CCC8
         }
 
         // RVA: 0x1B1CD8C
@@ -80,7 +97,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         // RVA: 0x1B1CE68
         public void UpdateActive()
         {
-            if (transform != null && transform.gameObject.activeSelf != active)
+            if (transform.gameObject.activeSelf != active)
             {
                 transform.gameObject.SetActive(active);
             }
@@ -90,7 +107,16 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         public void UpdateIndex(int virIdx, uint len)
         {
             virtualIndex = virIdx;
-            actualIndex = len > 0 ? virIdx % (int)len : virIdx;
+            if (len == 0)
+            {
+                actualIndex = 0;
+                return;
+            }
+            if (virIdx < 0) actualIndex = (int)len + (virIdx + 1) % (int)len - 1;
+            else actualIndex = virIdx >= len ? virIdx % (int)len : virIdx;
+            sortIdx = actualIndex + 1 < 5 ? actualIndex + 13 : actualIndex + 1;
+            transform.gameObject.name = actualIndex.ToString();
+            text.text = actualIndex == 0 ? len.ToString() : actualIndex.ToString();
         }
     }
 
@@ -128,35 +154,35 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         public ScrollChangeEvent() { }
     }
 
-    private RectTransform m_ViewPort;
-    private RectTransform m_Content;
-    private RectTransform m_Prefab;
-    private uint m_NumItems;
-    private MotionType m_MotionType;
-    private MovementType m_MovementType;
-    private DateType m_DateType;
-    private float m_Elasticity;
-    private bool m_Inertia;
-    private float m_DecelerationRate;
-    private float m_ScrollSensitivity;
-    private RectOffset m_Margin;
-    private uint m_FixedCount;
-    private Vector2 m_ItemSize;
-    private Vector2 m_Space;
-    private bool m_Loop;
-    private bool m_AutoAttach;
-    private AttachSnap m_AttachSnap;
-    private bool m_ScaleCurve;
-    private AnimationCurve m_ScaleAnimation;
-    private Scrollbar m_HorizontalScrollbar;
-    private Scrollbar m_VerticalScrollbar;
-    private ScrollbarVisibility m_HorizontalScrollbarVisibility;
-    private ScrollbarVisibility m_VerticalScrollbarVisibility;
-    private float m_HorizontalScrollbarSpacing;
-    private float m_VerticalScrollbarSpacing;
-    private ScrollRectEvent m_OnValueChanged;
-    private ScrollRenderEvent m_OnItemRender;
-    private ScrollChangeEvent m_OnScrollChange;
+    [UnityEngine.SerializeField] private RectTransform m_ViewPort;
+    [UnityEngine.SerializeField] private RectTransform m_Content;
+    [UnityEngine.SerializeField] private RectTransform m_Prefab;
+    [UnityEngine.SerializeField] private uint m_NumItems;
+    [UnityEngine.SerializeField] private MotionType m_MotionType;
+    [UnityEngine.SerializeField] private MovementType m_MovementType;
+    [UnityEngine.SerializeField] private DateType m_DateType;
+    [UnityEngine.SerializeField] private float m_Elasticity;
+    [UnityEngine.SerializeField] private bool m_Inertia;
+    [UnityEngine.SerializeField] private float m_DecelerationRate;
+    [UnityEngine.SerializeField] private float m_ScrollSensitivity;
+    [UnityEngine.SerializeField] private RectOffset m_Margin;
+    [UnityEngine.SerializeField] private uint m_FixedCount;
+    [UnityEngine.SerializeField] private Vector2 m_ItemSize;
+    [UnityEngine.SerializeField] private Vector2 m_Space;
+    [UnityEngine.SerializeField] private bool m_Loop;
+    [UnityEngine.SerializeField] private bool m_AutoAttach;
+    [UnityEngine.SerializeField] private AttachSnap m_AttachSnap;
+    [UnityEngine.SerializeField] private bool m_ScaleCurve;
+    [UnityEngine.SerializeField] private AnimationCurve m_ScaleAnimation;
+    [UnityEngine.SerializeField] private Scrollbar m_HorizontalScrollbar;
+    [UnityEngine.SerializeField] private Scrollbar m_VerticalScrollbar;
+    [UnityEngine.SerializeField] private ScrollbarVisibility m_HorizontalScrollbarVisibility;
+    [UnityEngine.SerializeField] private ScrollbarVisibility m_VerticalScrollbarVisibility;
+    [UnityEngine.SerializeField] private float m_HorizontalScrollbarSpacing;
+    [UnityEngine.SerializeField] private float m_VerticalScrollbarSpacing;
+    [UnityEngine.SerializeField] private ScrollRectEvent m_OnValueChanged;
+    [UnityEngine.SerializeField] private ScrollRenderEvent m_OnItemRender;
+    [UnityEngine.SerializeField] private ScrollChangeEvent m_OnScrollChange;
     public bool isMoving;
     private Vector2 m_PointerStartLocalCursor;
     private Vector2 m_ContentStartPosition;
@@ -167,12 +193,12 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     private Vector2 m_PrevPosition;
     private Bounds m_PrevContentBounds;
     private Bounds m_PrevViewBounds;
-    private bool m_HasRebuiltLayout;
+    [System.NonSerialized] private bool m_HasRebuiltLayout;
     private bool m_HSliderExpand;
     private bool m_VSliderExpand;
     private float m_HSliderHeight;
     private float m_VSliderWidth;
-    private RectTransform m_Rect;
+    [System.NonSerialized] private RectTransform m_Rect;
     private RectTransform m_HorizontalScrollbarRect;
     private RectTransform m_VerticalScrollbarRect;
     private DrivenRectTransformTracker m_Tracker;
@@ -449,7 +475,23 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     }
 
     // RVA: 0x1738FD0
-    protected UIScrollTest() { }
+    protected UIScrollTest()
+    {
+        m_MotionType = MotionType.Vertical;
+        m_Elasticity = 0.1f;
+        m_Inertia = true;
+        m_DecelerationRate = 0.135f;
+        m_ScrollSensitivity = 1f;
+        m_FixedCount = 1;
+        m_AttachSnap = new AttachSnap { VelocityThreshold = 10f, Duration = 1f };
+        m_ScaleAnimation = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(1f, 0.5f));
+        m_OnValueChanged = new ScrollRectEvent();
+        m_OnItemRender = new ScrollRenderEvent();
+        m_OnScrollChange = new ScrollChangeEvent();
+        m_PointerStartLocalCursor = Vector2.zero;
+        m_ContentStartPosition = Vector2.zero;
+        m_PrevPosition = Vector2.zero;
+    }
 
     // RVA: 0x173929C
     void ICanvasElement.Rebuild(CanvasUpdate executing)
@@ -470,6 +512,8 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     // RVA: 0x1739D50
     void ICanvasElement.LayoutComplete()
     {
+        if (IsActive() && !m_HasInit && m_ViewPort.rect.size.x > 0f && m_ViewPort.rect.size.y > 0f)
+            StartCoroutine(RebuildList());
     }
 
     // RVA: 0x1739E74

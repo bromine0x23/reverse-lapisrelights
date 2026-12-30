@@ -15,11 +15,12 @@ namespace Jigbox.TextView
 {
     public class InlineImageGlyph : IGlyph
     {
-        public float Width { get; set; }   // 0x10
-        public float Height { get; set; }  // 0x14
-        public string Source { get; set; } // 0x18
-        public string Name { get; set; }   // 0x20
-        public int OffsetY { get; set; }   // 0x28
+        private const char inlineImagePlaceholder = '\u25A1';
+        public float Width { get; private set; }   // 0x10
+        public float Height { get; private set; }  // 0x14
+        public string Source { get; private set; } // 0x18
+        public string Name { get; private set; }   // 0x20
+        public int OffsetY { get; private set; }   // 0x28
 
         public float xMin
         {
@@ -64,7 +65,7 @@ namespace Jigbox.TextView
         // RVA: 0x1817A28
         public char GetVisibleCharacter()
         {
-            return '\u25A1';
+            return inlineImagePlaceholder;
         }
 
         // RVA: 0x1817A30

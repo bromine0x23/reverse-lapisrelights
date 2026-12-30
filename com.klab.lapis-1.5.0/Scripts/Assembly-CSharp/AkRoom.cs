@@ -120,7 +120,7 @@ public class AkRoom : AkTriggerHandler
         for (int i = 0; i < roomAwareObjectsEntered.Count; i++)       // 0x159DD94
         {
             AkRoomAwareObject roomAwareObject = roomAwareObjectsEntered[i];   // 0x159DDF0
-            roomAwareObject.roomPriorityList.Remove(this);                    // 0x159DDC4
+            roomAwareObject.ExitedRoom(this);                                 // 0x159DDC4
             AkRoomAwareManager.RegisterRoomAwareObjectForUpdate(roomAwareObject);   // 0x159DE08
             roomAwareObjectsDetectedWhileDisabled.Add(roomAwareObject);             // 0x159DE40
         }

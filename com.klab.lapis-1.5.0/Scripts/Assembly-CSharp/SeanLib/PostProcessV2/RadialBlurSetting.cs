@@ -10,6 +10,7 @@ namespace SeanLib.PostProcessV2
 {
 [Serializable]
 [CreateAssetMenu]
+[BindEffectRender(typeof(RadialBlur))]
 public class RadialBlurSetting : PostEffectSetting<RadialBlurSetting>
 {
 	public enum QualityPreset

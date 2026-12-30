@@ -25,7 +25,7 @@ public class VirtualCameraFollowAndLookAtSkill : MonoBehaviour
     private CinemachineVirtualCamera _virtualCamera;
 
     // RVA: 0x2C717C0
-    public static void Register(Transform playerActorRoot, Transform monsterActorRoot)
+    public static void Register(Transform playerActorRoot, Transform monsterActorRoot = null)
     {
         _playerActorRoot = playerActorRoot;
         _monsterActorRoot = monsterActorRoot;

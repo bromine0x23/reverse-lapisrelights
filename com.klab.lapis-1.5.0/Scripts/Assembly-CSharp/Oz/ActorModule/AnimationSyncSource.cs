@@ -14,7 +14,7 @@ namespace Oz.ActorModule
 {
     public class AnimationSyncSource : MonoBehaviour
     {
-        private List<KeyValuePair<string, Transform>> m_Bones;
+        [UnityEngine.SerializeField] private List<KeyValuePair<string, Transform>> m_Bones;
 
         // RVA: 0x16AF2B8
         private void Awake()

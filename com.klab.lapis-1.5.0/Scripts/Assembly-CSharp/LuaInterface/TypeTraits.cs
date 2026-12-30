@@ -10,68 +10,75 @@ namespace LuaInterface
 {
     public static class TypeTraits<T>
     {
-        public static Func<IntPtr, int, bool> Check;
+        // .cctor RVA: 0x296F050
+        public static Func<IntPtr, int, bool> Check = DefaultCheck;
         public static Type type = typeof(T);
         public static bool IsValueType = type.IsValueType;
         public static bool IsArray = type.IsArray;
-        private static string typeName;
-        private static int nilType;
-        private static int metaref;
+        private static string typeName = string.Empty;
+        private static int nilType = -1;
+        private static int metaref = -1;
 
+        // RVA: 0x296D498
         public static void Init(Func<IntPtr, int, bool> check)
         {
-            if (check != null)
-            {
-                Check = check;
-            }
-            else if (IsValueType)
-            {
-                Check = DefaultCheck;
-            }
-            else
-            {
-                Check = IsUserData;
-            }
-
-            if (typeName == null)
-            {
-                typeName = type.FullName;
-            }
+            if (check != null) Check = check;
         }
 
+        // RVA: 0x296D594
         public static string GetTypeName()
         {
-            return (typeName != null) ? typeName : (typeName = type.FullName);
+            if (typeName == string.Empty) typeName = LuaMisc.GetTypeName(type);
+            return typeName;
         }
 
+        // RVA: 0x296D8AC / 0x18E7208
         public static int GetLuaReference(IntPtr L)
         {
             if (metaref <= 0)
             {
                 metaref = LuaStatic.GetMetaReference(L, type);
+                if (metaref > 0) LuaState.Get(L).OnDestroy += () => metaref = -1;
             }
 
             return metaref;
         }
 
+        // RVA: 0x296DEC4
         private static bool DefaultCheck(IntPtr L, int pos)
         {
-            return true;
+            switch (LuaDLL.lua_type(L, pos))
+            {
+                case LuaTypes.LUA_TNIL: return IsNilType();
+                case LuaTypes.LUA_TUSERDATA: return IsUserData(L, pos);
+                case LuaTypes.LUA_TTABLE: return IsUserTable(L, pos);
+                default: return false;
+            }
         }
 
+        // RVA: 0x296E244
         private static bool IsNilType()
         {
-            return nilType == 0;
+            if (nilType == -1)
+                nilType = !IsValueType || (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>)) ? 1 : 0;
+            return nilType != 0;
         }
 
+        // RVA: 0x296E8B4
         private static bool IsUserData(IntPtr L, int pos)
         {
-            return LuaDLL.lua_type(L, pos) == LuaTypes.LUA_TUSERDATA;
+            int index = LuaDLL.tolua_rawnetobj(L, pos);
+            if (index == -1) return false;
+            object obj = ObjectTranslator.Get(L).GetObject(index);
+            return obj == null ? !IsValueType : obj is T;
         }
 
+        // RVA: 0x296EAD4
         private static bool IsUserTable(IntPtr L, int pos)
         {
-            return LuaDLL.lua_type(L, pos) == LuaTypes.LUA_TTABLE;
+            if (type == typeof(LuaTable)) return true;
+            if (type.IsArray) return !type.GetElementType().IsArray && type.GetArrayRank() < 2;
+            return LuaDLL.tolua_isvptrtable(L, pos) && IsUserData(L, pos);
         }
     }
 }

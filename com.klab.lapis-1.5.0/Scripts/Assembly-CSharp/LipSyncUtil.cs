@@ -15,11 +15,11 @@ public class LipSyncUtil
         AkCallbackManager.EventCallback callback = new AkCallbackManager.EventCallback(OnEvent);
         uint playingId = SoundManager.PostEvent(eventName, gameObject, 5u, callback, lips);
 
-        if (playingId != 0 && lips != null)
+        if (playingId != 0)
         {
             for (int i = 0; i < lips.Length; i++)
             {
-                lips[i].LipSyncEnabled = true;
+                lips[i].OnStart();
             }
         }
     }

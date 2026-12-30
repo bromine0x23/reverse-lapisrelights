@@ -81,7 +81,7 @@ public class UniWebViewSafeBrowsing : UnityEngine.Object
 
 public class UniWebViewSafeBrowingComponent : MonoBehaviour
 {
-    private string url;   // 0x18
+    [UnityEngine.SerializeField] private string url;   // 0x18
 
     // RVA: 0x18AADD4
     private void Start()

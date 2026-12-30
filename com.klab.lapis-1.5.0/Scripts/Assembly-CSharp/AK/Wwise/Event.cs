@@ -45,7 +45,7 @@ namespace AK.Wwise
         }
 
         // RVA: 0x1629F38
-        public uint Post(GameObject gameObject, CallbackFlags flags, AkCallbackManager.EventCallback callback, object cookie)
+        public uint Post(GameObject gameObject, CallbackFlags flags, AkCallbackManager.EventCallback callback, object cookie = null)
         {
             if (!IsValid())   // 0x1629F94
             {
@@ -56,7 +56,7 @@ namespace AK.Wwise
         }
 
         // RVA: 0x162A014
-        public uint Post(GameObject gameObject, uint flags, AkCallbackManager.EventCallback callback, object cookie)
+        public uint Post(GameObject gameObject, uint flags, AkCallbackManager.EventCallback callback, object cookie = null)
         {
             if (!IsValid())   // 0x162A070
             {

@@ -30,18 +30,21 @@ namespace MiniJSON
 
         private sealed class Parser : IDisposable
         {
-            private const string WordBreak = "{}[],:\"";
+            private const string WORD_BREAK = "{}[],:\"";
 
             private StringReader json;
 
+            // RVA: 0x1F89A74
             private Parser(string jsonString)
             {
                 json = new StringReader(jsonString);
             }
 
+            // RVA: 0x1F899D4
             public static bool IsWordBreak(char c)
-                => char.IsWhiteSpace(c) || WordBreak.IndexOf(c) != -1;
+                => char.IsWhiteSpace(c) || WORD_BREAK.IndexOf(c) != -1;
 
+            // RVA: 0x1F898A0
             public static object Parse(string jsonString)
             {
                 using (Parser instance = new Parser(jsonString))
@@ -50,6 +53,7 @@ namespace MiniJSON
                 }
             }
 
+            // RVA: 0x1F89B18
             public void Dispose()
             {
                 json.Dispose();
@@ -84,35 +88,27 @@ namespace MiniJSON
                 }
             }
 
+            // RVA: 0x1F8A090
             private List<object> ParseArray()
             {
-                List<object> array = new List<object>();
+                var array = new List<object>();
                 json.Read();
-
-                bool parsing = true;
-                while (parsing)
+                while (true)
                 {
-                    TOKEN nextToken = NextToken;
-                    switch (nextToken)
-                    {
-                        case TOKEN.NONE:
-                            return null;
-                        case TOKEN.COMMA:
-                            continue;
-                        case TOKEN.SQUARED_CLOSE:
-                            return array;
-                        default:
-                            LookAhead = nextToken;
-                            array.Add(ParseValue());
-                            break;
-                    }
+                    var token = NextToken;
+                    if (token == TOKEN.NONE) return null;
+                    if (token == TOKEN.SQUARED_CLOSE) return array;
+                    if (token != TOKEN.COMMA) array.Add(ParseByToken(token));
                 }
-                return array;
             }
 
-            private object ParseValue()
+            // RVA: 0x1F89AF0
+            // RVA: 0x1F8A164
+            private object ParseValue() => ParseByToken(NextToken);
+
+            private object ParseByToken(TOKEN token)
             {
-                switch (NextToken)
+                switch (token)
                 {
                     case TOKEN.STRING: return ParseString();
                     case TOKEN.NUMBER: return ParseNumber();
@@ -125,6 +121,7 @@ namespace MiniJSON
                 }
             }
 
+            // RVA: 0x1F89E10
             private string ParseString()
             {
                 StringBuilder s = new StringBuilder();
@@ -172,37 +169,36 @@ namespace MiniJSON
                 return s.ToString();
             }
 
+            // RVA: 0x1F8A240
             private object ParseNumber()
             {
                 string number = NextWord;
-                if (number.IndexOf('.') == -1 && number.IndexOf('e') == -1
-                    && number.IndexOf('E') == -1)
+                if (number.IndexOf('.') == -1)
                 {
-                    long parsedInt;
-                    if (long.TryParse(number, NumberStyles.Any, CultureInfo.InvariantCulture,
-                            out parsedInt))
-                        return parsedInt;
+                    long.TryParse(number, out long integer);
+                    return integer;
                 }
-
-                double parsedDouble;
-                double.TryParse(number, NumberStyles.Any, CultureInfo.InvariantCulture,
-                    out parsedDouble);
-                return parsedDouble;
+                double.TryParse(number, out double real);
+                return real;
             }
 
+            // RVA: 0x1F8A460
             private void EatWhitespace()
             {
-                while (json.Peek() == ' ' || json.Peek() == '\t'
-                       || json.Peek() == '\n' || json.Peek() == '\r')
+                while (char.IsWhiteSpace(PeekChar))
                 {
                     json.Read();
+                    if (json.Peek() == -1) break;
                 }
             }
 
+            // RVA: 0x1F8A514
             private char PeekChar => Convert.ToChar(json.Peek());
 
+            // RVA: 0x1F8A31C
             private char NextChar => Convert.ToChar(json.Read());
 
+            // RVA: 0x1F8A3A4
             private string NextWord
             {
                 get
@@ -217,17 +213,11 @@ namespace MiniJSON
                 }
             }
 
+            // RVA: 0x1F89C60
             private TOKEN NextToken
             {
                 get
                 {
-                    if (LookAhead != TOKEN.NONE)
-                    {
-                        TOKEN lookAhead = LookAhead;
-                        LookAhead = TOKEN.NONE;
-                        return lookAhead;
-                    }
-
                     EatWhitespace();
                     if (json.Peek() == -1) return TOKEN.NONE;
 
@@ -264,8 +254,6 @@ namespace MiniJSON
                 }
             }
 
-            private TOKEN LookAhead { get; set; }
-
             private enum TOKEN
             {
                 NONE,
@@ -285,7 +273,7 @@ namespace MiniJSON
 
         private sealed class Serializer
         {
-            private readonly StringBuilder builder = new StringBuilder();
+            private StringBuilder builder = new StringBuilder();
 
             private Serializer() { }
 

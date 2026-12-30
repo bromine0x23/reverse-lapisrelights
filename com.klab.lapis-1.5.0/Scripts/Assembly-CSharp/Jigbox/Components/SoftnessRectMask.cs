@@ -8,7 +8,7 @@ namespace Jigbox.Components
         protected static readonly Vector2 DefaultSoftness;     // 0x8
         protected static readonly float SoftnessInvalidation;  // 0x10
 
-        protected Vector2 softness = DefaultSoftness;          // 0x110
+        [UnityEngine.SerializeField] protected Vector2 softness = DefaultSoftness;          // 0x110
 
         // RVA: 0x1912C18
         protected override string DefaultTargetMaterial => "SoftnessMask";

@@ -6,7 +6,7 @@
 
 using UnityEngine;
 
-public class SpringBoneParameter
+[System.Serializable] public class SpringBoneParameter
 {
     public string nodeName;
     public string childPath;

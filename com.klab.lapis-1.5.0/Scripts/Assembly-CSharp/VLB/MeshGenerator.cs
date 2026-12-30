@@ -13,7 +13,7 @@ public static class MeshGenerator
 // RVA: 0x2C6A658
 	public static Mesh GenerateConeZ_RadiusAndAngle(float lengthZ, float radiusStart, float coneAngle, int numSides, int numSegments, bool cap)
 	{
-		float end = Mathf.Tan(coneAngle * Mathf.Deg2Rad * 0.5f) * lengthZ;
+		float end = Mathf.Tan(coneAngle * 0.0174532924f * 0.5f) * lengthZ;
 		return GenerateConeZ_Radius(lengthZ, radiusStart, end, numSides, numSegments, cap);
 	}
 // RVA: 0x2C6ADA8
@@ -32,7 +32,7 @@ public static class MeshGenerator
 		var vertices = new Vector3[center + (cap ? numSides + 1 : 0)];
 		for (int side = 0; side < numSides; side++)
 		{
-			float angle = side * (2f * Mathf.PI) / numSides;
+			float angle = side * 6.28318548f / numSides;
 			float x = Mathf.Cos(angle), y = Mathf.Sin(angle);
 			for (int ring = 0; ring < rings; ring++)
 			{
@@ -46,7 +46,7 @@ public static class MeshGenerator
 			vertices[center] = Vector3.zero;
 			for (int side = 0; side < numSides; side++)
 			{
-				float angle = side * (2f * Mathf.PI) / numSides;
+				float angle = side * 6.28318548f / numSides;
 				vertices[center + 1 + side] = new Vector3(radiusStart * Mathf.Cos(angle), radiusStart * Mathf.Sin(angle), 0f);
 			}
 		}

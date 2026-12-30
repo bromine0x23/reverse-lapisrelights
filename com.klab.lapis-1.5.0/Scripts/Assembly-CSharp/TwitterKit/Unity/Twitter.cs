@@ -44,8 +44,8 @@ namespace TwitterKit.Unity
         }
 
         // RVA: 0x19C8048
-        public static void LogIn(Action<TwitterSession> successCallback,
-            Action<ApiError> failureCallback)
+        public static void LogIn(Action<TwitterSession> successCallback = null,
+            Action<ApiError> failureCallback = null)
         {
             Init();
             if (twitter == null) return;
@@ -71,7 +71,7 @@ namespace TwitterKit.Unity
 
         // RVA: 0x19C82E0
         public static void RequestEmail(TwitterSession session,
-            Action<string> successCallback, Action<ApiError> failureCallback)
+            Action<string> successCallback = null, Action<ApiError> failureCallback = null)
         {
             if (twitter == null) return;
 
@@ -83,8 +83,8 @@ namespace TwitterKit.Unity
 
         // RVA: 0x19C8408
         public static void Compose(TwitterSession session, string imageUri, string text,
-            string[] hashtags, Action<string> successCallback,
-            Action<ApiError> failureCallback, Action cancelCallback)
+            string[] hashtags = null, Action<string> successCallback = null,
+            Action<ApiError> failureCallback = null, Action cancelCallback = null)
         {
             if (twitter == null) return;
 

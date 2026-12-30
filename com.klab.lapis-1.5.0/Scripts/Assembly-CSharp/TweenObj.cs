@@ -14,7 +14,7 @@ public class TweenObj
     public LuaTable caller;      // 0x20
 
     // RVA: 0x1456C90
-    public TweenObj(Tween tween, LuaFunction fun, LuaTable caller)
+    public TweenObj(Tween tween, LuaFunction fun = null, LuaTable caller = null)
     {
         this.tween = tween;
         this.fun = fun;

@@ -28,5 +28,9 @@ public class ObjectScaleResolution : MonoBehaviour
     }
 
     // RVA: 0x16A66D4
-    public ObjectScaleResolution() : base() { }
+    public ObjectScaleResolution() : base()
+    {
+        ratio = 1.78f;
+        isSpine = true;
+    }
 }

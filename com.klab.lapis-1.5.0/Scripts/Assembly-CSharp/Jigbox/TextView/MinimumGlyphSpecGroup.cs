@@ -71,8 +71,8 @@ namespace Jigbox.TextView
         // RVA: 0x18222D4
         static MinimumGlyphSpecGroup()
         {
-            mainContainer = new Enumerable();
             rubiesContainer = new RubyEnumerable();
+            mainContainer = new Enumerable();
         }
 
         public sealed class Enumerable : IEnumerable<MainGlyphPlacementSpec>
@@ -90,12 +90,14 @@ namespace Jigbox.TextView
             // RVA: 0x1822580
             public IEnumerator<MainGlyphPlacementSpec> GetEnumerator()
             {
+                enumerator.Reset();
                 return enumerator;
             }
 
             // RVA: 0x18225A8
             IEnumerator IEnumerable.GetEnumerator()
             {
+                enumerator.Reset();
                 return enumerator;
             }
 
@@ -109,18 +111,15 @@ namespace Jigbox.TextView
             {
                 private static MainGlyphPlacementSpec[] container; // 0x0
                 private MainGlyphPlacementSpec current;            // 0x10
-                private int state;                                 // 迭代位置
 
                 public MainGlyphPlacementSpec Main
                 {
                     // RVA: 0x1822448
-                    get { return current; }
+                    get { return container[0]; }
                     // RVA: 0x18224D0
                     set
                     {
-                        current = value;
-                        container = null;
-                        state = -1;
+                        container[0] = value;
                     }
                 }
 
@@ -139,24 +138,15 @@ namespace Jigbox.TextView
                 // RVA: 0x18225E0
                 public bool MoveNext()
                 {
-                    if (state >= 0)
-                    {
-                        return false;
-                    }
-
-                    if (container == null)
-                    {
-                        container = new[] { current };
-                    }
-
-                    state = 0;
+                    if (current != null) return false;
+                    current = container[0];
                     return true;
                 }
 
                 // RVA: 0x18225A0
                 public void Reset()
                 {
-                    state = -1;
+                    current = null;
                 }
 
                 // RVA: 0x1822688
@@ -167,33 +157,38 @@ namespace Jigbox.TextView
                 // RVA: 0x18225C8
                 public Enumerator()
                 {
-                    state = -1;
                 }
 
                 // RVA: 0x182268C
                 static Enumerator()
                 {
+                    container = new MainGlyphPlacementSpec[1];
                 }
             }
         }
 
         public sealed class RubyEnumerable : IEnumerable<FontGlyphSpec>
         {
+            private Enumerator enumerator;
+
             // RVA: 0x18226F0
             public IEnumerator<FontGlyphSpec> GetEnumerator()
             {
-                return new Enumerator();
+                enumerator.Reset();
+                return enumerator;
             }
 
             // RVA: 0x182270C
             IEnumerator IEnumerable.GetEnumerator()
             {
-                return new Enumerator();
+                enumerator.Reset();
+                return enumerator;
             }
 
             // RVA: 0x1822360
             public RubyEnumerable()
             {
+                enumerator = new Enumerator();
             }
 
             public sealed class Enumerator : IEnumerator<FontGlyphSpec>

@@ -4,12 +4,12 @@ namespace Jigbox.UIControl
 {
     public static class VectorAngleUtils
     {
-        private static readonly Vector3 basis; // 0x0
+        private static readonly Vector3 OriginDirection; // 0x0
 
         // RVA: 0x1ED409C
         public static float GetAngle(Vector3 vector)
         {
-            float angle = Mathf.Acos(Vector3.Dot(basis, vector));
+            float angle = Mathf.Acos(Vector3.Dot(OriginDirection, vector));
             return vector.x > 0f ? -angle : angle;
         }
 
@@ -26,7 +26,7 @@ namespace Jigbox.UIControl
         // RVA: 0x1ED4328
         static VectorAngleUtils()
         {
-            basis = Vector3.up;
+            OriginDirection = Vector3.up;
         }
     }
 }

@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public struct IKBodyPositionParam
+    [System.Serializable] public struct IKBodyPositionParam
     {
         public Vector3 bodyPositonOffset;
         public float weight;

@@ -359,8 +359,8 @@ namespace Jigbox.Components
 
         public class SqueezeFirstLineWidthParameter : ISqueezeParameter
         {
-            public float GlyphScaleX { get; set; }      // 0x10
-            public float NecessaryWidth { get; set; }   // 0x14
+            public float GlyphScaleX { get; protected set; }      // 0x10
+            public float NecessaryWidth { get; protected set; }   // 0x14
 
             // RVA: 0x1918F88
             public SqueezeFirstLineWidthParameter(float glyphScaleX, float necessaryWidth)
@@ -372,8 +372,8 @@ namespace Jigbox.Components
 
         public class SqueezeAllLineHeightParameter : ISqueezeParameter
         {
-            public float GlyphScaleX { get; set; }      // 0x10
-            public float NecessaryHeight { get; set; }  // 0x14
+            public float GlyphScaleX { get; protected set; }      // 0x10
+            public float NecessaryHeight { get; protected set; }  // 0x14
 
             // RVA: 0x19190B4
             public SqueezeAllLineHeightParameter(float glyphScaleX, float necessaryHeight)
@@ -385,8 +385,8 @@ namespace Jigbox.Components
 
         public class ShrinkFirstLineWidthParameter : IShrinkParameter
         {
-            public int FontSize { get; set; }           // 0x10
-            public float NecessaryWidth { get; set; }   // 0x14
+            public int FontSize { get; protected set; }           // 0x10
+            public float NecessaryWidth { get; protected set; }   // 0x14
 
             // RVA: 0x1919404
             public ShrinkFirstLineWidthParameter(int fontSize, float necessaryWidth)
@@ -398,9 +398,9 @@ namespace Jigbox.Components
 
         public class ShrinkAllLineHeightParameter : IShrinkParameter
         {
-            public int FontSize { get; set; }           // 0x10
-            public float NecessaryHeight { get; set; }  // 0x14
-            public float LogicalLineHeight { get; set; }// 0x18
+            public int FontSize { get; protected set; }           // 0x10
+            public float NecessaryHeight { get; protected set; }  // 0x14
+            public float LogicalLineHeight { get; protected set; }// 0x18
 
             // RVA: 0x1919440
             public ShrinkAllLineHeightParameter(int fontSize, float necessaryHeight, float logicalLineHeight)

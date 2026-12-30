@@ -5,7 +5,7 @@ public interface IScenarioEvent
 {
     void RegistEvent();
     void UnRegistEvent();
-    void HandleEvent(object obj);
+    void HandleEvent(object obj = null);
 }
 
 public interface IModuleManager

@@ -6,15 +6,15 @@ namespace Jigbox.Components
     [DisallowMultipleComponent]
     public class Balloon : MonoBehaviour, IBalloonTransitionHandler, IBalloonLayerHandler
     {
-        private BalloonModel balloonModel;                  // 0x18
-        private BalloonTransitionBase balloonTransition;    // 0x20
-        private BalloonLayerExtension balloonLayerExtension; // 0x28
-        private bool openOnStart;                           // 0x30
-        private bool destroyOnClose;                        // 0x31
-        protected DelegatableList onBeginOpen;              // 0x38
-        protected DelegatableList onCompleteOpen;           // 0x40
-        protected DelegatableList onBeginClose;             // 0x48
-        protected DelegatableList onCompleteClose;          // 0x50
+        [UnityEngine.SerializeField] private BalloonModel balloonModel;                  // 0x18
+        [UnityEngine.SerializeField] private BalloonTransitionBase balloonTransition;    // 0x20
+        [UnityEngine.SerializeField] private BalloonLayerExtension balloonLayerExtension; // 0x28
+        [UnityEngine.SerializeField] private bool openOnStart;                           // 0x30
+        [UnityEngine.SerializeField] private bool destroyOnClose;                        // 0x31
+        [UnityEngine.SerializeField] protected DelegatableList onBeginOpen;              // 0x38
+        [UnityEngine.SerializeField] protected DelegatableList onCompleteOpen;           // 0x40
+        [UnityEngine.SerializeField] protected DelegatableList onBeginClose;             // 0x48
+        [UnityEngine.SerializeField] protected DelegatableList onCompleteClose;          // 0x50
         protected bool IsWorkingOpen;                       // 0x58
         protected bool IsWorkingClose;                      // 0x59
 

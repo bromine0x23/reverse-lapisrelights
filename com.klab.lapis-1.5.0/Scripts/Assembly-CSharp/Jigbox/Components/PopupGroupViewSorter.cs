@@ -4,7 +4,7 @@ namespace Jigbox.Components
 {
     public class PopupGroupViewSorter : MonoBehaviour, IPopupViewSorter
     {
-        private Canvas canvas;   // 0x18
+        [UnityEngine.SerializeField] private Canvas canvas;   // 0x18
         private bool isFront;    // 0x20
 
         // RVA: 0x1C18464 / 0x1C1846C

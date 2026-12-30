@@ -14,7 +14,7 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public abstract class ClustersLayout : MonoBehaviour
 {
-    public bool Changed;
+    [System.NonSerialized] public bool Changed;
     [SerializeField]
     public int InstanceCount;
     public ClustersCache renderCache;

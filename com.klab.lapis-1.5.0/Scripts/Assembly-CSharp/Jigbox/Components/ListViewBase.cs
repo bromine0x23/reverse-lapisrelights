@@ -5,9 +5,9 @@ namespace Jigbox.Components
 {
     public abstract class ListViewBase : VirtualCollectionView<IListLayout>
     {
-        protected float cellSize;       // 0x80
-        protected Vector2 cellPivot;    // 0x84
-        protected float spacing;        // 0x8C
+        [UnityEngine.SerializeField] protected float cellSize;       // 0x80
+        [UnityEngine.SerializeField] protected Vector2 cellPivot;    // 0x84
+        [UnityEngine.SerializeField] protected float spacing;        // 0x8C
 
         // RVA: 0x1C0C7B4 / 0x1C0C874
         public float CellSize

@@ -10,12 +10,12 @@ using UnityEngine;
 
 public class ClustersCache
 {
-    public VisibleCache<Matrix4x4> TRSmatrices;
-    public BoundingSphere[] BoundingBuffer;
-    public bool[] Visible;
+    [System.NonSerialized] public VisibleCache<Matrix4x4> TRSmatrices;
+    [System.NonSerialized] public BoundingSphere[] BoundingBuffer;
+    [System.NonSerialized] public bool[] Visible;
     private int visibleCount;
     public bool VisiblityChanged;
-    public MaterialPropertyBlock matProperty;
+    [System.NonSerialized] public MaterialPropertyBlock matProperty;
     public Dictionary<string, VisibleCache> Properties;
 
     public int VisibleCount

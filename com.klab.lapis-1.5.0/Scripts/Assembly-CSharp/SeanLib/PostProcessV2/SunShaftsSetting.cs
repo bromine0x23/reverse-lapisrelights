@@ -10,6 +10,7 @@ namespace SeanLib.PostProcessV2
 {
 [Serializable]
 [CreateAssetMenu]
+[BindEffectRender(typeof(SunShafts))]
 public class SunShaftsSetting : PostEffectSetting<SunShaftsSetting>
 {
 	public InterpColor sunColor;

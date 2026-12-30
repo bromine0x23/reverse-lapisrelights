@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
 
-public class EffectClip : ScenarioClip
+[System.Serializable] public class EffectClip : ScenarioClip
 {
     public enum EffectTriger
     {
@@ -19,7 +19,7 @@ public class EffectClip : ScenarioClip
         end = 2,
     }
 
-    public class EffectState
+    [System.Serializable] public class EffectState
     {
         public SceneReference Effect;   // 0x10
         public SceneReference Pos;      // 0x18

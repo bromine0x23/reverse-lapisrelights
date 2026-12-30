@@ -15,6 +15,7 @@ using UnityEngine.Events;
 
 namespace Oz.ActorModule
 {
+    [System.Serializable]
     public class MotionSystem
     {
         private string currentState;
@@ -25,14 +26,16 @@ namespace Oz.ActorModule
         private Animator m_Animator;
         [SerializeField]
         private MotionController m_MotionController;
+        [SerializeField] private IKHeadController m_HeadDirection; // 0x38
+        private IKBodyController m_IKTimelineController; // 0x40
         [SerializeField]
         private AnimationSyncSource m_AnimationSyncSource;
         private UnityAction m_OnCrossFadeComp;
         private float m_CrossFadeDuration;
         private float m_DeltaTime;
-        [field: SerializeField]
-        public IKHeadController HeadDirection { get; private set; }
-        public IKBodyController IKTimelineController { get; private set; }
+
+        public IKHeadController HeadDirection => m_HeadDirection;
+        public IKBodyController IKTimelineController => m_IKTimelineController;
 
         // RVA: 0x13F3BE8
         public MotionSystem(ModelSystem modelSystem, MotionController controller)
@@ -56,9 +59,9 @@ namespace Oz.ActorModule
         public void Create()
         {
             m_Animator = m_ModelSystem.AddMissingComponent<Animator>();
-            HeadDirection = m_ModelSystem.AddMissingComponent<IKHeadController>();
+            m_HeadDirection = m_ModelSystem.AddMissingComponent<IKHeadController>();
             HeadDirection.Init(m_Animator);
-            IKTimelineController = m_ModelSystem.AddMissingComponent<IKBodyController>();
+            m_IKTimelineController = m_ModelSystem.AddMissingComponent<IKBodyController>();
             IKTimelineController.Init(m_Animator);
             EnableAnimatorController(true);
         }

@@ -23,7 +23,7 @@ namespace Oz.Timeline
         }
 
         // RVA: 0x13DAE8C
-        public MaterialPropertyBlockPlayableAsset()
+        protected MaterialPropertyBlockPlayableAsset()
         {
         }
     }

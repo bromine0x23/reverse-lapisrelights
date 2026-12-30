@@ -18,7 +18,7 @@ namespace Jigbox.TextView
 {
     public class HorizontalAlignmentCalculator
     {
-        public enum GlyphType
+        protected enum GlyphType
         {
             Space = 0,
             AlphaNum = 1,

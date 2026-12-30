@@ -28,7 +28,11 @@ namespace Jackpot
         private static bool quitting;
         private static int mainThreadId;
         private ActionQueue queue;
-        private static Action<Exception> ExceptionCallback { get { Initialize(); return exceptionCallback; } set { Initialize(); exceptionCallback = value ?? DefaultExceptionCallback; } }
+        public static Action<Exception> ExceptionCallback
+        {
+            private get { Initialize(); return exceptionCallback; }
+            set { Initialize(); exceptionCallback = value ?? DefaultExceptionCallback; }
+        }
         public static bool IsMainThread { get { Initialize(); return Thread.CurrentThread.ManagedThreadId == mainThreadId; } }
         private static MainThreadDispatcher Instance { get { Initialize(); return instance; } }
         // RVA: 0x19F5BC4

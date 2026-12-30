@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class StringFloatDictionary : SerializableDictionary<string, float>
+    [System.Serializable] public class StringFloatDictionary : SerializableDictionary<string, float>
     {
 
         // RVA: 0x13F39A8

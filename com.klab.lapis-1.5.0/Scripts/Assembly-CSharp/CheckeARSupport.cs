@@ -21,7 +21,7 @@ public class CheckeARSupport : MonoBehaviour
     public GameObject MarkMode;      // 0x38
 
     // RVA: 0x19A4574
-    public void StartCheck(Action denyCallback)
+    public void StartCheck(Action denyCallback = null)
     {
         UnityEngine.Android.Permission.RequestUserPermission("android.permission.CAMERA");
         StartCoroutine(CheckARSupport(denyCallback));
@@ -34,7 +34,7 @@ public class CheckeARSupport : MonoBehaviour
     }
 
     // RVA: 0x19A45EC / MoveNext 0x19A4818
-    private IEnumerator CheckARSupport(Action denyCallback)
+    private IEnumerator CheckARSupport(Action denyCallback = null)
     {
         for (int i = 0; i < 12; i++)
         {

@@ -14,10 +14,10 @@ namespace Jigbox.Gesture
         RectTransform EventTarget { get; set; }
     }
 
-    public class GestureEventHandler<T> where T : IConvertible
+    [System.Serializable] public class GestureEventHandler<T> where T : IConvertible
     {
-        protected T type;                  // 0x10
-        protected DelegatableList delegates; // 0x18
+        [UnityEngine.SerializeField] protected T type;                  // 0x10
+        [UnityEngine.SerializeField] protected DelegatableList delegates; // 0x18
 
         // RVA: 0x2B28D98 / 0x2B28E2C
         public T Type => type;
@@ -39,7 +39,7 @@ namespace Jigbox.Gesture
         where V : GestureEventHandler<T>
     {
         protected U data;             // 0x20
-        protected List<V> handlers;   // 0x28
+        [UnityEngine.SerializeField] protected List<V> handlers;   // 0x28
 
         // RVA: 0x2B29C4C / 0x2B2A540
         protected GestureUmpire()

@@ -35,7 +35,7 @@ namespace Jigbox.Tween
             public void Update(float value) => onUpdate?.Invoke(value);
         }
 
-        private readonly Dictionary<int, State> states; // 0x10
+        private Dictionary<int, State> states; // 0x10
         private State current;                          // 0x18
 
         // RVA: 0x16901BC / 0x16901C4
@@ -51,8 +51,8 @@ namespace Jigbox.Tween
         }
 
         // RVA: 0x1690260
-        public bool Add(TweenState stateType, Action onEnter, Action<float> onUpdate,
-            Action onExit, int validateMask = 65535)
+        public bool Add(TweenState stateType, Action onEnter = null, Action<float> onUpdate = null,
+            Action onExit = null, int validateMask = 65535)
         {
             int key = (int)stateType;
             if (states.ContainsKey(key)) return false;

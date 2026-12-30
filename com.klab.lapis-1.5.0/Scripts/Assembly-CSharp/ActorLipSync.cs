@@ -15,7 +15,7 @@ public class ActorLipSync : Module
 {
     public TextAsset LipJson;
     public List<TextAsset> LipJsons;
-    public StoryLipSyncData datas;
+    [System.NonSerialized] public StoryLipSyncData datas;
     private Dictionary<string, List<LipSync.LipsyncData>> dic;
     private AssetRef assetRef;
 

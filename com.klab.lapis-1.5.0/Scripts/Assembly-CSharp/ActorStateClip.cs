@@ -47,5 +47,15 @@ public class ActorStateClip : Clip
     }
 
     // RVA: 0x163BA74
-    public ActorStateClip() : base() { }
+    public ActorStateClip() : base()
+    {
+        Postion = new SceneReference();
+        MoveTime = 0.5f;
+        expression = eFaceExpression.UNKNOWN;
+        LookAt = new SceneReference();
+        LookWeight = 0.2f;
+        Size = 1f;
+        footheight = 0.03f;
+        PlayAnims = new List<AnimationClip>();
+    }
 }

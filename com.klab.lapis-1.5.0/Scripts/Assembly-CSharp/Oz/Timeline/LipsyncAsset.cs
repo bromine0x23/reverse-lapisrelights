@@ -10,7 +10,7 @@ using UnityEngine.Playables;
 
 namespace Oz.Timeline
 {
-    public sealed class LipsyncAsset : PlayableAsset
+    [System.Serializable] public sealed class LipsyncAsset : PlayableAsset
     {
         [SerializeField]
         private AnimationIndex index;

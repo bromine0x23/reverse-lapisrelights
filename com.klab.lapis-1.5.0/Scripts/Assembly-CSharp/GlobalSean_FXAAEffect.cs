@@ -76,7 +76,7 @@ public class FXAAEffect : PostEffectRender<FXAASetting>
     public FXAAEffect() : base() { }
 }
 
-public class FXAASetting : PostEffectSetting<FXAASetting>
+[System.Serializable] public class FXAASetting : PostEffectSetting<FXAASetting>
 {
     public FXAAEffect.AAQuality aaQuality;   // 0x20
 

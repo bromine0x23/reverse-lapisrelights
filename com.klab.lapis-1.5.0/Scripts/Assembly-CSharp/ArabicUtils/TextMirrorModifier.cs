@@ -13,7 +13,7 @@ namespace ArabicUtils
     public class TextMirrorModifier : BaseMeshEffect
     {
         protected static List<UIVertex> cachedVerticesStream; // 0x0
-        protected bool isEnable;                              // 0x20
+        [UnityEngine.SerializeField] protected bool isEnable;                              // 0x20
         protected RectTransform rectTransform;                // 0x28
 
         // RVA: 0x288C100 / 0x288C108

@@ -10,7 +10,7 @@ namespace Jackpot
 {
     public class MainThreadDispatcherException : Exception
     {
-        private readonly string stackTrace;
+        private string stackTrace;
 
         // RVA: 0x19F6988
         public MainThreadDispatcherException(string stackTrace, Exception e)

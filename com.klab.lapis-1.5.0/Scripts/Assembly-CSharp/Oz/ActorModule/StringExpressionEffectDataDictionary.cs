@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class StringExpressionEffectDataDictionary : SerializableDictionary<string, ExpressionEffectData>
+    [System.Serializable] public class StringExpressionEffectDataDictionary : SerializableDictionary<string, ExpressionEffectData>
     {
 
         // RVA: 0x13EF048

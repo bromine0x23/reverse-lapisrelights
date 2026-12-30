@@ -9,7 +9,7 @@ namespace Jigbox.Components
     {
     }
 
-    public abstract class ListModelBase : IListLayout
+    [System.Serializable] public abstract class ListModelBase : IListLayout
     {
         public static readonly Padding DefaultPadding;     // 0x0
         public static readonly float DefaultCellSize;      // 0x10
@@ -18,13 +18,13 @@ namespace Jigbox.Components
         private static readonly Queue<IndexedRectTransform> swap; // 0x20
         private static readonly HashSet<int> ignore;       // 0x28
 
-        private Padding padding;                           // 0x10
-        private float cellSize;                            // 0x20
-        private Vector2 cellPivot;                         // 0x24
-        private float spacing;                             // 0x2C
+        [UnityEngine.SerializeField] private Padding padding;                           // 0x10
+        [UnityEngine.SerializeField] private float cellSize;                            // 0x20
+        [UnityEngine.SerializeField] private Vector2 cellPivot;                         // 0x24
+        [UnityEngine.SerializeField] private float spacing;                             // 0x2C
         private int virtualCellCount;                      // 0x30
-        private readonly List<IndexedRectTransform> managedCells; // 0x38
-        private Vector2 viewportSize;                      // 0x40
+        [UnityEngine.SerializeField] private readonly List<IndexedRectTransform> managedCells; // 0x38
+        [UnityEngine.SerializeField] private Vector2 viewportSize;                      // 0x40
 
         // RVA: 0x1C0AF60 / 0x1C0AF6C
         public virtual Padding Padding { get => padding; set => padding = value; }
@@ -165,10 +165,10 @@ namespace Jigbox.Components
         public abstract float CellPosition(int index);
     }
 
-    public class ListModelHorizontal : ListModelBase
+    [System.Serializable] public class ListModelHorizontal : ListModelBase
     {
         public static readonly Vector2 DefaultViewPivot; // 0x0
-        private Vector2 viewPivot;                       // 0x48
+        [UnityEngine.SerializeField] private Vector2 viewPivot;                       // 0x48
 
         // RVA: 0x1C0BD84 / 0x1C0BD8C
         public override Vector2 ViewPivot { get => viewPivot; set => viewPivot = value; }
@@ -216,10 +216,10 @@ namespace Jigbox.Components
         }
     }
 
-    public class ListModelVertical : ListModelBase
+    [System.Serializable] public class ListModelVertical : ListModelBase
     {
         public static readonly Vector2 DefaultViewPivot; // 0x0
-        private Vector2 viewPivot;                       // 0x48
+        [UnityEngine.SerializeField] private Vector2 viewPivot;                       // 0x48
 
         // RVA: 0x1C0C328 / 0x1C0C330
         public override Vector2 ViewPivot { get => viewPivot; set => viewPivot = value; }

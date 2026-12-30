@@ -36,5 +36,8 @@ public class DynamicReference : MonoBehaviour
     }
 
     // RVA: 0x1745A0C
-    public DynamicReference() : base() { }
+    public DynamicReference() : base()
+    {
+        refs = new List<DynamicRef>();
+    }
 }

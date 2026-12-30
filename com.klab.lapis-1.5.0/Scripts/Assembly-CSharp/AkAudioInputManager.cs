@@ -88,7 +88,7 @@ public static class AkAudioInputManager
 
     // RVA: 0x163E364
     public static uint PostAudioInputEvent(AK.Wwise.Event akEvent, GameObject gameObject,
-        AudioSamplesDelegate sampleDelegate, AudioFormatDelegate formatDelegate)
+        AudioSamplesDelegate sampleDelegate, AudioFormatDelegate formatDelegate = null)
     {
         TryInitialize();   // 0x163E3CC
 
@@ -100,7 +100,7 @@ public static class AkAudioInputManager
 
     // RVA: 0x163E60C
     public static uint PostAudioInputEvent(uint akEventID, GameObject gameObject,
-        AudioSamplesDelegate sampleDelegate, AudioFormatDelegate formatDelegate)
+        AudioSamplesDelegate sampleDelegate, AudioFormatDelegate formatDelegate = null)
     {
         TryInitialize();   // 0x163E674
 
@@ -112,7 +112,7 @@ public static class AkAudioInputManager
 
     // RVA: 0x163E708
     public static uint PostAudioInputEvent(string akEventName, GameObject gameObject,
-        AudioSamplesDelegate sampleDelegate, AudioFormatDelegate formatDelegate)
+        AudioSamplesDelegate sampleDelegate, AudioFormatDelegate formatDelegate = null)
     {
         TryInitialize();   // 0x163E770
 

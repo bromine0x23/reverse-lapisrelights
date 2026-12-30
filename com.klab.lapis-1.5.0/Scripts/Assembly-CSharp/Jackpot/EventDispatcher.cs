@@ -110,7 +110,7 @@ namespace Jackpot
             RemoveNotAlivedReferences();
         }
 
-        private void CallbackWithRemoveNotAlivedReferences(Predicate<EventHandlerReference<TEventArgs>> callback)
+        private void CallbackWithRemoveNotAlivedReferences(Predicate<EventHandlerReference<TEventArgs>> callback = null)
         {
             references.RemoveAll(callback);
         }

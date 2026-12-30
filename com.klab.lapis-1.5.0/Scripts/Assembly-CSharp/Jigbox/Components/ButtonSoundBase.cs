@@ -41,12 +41,12 @@ namespace Jigbox.Components
         public abstract System.Type SoundDefinitionClass { get; }
         protected abstract void PlaySound(string eventName);
 
-        public class SoundEntry
+        [System.Serializable] public class SoundEntry
         {
-            private InputEventType type; // 0x10
-            protected string fieldPath;  // 0x18
-            protected string eventName;  // 0x20
-            protected bool isCached;     // 0x28
+            [UnityEngine.SerializeField] private InputEventType type; // 0x10
+            [UnityEngine.SerializeField] protected string fieldPath;  // 0x18
+            [System.NonSerialized] protected string eventName;  // 0x20
+            [System.NonSerialized] protected bool isCached;     // 0x28
 
             // RVA: 0x1E0FC28
             public InputEventType Type => type;

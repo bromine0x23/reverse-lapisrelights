@@ -24,11 +24,6 @@ namespace LuaInterface
         public LuaFunction func;
         public LuaTable self;
         public MethodInfo method;
-        private int reference = -1;
-        private string name;
-        private int count = 1;
-        private bool IsAlive = true;
-        private void Dispose(bool disposing) { }
 
         // RVA: 0x22928E4
         public LuaDelegate(LuaFunction func)
@@ -46,29 +41,25 @@ namespace LuaInterface
         // RVA: 0x2292948
         public virtual void Dispose()
         {
-                        --count;
-
-                        if (count > 0)
-                        {
-                            return;
-                        }
-
-                        IsAlive = false;
-                        Dispose(true);            
+            method = null;
+            if (func != null)
+            {
+                func.Dispose(1);
+                func = null;
+            }
+            if (self != null)
+            {
+                self.Dispose(1);
+                self = null;
+            }
         }
 
         // RVA: 0x22929D0
         public override bool Equals(object o)
         {
-                        if (o == null) return reference <= 0;
-                        LuaBaseRef lr = o as LuaBaseRef;      
-
-                        if (lr == null || lr.reference != reference)
-                        {
-                            return false;
-                        }
-
-                        return reference > 0;
+            if (o == null) return func == null && self == null;
+            var other = o as LuaDelegate;
+            return other != null && other.func == func && other.self == self && other.func != null;
         }
 
         // RVA: 0x2292AE8
@@ -101,13 +92,13 @@ namespace LuaInterface
         }
 
         // RVA: 0x2292AE4
-        public static bool op_Equality(LuaDelegate a, LuaDelegate b)
+        public static bool operator ==(LuaDelegate a, LuaDelegate b)
         {
             return CompareLuaDelegate(a, b);
         }
 
         // RVA: 0x2292BAC
-        public static bool op_Inequality(LuaDelegate a, LuaDelegate b)
+        public static bool operator !=(LuaDelegate a, LuaDelegate b)
         {
             return !CompareLuaDelegate(a, b);
         }

@@ -16,7 +16,7 @@ namespace Jigbox.Components
         Vector2 SetMatrix(int rowSize, int columnSize);
     }
 
-    public abstract class TileModelBase : ITilingLayout
+    [System.Serializable] public abstract class TileModelBase : ITilingLayout
     {
         public static readonly Padding DefaultPadding;    // 0x0
         public static readonly Vector2 DefaultCellSize;    // 0x10
@@ -25,13 +25,13 @@ namespace Jigbox.Components
         private static readonly Queue<IndexedRectTransform> swapCellQueue; // 0x28
         private static readonly HashSet<int> ignoreIndexes;                // 0x30
 
-        private Padding padding;                            // 0x10
-        private Vector2 cellSize;                           // 0x20
-        private Vector2 cellPivot;                          // 0x28
-        private Vector2 spacing;                            // 0x30
-        private readonly List<IndexedRectTransform> managedCells; // 0x38
-        private int virtualCellCount;                       // 0x40
-        private Vector2 viewportSize;                       // 0x44
+        [UnityEngine.SerializeField] private Padding padding;                            // 0x10
+        [UnityEngine.SerializeField] private Vector2 cellSize;                           // 0x20
+        [UnityEngine.SerializeField] private Vector2 cellPivot;                          // 0x28
+        [UnityEngine.SerializeField] private Vector2 spacing;                            // 0x30
+        [UnityEngine.SerializeField] private readonly List<IndexedRectTransform> managedCells; // 0x38
+        private int bufferSize;                       // 0x40
+        [UnityEngine.SerializeField] private Vector2 viewportSize;                       // 0x44
 
         // RVA: 0x191FF3C / 0x191FF48
         public Padding Padding { get => padding; set => padding = value; }
@@ -44,7 +44,7 @@ namespace Jigbox.Components
         // RVA: 0x191FF80
         public List<IndexedRectTransform> ManagedCells => managedCells;
         // RVA: 0x191FF88 / 0x191FF90
-        public int VirtualCellCount { get => virtualCellCount; set => virtualCellCount = value; }
+        public int VirtualCellCount { get => bufferSize; set => bufferSize = value; }
         // RVA: 0x191FF98 / 0x191FFA0
         public Vector2 ViewportSize { get => viewportSize; set => viewportSize = value; }
 
@@ -211,7 +211,7 @@ namespace Jigbox.Components
             cellPivot = DefaultCellPivot;
             spacing = DefaultSpacing;
             managedCells = new List<IndexedRectTransform>();
-            virtualCellCount = -1;
+            bufferSize = -1;
         }
 
         // RVA: 0x1920E5C
@@ -234,10 +234,10 @@ namespace Jigbox.Components
             Action<IndexedRectTransform, int> callback);
     }
 
-    public class TileModelHorizontal : TileModelBase
+    [System.Serializable] public class TileModelHorizontal : TileModelBase
     {
         public static readonly Vector2 DefaultViewPivot; // 0x0
-        private Vector2 viewPivot;                       // 0x4C
+        [UnityEngine.SerializeField] private Vector2 viewPivot;                       // 0x4C
 
         // RVA: 0x1920FC8 / 0x1920FD0
         public override Vector2 ViewPivot { get => viewPivot; set => viewPivot = value; }
@@ -310,10 +310,10 @@ namespace Jigbox.Components
         }
     }
 
-    public class TileModelVertical : TileModelBase
+    [System.Serializable] public class TileModelVertical : TileModelBase
     {
         public static readonly Vector2 DefaultViewPivot; // 0x0
-        private Vector2 viewPivot;                       // 0x4C
+        [UnityEngine.SerializeField] private Vector2 viewPivot;                       // 0x4C
 
         // RVA: 0x1921494 / 0x192149C
         public override Vector2 ViewPivot { get => viewPivot; set => viewPivot = value; }

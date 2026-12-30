@@ -61,5 +61,8 @@ public class UITypewriter : MonoBehaviour
     }
 
     // RVA: 0x189AC30
-    public UITypewriter() : base() { }
+    public UITypewriter() : base()
+    {
+        _speed = 10f;
+    }
 }

@@ -33,6 +33,7 @@ namespace Jackpot
         // RVA: 0x19E2348
         public DebugLogHandler(bool isDebugBuild)
         {
+            this.isDebugBuild = isDebugBuild;
         }
 
         // RVA: 0x19E24A0

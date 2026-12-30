@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public class StringExtraBoneDictionary : SerializableDictionary<string, ExtraBone>
+    [System.Serializable] public class StringExtraBoneDictionary : SerializableDictionary<string, ExtraBone>
     {
 
         // RVA: 0x13F5130

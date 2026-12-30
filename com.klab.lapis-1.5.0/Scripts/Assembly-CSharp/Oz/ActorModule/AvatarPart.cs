@@ -14,6 +14,12 @@ namespace Oz.ActorModule
     public class AvatarPart
     {
         [SerializeField]
+        private GameObject m_Prefab;
+        [SerializeField]
+        protected SpringSetting m_SpringSetting;
+        [SerializeField]
+        protected HeelSetting m_HeelSetting;
+        [SerializeField]
         protected StringTransformDictionary m_Bones;
         [SerializeField]
         protected StringSpringBoneDictionary m_DictSpringBones;
@@ -21,12 +27,6 @@ namespace Oz.ActorModule
         protected StringSpringColliderDictionary m_DictSpringColliders;
         [SerializeField]
         protected List<Renderer> m_Renderers;
-        [SerializeField]
-        private GameObject m_Prefab;
-        [SerializeField]
-        protected SpringSetting m_SpringSetting;
-        [SerializeField]
-        protected HeelSetting m_HeelSetting;
         [SerializeField]
         private int m_Slot;
         [SerializeField]

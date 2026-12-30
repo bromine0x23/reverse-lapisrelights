@@ -11,12 +11,12 @@ namespace Oz.ActorModule
 {
     public class HeelUpdate : MonoBehaviour
     {
-        private float m_TweakFootAngle;
-        private float m_TweakFootHeight;
-        private Transform m_LeftFoot;
-        private Transform m_RightFoot;
-        private Transform m_Hips;
-        private Animator m_Animtor;
+        [UnityEngine.SerializeField] private float m_TweakFootAngle;
+        [UnityEngine.SerializeField] private float m_TweakFootHeight;
+        [UnityEngine.SerializeField] private Transform m_LeftFoot;
+        [UnityEngine.SerializeField] private Transform m_RightFoot;
+        [UnityEngine.SerializeField] private Transform m_Hips;
+        [UnityEngine.SerializeField] private Animator m_Animtor;
         private bool noHeel;
 
         // RVA: 0x13F09E8

@@ -20,30 +20,50 @@ namespace LuaInterface
 {
     public class LuaReflection : IDisposable
     {
-        public List<Assembly> list;
+        public List<Assembly> list = new List<Assembly>();
         private static LuaReflection _reflection;
-        private int count = 1;
-        private bool IsAlive = true;
-        private int reference = -1;
-        private void Dispose(bool disposing) { }
 
         // RVA: 0x22A07C4
         public LuaReflection()
         {
-            #if !MULTI_STATE
-                        _reflection = this;
-            #endif
-                        LoadAssembly("mscorlib");
-                        LoadAssembly("UnityEngine");
-                        //注释避免放在插件目录无法加载，需要可从lua代码loadassembly
-                        //LoadAssembly("Assembly-CSharp"); 
+            _reflection = this;
+            LoadAssembly("mscorlib");
+            LoadAssembly("UnityEngine");
         }
 
         // RVA: 0x22A09F0
         public static void OpenLibs(IntPtr L)
         {
-                        LuaUnityLibs.InitMathf(L);
-                        LuaUnityLibs.InitLayer(L);
+            LuaDLL.lua_getglobal(L, "tolua");
+            LuaDLL.lua_pushstring(L, "findtype");
+            LuaDLL.lua_pushcfunction(L, FindType);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "loadassembly");
+            LuaDLL.tolua_pushcfunction(L, LoadAssembly);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "getmethod");
+            LuaDLL.tolua_pushcfunction(L, GetMethod);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "getconstructor");
+            LuaDLL.tolua_pushcfunction(L, GetConstructor);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "gettypemethod");
+            LuaDLL.tolua_pushcfunction(L, GetTypeMethod);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "getfield");
+            LuaDLL.tolua_pushcfunction(L, GetField);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "getproperty");
+            LuaDLL.tolua_pushcfunction(L, GetProperty);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pushstring(L, "createinstance");
+            LuaDLL.tolua_pushcfunction(L, CreateInstance);
+            LuaDLL.lua_rawset(L, -3);
+            LuaDLL.lua_pop(L, 1);
+            LuaState state = LuaState.Get(L);
+            state.BeginPreLoad();
+            state.AddPreLoad("tolua.reflection", OpenReflectionLibs);
+            state.EndPreLoad();
         }
 
         // RVA: 0x22A0DA0
@@ -538,15 +558,7 @@ namespace LuaInterface
         // RVA: 0x22A11EC
         public void Dispose()
         {
-                        --count;
-
-                        if (count > 0)
-                        {
-                            return;
-                        }
-
-                        IsAlive = false;
-                        Dispose(true);            
+            list.Clear();
         }
 
         // RVA: 0x22A1244

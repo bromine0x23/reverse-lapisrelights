@@ -12,7 +12,6 @@ using UnityEngine.SceneManagement;
 
 public class LuaClient : MonoBehaviour
 {
-    private static LuaClient instance; // 0x0 (<Instance>k__BackingField)
     protected LuaState luaState; // 0x18
     protected LuaLooper loop; // 0x20
     protected LuaFunction levelLoaded; // 0x28
@@ -23,15 +22,9 @@ public class LuaClient : MonoBehaviour
     public static LuaClient Instance
     {
         // RVA: 0x228438C
-        get
-        {
-            return instance;
-        }
+        get;
         // RVA: 0x22843DC
-        protected set
-        {
-            instance = value;
-        }
+        protected set;
     }
 
     // RVA: 0x2284430

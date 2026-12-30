@@ -60,7 +60,7 @@ public class DragGesture : ContinuousGesture
     }
 }
 
-public class LongPressGesture : DiscreteGesture
+[System.Serializable] public class LongPressGesture : DiscreteGesture
 {
     // RVA: 0x133D2A0
     public LongPressGesture() : base() { }
@@ -89,7 +89,7 @@ public class PinchGesture : ContinuousGesture
     public PinchGesture() : base() { }
 }
 
-public class SwipeGesture : DiscreteGesture
+[System.Serializable] public class SwipeGesture : DiscreteGesture
 {
     private Vector2 move;                     // 0xB4
     private float velocity;                   // 0xBC
@@ -119,10 +119,13 @@ public class SwipeGesture : DiscreteGesture
     }
 
     // RVA: 0x1ACC45C
-    public SwipeGesture() : base() { }
+    public SwipeGesture() : base()
+    {
+        move = Vector2.zero;
+    }
 }
 
-public class TapGesture : DiscreteGesture
+[System.Serializable] public class TapGesture : DiscreteGesture
 {
     private int taps;              // 0xB4
     internal bool Down;            // 0xB8

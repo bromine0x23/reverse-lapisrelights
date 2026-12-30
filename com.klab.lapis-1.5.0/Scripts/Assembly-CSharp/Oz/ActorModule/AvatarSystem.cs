@@ -11,11 +11,11 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
-    public class AvatarSystem
+    [System.Serializable] public class AvatarSystem
     {
-        private SkeletonSystem m_SkeletonSystem;
-        private AvatarPartList m_InitAvatars;
-        private IntAvatarPartDictionary m_EquipedAvatars;
+        [UnityEngine.SerializeField] private SkeletonSystem m_SkeletonSystem;
+        [UnityEngine.SerializeField] private AvatarPartList m_InitAvatars;
+        [UnityEngine.SerializeField] private IntAvatarPartDictionary m_EquipedAvatars;
 
         // RVA: 0x16ADFDC
         public AvatarSystem(SkeletonSystem skeletonSystem, AvatarPart[] avatars)

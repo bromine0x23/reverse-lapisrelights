@@ -7,9 +7,9 @@ namespace Jigbox.Components
 {
     public class TabbedPane : MonoBehaviour
     {
-        protected ToggleGroup tabs;              // 0x18
-        protected MonoBehaviour contents;        // 0x20
-        protected CanvasGroup lockCanvasGroup;   // 0x30
+        [UnityEngine.SerializeField] protected ToggleGroup tabs;              // 0x18
+        [UnityEngine.SerializeField] protected MonoBehaviour contents;        // 0x20
+        [UnityEngine.SerializeField] protected CanvasGroup lockCanvasGroup;   // 0x30
 
         // RVA: 0x1913830
         public ToggleGroup Tabs => tabs;

@@ -12,7 +12,7 @@ public class ArrangeObj : MonoBehaviour
     public Vector3 objPos;              // 0x20
     public Vector3 objShift;            // 0x2C
     public Quaternion currentRotation;  // 0x38
-    public float radian;                // 0x48
+    [UnityEngine.SerializeField] public float radian;                // 0x48
     public int mode;                    // 0x4C
 
     // RVA: 0x198AFC8
@@ -47,5 +47,9 @@ public class ArrangeObj : MonoBehaviour
     }
 
     // RVA: 0x198B35C
-    public ArrangeObj() : base() { }
+    public ArrangeObj() : base()
+    {
+        radian = 1f;
+        mode = 1;
+    }
 }

@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Oz.Graphics
 {
-    public class ShaderSettings
+    [System.Serializable] public class ShaderSettings
     {
         [SerializeField]
         private float m_SceneRim;

@@ -193,37 +193,37 @@ namespace Jigbox.Gesture
         public SwipeGestureEventData() { }
     }
 
-    public class DragGestureEventHandler : GestureEventHandler<DragGestureType>
+    [System.Serializable] public class DragGestureEventHandler : GestureEventHandler<DragGestureType>
     {
         // RVA: 0x1CAE348
         public DragGestureEventHandler(DragGestureType type) : base(type) { }
     }
 
-    public class FlickGestureEventHandler : GestureEventHandler<FlickGestureType>
+    [System.Serializable] public class FlickGestureEventHandler : GestureEventHandler<FlickGestureType>
     {
         // RVA: 0x1CAE558
         public FlickGestureEventHandler(FlickGestureType type) : base(type) { }
     }
 
-    public class PinchGestureEventHandler : GestureEventHandler<PinchGestureType>
+    [System.Serializable] public class PinchGestureEventHandler : GestureEventHandler<PinchGestureType>
     {
         // RVA: 0x1CAE704
         public PinchGestureEventHandler(PinchGestureType type) : base(type) { }
     }
 
-    public class PointingGestureEventHandler : GestureEventHandler<PointingGestureType>
+    [System.Serializable] public class PointingGestureEventHandler : GestureEventHandler<PointingGestureType>
     {
         // RVA: 0x1CAE79C
         public PointingGestureEventHandler(PointingGestureType type) : base(type) { }
     }
 
-    public class RotateGestureEventHandler : GestureEventHandler<RotateGestureType>
+    [System.Serializable] public class RotateGestureEventHandler : GestureEventHandler<RotateGestureType>
     {
         // RVA: 0x1CAEABC
         public RotateGestureEventHandler(RotateGestureType type) : base(type) { }
     }
 
-    public class SwipeGestureEventHandler : GestureEventHandler<SwipeGestureType>
+    [System.Serializable] public class SwipeGestureEventHandler : GestureEventHandler<SwipeGestureType>
     {
         // RVA: 0x1CAEBF0
         public SwipeGestureEventHandler(SwipeGestureType type) : base(type) { }

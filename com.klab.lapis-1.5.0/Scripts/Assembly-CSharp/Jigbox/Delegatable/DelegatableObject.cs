@@ -21,21 +21,21 @@ using Object = UnityEngine.Object;
 
 namespace Jigbox.Delegatable
 {
-    public class DelegatableObject
+    [System.Serializable] public class DelegatableObject
     {
         public delegate void Callback();
 
         public static readonly BindingFlags ReflectionBindingFlag; // 0x0
 
-        private Object target;            // 0x10
-        private string methodName;        // 0x18
-        private ArgumentParameter[] parameters; // 0x20
-        private bool isCached;            // 0x28
-        private Callback callback;        // 0x30
-        private IEventDelegate eventDelegate; // 0x38
-        private MethodInfo methodInfo;    // 0x40
-        private ParameterInfo[] parametersInfo; // 0x48
-        private object[] args;            // 0x50
+        [UnityEngine.SerializeField] private Object target;            // 0x10
+        [UnityEngine.SerializeField] private string methodName;        // 0x18
+        [UnityEngine.SerializeField] private ArgumentParameter[] parameters; // 0x20
+        [System.NonSerialized] private bool isCached;            // 0x28
+        [System.NonSerialized] private Callback callback;        // 0x30
+        [System.NonSerialized] private IEventDelegate eventDelegate; // 0x38
+        [System.NonSerialized] private MethodInfo methodInfo;    // 0x40
+        [System.NonSerialized] private ParameterInfo[] parametersInfo; // 0x48
+        [System.NonSerialized] private object[] args;            // 0x50
 
         public Object Target
         {

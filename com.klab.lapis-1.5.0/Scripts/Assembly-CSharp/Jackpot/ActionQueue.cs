@@ -147,7 +147,7 @@ namespace Jackpot
         }
 
         // RVA: 0x17645E8
-        public void ProcessWhile(uint milliSeconds, Action<Exception> exceptionCallback)
+        public void ProcessWhile(uint milliSeconds, Action<Exception> exceptionCallback = null)
         {
                         DateTime dateTime = DateTime.Now.AddMilliseconds(milliSeconds);
                         while (Count >= 1 && dateTime > DateTime.Now)

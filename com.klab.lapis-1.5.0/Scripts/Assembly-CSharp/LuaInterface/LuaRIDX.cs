@@ -27,7 +27,10 @@ namespace LuaInterface
         // RVA: 0x229DC1C
         public LuaRIDX()
         {
-
+            LUA_RIDX_MAINTHREAD = 1;
+            LUA_RIDX_GLOBALS = 2;
+            LUA_RIDX_PRELOAD = 25;
+            LUA_RIDX_LOADED = 26;
         }
     }
 }

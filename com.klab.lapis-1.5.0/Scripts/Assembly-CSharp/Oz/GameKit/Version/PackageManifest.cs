@@ -23,7 +23,7 @@ using UnityEngine.UI;
 
 namespace Oz.GameKit.Version
 {
-    public partial class PackageManifest : IPackageManifest
+    [System.Serializable] public partial class PackageManifest : IPackageManifest
     {
         public string AppVersion
         {

@@ -5,24 +5,24 @@ using UnityEngine;
 
 namespace Jigbox.Components
 {
-    public abstract class ScrollSelectModelBase : IScrollSelectLayout
+    [System.Serializable] public abstract class ScrollSelectModelBase : IScrollSelectLayout
     {
         public static readonly Padding DefaultPadding;    // 0x0
         public static readonly float DefaultCellSize;     // 0x10
         public static readonly Vector2 DefaultCellPivot;  // 0x14
         public static readonly float DefaultSpacing;      // 0x1C
 
-        protected ScrollSelectViewBase.ScrollSelectLoopType loopType; // 0x10
+        [UnityEngine.SerializeField] protected ScrollSelectViewBase.ScrollSelectLoopType loopType; // 0x10
         protected IScrollSelectLoopTypeLogic loopTypeLogic;           // 0x18
-        protected Padding padding;                                    // 0x20
-        protected float cellSize;                                     // 0x30
-        protected float spacing;                                      // 0x34
+        [UnityEngine.SerializeField] protected Padding padding;                                    // 0x20
+        [UnityEngine.SerializeField] protected float cellSize;                                     // 0x30
+        [UnityEngine.SerializeField] protected float spacing;                                      // 0x34
         protected int virtualCellCount;                               // 0x38
         private readonly List<IndexedRectTransform> managedCells;     // 0x40
-        protected Vector2 viewportSize;                               // 0x48
-        protected float selectedCellHeadSpacing;                      // 0x50
-        protected float selectedCellTailSpacing;                      // 0x54
-        protected float selectedCellPositionRate;                     // 0x58
+        [UnityEngine.SerializeField] protected Vector2 viewportSize;                               // 0x48
+        [UnityEngine.SerializeField] protected float selectedCellHeadSpacing;                      // 0x50
+        [UnityEngine.SerializeField] protected float selectedCellTailSpacing;                      // 0x54
+        [UnityEngine.SerializeField] protected float selectedCellPositionRate;                     // 0x58
         protected ScrollSelectRectTransform cachedScrollSelectCell;   // 0x60
         protected Vector2 selectedCellPositionDelta;                  // 0x74
 

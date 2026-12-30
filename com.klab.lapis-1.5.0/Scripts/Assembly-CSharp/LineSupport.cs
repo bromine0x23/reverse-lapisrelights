@@ -77,14 +77,14 @@ public class LineSupport : BasePlatformSupport<LineSupport>
 
     // RVA: 0x13369E8
     public override void ShareGameScreenShot(
-        Action<string> callback, string text, string topic, Texture2D texture)
+        Action<string> callback, string text, string topic, Texture2D texture = null)
     {
         string imgPath = saveTextureAndroid(texture);
         StartShare(imgPath, callback);
     }
 
     // RVA: 0x1336A64
-    private static string saveTextureAndroid(Texture2D texture)
+    private static string saveTextureAndroid(Texture2D texture = null)
     {
         Texture2D tex;
         if (texture != null)
@@ -104,7 +104,7 @@ public class LineSupport : BasePlatformSupport<LineSupport>
     }
 
     // RVA: 0x1336BF0
-    public static string saveTextureToPath(Texture2D texture)
+    public static string saveTextureToPath(Texture2D texture = null)
     {
         Texture2D tex;
         if (texture != null)

@@ -12,6 +12,9 @@ public abstract class Gesture
 {
     public delegate void EventHandler(Gesture gesture);
 
+    // RVA: 0x192E3F4 / 0x192E498
+    public event EventHandler OnStateChanged;
+
     internal int ClusterId;
     private GestureRecognizer recognizer;
     private float startTime;
@@ -23,9 +26,6 @@ public abstract class Gesture
     private GameObject startSelection;
     private GameObject selection;
     private ScreenRaycastData lastRaycast;
-
-    // RVA: 0x192E3F4 / 0x192E498
-    public event EventHandler OnStateChanged;
 
     // RVA: 0x192E53C
     public static implicit operator bool(Gesture gesture) => gesture != null;
@@ -270,7 +270,7 @@ public abstract class GestureRecognizer : MonoBehaviour
 
 public class FingerClusterManager : MonoBehaviour
 {
-    public class Cluster
+    [System.Serializable] public class Cluster
     {
         public int Id;
         public float StartTime;

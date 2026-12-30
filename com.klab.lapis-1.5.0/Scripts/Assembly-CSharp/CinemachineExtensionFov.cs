@@ -66,5 +66,8 @@ public class CinemachineExtensionFov : CinemachineExtension
     }
 
     // RVA: 0x20F22C8
-    public CinemachineExtensionFov() : base() { }
+    public CinemachineExtensionFov() : base()
+    {
+        fov = -1f;
+    }
 }

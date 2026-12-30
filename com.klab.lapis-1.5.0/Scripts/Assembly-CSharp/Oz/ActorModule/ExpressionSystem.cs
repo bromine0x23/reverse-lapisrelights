@@ -10,26 +10,28 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
+    [System.Serializable]
     public class ExpressionSystem
     {
         [SerializeField]
         private SkeletonSystem m_SkeletonSystem;
         [SerializeField]
         private AvatarSystem m_AvatarSystem;
+        [SerializeField] private FacialSettings m_FacialSettings; // 0x20
+        [SerializeField] private EyeSettings m_EyeSetting; // 0x28
+        [SerializeField] private VowelSetting m_VowelSetting; // 0x30
+        [SerializeField] private ExpressionEffectSettings m_ExpressionEffectSetting; // 0x38
         [SerializeField]
         private EyeDirection m_EyeDirection;
-        [field: SerializeField]
-        public FacialSettings FacialSettings { get; private set; }
-        [field: SerializeField]
-        public EyeSettings EyeSetting { get; private set; }
-        [field: SerializeField]
-        public VowelSetting VowelSetting { get; private set; }
-        [field: SerializeField]
-        public ExpressionEffectSettings ExpressionEffectSetting { get; private set; }
-        [field: SerializeField]
-        public ExpressionAnimator ExpressionAnimator { get; set; }
-        [field: SerializeField]
-        public ExpressionEffector ExpressionEffector { get; set; }
+        [SerializeField] private ExpressionAnimator m_ExpressionAnimator; // 0x48
+        [SerializeField] private ExpressionEffector m_ExpressionEffector; // 0x50
+
+        public FacialSettings FacialSettings => m_FacialSettings;
+        public EyeSettings EyeSetting => m_EyeSetting;
+        public VowelSetting VowelSetting => m_VowelSetting;
+        public ExpressionEffectSettings ExpressionEffectSetting => m_ExpressionEffectSetting;
+        public ExpressionAnimator ExpressionAnimator { get => m_ExpressionAnimator; set => m_ExpressionAnimator = value; }
+        public ExpressionEffector ExpressionEffector { get => m_ExpressionEffector; set => m_ExpressionEffector = value; }
 
         // RVA: 0x13EF978
         public ExpressionSystem(
@@ -42,10 +44,10 @@ namespace Oz.ActorModule
         {
             m_SkeletonSystem = skeletonSystem;
             m_AvatarSystem = avatarSystem;
-            FacialSettings = facialSettings;
-            EyeSetting = eyeSettingAsset;
-            VowelSetting = vowelSettings;
-            ExpressionEffectSetting = expressionEffectSettings;
+            m_FacialSettings = facialSettings;
+            m_EyeSetting = eyeSettingAsset;
+            m_VowelSetting = vowelSettings;
+            m_ExpressionEffectSetting = expressionEffectSettings;
         }
 
         // RVA: 0x13EF9D8
@@ -161,7 +163,7 @@ namespace Oz.ActorModule
         {
             if (m_EyeDirection != null)
             {
-                m_EyeDirection.highlightTargetObject = target != null ? target.gameObject : null;
+                m_EyeDirection.SetHighlightTarget(target != null ? target.gameObject : null);
             }
         }
     }

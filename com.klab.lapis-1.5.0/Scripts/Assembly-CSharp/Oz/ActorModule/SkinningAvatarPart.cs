@@ -11,10 +11,10 @@ using UnityEngine;
 
 namespace Oz.ActorModule
 {
-    public class SkinningAvatarPart : AvatarPart
+    [System.Serializable] public class SkinningAvatarPart : AvatarPart
     {
-        private bool m_NeedBonesAdjust;
-        private bool m_RebindAnimator;
+        [UnityEngine.SerializeField] private bool m_NeedBonesAdjust;
+        [UnityEngine.SerializeField] private bool m_RebindAnimator;
 
         // RVA: 0x13F6A0C
         public SkinningAvatarPart(

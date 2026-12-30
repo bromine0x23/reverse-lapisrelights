@@ -79,7 +79,7 @@ namespace Oz.Framework
             }
         }
 
-        public class PlayableDirectorEntry
+        [System.Serializable] public class PlayableDirectorEntry
         {
             public ePlayableDirectorEvent eventID;
             public PlayableDirectorTriggerEvent callback;

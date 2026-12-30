@@ -12,7 +12,7 @@ using UnityEngine;
 [Serializable]
 public class AkGameObjListenerList : AkAudioListener.BaseListenerList
 {
-    private AkGameObj akGameObj;                                // 0x20
+    [System.NonSerialized] private AkGameObj akGameObj;                                // 0x20
     [SerializeField] public List<AkAudioListener> initialListenerList;   // 0x28
     [SerializeField] public bool useDefaultListeners;           // 0x30
 

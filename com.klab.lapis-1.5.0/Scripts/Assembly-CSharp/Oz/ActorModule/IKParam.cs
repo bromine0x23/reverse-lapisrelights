@@ -17,7 +17,7 @@ using UnityEngine.UI;
 
 namespace Oz.ActorModule
 {
-    public struct IKParam
+    [System.Serializable] public struct IKParam
     {
         public AvatarIKGoal goal;
         public Vector3 position;

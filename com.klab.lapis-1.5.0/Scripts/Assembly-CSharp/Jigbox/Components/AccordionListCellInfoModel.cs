@@ -49,7 +49,7 @@ namespace Jigbox.Components
         // RVA: 0x22A18A8
         public virtual List<AccordionListCellInfo> ChildAreaCellInfos => childAreaCellInfos;
         // RVA: 0x22A18B0（元数据为 protected；基类布局逻辑需要读取计数）
-        public virtual Dictionary<int, int> CellCounts => cellCounts;
+        protected virtual Dictionary<int, int> CellCounts => cellCounts;
         // RVA: 0x22A18B8
         public virtual HashSet<AccordionListCellBase> CellPrefabs => cellPrefabs;
         // RVA: 0x22A18C0

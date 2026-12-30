@@ -4,7 +4,7 @@
 //  来源：dump_model.json + IDA ARM64（smalltypes.json）
 // =============================================================================
 
-public class ExpressionEventData
+public class ExpressionEventData : AnimationEventData
 {
     public eFaceExpression expression;   // 0x18
     public bool mouthOpen;               // 0x1C

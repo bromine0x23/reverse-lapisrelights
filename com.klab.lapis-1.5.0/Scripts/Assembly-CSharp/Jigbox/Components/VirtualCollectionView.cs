@@ -16,9 +16,9 @@ namespace Jigbox.Components
             public VirtualCollectionUpdateDelegate(EventDelegate<GameObject, int>.Callback callback) : base(callback) { }
         }
 
-        protected Padding padding;                                     // 0x18
-        protected DelegatableList onUpdateCellDelegates;               // 0x28
-        protected VirtualCollectionHeaderFooter headerFooter;          // 0x30
+        [UnityEngine.SerializeField] protected Padding padding;                                     // 0x18
+        [UnityEngine.SerializeField] protected DelegatableList onUpdateCellDelegates;               // 0x28
+        [UnityEngine.SerializeField] protected VirtualCollectionHeaderFooter headerFooter;          // 0x30
         protected ScrollRect scrollRect;                               // 0x38
         protected RectTransform content;                               // 0x40
         protected RectTransform viewport;                              // 0x48
@@ -282,7 +282,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x2220EC4
-        public virtual bool CatchUpExistCells(Action<GameObject> errorCallback)
+        public virtual bool CatchUpExistCells(Action<GameObject> errorCallback = null)
         {
             if (Content.childCount == 0) return false;
             if (OnUpdateCellDelegates.Count == 0) return false;

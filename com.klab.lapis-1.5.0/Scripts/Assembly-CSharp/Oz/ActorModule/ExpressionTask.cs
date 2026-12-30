@@ -3,7 +3,7 @@
 //  Oz.ActorModule.ExpressionTask
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
 //        Check: Time.time >= m_TriggerTime
-//        Execute: ExpressionSystem.CrossFade(m_Event.m_Expression, m_MouthOpen, m_TransitionDuration)
+//        Execute: ExpressionSystem.CrossFade(m_Event.Expression, m_MouthOpen, m_TransitionDuration)
 // =============================================================================
 
 using UnityEngine;
@@ -34,9 +34,9 @@ namespace Oz.ActorModule
         public void Execute()
         {
             m_ExpressionSystem.CrossFade(
-                m_Event.m_Expression,
-                m_Event.m_MouthOpen,
-                m_Event.m_TransitionDuration);
+                m_Event.Expression,
+                m_Event.MouthOpen,
+                m_Event.TransitionDuration);
         }
     }
 }
