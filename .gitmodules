@@ -10,6 +10,9 @@
 [submodule "vendor/SeanLib"]
 	path = vendor/SeanLib
 	url = https://github.com/SeanTongTx/SeanLib
+[submodule "vendor/spine-runtimes"]
+	path = vendor/spine-runtimes
+	url = https://github.com/EsotericSoftware/spine-runtimes.git
 [submodule "vendor/twitter-kit-unity"]
 	path = vendor/twitter-kit-unity
 	url = https://github.com/twitter-archive/twitter-kit-unity.git
