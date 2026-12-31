@@ -11,7 +11,7 @@ using UnityEngine.Playables;
 
 namespace Oz.Timeline
 {
-    public class SpringBonePlayableAsset : SpringBoneBaseAsset
+    public class SpringBonePlayableAsset : SpringBoneBaseAsset, UnityEngine.Timeline.ITimelineClipAsset
     {
         public float windPower;
         public Vector3 windRot;

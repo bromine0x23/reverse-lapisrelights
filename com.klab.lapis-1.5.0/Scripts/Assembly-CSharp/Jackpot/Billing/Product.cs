@@ -19,13 +19,13 @@ namespace Jackpot.Billing
 {
     public class Product
     {
-        private Currency currency;
         public string Id { get; private set; }
         public string Type { get; private set; }
         public string Title { get; private set; }
         public string Description { get; private set; }
         public string Price { get; set; }
         public string FormattedPrice { get; set; }
+        private Currency currency;
         public string CurrencyCode { get { return currency.Code; } }
         public string CurrencySymbol { get { return currency.Symbol; } }
 

@@ -38,7 +38,7 @@ namespace Jackpot
             this.isDefault = isDefault;
         }
 
-        public static List<TEnum> Of<TEnum>(TEnum enumeration, TEnum[] moreEnumerations) where TEnum : Enumeration
+        public static List<TEnum> Of<TEnum>(TEnum enumeration, params TEnum[] moreEnumerations) where TEnum : Enumeration
         {
             List<TEnum> list = new List<TEnum>();
             ListExtensions.AddUnique(list, enumeration, moreEnumerations);
@@ -199,7 +199,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19E7834
-        public bool IsAnyOf(Enumeration enumeration, Enumeration[] moreEnumerations)
+        public bool IsAnyOf(Enumeration enumeration, params Enumeration[] moreEnumerations)
         {
                         if (enumeration != null && Equals(enumeration))
                         {

@@ -435,7 +435,7 @@ namespace Jackpot
             }
         }
 
-        public bool Remove(TKey key, TKey[] more)
+        public bool Remove(TKey key, params TKey[] more)
         {
             ValidateNotNullKey(key);
             ValidateCallStackChanging();

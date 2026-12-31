@@ -20,6 +20,7 @@ namespace Jackpot.Social.GameService
     public class PlatformGameService : MonoBehaviour
     {
         private static PlatformGameService instance;
+        public bool IsInitialized { get; private set; }
         private ILogger logger;
         private AbstractGameService gameService;
         private ContextQueue<ReportAchievementContext> achievementReportQueue;
@@ -35,7 +36,6 @@ namespace Jackpot.Social.GameService
                 return instance;
             }
         }
-        public bool IsInitialized { get; private set; }
 
         // RVA: 0x16B5320
         private void Awake()

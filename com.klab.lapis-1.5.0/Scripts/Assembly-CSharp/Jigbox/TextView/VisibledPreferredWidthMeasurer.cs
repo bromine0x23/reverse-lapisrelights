@@ -10,8 +10,6 @@
 using System;
 using System.Collections.Generic;
 
-using static Jigbox.TextView.MainRenderingElementPositionExtension;
-
 namespace Jigbox.TextView
 {
     public class VisibledPreferredWidthMeasurer : PreferredWidthMeasurer
@@ -100,7 +98,7 @@ namespace Jigbox.TextView
                 ISplitDenyZone zone = element.ElementAt(zoneIndex);        // 0x1689848
 
                 MainRenderingElementPosition zonePosition =
-                    PositionAtIndex(ElementPosition, zoneIndex, zonesCount);   // 0x1689894
+                    ElementPosition.PositionAtIndex(zoneIndex, zonesCount);   // 0x1689894
 
                 int elementsCount = zone.ElementsCount;      // 0x1689974
 
@@ -114,12 +112,12 @@ namespace Jigbox.TextView
                     }
 
                     MainRenderingElementPosition position =
-                        PositionAtIndex(zonePosition, elementIndex, elementsCount);   // 0x1689988
+                        zonePosition.PositionAtIndex(elementIndex, elementsCount);   // 0x1689988
 
                     if (renderingElement.GlyphIndex == maxGlyphIndex)   // 0x16899A4
                     {
                         // 0x16899B8：cinc w1, w27(=LineTail), ne
-                        position = IsLineHead(position)
+                        position = position.IsLineHead()
                             ? MainRenderingElementPosition.LineTail
                             : MainRenderingElementPosition.LineHeadTail;
                     }

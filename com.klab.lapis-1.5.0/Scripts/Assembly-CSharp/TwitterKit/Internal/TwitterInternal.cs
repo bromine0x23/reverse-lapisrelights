@@ -27,50 +27,46 @@ namespace TwitterKit.Internal
         // RVA: 0x1457F70
         public AndroidTwitterImpl()
         {
-            twitter = new AndroidJavaClass("com.twitter.sdk.android.core.Twitter");
+            twitter = new AndroidJavaClass("com.twitter.sdk.android.unity.TwitterKit");
         }
 
         // RVA: 0x1457950
         public void Init(string consumerKey, string consumerSecret)
         {
-            if (twitter != null) twitter.CallStatic("init", consumerKey, consumerSecret);
+            twitter.CallStatic("init", consumerKey, consumerSecret);
         }
 
         // RVA: 0x1457A44
         public void LogIn()
         {
-            if (twitter != null) twitter.CallStatic("logIn");
+            twitter.CallStatic("login");
         }
 
         // RVA: 0x1457B38
         public void LogOut()
         {
-            if (twitter != null) twitter.CallStatic("logOut");
+            twitter.CallStatic("logout");
         }
 
         // RVA: 0x1457C2C
         public TwitterKit.Unity.TwitterSession Session()
         {
-            if (twitter == null) return null;
-            string session = twitter.CallStatic<string>("getSession");
+            string session = twitter.CallStatic<string>("session");
             return TwitterKit.Unity.TwitterSession.Deserialize(session);
         }
 
         // RVA: 0x1457D30
         public void RequestEmail(TwitterKit.Unity.TwitterSession session)
         {
-            if (twitter != null)
-                twitter.CallStatic("requestEmail",
-                    TwitterKit.Unity.TwitterSession.Serialize(session));
+            twitter.CallStatic("requestEmail", TwitterKit.Unity.TwitterSession.Serialize(session));
         }
 
         // RVA: 0x1457E08
         public void Compose(TwitterKit.Unity.TwitterSession session, string imageUri,
             string text, string[] hashtags)
         {
-            if (twitter != null)
-                twitter.CallStatic("compose", TwitterKit.Unity.TwitterSession.Serialize(session),
-                    imageUri, text, hashtags);
+            string serialized = TwitterKit.Unity.TwitterSession.Serialize(session);
+            twitter.CallStatic("compose", serialized, imageUri, text, hashtags);
         }
     }
 
@@ -94,51 +90,60 @@ namespace TwitterKit.Internal
         // RVA: 0x1458054
         public void Awake()
         {
-            DontDestroyOnLoad(gameObject);
+            DontDestroyOnLoad(this);
         }
 
         // RVA: 0x14580BC
         public void LoginComplete(string session)
         {
-            TwitterKit.Unity.TwitterSession parsed =
-                TwitterKit.Unity.TwitterSession.Deserialize(session);
-            if (parsed != null) loginSuccessAction?.Invoke(parsed);
-            else loginFailureAction?.Invoke(new TwitterKit.Unity.ApiError(0, "Invalid session"));
+            Debug.Log("Login request completed");
+            if (loginSuccessAction != null)
+            {
+                Debug.Log("calling login success action");
+                loginSuccessAction(TwitterKit.Unity.TwitterSession.Deserialize(session));
+            }
+            else Debug.Log("FAILED calling login success action");
         }
 
         // RVA: 0x14581CC
         public void LoginFailed(string error)
         {
+            Debug.Log("Login request failed");
             loginFailureAction?.Invoke(TwitterKit.Unity.ApiError.Deserialize(error));
         }
 
         // RVA: 0x1458284
         public void RequestEmailComplete(string email)
         {
+            Debug.Log("Email request completed");
             emailSuccessAction?.Invoke(email);
         }
 
         // RVA: 0x145832C
         public void RequestEmailFailed(string error)
         {
+            Debug.Log("Email request failed");
             emailFailureAction?.Invoke(TwitterKit.Unity.ApiError.Deserialize(error));
         }
 
         // RVA: 0x14583E4
         public void TweetComplete(string tweetId)
         {
+            Debug.Log("Tweet completed");
             tweetSuccessAction?.Invoke(tweetId);
         }
 
         // RVA: 0x145848C
         public void TweetFailed(string error)
         {
+            Debug.Log("Tweet failed");
             tweetFailureAction?.Invoke(TwitterKit.Unity.ApiError.Deserialize(error));
         }
 
         // RVA: 0x1458544
         public void TweetCancelled()
         {
+            Debug.Log("Tweet cancelled");
             tweetCancelAction?.Invoke();
         }
 
@@ -153,20 +158,19 @@ namespace TwitterKit.Internal
         // RVA: 0x14585D8
         private void Awake()
         {
-            if (instance != null)
+            if (instance == null)
             {
-                Destroy(gameObject);
-                return;
+                AwakeOnce();
+                instance = this;
+                DontDestroyOnLoad(this);
             }
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-            AwakeOnce();
+            if (instance != this) Destroy(gameObject);
         }
 
         // RVA: 0x1458728
         private void AwakeOnce()
         {
-            TwitterKit.Unity.Twitter.Init();
+            TwitterKit.Unity.Twitter.AwakeInit();
         }
 
         // RVA: 0x1458730
@@ -178,17 +182,16 @@ namespace TwitterKit.Internal
         private const string TWITTER_KIT = "TwitterKit";
 
         // RVA: 0x19C548C
-        public static void Log(string message) => Log(message, "Log");
+        public static void Log(string message) => Log(message, "d");
 
         // RVA: 0x19C5604
-        public static void LogError(string message) => Log(message, "Error");
+        public static void LogError(string message) => Log(message, "e");
 
         // RVA: 0x19C54DC
         private static void Log(string message, string logType)
         {
-            string text = "[" + TWITTER_KIT + "] " + message;
-            if (logType == "Error") Debug.LogError(text);
-            else Debug.Log(text);
+            var log = new AndroidJavaClass("android.util.Log");
+            log.CallStatic<int>(logType, TWITTER_KIT, message);
         }
     }
 }

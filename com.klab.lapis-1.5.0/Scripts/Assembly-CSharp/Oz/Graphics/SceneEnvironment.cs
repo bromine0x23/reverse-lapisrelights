@@ -9,6 +9,7 @@
 
 using System.Collections.Generic;
 using SeanLib.PostProcessV2;
+using Oz.GameFramework.Runtime;
 using UnityEngine;
 using Oz.Utility;
 
@@ -34,23 +35,27 @@ namespace Oz.Graphics
         public ShadowSettings ShadowSettings => m_ShadowSettings;
         public ShaderSettings ShaderSettings => m_ShaderSettings;
         public SettingsProfile SettingsProfile => m_SettingsProfile;
-        public SeanPostProcessLayer PostProcessLayer => m_PostProcessLayer;
+        // RVA: 0x18930A0
+        public SeanPostProcessLayer PostProcessLayer
+        {
+            get
+            {
+                if (m_PostProcessLayer == null)
+                {
+                    GameObject camera = GameObject.Find("[Predeploy]/Camera");
+                    if (camera != null)
+                        m_PostProcessLayer = GameObjectExtentions.AddMissingComponent<SeanPostProcessLayer>(camera);
+                }
+                return m_PostProcessLayer;
+            }
+        }
         public LightSettings LightSettings => m_LightSettings;
 
         // RVA: 0x189318C
         private void Awake()
         {
-            if (m_ApplyOnFirstEnable)
-            {
-                ApplyOnEnable = !ForbidApplyOnFirstEnable;
-                m_ApplyOnFirstEnable = !ForbidApplyOnFirstEnable;
-            }
-            else
-            {
-                ApplyOnEnable = false;
-            }
-
-            ResetOnDisable = m_ApplyOnFirstEnable;
+            ApplyOnEnable = m_ApplyOnFirstEnable && !ForbidApplyOnFirstEnable;
+            ResetOnDisable = m_ApplyOnFirstEnable && !ForbidApplyOnFirstEnable;
 
             if (Application.isPlaying)
             {
@@ -93,7 +98,7 @@ namespace Oz.Graphics
         // RVA: 0x1893364
         public void ApplyPostProcess(SettingsProfile settingsProfile)
         {
-            if (PostProcessLayer == null || PostProcessLayer.volumeMachine == null)
+            if (PostProcessLayer == null)
             {
                 return;
             }
@@ -118,16 +123,11 @@ namespace Oz.Graphics
         // RVA: 0x1893540
         private void Update()
         {
-            if (LightSettings.UsePixelLights)
+            int count = LightSettings.UsePixelLights ? LightSettings.PixelLights.Count : 0;
+            if (count > 0)
             {
-                if (LightSettings.PixelLights.Count >= 1)
-                {
-                    LightSettings.SetLight1();
-                    if (LightSettings.PixelLights.Count != 1)
-                    {
-                        LightSettings.SetLight2();
-                    }
-                }
+                LightSettings.SetLight1();
+                if (count != 1) LightSettings.SetLight2();
             }
             else if (Shader.IsKeywordEnabled("PIXELLIGHT1") || Shader.IsKeywordEnabled("PIXELLIGHT2"))
             {
@@ -138,11 +138,6 @@ namespace Oz.Graphics
         // RVA: 0x1893618
         private void LateUpdate()
         {
-            if (ShadowSettings == null)
-            {
-                return;
-            }
-
             // 阴影关闭时清空所有几何投影
             if (!this.ShadowSettings.ForceGeometryShadow
                 && (!this.ShadowSettings.UseGeometryShadow || QualitySettingUtil.GetShadows()))
@@ -157,11 +152,6 @@ namespace Oz.Graphics
             }
 
             List<GeometricShadowCast> shadowCasts = GetGeometricShadowCastInScene();
-            if (shadowCasts == null)
-            {
-                return;
-            }
-
             float worldHeight;
             if (this.ShadowSettings.UseRaycast && shadowCasts.Count >= 1 && this.ShadowSettings.RaycastOrigin != null)
             {
@@ -179,12 +169,14 @@ namespace Oz.Graphics
                 worldHeight = this.ShadowSettings.WorldHeight;
             }
 
+            Mesh mesh = ShadowSettings.ShadowMesh;
+            Material material = ShadowSettings.ShadowMaterial;
             for (int i = 0; i < shadowCasts.Count; i++)
             {
                 GeometricShadowCast cast = shadowCasts[i];
 
-                cast.meshFilter.sharedMesh = this.ShadowSettings.ShadowMesh;
-                cast.meshRenderer.sharedMaterial = this.ShadowSettings.ShadowMaterial;
+                cast.meshFilter.sharedMesh = mesh;
+                cast.meshRenderer.sharedMaterial = material;
 
                 Transform t = cast.transform;
                 Vector3 parentPosition = t.parent.position;

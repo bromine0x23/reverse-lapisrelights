@@ -19,13 +19,13 @@ namespace Oz.GameFramework.Runtime
 {
     public interface IPackageInfo
     {
-        public abstract bool HasFlag(ePackageFlag flag);
-        public abstract void AddFlag(ePackageFlag flag);
-        public abstract void RemoveFlag(ePackageFlag flag);
-        public abstract string GetFilePath();
         public abstract string Name { get; }
         public abstract ulong Size { get; }
         public abstract string Hash { get; }
         public abstract int Flags { get; }
+        public abstract bool HasFlag(ePackageFlag flag);
+        public abstract void AddFlag(ePackageFlag flag);
+        public abstract void RemoveFlag(ePackageFlag flag);
+        public abstract string GetFilePath();
     }
 }

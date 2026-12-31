@@ -13,8 +13,6 @@ namespace Jigbox.Components
     public class MarqueeViewVertical : VerticalLayoutGroup, IMarqueeView, IMarqueeViewProperty
     {
         private MarqueeContentController contentController; // 0x68
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private Action completeLayoutCallback; // 0x70
 
         protected virtual MarqueeContentController ContentController
         {
@@ -33,9 +31,9 @@ namespace Jigbox.Components
         public Action CompleteLayoutCallback
         {
             // RVA: 0x1C14924
-            get { return completeLayoutCallback; }
+            get;
             // RVA: 0x1C1492C
-            set { completeLayoutCallback = value; }
+            set;
         }
 
         public virtual float Length
@@ -93,9 +91,9 @@ namespace Jigbox.Components
             base.SetLayoutVertical();
             ContentController.SetLayout(RectTransform.Axis.Vertical, rectChildren);
 
-            if (completeLayoutCallback != null)
+            if (this.CompleteLayoutCallback != null)
             {
-                completeLayoutCallback();
+                this.CompleteLayoutCallback();
             }
         }
 

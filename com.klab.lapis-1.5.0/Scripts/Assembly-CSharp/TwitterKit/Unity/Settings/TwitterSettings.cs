@@ -31,11 +31,8 @@ namespace TwitterKit.Unity.Settings
         {
             get
             {
-                if (instance == null)
-                {
-                    instance = Resources.Load<TwitterSettings>(TWITTER_KIT_SETTINGS_ASSET_NAME);
-                    if (instance == null) instance = CreateInstance<TwitterSettings>();
-                }
+                instance = NullableInstance;
+                if (instance == null) instance = CreateInstance<TwitterSettings>();
                 return instance;
             }
         }
@@ -46,7 +43,7 @@ namespace TwitterKit.Unity.Settings
             get
             {
                 if (instance == null)
-                    instance = Resources.Load<TwitterSettings>(TWITTER_KIT_SETTINGS_ASSET_NAME);
+                    instance = Resources.Load(TWITTER_KIT_SETTINGS_ASSET_NAME) as TwitterSettings;
                 return instance;
             }
         }
@@ -56,14 +53,12 @@ namespace TwitterKit.Unity.Settings
         {
             get
             {
-                TwitterSettings settings = Instance;
-                if (string.IsNullOrEmpty(settings.consumerKey))
-                    Debug.LogError(API_KEY_NOT_SET);
-                return settings.consumerKey;
+                return Instance.consumerKey;
             }
             // RVA: 0x19C7668
             set
             {
+                if (Instance.consumerKey == value) return;
                 Instance.consumerKey = value;
                 SettingsChanged();
             }
@@ -74,14 +69,12 @@ namespace TwitterKit.Unity.Settings
         {
             get
             {
-                TwitterSettings settings = Instance;
-                if (string.IsNullOrEmpty(settings.consumerSecret))
-                    Debug.LogError(API_SECRET_NOT_SET);
-                return settings.consumerSecret;
+                return Instance.consumerSecret;
             }
             // RVA: 0x19C78A4
             set
             {
+                if (Instance.consumerSecret == value) return;
                 Instance.consumerSecret = value;
                 SettingsChanged();
             }
@@ -90,24 +83,20 @@ namespace TwitterKit.Unity.Settings
         // RVA: 0x19C7954
         public static void RegisterChangeEventCallback(OnChangeCallback callback)
         {
-            if (onChangeCallbacks == null) onChangeCallbacks = new List<OnChangeCallback>();
-            if (callback != null && !onChangeCallbacks.Contains(callback))
-                onChangeCallbacks.Add(callback);
+            onChangeCallbacks.Add(callback);
         }
 
         // RVA: 0x19C79D8
         public static void UnregisterChangeEventCallback(OnChangeCallback callback)
         {
-            if (onChangeCallbacks != null && callback != null)
-                onChangeCallbacks.Remove(callback);
+            onChangeCallbacks.Remove(callback);
         }
 
         // RVA: 0x19C7718
         private static void SettingsChanged()
         {
-            if (onChangeCallbacks == null) return;
-            OnChangeCallback[] callbacks = onChangeCallbacks.ToArray();
-            foreach (OnChangeCallback callback in callbacks) callback?.Invoke();
+            // RVA: 0x19C7BA8
+            onChangeCallbacks.ForEach(callback => callback());
         }
 
         // RVA: 0x19C7A5C

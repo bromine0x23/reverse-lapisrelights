@@ -34,7 +34,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B25814 (Slot: 6)
-        public bool Invoke(object[] args)
+        public bool Invoke(params object[] args)
         {
             if (args == null || args.Length < 1)   // 0x2B25858
             {
@@ -42,7 +42,8 @@ namespace Jigbox.Delegatable
             }
 
             Type argType = args[0].GetType();      // 0x2B25874
-            if (argType != typeof(T) && !argType.IsAssignableFrom(typeof(T)))   // 0x2B258C8
+            // Type slot 141 (0xA00): IsSubclassOf excludes interface implementations.
+            if (argType != typeof(T) && !argType.IsSubclassOf(typeof(T)))
             {
                 return false;
             }
@@ -83,7 +84,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B2722C (Slot: 6)
-        public bool Invoke(object[] args)
+        public bool Invoke(params object[] args)
         {
             if (args == null || args.Length < 2)   // 0x2B2727C
             {
@@ -92,11 +93,11 @@ namespace Jigbox.Delegatable
 
             Type t0 = args[0].GetType();   // 0x2B27290
             Type t1 = args[1].GetType();   // 0x2B272B0
-            if (t0 != typeof(T0) && !t0.IsAssignableFrom(typeof(T0)))   // 0x2B27320
+            if (t0 != typeof(T0) && !t0.IsSubclassOf(typeof(T0)))   // 0x2B27320
             {
                 return false;
             }
-            if (t1 != typeof(T1) && !t1.IsAssignableFrom(typeof(T1)))   // 0x2B2736C
+            if (t1 != typeof(T1) && !t1.IsSubclassOf(typeof(T1)))   // 0x2B2736C
             {
                 return false;
             }
@@ -137,7 +138,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x2B27A08 (Slot: 6)
-        public bool Invoke(object[] args)
+        public bool Invoke(params object[] args)
         {
             if (args == null || args.Length < 3)   // 0x2B27A5C
             {
@@ -147,15 +148,15 @@ namespace Jigbox.Delegatable
             Type t0 = args[0].GetType();
             Type t1 = args[1].GetType();
             Type t2 = args[2].GetType();
-            if (t0 != typeof(T0) && !t0.IsAssignableFrom(typeof(T0)))
+            if (t0 != typeof(T0) && !t0.IsSubclassOf(typeof(T0)))
             {
                 return false;
             }
-            if (t1 != typeof(T1) && !t1.IsAssignableFrom(typeof(T1)))
+            if (t1 != typeof(T1) && !t1.IsSubclassOf(typeof(T1)))
             {
                 return false;
             }
-            if (t2 != typeof(T2) && !t2.IsAssignableFrom(typeof(T2)))
+            if (t2 != typeof(T2) && !t2.IsSubclassOf(typeof(T2)))
             {
                 return false;
             }

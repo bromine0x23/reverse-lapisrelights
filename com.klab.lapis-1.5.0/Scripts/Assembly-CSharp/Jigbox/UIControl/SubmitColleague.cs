@@ -21,9 +21,14 @@ namespace Jigbox.UIControl
         [SerializeField]
         protected float coolTime; // 0x18
 
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private bool isEnable; // 0x1C（<IsEnable>k__BackingField）
 
+        public bool IsEnable
+        {
+            // RVA: 0x1ED3064
+            get;
+            // RVA: 0x1ED306C
+            protected set;
+        }
         protected Action onAutoUnlock; // 0x20
 
         public int Id
@@ -44,13 +49,6 @@ namespace Jigbox.UIControl
             get { return coolTime; }
         }
 
-        public bool IsEnable
-        {
-            // RVA: 0x1ED3064
-            get { return isEnable; }
-            // RVA: 0x1ED306C
-            protected set { isEnable = value; }
-        }
 
         // RVA: 0x1ED3078
         public SubmitColleague(Component target, SubmitMediator.SubmitGroup group = 0, float coolTime = 0f)
@@ -77,13 +75,13 @@ namespace Jigbox.UIControl
         // RVA: 0x1ED3128
         public void GetLock(SubmitMediator.SubmitGroup group, float coolTime)
         {
-            if (isEnable)
+            if (this.IsEnable)
             {
                 return;
             }
 
-            isEnable = SubmitMediator.Instance.GetLock(this, group, OnAutoUnlock);
-            if (!isEnable)
+            this.IsEnable = SubmitMediator.Instance.GetLock(this, group, OnAutoUnlock);
+            if (!this.IsEnable)
             {
                 return;
             }
@@ -95,12 +93,12 @@ namespace Jigbox.UIControl
         // RVA: 0x1ED34E4
         public void Unlock()
         {
-            if (!isEnable)
+            if (!this.IsEnable)
             {
                 return;
             }
 
-            isEnable = !SubmitMediator.Instance.Unlock(this);
+            this.IsEnable = !SubmitMediator.Instance.Unlock(this);
         }
 
         // RVA: 0x1ED3670
@@ -112,7 +110,7 @@ namespace Jigbox.UIControl
         // RVA: 0x1ED3678
         protected void OnAutoUnlock()
         {
-            isEnable = false;
+            this.IsEnable = false;
             onAutoUnlock?.Invoke();
         }
     }

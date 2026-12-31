@@ -9,7 +9,7 @@ using UnityEngine;
 public static class TransformHelper
 {
     // RVA: 0x14555B8
-    public static void SetParentLocalScale(Transform source, Transform parent, bool worldPositionStays = false)
+    public static void SetParentLocalScale(this Transform source, Transform parent, bool worldPositionStays = false)
     {
         Vector3 localScale = source.localScale;
         source.SetParent(parent, worldPositionStays);
@@ -17,14 +17,14 @@ public static class TransformHelper
     }
 
     // RVA: 0x1455638
-    public static void SyncTransform(Transform source, Transform destination)
+    public static void SyncTransform(this Transform source, Transform destination)
     {
         source.position = destination.position;
         source.rotation = destination.rotation;
     }
 
     // RVA: 0x1455690
-    public static Quaternion GetRotation(Matrix4x4 matrix)
+    public static Quaternion GetRotation(this Matrix4x4 matrix)
     {
         float s = Mathf.Sqrt(1f + matrix.m00 + matrix.m11 + matrix.m22) * 0.5f;
         float inv = 1f / (4f * s);
@@ -36,13 +36,13 @@ public static class TransformHelper
     }
 
     // RVA: 0x145578C
-    public static Vector3 GetPostion(Matrix4x4 matrix)
+    public static Vector3 GetPostion(this Matrix4x4 matrix)
     {
         return new Vector3(matrix.m03, matrix.m13, matrix.m23);
     }
 
     // RVA: 0x14557C8
-    public static Vector3 GetScale(Matrix4x4 matrix)
+    public static Vector3 GetScale(this Matrix4x4 matrix)
     {
         return new Vector3(
             Mathf.Sqrt(matrix.m00 * matrix.m00 + matrix.m01 * matrix.m01 + matrix.m02 * matrix.m02),

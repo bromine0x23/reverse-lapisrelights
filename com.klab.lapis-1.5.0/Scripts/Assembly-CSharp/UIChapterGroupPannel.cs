@@ -33,19 +33,20 @@ public class UIChapterGroupPannel : UIView
 
         if (numberGroup >= 1 && skeletonGraphic != null)
         {
-            skeletonGraphic.AnimationState.Complete += OnComplete;
+            // RVA: 0x19CCFF0
+            skeletonGraphic.AnimationState.Complete += _ =>
+            {
+                Debug.Log("An animation ended!");
+                gameObject.SetActive(false);
+                StartPlay();
+            };
         }
-    }
-
-    private void OnComplete(TrackEntry entry)
-    {
-        StartPlay();
     }
 
     // RVA: 0x19CCDD4
     private void StartPlay()
     {
-        if (ScenarioKit.Instance.Blueprint != null && ScenarioKit.Instance.Blueprint.LoadComplate)
+        if (ScenarioKit.Instance.Blueprint.LoadComplate)
         {
             ScenarioKit.Instance.Blueprint.Play(null);
         }

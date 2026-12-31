@@ -28,7 +28,19 @@ namespace Jackpot
         private bool logHasBeenStarted;
         private Vector2 scrollPosition;
         private string searchString;
-        public static GuiLogHandler Instance { get { return instance; } }
+        // RVA: 0x19F1DE0
+        public static GuiLogHandler Instance
+        {
+            get
+            {
+                lock (lockObject)
+                {
+                    if (instance == null)
+                        instance = new GameObject("GuiLogHandler").AddComponent<GuiLogHandler>();
+                }
+                return instance;
+            }
+        }
 
         // RVA: 0x19F1FB8
         public void StartLog(bool ignoreBuildConfiguration = false)

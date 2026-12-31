@@ -172,7 +172,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x1CACCD4
-        public bool Execute(object[] args)
+        public bool Execute(params object[] args)
         {
             if (!isCached)
             {
@@ -204,7 +204,7 @@ namespace Jigbox.Delegatable
                 System.Type argumentType = args[i].GetType();
 
                 if (parameterType != argumentType &&
-                    !parameterType.IsAssignableFrom(argumentType))
+                    !argumentType.IsSubclassOf(parameterType))
                 {
                     return Execute();
                 }
@@ -245,7 +245,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x1CAAE58
-        public void SetEvent(Object target, string methodName, object[] args)
+        public void SetEvent(Object target, string methodName, params object[] args)
         {
             isCached = false;
             this.methodName = methodName;
@@ -306,28 +306,19 @@ namespace Jigbox.Delegatable
         // RVA: 0x1CAA830
         public static void Executes(List<DelegatableObject> list)
         {
-            for (int i = 0; i < list.Count; i++)
-            {
-                list[i].Execute();
-            }
+            foreach (var item in list) item.Execute();
         }
 
         // RVA: 0x1CAA994
-        public static void Executes(List<DelegatableObject> list, object[] args)
+        public static void Executes(List<DelegatableObject> list, params object[] args)
         {
-            for (int i = 0; i < list.Count; i++)
-            {
-                list[i].Execute(args);
-            }
+            foreach (var item in list) item.Execute(args);
         }
 
         // RVA: 0x146C5CC (Executes<T> shared implementation)
         public static void Executes<T>(List<DelegatableObject> list, T parameter)
         {
-            for (int i = 0; i < list.Count; i++)
-            {
-                list[i].Execute(parameter);
-            }
+            foreach (var item in list) item.Execute(parameter);
         }
 
         // RVA: 0x26963E4 (Execute<T> shared implementation for reference types)
@@ -351,7 +342,6 @@ namespace Jigbox.Delegatable
             }
 
             int count = parameters != null ? parameters.Length : 0;
-            System.Type dataType = data.GetType();
 
             if (count != 0)
             {
@@ -360,12 +350,13 @@ namespace Jigbox.Delegatable
                     args = new object[count];
                 }
 
+                System.Type dataType = data.GetType();
                 for (int i = 0; i < count; i++)
                 {
                     System.Type parameterType = parametersInfo[i].ParameterType;
 
                     args[i] = parameterType == dataType ||
-                              parameterType.IsAssignableFrom(dataType)
+                              dataType.IsSubclassOf(parameterType)
                         ? (object)data
                         : parameters[i].Value;
                 }
@@ -473,8 +464,8 @@ namespace Jigbox.Delegatable
                     System.Type theirs = other.parameters[i].Type;
 
                     if (mine != theirs &&
-                        !mine.IsAssignableFrom(theirs) &&
-                        !theirs.IsAssignableFrom(mine))
+                        !mine.IsSubclassOf(theirs) &&
+                        !theirs.IsSubclassOf(mine))
                     {
                         return false;
                     }

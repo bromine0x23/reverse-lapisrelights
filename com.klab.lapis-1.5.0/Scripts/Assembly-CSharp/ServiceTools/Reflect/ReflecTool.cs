@@ -12,11 +12,9 @@ namespace ServiceTools.Reflect
 {
     public static class ReflecTool
     {
-        private const BindingFlags PublicInstance = BindingFlags.Public | BindingFlags.Instance;
-        private const BindingFlags NonPublicInstance = BindingFlags.NonPublic | BindingFlags.Instance;
 
         // RVA: 0x17D3A1C
-        public static List<FieldInfo> GetPublicFields(Type type, Type withAttribute = null)
+        public static List<FieldInfo> GetPublicFields(this Type type, Type withAttribute = null)
         {
             List<FieldInfo> result = new List<FieldInfo>();
             if (type == null) return result;
@@ -28,7 +26,7 @@ namespace ServiceTools.Reflect
         }
 
         // RVA: 0x17D3BC0
-        public static List<FieldInfo> GetPrivateFields(Type type, Type withAttribute = null)
+        public static List<FieldInfo> GetPrivateFields(this Type type, Type withAttribute = null)
         {
             List<FieldInfo> result = new List<FieldInfo>();
             if (type == null) return result;
@@ -40,7 +38,7 @@ namespace ServiceTools.Reflect
         }
 
         // RVA: 0x17D3E40
-        public static List<Type> GetBaseClassTypes(Type type, bool includeSelf = false)
+        public static List<Type> GetBaseClassTypes(this Type type, bool includeSelf = false)
         {
             List<Type> result = new List<Type>();
             if (type == null) return result;
@@ -50,32 +48,32 @@ namespace ServiceTools.Reflect
             return result;
         }
 
-        public static bool HasAttribute<T>(MemberInfo field) where T : class
+        public static bool HasAttribute<T>(this MemberInfo field) where T : class
             => field != null && field.IsDefined(typeof(T), true);
 
-        public static T GetAttribute<T>(MemberInfo field) where T : class
+        public static T GetAttribute<T>(this MemberInfo field) where T : class
             => GetAttribute(field, typeof(T)) as T;
 
-        public static bool HasAttribute<T>(Type type) where T : class
+        public static bool HasAttribute<T>(this Type type) where T : class
             => HasAttribute(type, typeof(T));
 
-        public static T GetAttribute<T>(Type type) where T : class
+        public static T GetAttribute<T>(this Type type) where T : class
             => GetAttribute(type, typeof(T)) as T;
 
         // RVA: 0x17D3B88
-        public static bool HasAttribute(FieldInfo field, Type attribute)
+        public static bool HasAttribute(this FieldInfo field, Type attribute)
             => field != null && attribute != null && field.IsDefined(attribute, true);
 
         // RVA: 0x17D3F84
-        public static Attribute GetAttribute(MemberInfo field, Type attribute)
+        public static Attribute GetAttribute(this MemberInfo field, Type attribute)
             => field == null || attribute == null ? null : Attribute.GetCustomAttribute(field, attribute);
 
         // RVA: 0x17D4050
-        public static bool HasAttribute(Type type, Type attribute)
+        public static bool HasAttribute(this Type type, Type attribute)
             => type != null && attribute != null && type.IsDefined(attribute, true);
 
         // RVA: 0x17D4088
-        public static Attribute GetAttribute(Type type, Type attribute)
+        public static Attribute GetAttribute(this Type type, Type attribute)
             => type == null || attribute == null ? null : Attribute.GetCustomAttribute(type, attribute);
 
         public static T Instantiate<T>() where T : class => (T)Instantiate(typeof(T));
@@ -114,10 +112,11 @@ namespace ServiceTools.Reflect
             if (string.IsNullOrEmpty(field)) throw new ArgumentNullException(nameof(field));
 
             Type type = targetObj.GetType();
-            FieldInfo fieldInfo = type.GetField(field, PublicInstance | BindingFlags.NonPublic | BindingFlags.Static);
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static;
+            FieldInfo fieldInfo = type.GetField(field, flags);
             if (fieldInfo != null) return fieldInfo;
 
-            PropertyInfo property = type.GetProperty(field, PublicInstance | BindingFlags.NonPublic | BindingFlags.Static);
+            PropertyInfo property = type.GetProperty(field, flags);
             if (property != null) return property;
 
             property = type.GetProperty(field, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
@@ -135,10 +134,10 @@ namespace ServiceTools.Reflect
         }
 
         // RVA: 0x17D4460
-        public static MethodInfo GetMethod(string name, object obj, Type[] types)
+        public static MethodInfo GetMethod(string name, object obj, params Type[] types)
         {
             if (obj == null) return null;
-            return obj.GetType().GetMethod(name, PublicInstance | BindingFlags.NonPublic | BindingFlags.Static, null, types, null);
+            return obj.GetType().GetMethod(name, BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static, null, types, null);
         }
 
         // RVA: 0x17D44A4
@@ -160,7 +159,7 @@ namespace ServiceTools.Reflect
         public static object GetPrivateProperty(object instance, string propname)
         {
             if (instance == null) return null;
-            PropertyInfo property = instance.GetType().GetProperty(propname, NonPublicInstance);
+            PropertyInfo property = instance.GetType().GetProperty(propname, BindingFlags.NonPublic | BindingFlags.Instance);
             return property?.GetValue(instance, null);
         }
 
@@ -186,7 +185,7 @@ namespace ServiceTools.Reflect
             BindingFlags flag = 0)
         {
             if (instance == null) return;
-            if (flag == 0) flag = NonPublicInstance;
+            if (flag == 0) flag = BindingFlags.NonPublic | BindingFlags.Instance;
             FieldInfo field = instance.GetType().GetField(fieldname, flag);
             field?.SetValue(instance, value);
         }

@@ -53,7 +53,6 @@ namespace Jigbox.Components
             set
             {
                 if (graphic == null) return;
-                if (graphic.color == value) return;
                 graphic.color = value;
             }
         }
@@ -86,7 +85,7 @@ namespace Jigbox.Components
         // RVA: 0x1C9FEB4
         public Color Color
         {
-            set => info?.SetColor(value);
+            set => info.SetColor(value);
         }
     }
 
@@ -106,10 +105,7 @@ namespace Jigbox.Components
             set
             {
                 if (renderer == null) return;
-                Material material = renderer.material;
-                if (material == null) return;
-                if (material.color == value) return;
-                material.color = value;
+                if (renderer.material.color != value) renderer.material.color = value;
             }
         }
 
@@ -119,13 +115,10 @@ namespace Jigbox.Components
             set
             {
                 if (renderer == null) return;
-                Material material = renderer.material;
-                if (material == null) return;
-                if (material.color.a == value) return;
-
-                Color color = material.color;
+                if (renderer.material.color.a == value) return;
+                Color color = renderer.material.color;
                 color.a = value;
-                material.color = color;
+                renderer.material.color = color;
             }
         }
     }

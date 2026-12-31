@@ -12,12 +12,11 @@ namespace Jigbox.Components
         protected Action<PopupBase> onBeginClose;   // 0x30
         protected Action<PopupBase> onCompleteClose; // 0x38
         protected Action<PopupBase> onEscape;       // 0x40
-        private int priority;                       // 0x48
+        // RVA: 0x1C16470 / 0x1C16478
+        public virtual int Priority { get; protected set; }
         protected IPopupCloser closer;              // 0x50
         protected bool isTransitioning;             // 0x58
 
-        // RVA: 0x1C16470 / 0x1C16478
-        public virtual int Priority { get => priority; protected set => priority = value; }
 
         // RVA: 0x1C16480
         public virtual bool Enable => true;

@@ -16,35 +16,29 @@ namespace Jigbox.Components
 {
     public abstract class DragAndDropEventData
     {
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private Draggable draggable;   // 0x10（<Draggable>k__BackingField）
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private Droppable droppable;   // 0x18（<Droppable>k__BackingField）
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private PointerEventData eventData; // 0x20（<EventData>k__BackingField）
 
         public Draggable Draggable
         {
             // RVA: 0x1E13D18
-            get { return draggable; }
+            get;
             // RVA: 0x1E13D20
-            set { draggable = value; }
+            set;
         }
 
         public Droppable Droppable
         {
             // RVA: 0x1E13D28
-            get { return droppable; }
+            get;
             // RVA: 0x1E13D30
-            set { droppable = value; }
+            set;
         }
 
         public PointerEventData EventData
         {
             // RVA: 0x1E13D38
-            get { return eventData; }
+            get;
             // RVA: 0x1E13D40
-            set { eventData = value; }
+            set;
         }
 
         // RVA: 0x1E13D48（仅调用 Object..ctor）
@@ -55,15 +49,13 @@ namespace Jigbox.Components
 
     public class DraggableEventData : DragAndDropEventData
     {
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private bool isSucceedDrop; // 0x28（<IsSucceedDrop>k__BackingField）
 
         public bool IsSucceedDrop
         {
             // RVA: 0x1E158A0
-            get { return isSucceedDrop; }
+            get;
             // RVA: 0x1E158A8
-            set { isSucceedDrop = value; }
+            set;
         }
 
         // RVA: 0x1E15898

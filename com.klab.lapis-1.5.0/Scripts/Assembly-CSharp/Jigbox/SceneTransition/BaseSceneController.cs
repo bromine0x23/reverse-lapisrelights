@@ -13,14 +13,13 @@ namespace Jigbox.SceneTransition
 
         [UnityEngine.SerializeField] private string sceneName = string.Empty;    // 0x18
         [UnityEngine.SerializeField] private bool isNotActivate;                 // 0x20
-        private bool isPause;                       // 0x21
+        // RVA: 0x1CB0174 / 0x1CB017C
+        protected bool IsPause { get; private set; }
         private bool isReadyInTransition = true;    // 0x22
 
         // RVA: 0x1CB016C
         public string SceneName => sceneName;
 
-        // RVA: 0x1CB0174 / 0x1CB017C
-        protected bool IsPause { get => isPause; private set => isPause = value; }
 
         // RVA: 0x1CB0188 / 0x1CB0190
         protected bool IsReadyInTransition
@@ -126,14 +125,14 @@ namespace Jigbox.SceneTransition
         {
             if (pause)
             {
-                if (isPause) return;
-                isPause = true;
+                if (this.IsPause) return;
+                this.IsPause = true;
                 OnSuspend();
             }
             else
             {
-                if (!isPause) return;
-                isPause = false;
+                if (!this.IsPause) return;
+                this.IsPause = false;
                 OnResume();
             }
         }

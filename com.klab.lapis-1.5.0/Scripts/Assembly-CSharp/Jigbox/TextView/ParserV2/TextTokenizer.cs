@@ -27,7 +27,6 @@ namespace Jigbox.TextView.ParserV2
         protected static TokenizeInfo tokenizeInfo;
         protected static List<Token> tokens;
         protected static TextTokenizer.Enumerator enumerator;
-        private static TokenizeMode mode;
         protected static int fetchStartIndex;
         protected static int fetchLength;
         protected static StringBuilder stringBuilder;
@@ -54,9 +53,9 @@ namespace Jigbox.TextView.ParserV2
         public static TokenizeMode Mode
         {
             // RVA: 0x1681798
-            get { return mode; }
+            get;
             // RVA: 0x1681800
-            protected set { mode = value; }
+            protected set;
         }
 
         public static int FetchStartIndex

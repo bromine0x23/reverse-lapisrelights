@@ -12,7 +12,7 @@ internal partial class AkSoundEnginePINVOKE
     [DllImport("AkSoundEngine")] public static extern bool CSharp_AkCommunicationSettings_bInitSystemLib_get(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkCommunicationSettings_bInitSystemLib_set(IntPtr jarg1, bool jarg2);
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_AkCommunicationSettings_szAppNetworkName_get(IntPtr jarg1);
-    [DllImport("AkSoundEngine")] public static extern void CSharp_AkCommunicationSettings_szAppNetworkName_set(IntPtr jarg1, string jarg2);
+    [DllImport("AkSoundEngine")] public static extern void CSharp_AkCommunicationSettings_szAppNetworkName_set(IntPtr jarg1, [MarshalAs(UnmanagedType.LPStr)] string jarg2);
     [DllImport("AkSoundEngine")] public static extern ushort CSharp_AkCommunicationSettings_uCommandPort_get(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkCommunicationSettings_uCommandPort_set(IntPtr jarg1, ushort jarg2);
     [DllImport("AkSoundEngine")] public static extern ushort CSharp_AkCommunicationSettings_uDiscoveryBroadcastPort_get(IntPtr jarg1);
@@ -102,7 +102,7 @@ internal partial class AkSoundEnginePINVOKE
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_AkInitSettings_settingsMainOutput_get(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkInitSettings_settingsMainOutput_set(IntPtr jarg1, IntPtr jarg2);
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_AkInitSettings_szPluginDLLPath_get(IntPtr jarg1);
-    [DllImport("AkSoundEngine")] public static extern void CSharp_AkInitSettings_szPluginDLLPath_set(IntPtr jarg1, string jarg2);
+    [DllImport("AkSoundEngine")] public static extern void CSharp_AkInitSettings_szPluginDLLPath_set(IntPtr jarg1, [MarshalAs(UnmanagedType.LPStr)] string jarg2);
     [DllImport("AkSoundEngine")] public static extern uint CSharp_AkInitSettings_uBankReadBufferSize_get(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkInitSettings_uBankReadBufferSize_set(IntPtr jarg1, uint jarg2);
     [DllImport("AkSoundEngine")] public static extern uint CSharp_AkInitSettings_uCommandQueueSize_get(IntPtr jarg1);
@@ -151,10 +151,10 @@ internal partial class AkSoundEnginePINVOKE
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkOutputSettings_idDevice_set(IntPtr jarg1, uint jarg2);
     [DllImport("AkSoundEngine")] public static extern void CSharp_delete_AkOutputSettings(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_0();
-    [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_1(string jarg1, uint jarg2, IntPtr jarg3, int jarg4);
-    [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_2(string jarg1, uint jarg2, IntPtr jarg3);
-    [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_3(string jarg1, uint jarg2);
-    [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_4(string jarg1);
+    [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_1([MarshalAs(UnmanagedType.LPStr)] string jarg1, uint jarg2, IntPtr jarg3, int jarg4);
+    [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_2([MarshalAs(UnmanagedType.LPStr)] string jarg1, uint jarg2, IntPtr jarg3);
+    [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_3([MarshalAs(UnmanagedType.LPStr)] string jarg1, uint jarg2);
+    [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkOutputSettings__SWIG_4([MarshalAs(UnmanagedType.LPStr)] string jarg1);
     [DllImport("AkSoundEngine")] public static extern uint CSharp_AkThreadProperties_dwAffinityMask_get(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkThreadProperties_dwAffinityMask_set(IntPtr jarg1, uint jarg2);
     [DllImport("AkSoundEngine")] public static extern int CSharp_AkThreadProperties_nPriority_get(IntPtr jarg1);

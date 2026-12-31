@@ -25,22 +25,36 @@ namespace Jackpot
         private const string DefaultCacheAdapterId = "Jackpot.CacheAdapter.Default";
         private const int DefaultExpireSeconds = 30;
         private static readonly object LifecycleLock;
+        public string Id { get; private set; }
         private readonly ReaderWriterLockSlim expireSlim;
         private readonly Dictionary<string, Timer> expireTimers;
         private readonly Memory memory;
         private int expireSeconds;
-        public string Id { get; private set; }
         public int ExpireSeconds
         {
             // RVA: 0x1787324
             get
             {
-                return expireSeconds;
+                expireSlim.EnterReadLock();
+                int seconds = expireSeconds;
+                expireSlim.ExitReadLock();
+                return seconds;
             }
             // RVA: 0x178736C
             set
             {
-                expireSeconds = value;
+                expireSlim.EnterWriteLock();
+                try
+                {
+                    if (value < Timeout.Infinite)
+                        throw new ArgumentException(string.Format(
+                            "Expected argument was greater than -1(-1 means Timeout.Infinite), but was {0}", value));
+                    expireSeconds = value;
+                }
+                finally
+                {
+                    expireSlim.ExitWriteLock();
+                }
             }
         }
         // RVA: 0x1786C8C
@@ -211,9 +225,9 @@ namespace Jackpot
                                     {
                                         expireSlim.ExitWriteLock();
                                     }
-                                }, null, -1, -1);
-                                timer.Change(expireSeconds * 1000, -1);
+                                });
                                 expireTimers.Add(key, timer);
+                                timer.Change(expireSeconds * 1000, -1);
                             }
                         }
                         finally

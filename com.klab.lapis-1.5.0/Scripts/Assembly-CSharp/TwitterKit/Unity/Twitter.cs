@@ -7,6 +7,7 @@
 using System;
 using UnityEngine;
 using TwitterKit.Internal;
+using TwitterKit.Unity.Settings;
 
 namespace TwitterKit.Unity
 {
@@ -18,10 +19,7 @@ namespace TwitterKit.Unity
         // RVA: 0x19C7E14
         public static void AwakeInit()
         {
-            if (twitterGameObject != null) return;
-
-            twitterGameObject = new GameObject("TwitterKit");
-            UnityEngine.Object.DontDestroyOnLoad(twitterGameObject);
+            twitterGameObject = new GameObject("TwitterGameObject");
             twitterGameObject.AddComponent<TwitterComponent>();
             twitter = new AndroidTwitterImpl();
         }
@@ -29,55 +27,41 @@ namespace TwitterKit.Unity
         // RVA: 0x19C7ED4
         public static void Init()
         {
-            if (twitter != null) return;
-
-            string key = TwitterKit.Unity.Settings.TwitterSettings.ConsumerKey;
-            string secret = TwitterKit.Unity.Settings.TwitterSettings.ConsumerSecret;
-            if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(secret))
-            {
-                TwitterKit.Internal.Utils.LogError("Twitter API Key/Secret is not set.");
-                return;
-            }
-
-            AwakeInit();
-            twitter.Init(key, secret);
+            if (string.IsNullOrEmpty(TwitterSettings.ConsumerKey))
+                Utils.LogError(TwitterSettings.API_KEY_NOT_SET);
+            else if (string.IsNullOrEmpty(TwitterSettings.ConsumerSecret))
+                Utils.LogError(TwitterSettings.API_SECRET_NOT_SET);
+            else
+                twitter.Init(TwitterSettings.ConsumerKey, TwitterSettings.ConsumerSecret);
         }
 
         // RVA: 0x19C8048
         public static void LogIn(Action<TwitterSession> successCallback = null,
             Action<ApiError> failureCallback = null)
         {
-            Init();
-            if (twitter == null) return;
-
-            TwitterComponent component = twitterGameObject.GetComponent<TwitterComponent>();
-            component.loginSuccessAction = successCallback;
-            component.loginFailureAction = failureCallback;
+            twitterGameObject.GetComponent<TwitterComponent>().loginSuccessAction = successCallback;
+            twitterGameObject.GetComponent<TwitterComponent>().loginFailureAction = failureCallback;
             twitter.LogIn();
         }
 
         // RVA: 0x19C8160
         public static void LogOut()
         {
-            if (twitter == null) return;
             twitter.LogOut();
         }
 
         // RVA: 0x19C8220
         public static TwitterSession Session
         {
-            get { return twitter?.Session(); }
+            get { return twitter.Session(); }
         }
 
         // RVA: 0x19C82E0
         public static void RequestEmail(TwitterSession session,
             Action<string> successCallback = null, Action<ApiError> failureCallback = null)
         {
-            if (twitter == null) return;
-
-            TwitterComponent component = twitterGameObject.GetComponent<TwitterComponent>();
-            component.emailSuccessAction = successCallback;
-            component.emailFailureAction = failureCallback;
+            twitterGameObject.GetComponent<TwitterComponent>().emailSuccessAction = successCallback;
+            twitterGameObject.GetComponent<TwitterComponent>().emailFailureAction = failureCallback;
             twitter.RequestEmail(session);
         }
 
@@ -86,12 +70,9 @@ namespace TwitterKit.Unity
             string[] hashtags = null, Action<string> successCallback = null,
             Action<ApiError> failureCallback = null, Action cancelCallback = null)
         {
-            if (twitter == null) return;
-
-            TwitterComponent component = twitterGameObject.GetComponent<TwitterComponent>();
-            component.tweetSuccessAction = successCallback;
-            component.tweetFailureAction = failureCallback;
-            component.tweetCancelAction = cancelCallback;
+            twitterGameObject.GetComponent<TwitterComponent>().tweetSuccessAction = successCallback;
+            twitterGameObject.GetComponent<TwitterComponent>().tweetFailureAction = failureCallback;
+            twitterGameObject.GetComponent<TwitterComponent>().tweetCancelAction = cancelCallback;
             twitter.Compose(session, imageUri, text, hashtags);
         }
 

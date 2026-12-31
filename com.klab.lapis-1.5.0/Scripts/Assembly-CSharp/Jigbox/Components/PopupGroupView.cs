@@ -6,8 +6,6 @@ namespace Jigbox.Components
     public class PopupGroupView : PopupView
     {
         [UnityEngine.SerializeField] private IPopupViewSorter sorter; // 0x68
-        private int backViewPopupCount;  // 0x70
-        private string groupName;        // 0x78
 
         // RVA: 0x1C17E94
         protected IPopupViewSorter Sorter
@@ -26,12 +24,12 @@ namespace Jigbox.Components
         // RVA: 0x1C17FE8 / 0x1C17FF0
         public virtual int BackViewPopupCount
         {
-            get => backViewPopupCount;
-            set => backViewPopupCount = value;
+            get;
+            set;
         }
 
         // RVA: 0x1C17FF8 / 0x1C18000
-        public virtual string GroupName { get => groupName; set => groupName = value; }
+        public virtual string GroupName { get; set; }
 
         // RVA: 0x1C18008
         protected override int backKeyNoticePriority

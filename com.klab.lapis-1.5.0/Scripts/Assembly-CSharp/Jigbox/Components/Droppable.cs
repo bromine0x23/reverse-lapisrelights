@@ -13,15 +13,13 @@ namespace Jigbox.Components
 {
     public class DroppableEventData : DragAndDropEventData
     {
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private bool draggableInRectangle; // 0x28（<DraggableInRectangle>k__BackingField）
 
         public bool DraggableInRectangle
         {
             // RVA: 0x1E16420
-            get { return draggableInRectangle; }
+            get;
             // RVA: 0x1E16428
-            set { draggableInRectangle = value; }
+            set;
         }
 
         // RVA: 0x1E16418

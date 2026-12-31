@@ -14,15 +14,13 @@ namespace Jigbox.Components
         private bool isCachedMarqueeContents; // 0x10
         private bool isCachedTotalMargin;     // 0x11
         protected List<IMarqueeContent> cachedMarqueeContents; // 0x18
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private int totalMargin; // 0x20（<TotalMargin>k__BackingField）
 
         public virtual int TotalMargin
         {
             // RVA: 0x1C1170C
-            get { return totalMargin; }
+            get;
             // RVA: 0x1C11714
-            protected set { totalMargin = value; }
+            protected set;
         }
 
         // RVA: 0x1C1171C

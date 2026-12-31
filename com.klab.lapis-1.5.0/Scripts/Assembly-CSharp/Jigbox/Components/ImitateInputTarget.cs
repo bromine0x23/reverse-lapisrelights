@@ -12,7 +12,6 @@ namespace Jigbox.Components
         protected Vector3 cachedPosition;       // 0x38
         protected Vector3 cachedScale;          // 0x44
         protected bool rectTransformChanged;    // 0x50
-        private bool throughValidateFromInputModule; // 0x51
 
         // RVA: 0x1E2063C
         public RectTransform RectTransform
@@ -27,18 +26,17 @@ namespace Jigbox.Components
         // RVA: 0x1E206E8 / 0x1E206F0
         public bool ThroughValidateFromInputModule
         {
-            get => throughValidateFromInputModule;
-            set => throughValidateFromInputModule = value;
+            get;
+            set;
         }
 
         // RVA: 0x1E206FC
         public virtual bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)
         {
-            if (!isActiveAndEnabled) return true;
-            if (throughValidateFromInputModule) return true;
+            if (!isActiveAndEnabled) return false;
+            if (this.ThroughValidateFromInputModule) return true;
 
             var rect = RectTransform;
-            if (rect == null) return true;
 
             if (rectTransformChanged || cachedPosition != rect.position || cachedScale != rect.lossyScale)
             {
@@ -49,8 +47,9 @@ namespace Jigbox.Components
             }
 
             Vector3 worldPoint = screenPoint;
-            RectTransformUtility.ScreenPointToWorldPointInRectangle(
-                rect, screenPoint, eventCamera, out worldPoint);
+            if (eventCamera != null)
+                RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    rect, screenPoint, eventCamera, out worldPoint);
 
             bool inside = worldPoint.x >= cachedBounds.min.x && worldPoint.x <= cachedBounds.max.x
                           && worldPoint.y >= cachedBounds.min.y && worldPoint.y <= cachedBounds.max.y;
@@ -62,11 +61,10 @@ namespace Jigbox.Components
         {
             base.Start();
             var rect = RectTransform;
-            if (rect == null) return;
             cachedBounds = RectTransformUtils.GetBounds(rect);
             cachedPosition = rect.position;
             cachedScale = rect.lossyScale;
-            throughValidateFromInputModule = false;
+            this.ThroughValidateFromInputModule = false;
         }
 
         // RVA: 0x1E20A94
@@ -113,7 +111,7 @@ namespace Jigbox.Components
                     var go = new GameObject("ImitateInputTargetManager");
                     instance = go.AddComponent<ImitateInputTargetManager>();
                     Object.DontDestroyOnLoad(go);
-                    go.hideFlags = HideFlags.HideAndDontSave;
+                    go.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSave;
                 }
                 return instance;
             }
@@ -122,34 +120,28 @@ namespace Jigbox.Components
         // RVA: 0x1E20B04
         public static void Register(ImitateInputTarget target)
         {
-            var manager = Instance;
-            if (manager == null || target == null) return;
-            var go = target.gameObject;
-            if (!manager.targets.ContainsKey(go)) manager.targets.Add(go, target);
+            if (!Instance.targets.ContainsKey(target.gameObject))
+                Instance.targets.Add(target.gameObject, target);
         }
 
         // RVA: 0x1E20C78
         public static void Unregister(ImitateInputTarget target)
         {
-            var manager = Instance;
-            if (manager == null || target == null) return;
-            var go = target.gameObject;
-            if (manager.targets.ContainsKey(go)) manager.targets.Remove(go);
+            if (instance == null) return;
+            if (Instance.targets.ContainsKey(target.gameObject))
+                Instance.targets.Remove(target.gameObject);
         }
 
         // RVA: 0x1E1F670
         public void ChangeValidate(bool throughValidate)
         {
-            if (targets == null) return;
             foreach (var pair in targets)
-            {
-                if (pair.Value != null) pair.Value.ThroughValidateFromInputModule = throughValidate;
-            }
+                pair.Value.ThroughValidateFromInputModule = throughValidate;
         }
 
         // RVA: 0x1E20568
         public bool IsValidTarget(GameObject gameObject)
-            => targets != null && gameObject != null && targets.ContainsKey(gameObject);
+            => targets.ContainsKey(gameObject);
 
         // RVA: 0x1E20E88
         private void OnDestroy()

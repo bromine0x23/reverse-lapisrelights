@@ -112,7 +112,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1F7CE78
-        public static bool CheckTypes(IntPtr L, int begin, Type[] types)
+        public static bool CheckTypes(IntPtr L, int begin, params Type[] types)
         {
                         for (int i = 0; i < types.Length; i++)
                         {

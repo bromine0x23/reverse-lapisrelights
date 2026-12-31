@@ -54,25 +54,21 @@ namespace Jigbox.Components
 
         private Dictionary<int, State> states; // 0x10
         private State current;                  // 0x18
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private MarqueeState stateType;         // 0x20（<StateType>k__BackingField）
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private bool changed;                   // 0x24（<Changed>k__BackingField）
 
         public MarqueeState StateType
         {
             // RVA: 0x1C11EE0
-            get { return stateType; }
+            get;
             // RVA: 0x1C11EE8
-            private set { stateType = value; }
+            private set;
         }
 
         public bool Changed
         {
             // RVA: 0x1C11EF0
-            get { return changed; }
+            get;
             // RVA: 0x1C11EF8
-            private set { changed = value; }
+            private set;
         }
 
         // RVA: 0x1C11F04
@@ -135,7 +131,7 @@ namespace Jigbox.Components
         // RVA: 0x1C12248
         public void Update(float value)
         {
-            changed = false;
+            this.Changed = false;
             current?.Update(value);
         }
     }

@@ -2802,25 +2802,21 @@ public class AkSoundEngine
     // RVA: 0x15A7E14
     public static AKRESULT PrepareEvent(AkPreparationType in_PreparationType, string[] in_ppszString, uint in_uNumEvent)
     {
-        int totalSize = 2;
-        for (int i = 0; i < in_ppszString.Length; i++)
+        int size = 0;
+        foreach (string s in in_ppszString) size += s.Length + 1;
+        IntPtr arrayPtr = Marshal.AllocHGlobal(size * 2 + 2);
+        Marshal.WriteInt16(arrayPtr, (short)in_ppszString.Length);
+        IntPtr p = (IntPtr)(arrayPtr.ToInt64() + 2);
+        foreach (string s in in_ppszString)
         {
-            totalSize += in_ppszString[i].Length * 2 + 2;
+            Marshal.Copy(s.ToCharArray(), 0, p, s.Length);
+            p = (IntPtr)(p.ToInt64() + 2 * s.Length);
+            Marshal.WriteInt16(p, 0);
+            p = (IntPtr)(p.ToInt64() + 2);
         }
-
-        IntPtr arrayPtr = Marshal.AllocHGlobal(totalSize);
+        // 与 Android SWIG 和异常表一致：写入阶段尚未进入 finally 保护区。
         try
         {
-            Marshal.WriteInt16(arrayPtr, (short)in_ppszString.Length);
-            IntPtr p = arrayPtr + 2;
-            for (int i = 0; i < in_ppszString.Length; i++)
-            {
-                char[] chars = in_ppszString[i].ToCharArray();
-                Marshal.Copy(chars, 0, p, chars.Length);
-                p += chars.Length * 2;
-                Marshal.WriteInt16(p, 0);
-                p += 2;
-            }
             return (AKRESULT)AkSoundEnginePINVOKE.CSharp_PrepareEvent__SWIG_0(
                 (int)in_PreparationType, arrayPtr, in_uNumEvent);
         }
@@ -2842,31 +2838,24 @@ public class AkSoundEngine
     public static AKRESULT PrepareEvent(AkPreparationType in_PreparationType, string[] in_ppszString, uint in_uNumEvent,
         AkCallbackManager.BankCallback in_pfnBankCallback, object in_pCookie)
     {
-        AkCallbackManager.BankCallbackPackage package =
-            new AkCallbackManager.BankCallbackPackage(in_pfnBankCallback, in_pCookie);
-        IntPtr cookie = (IntPtr)package.GetHashCode();
-
-        int totalSize = 2;
-        for (int i = 0; i < in_ppszString.Length; i++)
+        int size = 0;
+        foreach (string s in in_ppszString) size += s.Length + 1;
+        IntPtr arrayPtr = Marshal.AllocHGlobal(size * 2 + 2);
+        Marshal.WriteInt16(arrayPtr, (short)in_ppszString.Length);
+        IntPtr p = (IntPtr)(arrayPtr.ToInt64() + 2);
+        foreach (string s in in_ppszString)
         {
-            totalSize += in_ppszString[i].Length * 2 + 2;
+            Marshal.Copy(s.ToCharArray(), 0, p, s.Length);
+            p = (IntPtr)(p.ToInt64() + 2 * s.Length);
+            Marshal.WriteInt16(p, 0);
+            p = (IntPtr)(p.ToInt64() + 2);
         }
-
-        IntPtr arrayPtr = Marshal.AllocHGlobal(totalSize);
+        in_pCookie = new AkCallbackManager.BankCallbackPackage(in_pfnBankCallback, in_pCookie);
         try
         {
-            Marshal.WriteInt16(arrayPtr, (short)in_ppszString.Length);
-            IntPtr p = arrayPtr + 2;
-            for (int i = 0; i < in_ppszString.Length; i++)
-            {
-                char[] chars = in_ppszString[i].ToCharArray();
-                Marshal.Copy(chars, 0, p, chars.Length);
-                p += chars.Length * 2;
-                Marshal.WriteInt16(p, 0);
-                p += 2;
-            }
             return (AKRESULT)AkSoundEnginePINVOKE.CSharp_PrepareEvent__SWIG_2(
-                (int)in_PreparationType, arrayPtr, in_uNumEvent, IntPtr.Zero, cookie);
+                (int)in_PreparationType, arrayPtr, in_uNumEvent, IntPtr.Zero,
+                in_pCookie != null ? (IntPtr)in_pCookie.GetHashCode() : IntPtr.Zero);
         }
         finally
         {
@@ -2891,25 +2880,20 @@ public class AkSoundEngine
     public static AKRESULT PrepareGameSyncs(AkPreparationType in_PreparationType, AkGroupType in_eGameSyncType,
         string in_pszGroupName, string[] in_ppszGameSyncName, uint in_uNumGameSyncs)
     {
-        int totalSize = 2;
-        for (int i = 0; i < in_ppszGameSyncName.Length; i++)
+        int size = 0;
+        foreach (string s in in_ppszGameSyncName) size += s.Length + 1;
+        IntPtr arrayPtr = Marshal.AllocHGlobal(size * 2 + 2);
+        Marshal.WriteInt16(arrayPtr, (short)in_ppszGameSyncName.Length);
+        IntPtr p = (IntPtr)(arrayPtr.ToInt64() + 2);
+        foreach (string s in in_ppszGameSyncName)
         {
-            totalSize += in_ppszGameSyncName[i].Length * 2 + 2;
+            Marshal.Copy(s.ToCharArray(), 0, p, s.Length);
+            p = (IntPtr)(p.ToInt64() + 2 * s.Length);
+            Marshal.WriteInt16(p, 0);
+            p = (IntPtr)(p.ToInt64() + 2);
         }
-
-        IntPtr arrayPtr = Marshal.AllocHGlobal(totalSize);
         try
         {
-            Marshal.WriteInt16(arrayPtr, (short)in_ppszGameSyncName.Length);
-            IntPtr p = arrayPtr + 2;
-            for (int i = 0; i < in_ppszGameSyncName.Length; i++)
-            {
-                char[] chars = in_ppszGameSyncName[i].ToCharArray();
-                Marshal.Copy(chars, 0, p, chars.Length);
-                p += chars.Length * 2;
-                Marshal.WriteInt16(p, 0);
-                p += 2;
-            }
             return (AKRESULT)AkSoundEnginePINVOKE.CSharp_PrepareGameSyncs__SWIG_0(
                 (int)in_PreparationType, (int)in_eGameSyncType, in_pszGroupName, arrayPtr, in_uNumGameSyncs);
         }
@@ -2933,32 +2917,24 @@ public class AkSoundEngine
         string in_pszGroupName, string[] in_ppszGameSyncName, uint in_uNumGameSyncs,
         AkCallbackManager.BankCallback in_pfnBankCallback, object in_pCookie)
     {
-        AkCallbackManager.BankCallbackPackage package =
-            new AkCallbackManager.BankCallbackPackage(in_pfnBankCallback, in_pCookie);
-        IntPtr cookie = (IntPtr)package.GetHashCode();
-
-        int totalSize = 2;
-        for (int i = 0; i < in_ppszGameSyncName.Length; i++)
+        int size = 0;
+        foreach (string s in in_ppszGameSyncName) size += s.Length + 1;
+        IntPtr arrayPtr = Marshal.AllocHGlobal(size * 2 + 2);
+        Marshal.WriteInt16(arrayPtr, (short)in_ppszGameSyncName.Length);
+        IntPtr p = (IntPtr)(arrayPtr.ToInt64() + 2);
+        foreach (string s in in_ppszGameSyncName)
         {
-            totalSize += in_ppszGameSyncName[i].Length * 2 + 2;
+            Marshal.Copy(s.ToCharArray(), 0, p, s.Length);
+            p = (IntPtr)(p.ToInt64() + 2 * s.Length);
+            Marshal.WriteInt16(p, 0);
+            p = (IntPtr)(p.ToInt64() + 2);
         }
-
-        IntPtr arrayPtr = Marshal.AllocHGlobal(totalSize);
+        in_pCookie = new AkCallbackManager.BankCallbackPackage(in_pfnBankCallback, in_pCookie);
         try
         {
-            Marshal.WriteInt16(arrayPtr, (short)in_ppszGameSyncName.Length);
-            IntPtr p = arrayPtr + 2;
-            for (int i = 0; i < in_ppszGameSyncName.Length; i++)
-            {
-                char[] chars = in_ppszGameSyncName[i].ToCharArray();
-                Marshal.Copy(chars, 0, p, chars.Length);
-                p += chars.Length * 2;
-                Marshal.WriteInt16(p, 0);
-                p += 2;
-            }
             return (AKRESULT)AkSoundEnginePINVOKE.CSharp_PrepareGameSyncs__SWIG_2(
                 (int)in_PreparationType, (int)in_eGameSyncType, in_pszGroupName, arrayPtr, in_uNumGameSyncs,
-                IntPtr.Zero, cookie);
+                IntPtr.Zero, in_pCookie != null ? (IntPtr)in_pCookie.GetHashCode() : IntPtr.Zero);
         }
         finally
         {

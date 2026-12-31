@@ -124,7 +124,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19F4CE4
-        public void Debug(object obj, object[] moreObjects)
+        public void Debug(object obj, params object[] moreObjects)
         {
                         Log(LogLevel.Debug, callerName, FormatObjects(obj, moreObjects));
         }
@@ -136,7 +136,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19F4ED8
-        public void Info(object obj, object[] moreObjects)
+        public void Info(object obj, params object[] moreObjects)
         {
                         Log(LogLevel.Info, callerName, FormatObjects(obj, moreObjects));
         }
@@ -148,7 +148,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19F4F30
-        public void Warn(object obj, object[] moreObjects)
+        public void Warn(object obj, params object[] moreObjects)
         {
                         Log(LogLevel.Warn, callerName, FormatObjects(obj, moreObjects));
         }
@@ -160,7 +160,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19F4F88
-        public void Error(object obj, object[] moreObjects)
+        public void Error(object obj, params object[] moreObjects)
         {
                         Log(LogLevel.Error, callerName, FormatObjects(obj, moreObjects));
         }
@@ -172,7 +172,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19F4FE0
-        public void Fatal(object obj, object[] moreObjects)
+        public void Fatal(object obj, params object[] moreObjects)
         {
                         Log(LogLevel.Fatal, callerName, FormatObjects(obj, moreObjects));
         }
@@ -236,7 +236,7 @@ namespace Jackpot
         }
 
         // RVA: 0x19F4D10
-        private string FormatObjects(object obj, object[] moreObjects)
+        private string FormatObjects(object obj, params object[] moreObjects)
         {
                         if (moreObjects == null || moreObjects.Length == 0)
                         {

@@ -27,10 +27,6 @@ public class VolumetricDustParticles : MonoBehaviour
 	public bool cullingEnabled;
 	public float cullingMaxDistance;
 	public static bool isFeatureSupported = true;
-	private ParticleSystem m_Particles;
-	private static bool ms_NoMainCameraLogged;
-	private static Camera ms_MainCamera;
-	private VolumetricLightBeam m_Master;
 	public bool isCulled
 	{
 // RVA: 0x2C6BBF0
@@ -38,6 +34,10 @@ public class VolumetricDustParticles : MonoBehaviour
 // RVA: 0x2C6BBF8
 		private set;
 	}
+	private ParticleSystem m_Particles;
+	private static bool ms_NoMainCameraLogged;
+	private static Camera ms_MainCamera;
+	private VolumetricLightBeam m_Master;
 	public bool particlesAreInstantiated
 	{
 // RVA: 0x2C6BC04

@@ -73,7 +73,7 @@ namespace Jackpot.PlatformMessage
         }
 
         // RVA: 0x1E9F254
-        public static void Init(Type[] types)
+        public static void Init(params Type[] types)
         {
             if (Initialized)
             {

@@ -343,7 +343,7 @@ namespace LuaInterface
 
         // RVA: 0x2295620
         [Obsolete]
-        public object[] LazyCall(object[] args)
+        public object[] LazyCall(params object[] args)
         {
             BeginPCall();
             int nArgs = args == null ? 0 : args.Length + 6;

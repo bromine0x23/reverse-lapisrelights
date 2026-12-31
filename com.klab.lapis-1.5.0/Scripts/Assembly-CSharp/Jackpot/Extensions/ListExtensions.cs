@@ -70,7 +70,7 @@ namespace Jackpot.Extensions
             return Tuple.Create(list, list2);
         }
 
-        public static void AddUnique<T>(this List<T> self, T item, T[] moreItems)
+        public static void AddUnique<T>(this List<T> self, T item, params T[] moreItems)
         {
             Action<T> action = delegate(T i)
             {

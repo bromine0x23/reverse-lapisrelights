@@ -149,7 +149,7 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC6394
-        public static void setUserEmails(string[] emails)
+        public static void setUserEmails(params string[] emails)
         {
             appsFlyerAndroid.CallStatic("setUserEmails", new object[1] { emails });
         }
@@ -161,7 +161,7 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC3C74
-        public static void setUserEmails(EmailCryptType cryptMethod, string[] emails)
+        public static void setUserEmails(EmailCryptType cryptMethod, params string[] emails)
         {
             var args = new object[2];
             args[0] = getEmailType(cryptMethod);
@@ -182,13 +182,13 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC30BC
-        public static void setResolveDeepLinkURLs(string[] urls)
+        public static void setResolveDeepLinkURLs(params string[] urls)
         {
             appsFlyerAndroid.CallStatic("setResolveDeepLinkURLs", new object[1] { urls });
         }
 
         // RVA: 0x1CC320C
-        public static void setOneLinkCustomDomain(string[] domains)
+        public static void setOneLinkCustomDomain(params string[] domains)
         {
             appsFlyerAndroid.CallStatic("setOneLinkCustomDomain", new object[1] { domains });
         }
@@ -309,7 +309,7 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC40C0
-        public static void setSharingFilter(string[] partners)
+        public static void setSharingFilter(params string[] partners)
         {
             appsFlyerAndroid.CallStatic("setSharingFilter", new object[1] { partners });
         }
@@ -372,7 +372,7 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC48F4
-        public static void addPushNotificationDeepLinkPath(string[] paths)
+        public static void addPushNotificationDeepLinkPath(params string[] paths)
         {
             appsFlyerAndroid.CallStatic("addPushNotificationDeepLinkPath", new object[1] { paths });
         }

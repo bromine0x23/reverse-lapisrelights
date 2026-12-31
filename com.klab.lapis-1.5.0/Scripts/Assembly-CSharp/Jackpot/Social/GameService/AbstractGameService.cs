@@ -20,6 +20,8 @@ namespace Jackpot.Social.GameService
 {
     public abstract class AbstractGameService : IContextExecutor<ReportAchievementContext>, IDisposable
     {
+        protected ILogger Logger { get; private set; }
+        protected ReportAchievementContext CurrentReportAchievementContext { get; private set; }
         private SuccessAuthenticationDelegate successAuthentication;
         private FailureAuthenticationDelegate failureAuthentication;
         private SuccessAuthenticationDelegate currentSuccessAuthentication;
@@ -37,8 +39,6 @@ namespace Jackpot.Social.GameService
         public abstract void UnlockAchievement(string achievementId);
         public abstract void ReportAchievement(string achievementId, int numStepBefore, int numStepAfter);
         public abstract void RevealAchievement(string achievementId);
-        protected ILogger Logger { get; private set; }
-        protected ReportAchievementContext CurrentReportAchievementContext { get; private set; }
 
 
 

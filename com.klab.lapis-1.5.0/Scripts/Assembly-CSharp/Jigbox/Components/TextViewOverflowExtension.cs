@@ -43,6 +43,7 @@ namespace Jigbox.Components
         protected float? cachedSqueezedSize;  // 0x30
         protected int? cachedShrinkedSize;    // 0x38
         protected RectTransform rectTransform; // 0x40
+        public int EllipsisLine { get; private set; } // 0x48
         protected float characterSpacing;     // 0x4C
         protected SpacingUnit spacingUnit;    // 0x50
         protected FontGlyphSpec fontGlyphSpec; // 0x58
@@ -129,7 +130,6 @@ namespace Jigbox.Components
             get { return EllipsisLine >= 0; }
         }
 
-        public int EllipsisLine { get; private set; } // 0x48
 
         // RVA: 0x191EE94
         public virtual FontGlyphSpec CreateFontGlyphSpec(Font font, int fontSize, FontStyle fontStyle, Color color, float glyphScaleX)

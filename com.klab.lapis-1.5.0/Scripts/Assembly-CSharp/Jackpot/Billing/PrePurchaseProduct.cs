@@ -19,14 +19,14 @@ namespace Jackpot.Billing
 {
     public class PrePurchaseProduct
     {
+        private GoogleIabProrationMode prorationMode; // 0x10
         public string Id { get; set; }
         public string Type { get; set; }
         public string SkuToReplace { get; set; }
-        private GoogleIabProrationMode prorationMode; // 0x10
-
-        public GoogleIabProrationMode ProrationMode { get => prorationMode; set => prorationMode = value; }
         public string AccountId { get; set; }
         public string ProfileId { get; set; }
+
+        public GoogleIabProrationMode ProrationMode { get => prorationMode; set => prorationMode = value; }
 
         // RVA: 0x177FFD4
         public PrePurchaseProduct()

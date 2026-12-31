@@ -12,7 +12,8 @@ namespace Jigbox.Components
         [SerializeField] protected GameObject popupContainer;   // 0x18
         [SerializeField] protected InputBlocker inputBlocker;   // 0x20
         [SerializeField] protected int backKeyNoticePriorityBase; // 0x28
-        private string belongSceneName;                          // 0x30
+        // RVA: 0x1C192BC / 0x1C192C4
+        public string BelongSceneName { get; protected set; }
         protected Action<string> onDestory;                      // 0x38
         protected Queue<PopupOrder> orders;                      // 0x40
         protected PopupStack popups;                             // 0x48
@@ -20,8 +21,6 @@ namespace Jigbox.Components
         protected IPopupDisposer disposer;                       // 0x58
         protected bool shouldCloseAll;                           // 0x60
 
-        // RVA: 0x1C192BC / 0x1C192C4
-        public string BelongSceneName { get => belongSceneName; protected set => belongSceneName = value; }
         // RVA: 0x1C192CC / 0x1C192D4
         public Action<string> OnDestoryCallback { get => onDestory; set => onDestory = value; }
 
@@ -158,7 +157,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1C19EF4
-        protected virtual void OnDestroy() => onDestory?.Invoke(belongSceneName);
+        protected virtual void OnDestroy() => onDestory?.Invoke(this.BelongSceneName);
 
         // RVA: 0x1C18388
         public PopupView()

@@ -17,38 +17,22 @@ public class UIDlgLongTip : MonoBehaviour
     // RVA: 0x19D34F8
     private void Start()
     {
-        Image image = transform.GetComponent<Image>();
-        if (image == null)
-        {
-            return;
-        }
-
-        image.fillAmount = 0f;
-        DOTween.To(() => image.fillAmount, value => image.fillAmount = value, 1f, 0.5f)
+        transform.GetComponent<Image>().fillAmount = 0f;
+        // RVA: 0x19D3680
+        transform.GetComponent<Image>().DOFillAmount(1f, 0.5f)
             .SetEase(Ease.Linear)
-            .OnStart(OnTweenStart)
-            .OnComplete(OnTweenComplete);
-    }
-
-    private void OnTweenStart()
-    {
-        if (onStartTween != null)
-        {
-            onStartTween();
-        }
-    }
-
-    private void OnTweenComplete()
-    {
-        if (onEndTween != null)
-        {
-            Image image = transform.GetComponent<Image>();
-            if (image != null && image.fillAmount == 1f)
+            .OnStart(() => onStartTween?.Invoke());
+        // RVA: 0x19D3694
+        transform.GetComponent<Image>().DOFillAmount(1f, 0.5f)
+            .SetEase(Ease.Linear)
+            .OnComplete(() =>
             {
-                onEndTween();
-                image.fillAmount = 1f;
-            }
-        }
+                if (onEndTween != null && transform.GetComponent<Image>().fillAmount == 1f)
+                {
+                    onEndTween();
+                    transform.GetComponent<Image>().fillAmount = 1f;
+                }
+            });
     }
 
     // RVA: 0x19D3678

@@ -31,8 +31,8 @@ namespace Jigbox.Components
             {
                 if (clickable == value) return;
                 clickable = value;
-                if ((object)raycastArea != null) raycastArea.raycastTarget = value;
-                ChangeColor();
+                if (raycastArea != null) raycastArea.raycastTarget = clickable;
+                if (isSyncColor) ChangeColor();
             }
         }
 
@@ -44,7 +44,8 @@ namespace Jigbox.Components
             {
                 if (isEnableColorChange == value) return;
                 isEnableColorChange = value;
-                ChangeColor();
+                if (value) ChangeColor();
+                else ImageInfo.ResetColor();
             }
         }
 
@@ -54,9 +55,11 @@ namespace Jigbox.Components
             get => disableColor;
             set
             {
-                if (disableColor == value) return;
-                disableColor = value;
-                ChangeColor();
+                if (disableColor != value)
+                {
+                    disableColor = value;
+                    if (!isEnableColor) SetColorMultiply(value);
+                }
             }
         }
 
@@ -66,7 +69,7 @@ namespace Jigbox.Components
             get => isEnableColor;
             set
             {
-                if (isEnableColor == value) return;
+                if (isSyncColor || isEnableColor == value) return;
                 isEnableColor = value;
                 ChangeColor();
             }
@@ -80,7 +83,8 @@ namespace Jigbox.Components
             {
                 if (isSyncColor == value) return;
                 isSyncColor = value;
-                isEnableColor = value;
+                if (!value) return;
+                isEnableColor = clickable;
                 ChangeColor();
             }
         }
@@ -120,9 +124,8 @@ namespace Jigbox.Components
         // RVA: 0x22B242C
         public void RefreshRegisteredColor()
         {
-            if (!isEnableColorChange) return;
-            if (!isEnableColor) return;
-            if (ImageInfo != null) ImageInfo.RegisterColor();
+            if (isSyncColor && !clickable) return;
+            if (isEnableColor) ImageInfo.RegisterColor();
         }
 
         // RVA: 0x22B2470
@@ -133,7 +136,7 @@ namespace Jigbox.Components
             return result;
         }
 
-        // RVA: 0x22B24A4 (shared generic body)
+        // RVA: -1（泛型共享 0x271A5A8）
         protected override bool Execute<T>(InputEventType type, T data)
         {
             bool result = base.Execute(type, data);
@@ -152,10 +155,10 @@ namespace Jigbox.Components
         protected override void OnLongPress()
         {
             if (!Clickable) return;
-            if (colleague == null || !colleague.IsEnable) return;
+            if (!colleague.IsEnable) return;
             if (!IsExistEvent(InputEventType.OnLongPress)) return;
             isRelease = true;
-            NoticeExtendComponents(InputEventType.OnLongPress);
+            Execute(InputEventType.OnLongPress);
             OnDeselect();
         }
 
@@ -165,7 +168,7 @@ namespace Jigbox.Components
         protected override void OnKeyRepeat()
         {
             if (!Clickable) return;
-            if (colleague == null || !colleague.IsEnable) return;
+            if (!colleague.IsEnable) return;
             lastRepeatIntervalTime = Mathf.Max(
                 lastRepeatIntervalTime - RepeatIntervalAcceleration, RepeatIntervalFastest);
             repeatIntervalTime = lastRepeatIntervalTime;
@@ -175,6 +178,7 @@ namespace Jigbox.Components
         // RVA: 0x22B26F8
         protected override void OnSelect()
         {
+            if (isSelected) return;
             selectedTime = 0f;
             isSelected = true;
             float interval = RepeatIntervalInitializeTime;
@@ -199,7 +203,7 @@ namespace Jigbox.Components
         protected override void OnUpdateSelected()
         {
             if (!Clickable) return;
-            if (!isSelected) return;
+            if (!colleague.IsEnable) return;
             Execute(InputEventType.OnUpdateSelected);
         }
 
@@ -213,7 +217,7 @@ namespace Jigbox.Components
         // RVA: 0x22B28FC
         protected virtual void ChangeColor()
         {
-            if (!isEnableColorChange)
+            if (!isSyncColor)
             {
                 if (isEnableColor) ResetColor();
                 else SetColorMultiply(disableColor);
@@ -221,7 +225,7 @@ namespace Jigbox.Components
             }
             if (clickable)
             {
-                if (!isEnableColor) ResetColor();
+                ResetColor();
                 isEnableColor = true;
                 return;
             }
@@ -238,8 +242,7 @@ namespace Jigbox.Components
                 graphicGroup.ResetColor();
                 return;
             }
-            var info = ImageInfo;
-            if (info != null) info.ResetColor();
+            ImageInfo.ResetColor();
         }
 
         // RVA: 0x22B2A6C
@@ -251,18 +254,17 @@ namespace Jigbox.Components
                 graphicGroup.SetColorMultiply(color);
                 return;
             }
-            var info = ImageInfo;
-            if (info != null) info.SetColorMultiply(color);
+            ImageInfo.SetColorMultiply(color);
         }
 
         // RVA: 0x22B2B78
         protected override void Init()
         {
             base.Init();
-            if ((object)transitionComponent == null)
-                transitionComponent = GetComponent(DefaultTransitionClass) as ButtonTransitionBase;
-            if ((object)soundComponent == null)
-                soundComponent = GetComponent(DefaultSoundClass) as ButtonSoundBase;
+            if (transitionComponent == null)
+                transitionComponent = GetComponent<ButtonTransitionBase>();
+            if (soundComponent == null)
+                soundComponent = GetComponent<ButtonSoundBase>();
         }
 
         // RVA: 0x22B2C64
@@ -271,7 +273,6 @@ namespace Jigbox.Components
         // RVA: 0x22B2C74
         protected virtual void Update()
         {
-            if (colleague == null) return;
             if (!colleague.IsEnable) return;
             if (!isSelected) return;
             selectedTime += Time.deltaTime;
@@ -285,6 +286,7 @@ namespace Jigbox.Components
         public BasicButton()
         {
             isEnableColorChange = true;
+            disableColor = DisableColorDefault;
             isEnableColor = true;
             isSyncColor = true;
             repeatIntervalTime = RepeatIntervalDefault;
@@ -294,7 +296,7 @@ namespace Jigbox.Components
         // RVA: 0x22B2E28
         static BasicButton()
         {
-            DisableColorDefault = new Color(0.5f, 0.5f, 0.5f, 1f);
+            DisableColorDefault = new Color(0.5f, 0.5f, 0.5f);
             LongPressJudgedTime = 0.35f;
             RepeatIntervalDefault = 0.5f;
             RepeatIntervalFastestDefault = 0.05f;

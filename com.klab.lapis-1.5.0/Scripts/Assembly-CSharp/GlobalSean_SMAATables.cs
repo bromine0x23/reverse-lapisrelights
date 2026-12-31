@@ -2,14 +2,14 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  SMAA 查找表数据
 //  数据来源：iryoku/smaa 开源实现（MIT），Textures/AreaTexDX9.dds / SearchTex.dds 载荷，
-//  与游戏内 areaTexBytes(179,200)/searchTexBytes(1,024) 字节数一致。
+//  与 global-metadata.dat 中 0x5355DC (179,200) / 0x5611FC (1,024) 逐字节一致。
 //  原始程序集以 RuntimeHelpers.InitializeArray 从元数据初始化，这里以 Base64 保存同一份字节。
 // =============================================================================
 
-internal static class SMAATables
+public partial class AreaTexture
 {
     // 160x560 RG8，179,200 字节
-    internal static readonly byte[] Area = System.Convert.FromBase64String(
+    private static readonly byte[] areaTexBytes = System.Convert.FromBase64String(
 "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
         + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
         + "AAAAAAAAAAAAAEA9QT1CPUE9Qj1CPUI9QT1CPUI9Qj1CPUI9Qj1CPUE9Qj1CPUI9Qj1Ee0FdQlRBT0JLQklCSEFHQkZCRUJFQkRC"
@@ -2401,8 +2401,12 @@ internal static class SMAATables
         + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
         + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==");
 
+}
+
+public partial class SearchTexture
+{
     // 64x16 R8，1,024 字节
-    internal static readonly byte[] Search = System.Convert.FromBase64String(
+    public static byte[] searchTexBytes = System.Convert.FromBase64String(
 "/v4Af38AAP7+AH9/AAAAAAAAAAAAf38Af38AAH9/AH9//n8AAAAAAH9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7+AH9/AAD+/gB/"
         + "fwAAAAAAAAAAAH9/AH9/AAB/fwB/f/5/AAAAAAB/fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
         + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/v4Af38AAP7+AH9/AAAAAAAAAAAAf38Af38AAH9/AH9/"

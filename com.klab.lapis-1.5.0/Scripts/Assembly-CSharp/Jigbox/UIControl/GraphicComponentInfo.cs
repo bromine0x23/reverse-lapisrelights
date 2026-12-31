@@ -64,8 +64,7 @@ namespace Jigbox.UIControl
                     continue;
                 }
 
-                Graphic graphic = component as Graphic;
-                if (graphic != null)
+                if (component is Graphic graphic)
                 {
                     GraphicInfo info = new GraphicInfo(graphic);
                     if (invalidObjects.Contains(component.gameObject))
@@ -80,8 +79,7 @@ namespace Jigbox.UIControl
                     continue;
                 }
 
-                Shadow shadow = component as Shadow;
-                if (shadow != null)
+                if (component is Shadow shadow)
                 {
                     ShadowInfo info = new ShadowInfo(shadow);
                     if (invalidObjects.Contains(component.gameObject))
@@ -148,11 +146,7 @@ namespace Jigbox.UIControl
                     foreach (UIBehaviour component in components)
                     {
                         IGradation gradation = component as IGradation;
-                        if (gradation != null && gradation == gradationInfo.Gradation)
-                        {
-                            found = true;
-                            break;
-                        }
+                        if (gradation != null) found |= gradation == gradationInfo.Gradation;
                     }
 
                     if (!found)
@@ -216,8 +210,8 @@ namespace Jigbox.UIControl
         // RVA: 0x1ECF5D0
         public void SetColorAdditive(Color color)
         {
-            Color additive = ConvertAdditiveColor(color);
             UpdateBehavioursInfoIfNeeded();
+            Color additive = ConvertAdditiveColor(color);
 
             foreach (UIBehaviourInfo info in behavioursInfo)
             {
@@ -229,21 +223,20 @@ namespace Jigbox.UIControl
                 GradationInfo gradationInfo = info as GradationInfo;
                 if (gradationInfo != null && gradationInfo.IsAdditive)
                 {
+                    info.Color = ConvertValidAlpha(info.Color, info.DefaultColor, info.IsValidAlpha);
                     continue;
                 }
 
-                Color current = info.Color;
-                Color sum = ColorAdditive(info.DefaultColor, additive);
-                Color setColor = ClampRgb(sum);
-                info.Color = ConvertValidAlpha(current, setColor, info.IsValidAlpha);
+                Color setColor = ColorAdditive(info.DefaultColor, additive);
+                info.Color = ConvertValidAlpha(info.Color, setColor, info.IsValidAlpha);
             }
         }
 
         // RVA: 0x1ECF928
         public void SetColorAdditive(Color color, float alpha)
         {
-            Color additive = ConvertAdditiveColor(color);
             UpdateBehavioursInfoIfNeeded();
+            Color additive = ConvertAdditiveColor(color);
 
             foreach (UIBehaviourInfo info in behavioursInfo)
             {
@@ -255,22 +248,20 @@ namespace Jigbox.UIControl
                 GradationInfo gradationInfo = info as GradationInfo;
                 if (gradationInfo != null && gradationInfo.IsAdditive)
                 {
+                    info.Color = ConvertValidAlpha(info.Color, info.DefaultColor, info.IsValidAlpha);
                     continue;
                 }
 
-                Color current = info.Color;
-                Color sum = ColorAdditive(info.DefaultColor, additive);
-                Color setColor = ClampRgb(sum);
-                setColor.a = alpha;
-                info.Color = ConvertValidAlpha(current, setColor, info.IsValidAlpha);
+                Color setColor = ColorAdditive(info.DefaultColor, additive, alpha);
+                info.Color = ConvertValidAlpha(info.Color, setColor, info.IsValidAlpha);
             }
         }
 
         // RVA: 0x1ECFBC0
         public void SetColorMultiply(Color color)
         {
-            Color multiply = ConvertMultiplyColor(color);
             UpdateBehavioursInfoIfNeeded();
+            Color multiply = ConvertMultiplyColor(color);
 
             foreach (UIBehaviourInfo info in behavioursInfo)
             {
@@ -282,20 +273,20 @@ namespace Jigbox.UIControl
                 GradationInfo gradationInfo = info as GradationInfo;
                 if (gradationInfo != null && gradationInfo.IsMultiple)
                 {
+                    info.Color = ConvertValidAlpha(info.Color, info.DefaultColor, info.IsValidAlpha);
                     continue;
                 }
 
-                Color current = info.Color;
                 Color setColor = ColorMultiply(info.DefaultColor, multiply);
-                info.Color = ConvertValidAlpha(current, setColor, info.IsValidAlpha);
+                info.Color = ConvertValidAlpha(info.Color, setColor, info.IsValidAlpha);
             }
         }
 
         // RVA: 0x1ECFF64
         public void SetColorMultiply(Color color, float alpha)
         {
-            Color multiply = ConvertMultiplyColor(color);
             UpdateBehavioursInfoIfNeeded();
+            Color multiply = ConvertMultiplyColor(color);
 
             foreach (UIBehaviourInfo info in behavioursInfo)
             {
@@ -307,13 +298,12 @@ namespace Jigbox.UIControl
                 GradationInfo gradationInfo = info as GradationInfo;
                 if (gradationInfo != null && gradationInfo.IsMultiple)
                 {
+                    info.Color = ConvertValidAlpha(info.Color, info.DefaultColor, info.IsValidAlpha);
                     continue;
                 }
 
-                Color current = info.Color;
-                Color setColor = ColorMultiply(info.DefaultColor, multiply);
-                setColor.a = alpha;
-                info.Color = ConvertValidAlpha(current, setColor, info.IsValidAlpha);
+                Color setColor = ColorMultiply(info.DefaultColor, multiply, alpha);
+                info.Color = ConvertValidAlpha(info.Color, setColor, info.IsValidAlpha);
             }
         }
 
@@ -323,10 +313,9 @@ namespace Jigbox.UIControl
             UpdateBehavioursInfoIfNeeded();
             for (int i = 0; i < behavioursInfo.Count; i++)
             {
-                Graphic graphic = behavioursInfo[i].Graphic;
-                if ((Object)graphic != null)
+                if ((Object)behavioursInfo[i].Graphic != null)
                 {
-                    yield return graphic;
+                    yield return behavioursInfo[i].Graphic;
                 }
             }
         }
@@ -366,11 +355,10 @@ namespace Jigbox.UIControl
         // RVA: 0x1ECF900
         public static Color ColorAdditive(Color src1, Color src2)
         {
-            Color result = src1;
-            result.r = src1.r + src2.r;
-            result.g = src1.g + src2.g;
-            result.b = src1.b + src2.b;
-            result.a = src1.a + src2.a;
+            Color result = src1 + src2;
+            result.r = System.Math.Min(result.r, 1f);
+            result.g = System.Math.Min(result.g, 1f);
+            result.b = System.Math.Min(result.b, 1f);
             return result;
         }
 
@@ -385,12 +373,7 @@ namespace Jigbox.UIControl
         // RVA: 0x1ECFF08
         public static Color ColorMultiply(Color src1, Color src2)
         {
-            Color result = src1;
-            result.r = src1.r - src1.r * src2.r;
-            result.g = src1.g - src1.g * src2.g;
-            result.b = src1.b - src1.b * src2.b;
-            result.a = src1.a - src1.a * src2.a;
-            return result;
+            return src1 - src1 * src2;
         }
 
         // RVA: 0x1ED01D4
@@ -415,7 +398,7 @@ namespace Jigbox.UIControl
             {
                 graphics.Clear();
 
-                if (!group.IsInvalidChildren)
+                if (group.IsInvalidChildren)
                 {
                     group.GetComponentsInChildren(true, graphics);
 
@@ -440,7 +423,7 @@ namespace Jigbox.UIControl
                     }
                 }
 
-                if (group.IsInvalid && !invalidObjects.Contains(group.gameObject))
+                else if (group.IsInvalid && !invalidObjects.Contains(group.gameObject))
                 {
                     invalidObjects.Add(group.gameObject);
                 }
@@ -503,71 +486,51 @@ namespace Jigbox.UIControl
         // RVA: 0x1ED03B4
         protected virtual Color ConvertValidAlpha(Color color, Color setColor, bool validAlpha)
         {
-            Color result = setColor;
-            result.a = validAlpha ? color.a : setColor.a;
-            return result;
+            if (!validAlpha) setColor.a = color.a;
+            return setColor;
         }
 
-        private static Color ClampRgb(Color color)
+        public abstract class UIBehaviourInfo
         {
-            Color result = color;
-            result.r = Mathf.Min(result.r, 1f);
-            result.g = Mathf.Min(result.g, 1f);
-            result.b = Mathf.Min(result.b, 1f);
-            return result;
-        }
-
-        public class UIBehaviourInfo
-        {
-            [System.Runtime.CompilerServices.CompilerGenerated]
-            private Graphic graphic;        // 0x10
-            [System.Runtime.CompilerServices.CompilerGenerated]
-            private Color defaultColor;     // 0x18
-            [System.Runtime.CompilerServices.CompilerGenerated]
-            private Color color;            // 0x28
-            [System.Runtime.CompilerServices.CompilerGenerated]
-            private bool isValid;           // 0x38
-            [System.Runtime.CompilerServices.CompilerGenerated]
-            private bool isValidAlpha;      // 0x39
 
             public Graphic Graphic
             {
                 // RVA: 0x1ED0D68
-                get { return graphic; }
+                get;
                 // RVA: 0x1ED0D70
-                protected set { graphic = value; }
+                protected set;
             }
 
             public Color DefaultColor
             {
                 // RVA: 0x1ED0D78
-                get { return defaultColor; }
+                get;
                 // RVA: 0x1ED0D84
-                set { defaultColor = value; }
+                set;
             }
 
             public virtual Color Color
             {
                 // RVA: 0x1ED0D90
-                get { return color; }
+                get;
                 // RVA: 0x1ED0D9C
-                set { color = value; }
+                set;
             }
 
             public bool IsValid
             {
                 // RVA: 0x1ED0DA8
-                get { return isValid; }
+                get;
                 // RVA: 0x1ED0DB0
-                set { isValid = value; }
+                set;
             }
 
             public bool IsValidAlpha
             {
                 // RVA: 0x1ED0DBC
-                get { return isValidAlpha; }
+                get;
                 // RVA: 0x1ED0DC4
-                set { isValidAlpha = value; }
+                set;
             }
 
             // RVA: 0x1ED0B34（仅调用 Object..ctor）
@@ -576,7 +539,7 @@ namespace Jigbox.UIControl
             }
         }
 
-        public class GraphicInfo : UIBehaviourInfo
+        public sealed class GraphicInfo : UIBehaviourInfo
         {
             // RVA: 0x1ECEEA8
             public GraphicInfo(Graphic graphic)
@@ -596,17 +559,15 @@ namespace Jigbox.UIControl
             }
         }
 
-        public class ShadowInfo : UIBehaviourInfo
+        public sealed class ShadowInfo : UIBehaviourInfo
         {
-            [System.Runtime.CompilerServices.CompilerGenerated]
-            private Shadow shadow; // 0x40
 
             public Shadow Shadow
             {
                 // RVA: 0x1ED0D1C
-                get { return shadow; }
+                get;
                 // RVA: 0x1ED0D24
-                private set { shadow = value; }
+                private set;
             }
 
             // RVA: 0x1ECEF00
@@ -629,15 +590,13 @@ namespace Jigbox.UIControl
 
         public abstract class GradationInfo : UIBehaviourInfo
         {
-            [System.Runtime.CompilerServices.CompilerGenerated]
-            private IGradation gradation; // 0x40
 
             public IGradation Gradation
             {
                 // RVA: 0x1ED0A20
-                get { return gradation; }
+                get;
                 // RVA: 0x1ED0A28
-                private set { gradation = value; }
+                private set;
             }
 
             protected abstract Color EffectColor { get; set; }
@@ -679,7 +638,7 @@ namespace Jigbox.UIControl
             }
         }
 
-        public class GradationStartColorInfo : GradationInfo
+        public sealed class GradationStartColorInfo : GradationInfo
         {
             // RVA: 0x1ECEF44
             public GradationStartColorInfo(IGradation gradation) : base(gradation)
@@ -696,7 +655,7 @@ namespace Jigbox.UIControl
             }
         }
 
-        public class GradationEndColorInfo : GradationInfo
+        public sealed class GradationEndColorInfo : GradationInfo
         {
             // RVA: 0x1ECF024
             public GradationEndColorInfo(IGradation gradation) : base(gradation)

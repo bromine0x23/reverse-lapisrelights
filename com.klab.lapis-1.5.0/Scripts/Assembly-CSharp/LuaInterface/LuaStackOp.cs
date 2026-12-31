@@ -174,11 +174,11 @@ namespace LuaInterface
         public IntPtr CheckIntPtr(IntPtr L, int stackPos)
         {
             LuaTypes t = LuaDLL.lua_type(L, stackPos);
-            if (t == LuaTypes.LUA_TUSERDATA)
+            if (t == LuaTypes.LUA_TLIGHTUSERDATA)
             {
                 return LuaDLL.lua_touserdata(L, stackPos);
             }
-            if (t != LuaTypes.LUA_TNONE)
+            if (t != LuaTypes.LUA_TNIL)
             {
                 LuaDLL.luaL_typerror(L, stackPos, "IntPtr");
             }
@@ -200,19 +200,19 @@ namespace LuaInterface
         // RVA: 0x18F3174
         public EventObject CheckEventObject(IntPtr L, int stackPos)
         {
-            return (EventObject)ToLua.CheckObject<EventObject>(L, stackPos);
+            return (EventObject)ToLua.CheckObject(L, stackPos, typeof(EventObject));
         }
 
         // RVA: 0x18F3270
         public Transform CheckTransform(IntPtr L, int stackPos)
         {
-            return (Transform)ToLua.CheckObject<Transform>(L, stackPos);
+            return (Transform)ToLua.CheckObject(L, stackPos, typeof(Transform));
         }
 
         // RVA: 0x18F336C
         public GameObject CheckGameObject(IntPtr L, int stackPos)
         {
-            return (GameObject)ToLua.CheckObject<GameObject>(L, stackPos);
+            return (GameObject)ToLua.CheckObject(L, stackPos, typeof(GameObject));
         }
 
         // RVA: 0x18F344C
@@ -325,7 +325,7 @@ namespace LuaInterface
         // RVA: 0x18F3E68
         public Nullable<sbyte> ToNullSByte(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -335,7 +335,7 @@ namespace LuaInterface
         // RVA: 0x18F3F7C
         public Nullable<byte> ToNullByte(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -345,7 +345,7 @@ namespace LuaInterface
         // RVA: 0x18F4090
         public Nullable<short> ToNullInt16(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -355,7 +355,7 @@ namespace LuaInterface
         // RVA: 0x18F41A4
         public Nullable<ushort> ToNullUInt16(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -365,7 +365,7 @@ namespace LuaInterface
         // RVA: 0x18F42B8
         public Nullable<char> ToNullChar(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -375,7 +375,7 @@ namespace LuaInterface
         // RVA: 0x18F43CC
         public Nullable<int> ToNullInt32(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -385,7 +385,7 @@ namespace LuaInterface
         // RVA: 0x18F44E0
         public Nullable<uint> ToNullUInt32(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -395,7 +395,7 @@ namespace LuaInterface
         // RVA: 0x18F45F4
         public Nullable<Decimal> ToNullDecimal(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -405,7 +405,7 @@ namespace LuaInterface
         // RVA: 0x18F471C
         public Nullable<float> ToNullFloat(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -415,7 +415,7 @@ namespace LuaInterface
         // RVA: 0x18F482C
         public Nullable<double> ToNullNumber(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -425,7 +425,7 @@ namespace LuaInterface
         // RVA: 0x18F4900
         public Nullable<bool> ToNullBool(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -435,7 +435,7 @@ namespace LuaInterface
         // RVA: 0x18F49D4
         public Nullable<long> ToNullInt64(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -445,7 +445,7 @@ namespace LuaInterface
         // RVA: 0x18F4AAC
         public Nullable<ulong> ToNullUInt64(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -503,19 +503,19 @@ namespace LuaInterface
         // RVA: 0x18F4F84
         public long[] ToInt64Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<long>(L, stackPos);
+            return ToLua.ToStructArray<long>(L, stackPos);
         }
 
         // RVA: 0x18F5004
         public ulong[] ToUInt64Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<ulong>(L, stackPos);
+            return ToLua.ToStructArray<ulong>(L, stackPos);
         }
 
         // RVA: 0x18F5084
         public Nullable<Vector3> ToNullVec3(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -527,7 +527,7 @@ namespace LuaInterface
         // RVA: 0x18F5198
         public Nullable<Quaternion> ToNullQuat(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -539,7 +539,7 @@ namespace LuaInterface
         // RVA: 0x18F52B0
         public Nullable<Vector2> ToNullVec2(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -551,7 +551,7 @@ namespace LuaInterface
         // RVA: 0x18F53B4
         public Nullable<Color> ToNullColor(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -563,7 +563,7 @@ namespace LuaInterface
         // RVA: 0x18F54CC
         public Nullable<Vector4> ToNullVec4(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -575,7 +575,7 @@ namespace LuaInterface
         // RVA: 0x18F55E4
         public Nullable<Ray> ToNullRay(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -585,7 +585,7 @@ namespace LuaInterface
         // RVA: 0x18F56E8
         public Nullable<Bounds> ToNullBounds(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -595,7 +595,7 @@ namespace LuaInterface
         // RVA: 0x18F57EC
         public Nullable<LayerMask> ToNullLayerMask(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -605,31 +605,31 @@ namespace LuaInterface
         // RVA: 0x18F58C8
         public Vector3[] ToVec3Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<Vector3>(L, stackPos);
+            return ToLua.ToStructArray<Vector3>(L, stackPos);
         }
 
         // RVA: 0x18F5948
         public Quaternion[] ToQuatArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<Quaternion>(L, stackPos);
+            return ToLua.ToStructArray<Quaternion>(L, stackPos);
         }
 
         // RVA: 0x18F59C8
         public Vector2[] ToVec2Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<Vector2>(L, stackPos);
+            return ToLua.ToStructArray<Vector2>(L, stackPos);
         }
 
         // RVA: 0x18F5A48
         public Color[] ToColorArray(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<Color>(L, stackPos);
+            return ToLua.ToStructArray<Color>(L, stackPos);
         }
 
         // RVA: 0x18F5AC8
         public Vector4[] ToVec4Array(IntPtr L, int stackPos)
         {
-            return ToLua.ToNumberArray<Vector4>(L, stackPos);
+            return ToLua.ToStructArray<Vector4>(L, stackPos);
         }
 
         // RVA: 0x18F5B48
@@ -641,7 +641,7 @@ namespace LuaInterface
         // RVA: 0x18F5BC8
         public Nullable<sbyte> CheckNullSByte(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -651,7 +651,7 @@ namespace LuaInterface
         // RVA: 0x18F5CDC
         public Nullable<byte> CheckNullByte(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -661,7 +661,7 @@ namespace LuaInterface
         // RVA: 0x18F5DF0
         public Nullable<short> CheckNullInt16(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -671,7 +671,7 @@ namespace LuaInterface
         // RVA: 0x18F5F04
         public Nullable<ushort> CheckNullUInt16(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -681,7 +681,7 @@ namespace LuaInterface
         // RVA: 0x18F6018
         public Nullable<char> CheckNullChar(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -691,7 +691,7 @@ namespace LuaInterface
         // RVA: 0x18F612C
         public Nullable<int> CheckNullInt32(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -701,7 +701,7 @@ namespace LuaInterface
         // RVA: 0x18F6240
         public Nullable<uint> CheckNullUInt32(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -711,7 +711,7 @@ namespace LuaInterface
         // RVA: 0x18F6354
         public Nullable<Decimal> CheckNullDecimal(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -721,7 +721,7 @@ namespace LuaInterface
         // RVA: 0x18F647C
         public Nullable<float> CheckNullFloat(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -731,7 +731,7 @@ namespace LuaInterface
         // RVA: 0x18F658C
         public Nullable<double> CheckNullNumber(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -741,7 +741,7 @@ namespace LuaInterface
         // RVA: 0x18F6660
         public Nullable<bool> CheckNullBool(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -751,7 +751,7 @@ namespace LuaInterface
         // RVA: 0x18F6734
         public Nullable<long> CheckNullInt64(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -761,7 +761,7 @@ namespace LuaInterface
         // RVA: 0x18F680C
         public Nullable<ulong> CheckNullUInt64(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -819,19 +819,19 @@ namespace LuaInterface
         // RVA: 0x18F6CE4
         public long[] CheckInt64Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<long>(L, stackPos);
+            return ToLua.CheckStructArray<long>(L, stackPos);
         }
 
         // RVA: 0x18F6D64
         public ulong[] CheckUInt64Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<ulong>(L, stackPos);
+            return ToLua.CheckStructArray<ulong>(L, stackPos);
         }
 
         // RVA: 0x18F6DE4
         public Nullable<Vector3> CheckNullVec3(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -841,7 +841,7 @@ namespace LuaInterface
         // RVA: 0x18F6EC0
         public Nullable<Quaternion> CheckNullQuat(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -851,7 +851,7 @@ namespace LuaInterface
         // RVA: 0x18F6FA4
         public Nullable<Vector2> CheckNullVec2(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -861,7 +861,7 @@ namespace LuaInterface
         // RVA: 0x18F708C
         public Nullable<Color> CheckNullColor(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -871,7 +871,7 @@ namespace LuaInterface
         // RVA: 0x18F7170
         public Nullable<Vector4> CheckNullVec4(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -881,7 +881,7 @@ namespace LuaInterface
         // RVA: 0x18F7254
         public Nullable<Ray> CheckNullRay(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -891,7 +891,7 @@ namespace LuaInterface
         // RVA: 0x18F7358
         public Nullable<Bounds> CheckNullBounds(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -901,7 +901,7 @@ namespace LuaInterface
         // RVA: 0x18F745C
         public Nullable<LayerMask> CheckNullLayerMask(IntPtr L, int stackPos)
         {
-            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNONE)
+            if (LuaDLL.lua_type(L, stackPos) == LuaTypes.LUA_TNIL)
             {
                 return null;
             }
@@ -911,31 +911,31 @@ namespace LuaInterface
         // RVA: 0x18F7538
         public Vector3[] CheckVec3Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<Vector3>(L, stackPos);
+            return ToLua.CheckStructArray<Vector3>(L, stackPos);
         }
 
         // RVA: 0x18F75B8
         public Quaternion[] CheckQuatArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<Quaternion>(L, stackPos);
+            return ToLua.CheckStructArray<Quaternion>(L, stackPos);
         }
 
         // RVA: 0x18F7638
         public Vector2[] CheckVec2Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<Vector2>(L, stackPos);
+            return ToLua.CheckStructArray<Vector2>(L, stackPos);
         }
 
         // RVA: 0x18F76B8
         public Color[] CheckColorArray(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<Color>(L, stackPos);
+            return ToLua.CheckStructArray<Color>(L, stackPos);
         }
 
         // RVA: 0x18F7738
         public Vector4[] CheckVec4Array(IntPtr L, int stackPos)
         {
-            return ToLua.CheckNumberArray<Vector4>(L, stackPos);
+            return ToLua.CheckStructArray<Vector4>(L, stackPos);
         }
 
         // RVA: 0x18F77B8

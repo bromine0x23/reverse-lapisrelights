@@ -24,11 +24,6 @@ namespace Jackpot.Social.GameService
             get { return Type == GameServiceErrorType.FailedReportAchievement; }
         }
 
-        public bool IsFailedReportLeaderboard
-        {
-            get { return Type == GameServiceErrorType.FailedReportLeaderboard; }
-        }
-
         public bool IsFailedLoadSharedData
         {
             get { return Type == GameServiceErrorType.FailedLoadSharedData; }

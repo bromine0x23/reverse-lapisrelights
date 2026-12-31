@@ -5,7 +5,6 @@
 // =============================================================================
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,40 +23,44 @@ namespace Poco
     {
         private List<string> requiredAttrs; // 0x10
 
-        private Dictionary<string, object> attrs = new Dictionary<string, object>();
-        private AbstractNode parent;
-        private List<AbstractNode> children = new List<AbstractNode>();
-
         // RVA: 0x153630C
-        public virtual AbstractNode getParent() => parent;
+        public virtual AbstractNode getParent() => null;
 
         // RVA: 0x1536314
-        public virtual List<AbstractNode> getChildren() => children;
+        public virtual List<AbstractNode> getChildren() => null;
 
         // RVA: 0x153631C
         public virtual object getAttr(string attrName)
         {
-            if (string.IsNullOrEmpty(attrName)) return null;
-            if (attrs.TryGetValue(attrName, out object value)) return value;
-            Dictionary<string, object> all = enumerateAttrs();
-            return all != null && all.TryGetValue(attrName, out value) ? value : null;
+            var attrs = new Dictionary<string, object>
+            {
+                { "name", "<Root>" }, { "type", "Root" }, { "visible", true },
+                { "pos", new List<float> { 0f, 0f } },
+                { "size", new List<float> { 0f, 0f } },
+                { "scale", new List<float> { 1f, 1f } },
+                { "anchorPoint", new List<float> { .5f, .5f } },
+                { "zOrders", new Dictionary<string, object> { { "local", 0 }, { "global", 0 } } }
+            };
+            return attrs.ContainsKey(attrName) ? attrs[attrName] : null;
         }
 
         // RVA: 0x1536680
-        public virtual void setAttr(string attrName, object val)
-        {
-            if (string.IsNullOrEmpty(attrName)) return;
-            attrs[attrName] = val;
-        }
+        public virtual void setAttr(string attrName, object val) { }
 
         // RVA: 0x1536684
         public virtual Dictionary<string, object> enumerateAttrs()
         {
-            return new Dictionary<string, object>(attrs);
+            var attrs = new Dictionary<string, object>();
+            foreach (string key in requiredAttrs) attrs.Add(key, getAttr(key));
+            return attrs;
         }
 
         // RVA: 0x15367DC
-        public AbstractNode() { }
+        public AbstractNode()
+        {
+            requiredAttrs = new List<string>
+                { "name", "type", "visible", "pos", "size", "scale", "anchorPoint", "zOrders" };
+        }
     }
 
     public class RootNode : AbstractNode
@@ -68,6 +71,8 @@ namespace Poco
         public RootNode()
         {
             children = new List<AbstractNode>();
+            foreach (GameObject go in UnityEngine.Object.FindObjectsOfType(typeof(GameObject)))
+                if (go.transform.parent == null) children.Add(new UnityNode(go));
         }
 
         // RVA: 0x1536DB4
@@ -81,7 +86,7 @@ namespace Poco
 
         // RVA: 0x1535FAC
         public Dictionary<string, object> dumpHierarchy()
-            => dumpHierarchy(false);
+            => dumpHierarchyImpl(getRoot(), true);
 
         // RVA: 0x15362C0
         public Dictionary<string, object> dumpHierarchy(bool onlyVisibleNode)
@@ -95,30 +100,21 @@ namespace Poco
         {
             if (node == null) return null;
 
-            Dictionary<string, object> payload = node.enumerateAttrs();
-            if (payload == null) payload = new Dictionary<string, object>();
-
-            if (onlyVisibleNode && payload.TryGetValue("visible", out object visible)
-                && visible is bool b && !b)
-                return null;
-
-            List<AbstractNode> children = node.getChildren();
-            if (children != null && children.Count > 0)
+            var payload = node.enumerateAttrs();
+            var result = new Dictionary<string, object>
             {
-                List<object> childrenPayload = new List<object>();
-                foreach (AbstractNode child in children)
-                {
-                    Dictionary<string, object> childPayload = dumpHierarchyImpl(child, onlyVisibleNode);
-                    if (childPayload != null) childrenPayload.Add(childPayload);
-                }
-                payload["children"] = childrenPayload;
-            }
-            return payload;
+                { "name", (string)node.getAttr("name") }, { "payload", payload }
+            };
+            var children = new List<object>();
+            foreach (AbstractNode child in node.getChildren())
+                if (!onlyVisibleNode || (bool)child.getAttr("visible"))
+                    children.Add(dumpHierarchyImpl(child, onlyVisibleNode));
+            if (children.Count > 0) result.Add("children", children);
+            return result;
         }
 
         // RVA: 0x15362FC
-        public virtual List<float> getPortSize()
-            => new List<float> { Screen.width, Screen.height };
+        public virtual List<float> getPortSize() => null;
 
         // RVA: 0x1536304
         public AbstractDumper() { }
@@ -127,15 +123,7 @@ namespace Poco
     public class UnityDumper : AbstractDumper
     {
         // RVA: 0x1536DBC
-        public override AbstractNode getRoot()
-        {
-            RootNode root = new RootNode();
-            foreach (GameObject go in UnityEngine.Object.FindObjectsOfType<GameObject>())
-            {
-                if (go.transform.parent == null) root.getChildren().Add(new UnityNode(go));
-            }
-            return root;
-        }
+        public override AbstractNode getRoot() => new RootNode();
 
         // RVA: 0x1536E14
         public UnityDumper() { }
@@ -158,19 +146,20 @@ namespace Poco
         public UnityNode(GameObject obj)
         {
             gameObject = obj;
-            if (obj == null) return;
+            camera = Camera.main;
+            foreach (Camera candidate in Camera.allCameras)
+                if (candidate != Camera.main && (candidate.cullingMask & (1 << obj.layer)) != 0)
+                    camera = candidate;
             renderer = obj.GetComponent<Renderer>();
             rectTransform = obj.GetComponent<RectTransform>();
-            camera = Camera.main;
-            components = GameObjectAllComponents();
             rect = GameObjectRect(renderer, rectTransform);
-            objectPos = new Vector2(rect.x, rect.y);
+            objectPos = renderer ? WorldToGUIPoint(camera, renderer.bounds.center) : Vector2.zero;
+            components = GameObjectAllComponents();
         }
 
         // RVA: 0x15371F0
         public override AbstractNode getParent()
         {
-            if (gameObject == null || gameObject.transform.parent == null) return null;
             return new UnityNode(gameObject.transform.parent.gameObject);
         }
 
@@ -178,10 +167,8 @@ namespace Poco
         public override List<AbstractNode> getChildren()
         {
             List<AbstractNode> children = new List<AbstractNode>();
-            if (gameObject == null) return children;
-            Transform transform = gameObject.transform;
-            for (int i = 0; i < transform.childCount; i++)
-                children.Add(new UnityNode(transform.GetChild(i).gameObject));
+            foreach (Transform child in gameObject.transform)
+                children.Add(new UnityNode(child.gameObject));
             return children;
         }
 
@@ -190,31 +177,32 @@ namespace Poco
         {
             switch (attrName)
             {
-                case "name": return gameObject != null ? gameObject.name : null;
+                case "name": return gameObject.name;
                 case "type": return GuessObjectTypeFromComponentNames(components);
                 case "visible": return GameObjectVisible(renderer, components);
-                case "pos": return GameObjectPosInScreen(gameObject.transform.position, renderer, rectTransform, rect);
+                case "pos": return GameObjectPosInScreen(objectPos, renderer, rectTransform, rect);
                 case "size": return GameObjectSizeInScreen(rect, rectTransform);
-                case "scale": return gameObject != null ? new[] { gameObject.transform.localScale.x, gameObject.transform.localScale.y } : null;
-                case "anchor": return GameObjectAnchorInScreen(renderer, rect, gameObject.transform.position);
+                case "scale": return new List<float> { 1f, 1f };
+                case "anchorPoint": return GameObjectAnchorInScreen(renderer, rect, objectPos);
                 case "zOrders": return GameObjectzOrders();
                 case "clickable": return GameObjectClickable(components);
                 case "components": return components;
                 case "text": return GameObjectText();
+                case "texture": return GetImageSourceTexture();
                 case "tag": return GameObjectTag();
+                case "_ilayer": return gameObject.layer;
                 case "layer": return GameObjectLayerName();
-                default: return base.getAttr(attrName);
+                case "_instanceId": return gameObject.GetInstanceID();
+                default: return null;
             }
         }
 
         // RVA: 0x1539050
         public override Dictionary<string, object> enumerateAttrs()
         {
-            Dictionary<string, object> attrs = GetPayload();
-            attrs["name"] = gameObject != null ? gameObject.name : null;
-            attrs["type"] = GuessObjectTypeFromComponentNames(components);
-            attrs["tag"] = GameObjectTag();
-            attrs["layer"] = GameObjectLayerName();
+            var attrs = new Dictionary<string, object>();
+            foreach (var pair in GetPayload())
+                if (pair.Value != null) attrs.Add(pair.Key, pair.Value);
             return attrs;
         }
 
@@ -223,76 +211,77 @@ namespace Poco
         {
             return new Dictionary<string, object>
             {
+                ["name"] = gameObject.name,
+                ["type"] = GuessObjectTypeFromComponentNames(components),
                 ["visible"] = GameObjectVisible(renderer, components),
-                ["pos"] = GameObjectPosInScreen(gameObject != null ? gameObject.transform.position : Vector3.zero, renderer, rectTransform, rect),
+                ["pos"] = GameObjectPosInScreen(objectPos, renderer, rectTransform, rect),
                 ["size"] = GameObjectSizeInScreen(rect, rectTransform),
-                ["scale"] = gameObject != null ? new[] { gameObject.transform.localScale.x, gameObject.transform.localScale.y } : null,
-                ["anchor"] = GameObjectAnchorInScreen(renderer, rect, gameObject != null ? gameObject.transform.position : Vector3.zero),
+                ["scale"] = new List<float> { 1f, 1f },
+                ["anchorPoint"] = GameObjectAnchorInScreen(renderer, rect, objectPos),
                 ["zOrders"] = GameObjectzOrders(),
                 ["clickable"] = GameObjectClickable(components),
-                ["components"] = components,
                 ["text"] = GameObjectText(),
+                ["components"] = components,
+                ["texture"] = GetImageSourceTexture(),
+                ["tag"] = GameObjectTag(),
+                ["_ilayer"] = gameObject.layer,
+                ["layer"] = GameObjectLayerName(),
+                ["_instanceId"] = gameObject.GetInstanceID(),
             };
         }
 
         // RVA: 0x1537B74
         private string GuessObjectTypeFromComponentNames(List<string> componentNames)
         {
-            if (componentNames == null) return DefaultTypeName;
-            if (TypeNames != null)
-            {
-                foreach (string name in componentNames)
-                {
-                    if (TypeNames.TryGetValue(name, out string type)) return type;
-                }
-            }
+            var names = new List<string>(componentNames);
+            names.Reverse();
+            foreach (string name in names)
+                if (TypeNames.ContainsKey(name)) return TypeNames[name];
             return DefaultTypeName;
         }
 
         // RVA: 0x1537D8C
         private bool GameObjectVisible(Renderer r, List<string> comps)
         {
-            if (gameObject == null || !gameObject.activeInHierarchy) return false;
-            CanvasGroup group = gameObject.GetComponent<CanvasGroup>();
-            if (group != null && (group.alpha <= 0f || !group.blocksRaycasts)) return false;
-            if (r != null && !r.enabled) return false;
-            return true;
+            if (!gameObject.activeInHierarchy) return false;
+            bool light = comps.Contains("Light");
+            bool particles = comps.Contains("ParticleSystem") && comps.Contains("ParticleSystemRenderer");
+            if (light || particles) return false;
+            return !r || r.isVisible;
         }
 
         // RVA: 0x1539034
-        private int GameObjectLayer() => gameObject != null ? gameObject.layer : 0;
+        private int GameObjectLayer() => gameObject.layer;
 
         // RVA: 0x153900C
         private string GameObjectLayerName()
-            => gameObject != null ? LayerMask.LayerToName(gameObject.layer) : null;
+            => LayerMask.LayerToName(gameObject.layer);
 
         // RVA: 0x1538AC4
         private bool GameObjectClickable(List<string> comps)
         {
-            if (comps == null) return false;
-            return comps.Contains("Button") || comps.Contains("Toggle") || comps.Contains("Slider")
-                   || comps.Contains("Scrollbar") || comps.Contains("Dropdown")
-                   || comps.Contains("InputField");
+            Button button = gameObject.GetComponent<Button>();
+            return button && button.isActiveAndEnabled;
         }
 
         // RVA: 0x1538B74
         private string GameObjectText()
         {
-            if (gameObject == null) return null;
             Text text = gameObject.GetComponent<Text>();
-            if (text != null) return text.text;
-            InputField input = gameObject.GetComponent<InputField>();
-            return input != null ? input.text : null;
+            return text ? text.text : null;
         }
 
         // RVA: 0x1538F10
-        private string GameObjectTag() => gameObject != null ? gameObject.tag : null;
+        private string GameObjectTag()
+        {
+            try { return gameObject.CompareTag("Untagged") ? null : gameObject.tag; }
+            catch (UnityException) { return null; }
+        }
 
         // RVA: 0x153709C
         private List<string> GameObjectAllComponents()
         {
             List<string> names = new List<string>();
-            if (gameObject == null) return names;
             foreach (Component component in gameObject.GetComponents<Component>())
             {
                 if (component != null) names.Add(component.GetType().Name);
@@ -303,92 +292,101 @@ namespace Poco
         // RVA: 0x153896C
         private Dictionary<string, float> GameObjectzOrders()
         {
-            Dictionary<string, float> result = new Dictionary<string, float>();
-            if (gameObject == null) return result;
-
-            Canvas canvas = GetRootCanvas(gameObject);
-            if (canvas != null)
-            {
-                result["canvas"] = canvas.sortingOrder;
-                result["viewport"] = canvas.overrideSorting ? canvas.sortingLayerID : 0;
-            }
-            return result;
+            float depth = camera != null ? camera.WorldToViewportPoint(gameObject.transform.position).z : 0f;
+            return new Dictionary<string, float> { { "global", 0f }, { "local", -Math.Abs(depth) } };
         }
 
         // RVA: 0x1536E1C
         private Rect GameObjectRect(Renderer r, RectTransform rt)
         {
-            if (rt != null) return RectTransformToScreenSpace(rt);
             if (r != null) return RendererToScreenSpace(camera, r);
+            if (rt != null) return RectTransformToScreenSpace(rt);
             return new Rect(0f, 0f, 0f, 0f);
         }
 
         // RVA: 0x1537EC0
         private float[] GameObjectPosInScreen(Vector3 objectPos, Renderer r, RectTransform rt, Rect rect)
         {
-            if (rt != null)
+            if (r) return new[] { objectPos.x / Screen.width, objectPos.y / Screen.height };
+            if (!rt) return new float[2];
+            Canvas canvas = GetRootCanvas(gameObject);
+            Vector2 point = rect.center;
+            if (canvas != null && canvas.renderMode == RenderMode.ScreenSpaceCamera)
             {
-                Vector2 gui = WorldToGUIPoint(camera, rt.position);
-                return new[] { gui.x, gui.y };
+                point = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, rt.transform.position);
+                point.Set(point.x - rt.rect.width * canvas.scaleFactor * (rt.pivot.x - .5f),
+                    rt.rect.height * canvas.scaleFactor * (rt.pivot.y - .5f) - point.y + Screen.height);
             }
-            if (r != null)
+            else if (canvas != null && canvas.renderMode == RenderMode.WorldSpace)
             {
-                Vector3 center = r.bounds.center;
-                Vector2 gui = WorldToGUIPoint(camera, center);
-                return new[] { gui.x, gui.y };
+                point = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, rt.transform.position);
+                point.y = Screen.height - point.y;
             }
-            Vector2 point = WorldToGUIPoint(camera, objectPos);
-            return new[] { point.x, point.y };
+            return new[] { point.x / Screen.width, point.y / Screen.height };
         }
 
         // RVA: 0x1539BC4
         private Canvas GetRootCanvas(GameObject go)
         {
-            if (go == null) return null;
             Canvas canvas = go.GetComponentInParent<Canvas>();
-            while (canvas != null && canvas.transform.parent != null)
-            {
-                Canvas parent = canvas.transform.parent.GetComponentInParent<Canvas>();
-                if (parent == null) break;
-                canvas = parent;
-            }
-            return canvas;
+            return canvas && !canvas.isRootCanvas ? canvas.rootCanvas : canvas;
         }
 
         // RVA: 0x15382F4
         private float[] GameObjectSizeInScreen(Rect rect, RectTransform rt)
         {
-            if (rt != null)
+            Canvas canvas = rt ? GetRootCanvas(gameObject) : null;
+            if (canvas != null && canvas.renderMode == RenderMode.ScreenSpaceCamera)
             {
-                Rect screen = RectTransformToScreenSpace(rt);
-                return new[] { screen.width, screen.height };
+                Rect adjusted = RectTransformUtility.PixelAdjustRect(rt, canvas);
+                return new[] { adjusted.width * canvas.scaleFactor / Screen.width,
+                    adjusted.height * canvas.scaleFactor / Screen.height };
             }
-            return new[] { rect.width, rect.height };
+            if (canvas != null && canvas.renderMode == RenderMode.WorldSpace)
+            {
+                Rect local = rt.rect;
+                var root = canvas.GetComponent<RectTransform>();
+                return new[] { local.width / root.rect.width, local.height / root.rect.height };
+            }
+            return new[] { rect.width / Screen.width, rect.height / Screen.height };
         }
 
         // RVA: 0x1538628
         private float[] GameObjectAnchorInScreen(Renderer r, Rect rect, Vector3 objectPos)
         {
-            float x = rect.width > 0f ? (objectPos.x - rect.x) / rect.width : 0f;
-            float y = rect.height > 0f ? (objectPos.y - rect.y) / rect.height : 0f;
-            return new[] { x, y };
+            if (rectTransform)
+            {
+                Vector2 pivot = rectTransform.pivot;
+                return new[] { pivot.x, 1f - pivot.y };
+            }
+            if (r)
+            {
+                float x = (objectPos.x - rect.xMin) / rect.width;
+                float y = (objectPos.y - rect.yMin) / rect.height;
+                if (!float.IsNaN(x) && !float.IsNaN(y) && !float.IsInfinity(x) && !float.IsInfinity(y))
+                    return new[] { x, y };
+            }
+            return new[] { .5f, .5f };
         }
 
         // RVA: 0x1538C2C
         private string GetImageSourceTexture()
         {
-            if (gameObject == null) return null;
             Image image = gameObject.GetComponent<Image>();
             if (image != null && image.sprite != null) return image.sprite.name;
             RawImage raw = gameObject.GetComponent<RawImage>();
-            return raw != null && raw.texture != null ? raw.texture.name : null;
+            if (raw != null && raw.texture != null) return raw.texture.name;
+            var spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null && spriteRenderer.sprite != null) return spriteRenderer.sprite.name;
+            gameObject.GetComponent<Renderer>();
+            return renderer != null && renderer.material != null ? renderer.material.color.ToString() : null;
         }
 
         // RVA: 0x1536F5C
         protected static Vector2 WorldToGUIPoint(Camera cam, Vector3 world)
         {
-            if (cam == null) cam = Camera.main;
-            Vector2 screen = cam != null ? (Vector2)cam.WorldToScreenPoint(world) : (Vector2)world;
+            if (cam == null) return Vector2.zero;
+            Vector2 screen = cam.WorldToScreenPoint(world);
             screen.y = Screen.height - screen.y;
             return screen;
         }
@@ -396,31 +394,37 @@ namespace Poco
         // RVA: 0x15395D4
         protected static Rect RendererToScreenSpace(Camera cam, Renderer r)
         {
-            if (r == null) return new Rect();
-            Vector3 min = r.bounds.min;
-            Vector3 max = r.bounds.max;
-            Vector2 minGui = WorldToGUIPoint(cam, min);
-            Vector2 maxGui = WorldToGUIPoint(cam, max);
-            return Rect.MinMaxRect(Mathf.Min(minGui.x, maxGui.x), Mathf.Min(minGui.y, maxGui.y),
-                Mathf.Max(minGui.x, maxGui.x), Mathf.Max(minGui.y, maxGui.y));
+            Vector3 center = r.bounds.center;
+            Vector3 extents = r.bounds.extents;
+            var corners = new Vector2[8];
+            for (int i = 0; i < corners.Length; i++)
+                corners[i] = WorldToGUIPoint(cam, new Vector3(
+                    center.x + ((i & 1) == 0 ? -extents.x : extents.x),
+                    center.y + ((i & 4) == 0 ? -extents.y : extents.y),
+                    center.z + ((i & 2) == 0 ? -extents.z : extents.z)));
+            Vector2 min = corners[0], max = corners[0];
+            foreach (Vector2 point in corners)
+            {
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+            return new Rect(min.x, min.y, max.x - min.x, max.y - min.y);
         }
 
         // RVA: 0x1539A08
         protected static Rect RectTransformToScreenSpace(RectTransform rt)
         {
-            Vector3[] corners = new Vector3[4];
-            rt.GetWorldCorners(corners);
-            Vector2 min = WorldToGUIPoint(null, corners[0]);
-            Vector2 max = WorldToGUIPoint(null, corners[2]);
-            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            Vector2 size = Vector2.Scale(rt.rect.size, rt.lossyScale);
+            var result = new Rect(rt.position.x, Screen.height - rt.position.y, size.x, size.y);
+            result.x -= size.x * rt.pivot.x;
+            result.y -= size.y * (1f - rt.pivot.y);
+            return result;
         }
 
         // RVA: 0x1539CBC
         public static bool SetText(GameObject go, string textVal)
         {
             if (go == null) return false;
-            Text text = go.GetComponent<Text>();
-            if (text != null) { text.text = textVal; return true; }
             InputField input = go.GetComponent<InputField>();
             if (input != null) { input.text = textVal; return true; }
             return false;
@@ -431,15 +435,23 @@ namespace Poco
         {
             TypeNames = new Dictionary<string, string>
             {
-                ["Button"] = "Button",
-                ["Toggle"] = "Toggle",
-                ["Slider"] = "Slider",
-                ["Scrollbar"] = "ScrollBar",
-                ["ScrollRect"] = "ScrollView",
-                ["InputField"] = "InputField",
                 ["Text"] = "Text",
+                ["Gradient Text"] = "Gradient.Text",
                 ["Image"] = "Image",
-                ["RawImage"] = "Image",
+                ["RawImage"] = "Raw.Image",
+                ["Mask"] = "Mask",
+                ["2DRectMask"] = "2D-Rect.Mask",
+                ["Button"] = "Button",
+                ["InputField"] = "InputField",
+                ["Toggle"] = "Toggle",
+                ["Toggle Group"] = "ToggleGroup",
+                ["Slider"] = "Slider",
+                ["ScrollBar"] = "ScrollBar",
+                ["DropDown"] = "DropDown",
+                ["ScrollRect"] = "ScrollRect",
+                ["Selectable"] = "Selectable",
+                ["Camera"] = "Camera",
+                ["RectTransform"] = "Node",
             };
             DefaultTypeName = "GameObject";
         }

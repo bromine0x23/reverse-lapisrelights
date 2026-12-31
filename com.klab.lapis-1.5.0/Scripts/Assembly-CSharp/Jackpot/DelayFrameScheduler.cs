@@ -37,7 +37,7 @@ namespace Jackpot
 
         // RVA: 0x19E2628
         public DelayFrameScheduler(int frameCount, Action action)
-            : this(DefaultName, frameCount, delegate(IScheduler _) { action(); })
+            : this(DefaultName, frameCount, action)
         {
         }
 
@@ -49,7 +49,7 @@ namespace Jackpot
 
         // RVA: 0x19E28A4
         public DelayFrameScheduler(string name, Action action)
-            : this(name, 1, delegate(IScheduler _) { action(); })
+            : this(name, 1, action)
         {
         }
 
@@ -89,7 +89,7 @@ namespace Jackpot
                         {
                             try
                             {
-                                action?.Invoke(this);
+                                action(this);
                             }
                             catch (Exception e)
                             {

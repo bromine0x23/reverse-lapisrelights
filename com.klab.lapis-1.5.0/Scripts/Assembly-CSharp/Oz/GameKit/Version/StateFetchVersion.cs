@@ -79,39 +79,27 @@ namespace Oz.GameKit.Version
         // RVA: 0x18875E0（迭代器 MoveNext 0x1887B64）
         public IEnumerator Procedure()
         {
-            Dispatcher.Instance.AddCSharpObserver(
-                Dispatcher.EventType.OnFetchVersion,
-                new Dispatcher.CshapreMessage(OnFetchVersionResponse));
-            NetworkManager.GrpcGate.FetchVersion();
-            yield break;
-        }
-        // RVA: 0x1887870
-        private void OnFetchVersionResponse(bool success, object obj)
-        {
-            Dispatcher.Instance.RemoveCSharpObserver(Dispatcher.EventType.OnFetchVersion);
-
-            if (success && obj is Game.VerManifestResponse response)
+            // RVA: 0x1887870
+            Dispatcher.Instance.AddCSharpObserver(Dispatcher.EventType.OnFetchVersion, (success, obj) =>
             {
-                Debug.LogWarning(response.ResVer);
+                Dispatcher.Instance.RemoveCSharpObserver(Dispatcher.EventType.OnFetchVersion);
+                if (!success)
+                {
+                    m_VersionControl.OnFetchVersionFailed();
+                    return;
+                }
 
+                var response = obj as Game.VerManifestResponse;
+                Debug.LogWarning(response.ResVer);
                 VersionManifestKc manifest = VersionManifestKc.ReadFromString(response.ResVer);
                 NetworkManager.GrpcGate.LuaVersion = response.MainResVer;
-
-                if (manifest != null)
-                {
-                    KcAppSetting.SqliteKey1 = manifest.sqliteKey1;
-                    KcAppSetting.SqliteKey2 = manifest.sqliteKey2;
-                    KcAppSetting.SqliteKey3 = manifest.sqliteKey3;
-
-                    if (m_VersionControl != null)
-                    {
-                        m_VersionControl.OnFetchVersionSuccess(manifest.resVersion);
-                        return;
-                    }
-                }
-            }
-
-            m_VersionControl?.OnFetchVersionFailed();
+                KcAppSetting.SqliteKey1 = manifest.sqliteKey1;
+                KcAppSetting.SqliteKey2 = manifest.sqliteKey2;
+                KcAppSetting.SqliteKey3 = manifest.sqliteKey3;
+                m_VersionControl.OnFetchVersionSuccess(manifest.resVersion);
+            });
+            NetworkManager.GrpcGate.FetchVersion();
+            yield break;
         }
     }
 }

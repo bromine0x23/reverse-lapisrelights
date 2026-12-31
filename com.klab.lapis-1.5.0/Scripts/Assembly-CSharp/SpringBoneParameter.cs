@@ -21,19 +21,17 @@ using UnityEngine;
     public bool enableRotationLimit;
     public int[] colliderIDs;
 
-    private const string BonePathPrefix = "Reference/Bip001/Route_Bone/";
-
-    public int BoneLevel { get { return boneLevel; } }
-
+    // RVA: 0x1D6EEC8
     public int boneLevel
     {
         get
         {
-            if (nodeName.IndexOf(BonePathPrefix) < 0)
+            const string bonePathPrefix = "Reference/Bip001/Route_Bone/";
+            if (nodeName.IndexOf(bonePathPrefix) < 0)
             {
                 return 1;
             }
-            return nodeName.Replace(BonePathPrefix, "").Split('/').Length;
+            return nodeName.Replace(bonePathPrefix, "").Split('/').Length;
         }
     }
 

@@ -7,19 +7,19 @@ namespace Jigbox.Components
     {
         [UnityEngine.SerializeField] private float duration;              // 0x20
         protected TweenVector3 TweenScale;   // 0x28
-        private Vector3 defaultScale;        // 0x30
 
         // RVA: 0x22B18F8 / 0x22B1900
-        public float Duration { get => duration; set => duration = value; }
+        public float Duration { get => duration; set => duration = Mathf.Max(0f, value); }
         // RVA: 0x22B1980 / 0x22B198C
-        protected Vector3 DefaultScale { get => defaultScale; set => defaultScale = value; }
+        protected Vector3 DefaultScale { get; set; }
 
         // RVA: 0x22B1998
         protected virtual void SetTween()
         {
-            if (TweenScale != null) TweenScale.Complete();
+            TweenScale.Complete();
             TweenScale = new TweenVector3();
-            TweenScale.OnUpdate(OnUpdateTween);
+            // RVA: 0x22B1DCC
+            TweenScale.OnUpdate(tween => transform.localScale = tween.Value);
             TweenScale.Duration = duration;
         }
 
@@ -28,8 +28,7 @@ namespace Jigbox.Components
         {
             if (Handler != null) return;
             Handler = handler;
-            var t = transform;
-            if (!ReferenceEquals(t, null)) DefaultScale = t.localScale;
+            DefaultScale = transform.localScale;
         }
 
         // RVA: 0x22B1ACC
@@ -38,9 +37,9 @@ namespace Jigbox.Components
             SetTween();
             TweenScale.Begin = Vector3.zero;
             TweenScale.Final = DefaultScale;
-            TweenScale.OnComplete(OnCompleteOpenTween);
-            var go = gameObject;
-            if (!ReferenceEquals(go, null)) go.SetActive(true);
+            // RVA: 0x22B1EA4
+            TweenScale.OnComplete(_ => NoticeOnCompleteOpen());
+            gameObject.SetActive(true);
             NoticeOnBeginOpen();
             TweenScale.Start();
         }
@@ -51,7 +50,13 @@ namespace Jigbox.Components
             SetTween();
             TweenScale.Begin = DefaultScale;
             TweenScale.Final = Vector3.zero;
-            TweenScale.OnComplete(OnCompleteCloseTween);
+            // RVA: 0x22B1EB0
+            TweenScale.OnComplete(_ =>
+            {
+                NoticeOnCompleteClose();
+                transform.localScale = DefaultScale;
+                gameObject.SetActive(false);
+            });
             NoticeOnBeginClose();
             TweenScale.Start();
         }
@@ -63,18 +68,5 @@ namespace Jigbox.Components
             TweenScale = new TweenVector3();
         }
 
-        // RVA: 0x22B1DCC
-        private void OnUpdateTween(ITween<Vector3> tween) => transform.localScale = tween.Value;
-
-        // RVA: 0x22B1EA4
-        private void OnCompleteOpenTween(ITween<Vector3> _) => NoticeOnCompleteOpen();
-
-        // RVA: 0x22B1EB0
-        private void OnCompleteCloseTween(ITween<Vector3> _)
-        {
-            NoticeOnCompleteClose();
-            var go = gameObject;
-            if (!ReferenceEquals(go, null)) go.SetActive(false);
-        }
     }
 }

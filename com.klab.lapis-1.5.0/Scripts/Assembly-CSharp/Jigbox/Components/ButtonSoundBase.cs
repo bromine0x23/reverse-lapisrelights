@@ -59,9 +59,9 @@ namespace Jigbox.Components
                 get
                 {
                     if (!string.IsNullOrEmpty(eventName)) return eventName;
-                    if (isCached) return string.Empty;
-                    isCached = string.IsNullOrEmpty(fieldPath);
-                    int index = fieldPath.LastIndexOf('.');
+                    if (isCached || string.IsNullOrEmpty(fieldPath)) return string.Empty;
+                    isCached = true;
+                    int index = fieldPath.LastIndexOf("/");
                     if (index == -1) return string.Empty;
                     string typeName = fieldPath.Substring(0, index).Replace('/', '.');
                     string fieldName = fieldPath.Substring(index + 1);

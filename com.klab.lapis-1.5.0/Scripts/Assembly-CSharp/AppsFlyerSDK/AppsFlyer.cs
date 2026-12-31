@@ -86,13 +86,13 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC3058
-        public static void setResolveDeepLinkURLs(string[] urls)
+        public static void setResolveDeepLinkURLs(params string[] urls)
         {
             AppsFlyerAndroid.setResolveDeepLinkURLs(urls);
         }
 
         // RVA: 0x1CC31A8
-        public static void setOneLinkCustomDomain(string[] domains)
+        public static void setOneLinkCustomDomain(params string[] domains)
         {
             AppsFlyerAndroid.setOneLinkCustomDomain(domains);
         }
@@ -134,7 +134,7 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC3C00
-        public static void setUserEmails(EmailCryptType cryptMethod, string[] emails)
+        public static void setUserEmails(EmailCryptType cryptMethod, params string[] emails)
         {
             AppsFlyerAndroid.setUserEmails(cryptMethod, emails);
         }
@@ -152,7 +152,7 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC405C
-        public static void setSharingFilter(string[] partners)
+        public static void setSharingFilter(params string[] partners)
         {
             AppsFlyerAndroid.setSharingFilter(partners);
         }
@@ -184,7 +184,7 @@ namespace AppsFlyerSDK
         }
 
         // RVA: 0x1CC4890
-        public static void addPushNotificationDeepLinkPath(string[] paths)
+        public static void addPushNotificationDeepLinkPath(params string[] paths)
         {
             AppsFlyerAndroid.addPushNotificationDeepLinkPath(paths);
         }

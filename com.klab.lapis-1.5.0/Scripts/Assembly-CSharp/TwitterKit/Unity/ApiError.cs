@@ -10,19 +10,17 @@ namespace TwitterKit.Unity
 {
     public class ApiError
     {
-        private int apiCode;        // 0x10
-        private string apiMessage;  // 0x18
 
         // RVA: 0x19C70EC / 0x19C70F4
-        public int code { get => apiCode; private set => apiCode = value; }
+        public int code { get; private set; }
         // RVA: 0x19C70FC / 0x19C7104
-        public string message { get => apiMessage; private set => apiMessage = value; }
+        public string message { get; private set; }
 
         // RVA: 0x19C710C
         internal ApiError(int code, string message)
         {
-            apiCode = code;
-            apiMessage = message;
+            this.code = code;
+            this.message = message;
         }
 
         // RVA: 0x19C7148
@@ -30,20 +28,8 @@ namespace TwitterKit.Unity
         {
             if (string.IsNullOrEmpty(error)) return null;
 
-            object parsed = TwitterKit.ThirdParty.MiniJSON.Json.Deserialize(error);
-            if (!(parsed is Dictionary<string, object> dict)) return null;
-
-            int code = 0;
-            if (dict.TryGetValue("code", out object codeObj))
-            {
-                if (codeObj is long l) code = (int)l;
-                else if (codeObj is double d) code = (int)d;
-            }
-
-            string message = dict.TryGetValue("message", out object msgObj)
-                ? msgObj as string
-                : null;
-            return new ApiError(code, message);
+            var dict = TwitterKit.ThirdParty.MiniJSON.Json.Deserialize(error) as Dictionary<string, object>;
+            return new ApiError(System.Convert.ToInt32(dict["code"]), dict["message"] as string);
         }
     }
 }

@@ -20,14 +20,14 @@ namespace Jackpot
     public interface ILogger
     {
         public abstract void Debug(string message);
-        public abstract void Debug(object obj, object[] moreObjects);
+        public abstract void Debug(object obj, params object[] moreObjects);
         public abstract void Info(string message);
-        public abstract void Info(object obj, object[] moreObjects);
+        public abstract void Info(object obj, params object[] moreObjects);
         public abstract void Warn(string message);
-        public abstract void Warn(object obj, object[] moreObjects);
+        public abstract void Warn(object obj, params object[] moreObjects);
         public abstract void Error(string message);
-        public abstract void Error(object obj, object[] moreObjects);
+        public abstract void Error(object obj, params object[] moreObjects);
         public abstract void Fatal(string message);
-        public abstract void Fatal(object obj, object[] moreObjects);
+        public abstract void Fatal(object obj, params object[] moreObjects);
     }
 }

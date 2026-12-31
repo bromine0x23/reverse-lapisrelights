@@ -729,13 +729,33 @@ namespace LuaInterface
         // RVA: 0x1F734C8
         public static LuaTable CheckLuaTable(IntPtr L, int stackPos)
         {
-                        return ToLuaTable(L, stackPos);
+            switch (LuaDLL.lua_type(L, stackPos))
+            {
+                case LuaTypes.LUA_TNIL:
+                    return null;
+                case LuaTypes.LUA_TTABLE:
+                    LuaDLL.lua_pushvalue(L, LuaDLL.abs_index(L, stackPos));
+                    return LuaStatic.GetTable(L, LuaDLL.toluaL_ref(L));
+                default:
+                    LuaDLL.luaL_typerror(L, stackPos, "table");
+                    return null;
+            }
         }
 
         // RVA: 0x1F735E8
         public static LuaThread CheckLuaThread(IntPtr L, int stackPos)
         {
-                        return ToLuaThread(L, stackPos);
+            switch (LuaDLL.lua_type(L, stackPos))
+            {
+                case LuaTypes.LUA_TNIL:
+                    return null;
+                case LuaTypes.LUA_TTHREAD:
+                    LuaDLL.lua_pushvalue(L, LuaDLL.abs_index(L, stackPos));
+                    return LuaStatic.GetLuaThread(L, LuaDLL.toluaL_ref(L));
+                default:
+                    LuaDLL.luaL_typerror(L, stackPos, "thread");
+                    return null;
+            }
         }
 
         // RVA: 0x1F73708
@@ -763,7 +783,24 @@ namespace LuaInterface
         // RVA: 0x1F738EC
         public static string CheckString(IntPtr L, int stackPos)
         {
-                        return LuaDLL.lua_tostring(L, stackPos);
+            // 0x3011E04：number 和 string 共用 lua_tostring 分支。
+            switch (LuaDLL.lua_type(L, stackPos))
+            {
+                case LuaTypes.LUA_TNIL:
+                    return null;
+                case LuaTypes.LUA_TNUMBER:
+                case LuaTypes.LUA_TSTRING:
+                    return LuaDLL.lua_tostring(L, stackPos);
+                case LuaTypes.LUA_TUSERDATA:
+                    int id = LuaDLL.tolua_rawnetobj(L, stackPos);
+                    if (id == -1) break;
+                    object value = ObjectTranslator.Get(L).GetObject(id);
+                    if (value == null || value is string) return (string)value;
+                    LuaDLL.luaL_argerror(L, stackPos, string.Format("string expected, got {0}", value.GetType().FullName));
+                    return null;
+            }
+            LuaDLL.luaL_typerror(L, stackPos, "string");
+            return null;
         }
 
         // RVA: 0x1F73B4C
@@ -981,25 +1018,42 @@ namespace LuaInterface
         // RVA: 0x1F74714
         public static Color CheckColor(IntPtr L, int stackPos)
         {
-                        return ToColor(L, stackPos);
+            int type = LuaDLL.tolua_getvaluetype(L, stackPos);
+            if (type != LuaValueType.Color)
+            {
+                LuaDLL.luaL_typerror(L, stackPos, "Color", LuaValueTypeName.Get(type));
+                return Color.black;
+            }
+            float r, g, b, a;
+            LuaDLL.tolua_getclr(L, stackPos, out r, out g, out b, out a);
+            return new Color(r, g, b, a);
         }
 
         // RVA: 0x1F74884
         public static Ray CheckRay(IntPtr L, int stackPos)
         {
-                        return ToRay(L, stackPos);
+            int type = LuaDLL.tolua_getvaluetype(L, stackPos);
+            if (type == LuaValueType.Ray) return ToRay(L, stackPos);
+            LuaDLL.luaL_typerror(L, stackPos, "Ray", LuaValueTypeName.Get(type));
+            return default(Ray);
         }
 
         // RVA: 0x1F749C8
         public static Bounds CheckBounds(IntPtr L, int stackPos)
         {
-                        return ToBounds(L, stackPos);
+            int type = LuaDLL.tolua_getvaluetype(L, stackPos);
+            if (type == LuaValueType.Bounds) return ToBounds(L, stackPos);
+            LuaDLL.luaL_typerror(L, stackPos, "Bounds", LuaValueTypeName.Get(type));
+            return default(Bounds);
         }
 
         // RVA: 0x1F74B0C
         public static LayerMask CheckLayerMask(IntPtr L, int stackPos)
         {
-                        return ToLayerMask(L, stackPos);
+            int type = LuaDLL.tolua_getvaluetype(L, stackPos);
+            if (type == LuaValueType.LayerMask) return LuaDLL.tolua_getlayermask(L, stackPos);
+            LuaDLL.luaL_typerror(L, stackPos, "LayerMask", LuaValueTypeName.Get(type));
+            return 0;
         }
 
         public static T CheckValue<T>(IntPtr L, int stackPos) where T : struct

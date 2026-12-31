@@ -12,6 +12,13 @@ namespace Physical.EditorDebug
         public SpringCollider sibling;
         public bool debug;
         [UnityEngine.SerializeField] private int siblingIndex;
+        public Transform TransformCache
+        {
+            // RVA: 0x19BBDC0
+            get;
+            // RVA: 0x19BBDC8
+            set;
+        }
         private Quaternion originRotaion;
         private SpringManager mgr;
 
@@ -23,13 +30,6 @@ namespace Physical.EditorDebug
             set => siblingIndex = value;
         }
 
-        public Transform TransformCache
-        {
-            // RVA: 0x19BBDC0
-            get;
-            // RVA: 0x19BBDC8
-            set;
-        }
 
         // RVA: 0x19BBDD0
         public void SetTransformCache()

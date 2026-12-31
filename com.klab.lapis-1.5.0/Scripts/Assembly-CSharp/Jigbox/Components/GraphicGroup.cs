@@ -80,7 +80,8 @@ namespace Jigbox.Components
                     affectAlpha = (Object)notThrough != null ? notThrough.currentAlpha : 1f;
                 }
 
-                ApplyAffectColor();
+                if (affectColorStatus != (int)ColorStatus.Through)
+                    ApplyAffectColor();
             }
             else
             {
@@ -211,15 +212,14 @@ namespace Jigbox.Components
                 {
                     bool affectParent = notThrough.IsAffectParent;
                     affectColorStatus = notThrough.colorStatus;
-                    affectColor = notThrough.currentColor;
-
                     if (affectParent)
                     {
-                        affectColor = MergeColor(affectColor, parent.affectColor, parent.affectColorStatus);
+                        affectColor = MergeColor(notThrough.currentColor, notThrough.affectColor, parent.affectColorStatus);
                         affectAlpha = notThrough.currentAlpha * notThrough.affectAlpha;
                     }
                     else
                     {
+                        affectColor = notThrough.currentColor;
                         affectAlpha = notThrough.currentAlpha;
                     }
                 }
@@ -316,7 +316,7 @@ namespace Jigbox.Components
         // RVA: 0x1E1E9B4
         protected virtual bool IsDifference(int status, Color color, float alpha)
         {
-            if (colorStatus != status || !ColorEquals(currentColor, color))
+            if (colorStatus != status || currentColor != color)
             {
                 return true;
             }
@@ -327,7 +327,7 @@ namespace Jigbox.Components
         // RVA: 0x1E1EA20
         protected virtual bool IsDifferenceAffect(int status, Color color, float alpha)
         {
-            if (affectColorStatus != status || !ColorEquals(affectColor, color))
+            if (affectColorStatus != status || affectColor != color)
             {
                 return true;
             }
@@ -360,6 +360,7 @@ namespace Jigbox.Components
         // RVA: 0x1E1EC40
         protected virtual void AffectColorToChildren(Color color, float alpha)
         {
+            if (children.Count == 0) return;
             foreach (GraphicGroup child in children)
             {
                 if (!child.ignoreParentGroup)
@@ -493,9 +494,5 @@ namespace Jigbox.Components
             }
         }
 
-        private static bool ColorEquals(Color a, Color b)
-        {
-            return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
-        }
     }
 }

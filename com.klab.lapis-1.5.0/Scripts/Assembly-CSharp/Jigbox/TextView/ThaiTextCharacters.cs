@@ -12,6 +12,7 @@ namespace Jigbox.TextView
 {
     public class ThaiTextCharacters : TextRun
     {
+        public List<TextUnit> Texts { get; private set; } // 0x10
         private int length; // 0x18
 
         public override int Length
@@ -20,7 +21,6 @@ namespace Jigbox.TextView
             get { return length; }
         }
 
-        public List<TextUnit> Texts { get; private set; } // 0x10
 
         // RVA: 0x1688D60
         public ThaiTextCharacters(string source)

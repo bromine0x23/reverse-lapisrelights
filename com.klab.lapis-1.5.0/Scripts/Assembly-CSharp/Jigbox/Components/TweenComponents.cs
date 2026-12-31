@@ -83,16 +83,14 @@ namespace Jigbox.Components
         // RVA: 0x1CA00F8
         protected virtual void Awake()
         {
-            if (tween == null) tween = new TweenVector3();
-            tween.OnUpdate(OnUpdateTween);
-            tween.OnComplete(OnUpdateTween);
+            // RVA: 0x1CA01E8
+            tween.OnUpdate(tw => transform.localPosition = tw.Value);
+            tween.OnComplete(OnCompleteTween);
         }
 
         // RVA: 0x1CA01E0
         public TweenPosition() { }
 
-        // RVA: 0x1CA01E8
-        private void OnUpdateTween(ITween<Vector3> tw) => transform.localPosition = tw.Value;
     }
 
     public class TweenRotation : TweenTransition
@@ -100,16 +98,14 @@ namespace Jigbox.Components
         // RVA: 0x1CA02C0
         protected virtual void Awake()
         {
-            if (tween == null) tween = new TweenVector3();
-            tween.OnUpdate(OnUpdateTween);
-            tween.OnComplete(OnUpdateTween);
+            // RVA: 0x1CA03AC
+            tween.OnUpdate(tw => transform.localEulerAngles = tw.Value);
+            tween.OnComplete(OnCompleteTween);
         }
 
         // RVA: 0x1CA03A8
         public TweenRotation() { }
 
-        // RVA: 0x1CA03AC
-        private void OnUpdateTween(ITween<Vector3> tw) => transform.localEulerAngles = tw.Value;
     }
 
     public class TweenScale : TweenTransition
@@ -117,16 +113,14 @@ namespace Jigbox.Components
         // RVA: 0x1CA0484
         protected virtual void Awake()
         {
-            if (tween == null) tween = new TweenVector3();
-            tween.OnUpdate(OnUpdateTween);
-            tween.OnComplete(OnUpdateTween);
+            // RVA: 0x1CA0570
+            tween.OnUpdate(tw => transform.localScale = tw.Value);
+            tween.OnComplete(OnCompleteTween);
         }
 
         // RVA: 0x1CA056C
         public TweenScale() { }
 
-        // RVA: 0x1CA0570
-        private void OnUpdateTween(ITween<Vector3> tw) => transform.localScale = tw.Value;
     }
 
     public class TweenAlpha : TweenBase
@@ -171,7 +165,7 @@ namespace Jigbox.Components
                 case TargetType.Graphic:
                     target = new TweenColorTargetGraphic(gameObject);
                     break;
-                default:
+                case TargetType.Renderer:
                     target = new TweenColorTargetRenderer(gameObject);
                     break;
             }
@@ -181,20 +175,14 @@ namespace Jigbox.Components
         protected virtual void Awake()
         {
             InitTarget();
-            if (tween == null) tween = new TweenSingle();
-            tween.OnUpdate(OnUpdateTween);
-            tween.OnComplete(OnUpdateTween);
+            // RVA: 0x1C9F6EC
+            tween.OnUpdate(tw => target.Alpha = tw.Value);
+            tween.OnComplete(OnCompleteTween);
         }
 
         // RVA: 0x1C9F698
         public TweenAlpha() { }
 
-        // RVA: 0x1C9F6EC
-        private void OnUpdateTween(ITween<float> tw)
-        {
-            if (tw == null || target == null) return;
-            target.Alpha = tw.Value;
-        }
     }
 
     public class TweenColor : TweenBase
@@ -239,7 +227,7 @@ namespace Jigbox.Components
                 case TargetType.Graphic:
                     target = new TweenColorTargetGraphic(gameObject);
                     break;
-                default:
+                case TargetType.Renderer:
                     target = new TweenColorTargetRenderer(gameObject);
                     break;
             }
@@ -249,19 +237,13 @@ namespace Jigbox.Components
         protected virtual void Awake()
         {
             InitTarget();
-            if (tween == null) tween = new Jigbox.Tween.TweenColor();
-            tween.OnUpdate(OnUpdateTween);
-            tween.OnComplete(OnUpdateTween);
+            // RVA: 0x1C9FBA0
+            tween.OnUpdate(tw => target.Color = tw.Value);
+            tween.OnComplete(OnCompleteTween);
         }
 
         // RVA: 0x1C9FB9C
         public TweenColor() { }
 
-        // RVA: 0x1C9FBA0
-        private void OnUpdateTween(ITween<Color> tw)
-        {
-            if (tw == null || target == null) return;
-            target.Color = tw.Value;
-        }
     }
 }

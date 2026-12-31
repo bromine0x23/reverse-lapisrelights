@@ -44,7 +44,7 @@ namespace Jigbox.TextView
             groupContainer = new Enumerable();
         }
 
-        public sealed class Enumerable : IEnumerable<IGlyphSpecGroup>
+        public class Enumerable : IEnumerable<IGlyphSpecGroup>
         {
             private Enumerator enumerator; // 0x10
 
@@ -76,7 +76,7 @@ namespace Jigbox.TextView
                 enumerator = new Enumerator();
             }
 
-            public sealed class Enumerator : IEnumerator<IGlyphSpecGroup>
+            public class Enumerator : IEnumerator<IGlyphSpecGroup>
             {
                 private static IGlyphSpecGroup[] container; // 0x0
                 private IGlyphSpecGroup current;            // 0x10

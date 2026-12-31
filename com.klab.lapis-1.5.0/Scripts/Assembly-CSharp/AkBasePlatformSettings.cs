@@ -47,7 +47,7 @@ public class AkBasePlatformSettings : ScriptableObject
     // RVA: 0x1FC91CC
     public virtual string SoundbankPath
     {
-        get { return AkBasePathGetter.SoundBankBasePath; }   // 0x1FC9228
+        get { return AkBasePathGetter.DefaultBasePath; }   // 0x1FC9228
     }
 
     // RVA: 0x1FC9234

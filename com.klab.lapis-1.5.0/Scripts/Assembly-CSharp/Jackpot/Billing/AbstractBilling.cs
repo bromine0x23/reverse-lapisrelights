@@ -19,6 +19,13 @@ namespace Jackpot.Billing
 {
     internal abstract class AbstractBilling : IContextExecutor<QueryContext>, IContextExecutor<PurchaseContext>, IContextExecutor<RestoreContext>, IContextExecutor<ResumeContext>, IDisposable
     {
+        protected ILogger Logger { get; private set; }
+        protected QueryContext CurrentQueryContext { get; private set; }
+        protected PurchaseContext CurrentPurchaseContext { get; private set; }
+        protected PurchasedProduct CurrentPurchasedProduct { get; set; }
+        protected RestoreContext CurrentRestoreContext { get; private set; }
+        protected ResumeContext CurrentResumeContext { get; private set; }
+        protected bool Disposed { get; set; }
         private PrePurchaseRequestDelegate defaultPrePurchaseRequest;
         private PurchasedRequestDelegate defaultPurchasedRequest;
         private SuccessPurchaseDelegate defaultSuccessPurchase;
@@ -38,13 +45,6 @@ namespace Jackpot.Billing
         public abstract void OnAfterPlatformPurchase();
         public abstract void Restore();
         protected abstract void Resume();
-        protected ILogger Logger { get; private set; }
-        protected QueryContext CurrentQueryContext { get; private set; }
-        protected PurchaseContext CurrentPurchaseContext { get; private set; }
-        protected PurchasedProduct CurrentPurchasedProduct { get; set; }
-        protected RestoreContext CurrentRestoreContext { get; private set; }
-        protected ResumeContext CurrentResumeContext { get; private set; }
-        protected bool Disposed { get; set; }
 
         // RVA: 0x176CF28
         protected AbstractBilling(ILogger logger, PrePurchaseRequestDelegate defaultPrePurchaseRequest, PurchasedRequestDelegate defaultPurchasedRequest, SuccessPurchaseDelegate defaultSuccessPurchase, FailurePurchaseDelegate defaultFailurePurchase, RefreshReceiptDelegate defaultRefreshReceipt)
@@ -120,7 +120,8 @@ namespace Jackpot.Billing
                             {
                                 context.Id
                             });
-                            context.QueryRequest(QueryProductsCore, HandleFailureQuery);
+                            // RVA: 0x176F0D4
+                            context.QueryRequest(QueryProductsCore, message => HandleFailureQuery(message));
                         }
                         else if (context.QueryItemsRequest != null)
                         {
@@ -128,7 +129,8 @@ namespace Jackpot.Billing
                             {
                                 context.Id
                             });
-                            context.QueryItemsRequest(QueryProductsCore, HandleFailureQuery);
+                            // RVA: 0x176F0D8
+                            context.QueryItemsRequest(QueryProductsCore, message => HandleFailureQuery(message));
                         }
                         else
                         {
@@ -204,7 +206,8 @@ namespace Jackpot.Billing
                                 context.Id,
                                 context.Product.Id
                             });
-                            context.PrePurchaseRequest(prePurchaseProduct, PurchaseCore, HandleFailurePurchase);
+                            // RVA: 0x176F0DC
+                            context.PrePurchaseRequest(prePurchaseProduct, PurchaseCore, error => HandleFailurePurchase(error));
                         }
                         else if (defaultPrePurchaseRequest != null)
                         {
@@ -213,7 +216,8 @@ namespace Jackpot.Billing
                                 context.Id,
                                 context.Product.Id
                             });
-                            defaultPrePurchaseRequest(prePurchaseProduct, PurchaseCore, HandleFailurePurchase);
+                            // RVA: 0x176F0E0
+                            defaultPrePurchaseRequest(prePurchaseProduct, PurchaseCore, error => HandleFailurePurchase(error));
                         }
                         else
                         {
@@ -366,7 +370,8 @@ namespace Jackpot.Billing
                         CurrentRestoreContext = null;
                         if (currentRestoreContext != null && currentRestoreContext.SuccessRestore != null)
                         {
-                            currentRestoreContext.SuccessRestore(products, FinishRestoredProducts);
+                            // RVA: 0x176F0E4
+                            currentRestoreContext.SuccessRestore(products, restoredProducts => FinishRestoredProducts(restoredProducts));
                             return;
                         }
 
@@ -418,39 +423,5 @@ namespace Jackpot.Billing
                         Logger.Warn("FailureResumeDelegate was not set. Error:", new object[] { error });
         }
 
-        // RVA: 0x176F0D4
-        // dump: <Execute>b__39_0
-        private void Execute_b__39_0(QueryError message)
-        {
-                        HandleFailureQuery(message);
-        }
-
-        // RVA: 0x176F0D8
-        // dump: <Execute>b__39_1
-        private void Execute_b__39_1(QueryError message)
-        {
-                        HandleFailureQuery(message);
-        }
-
-        // RVA: 0x176F0DC
-        // dump: <Execute>b__42_0
-        private void Execute_b__42_0(PurchaseError purchaseError)
-        {
-                        HandleFailurePurchase(purchaseError);
-        }
-
-        // RVA: 0x176F0E0
-        // dump: <Execute>b__42_1
-        private void Execute_b__42_1(PurchaseError purchaseError)
-        {
-                        HandleFailurePurchase(purchaseError);
-        }
-
-        // RVA: 0x176F0E4
-        // dump: <HandleSuccessRestore>b__64_0
-        private void HandleSuccessRestore_b__64_0(List<PurchasedProduct> restoredProducts)
-        {
-                        FinishRestoredProducts(restoredProducts);
-        }
     }
 }

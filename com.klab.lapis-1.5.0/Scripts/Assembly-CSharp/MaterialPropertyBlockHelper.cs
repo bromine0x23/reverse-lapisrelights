@@ -29,7 +29,7 @@ public static class MaterialPropertyBlockHelper
     }
 
     // RVA: 0x1F85B44
-    public static MaterialPropertyBlock GetPropertyBlock(Renderer renderer)
+    public static MaterialPropertyBlock GetPropertyBlock(this Renderer renderer)
     {
         MaterialPropertyBlock block;
         if (RenderBlocks.TryGetValue(renderer, out block))
@@ -44,7 +44,7 @@ public static class MaterialPropertyBlockHelper
     }
 
     // RVA: 0x1F88500
-    public static MaterialPropertyBlock GetPropertyBlock(Renderer renderer, int matIndex)
+    public static MaterialPropertyBlock GetPropertyBlock(this Renderer renderer, int matIndex)
     {
         Dictionary<int, MaterialPropertyBlock> blocks;
         if (!MatBlocks.TryGetValue(renderer, out blocks))

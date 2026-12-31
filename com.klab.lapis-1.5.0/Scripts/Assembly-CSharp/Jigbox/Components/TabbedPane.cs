@@ -9,13 +9,13 @@ namespace Jigbox.Components
     {
         [UnityEngine.SerializeField] protected ToggleGroup tabs;              // 0x18
         [UnityEngine.SerializeField] protected MonoBehaviour contents;        // 0x20
+        // RVA: 0x1913838 / 0x1913840
+        public Action<TabbedPane, BasicToggle, int> TabChangedCallback { get; set; }
         [UnityEngine.SerializeField] protected CanvasGroup lockCanvasGroup;   // 0x30
 
         // RVA: 0x1913830
         public ToggleGroup Tabs => tabs;
 
-        // RVA: 0x1913838 / 0x1913840
-        public Action<TabbedPane, BasicToggle, int> TabChangedCallback { get; set; }
 
         // RVA: 0x1913848
         public CanvasGroup LockCanvasGroup => lockCanvasGroup;

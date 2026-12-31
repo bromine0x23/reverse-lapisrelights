@@ -23,7 +23,29 @@ namespace Jackpot
         private static readonly object lifecycleLock;
         private static bool isAlive;
         private IMemory memory;
-        public static ApplicationCache Instance { get { return instance; } }
+        // RVA: 0x1764D7C
+        public static ApplicationCache Instance
+        {
+            get
+            {
+                lock (lifecycleLock)
+                {
+                    if (!isAlive)
+                    {
+                        // RVA: 0x176CD44
+                        MainThreadDispatcher.SendAndWait(() =>
+                        {
+                            if (isAlive) return;
+                            instance = new GameObject("ApplicationCache").AddComponent<ApplicationCache>();
+                            DontDestroyOnLoad(instance.gameObject);
+                            instance.memory = new ConcurrentMemory();
+                            isAlive = true;
+                        });
+                    }
+                    return instance;
+                }
+            }
+        }
         public static bool IsAlive { get { return isAlive; } }
 
         // RVA: 0x176C868

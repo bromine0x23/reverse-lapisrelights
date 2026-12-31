@@ -32,7 +32,7 @@ internal partial class AkSoundEnginePINVOKE
     [DllImport("AkSoundEngine")] public static extern uint CSharp_AkAcousticSurface_textureID_get(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkAcousticSurface_occlusion_set(IntPtr jarg1, float jarg2);
     [DllImport("AkSoundEngine")] public static extern float CSharp_AkAcousticSurface_occlusion_get(IntPtr jarg1);
-    [DllImport("AkSoundEngine")] public static extern void CSharp_AkAcousticSurface_strName_set(IntPtr jarg1, string jarg2);
+    [DllImport("AkSoundEngine")] public static extern void CSharp_AkAcousticSurface_strName_set(IntPtr jarg1, [MarshalAs(UnmanagedType.LPStr)] string jarg2);
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_AkAcousticSurface_strName_get(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkAcousticSurface_Clear(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkAcousticSurface_DeleteName(IntPtr jarg1);

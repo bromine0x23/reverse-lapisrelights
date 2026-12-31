@@ -1,9 +1,5 @@
 // GooglePlayGames、Com.Google 和 Google.Developers：编译器生成成员的 ARM64 地址。
 // [推断] 三个目录采用官方 0.9.57 cddb95f 的 Android 实现，GameInfo 按游戏修订；未逐指令核对全部方法。
-namespace GooglePlayGames
-{
-    internal static class CompilerGeneratedRvas
-    {
         // RVA: 0x17FDF4C  GooglePlayGames.ReportProgress..ctor`0(None:object,None:nint)
         // RVA: 0x17FE158  GooglePlayGames.ReportProgress.Invoke`0(None:string,None:double,None:global::System.Action<bool>)
         // RVA: 0x18053C8  GooglePlayGames.ReportProgress.BeginInvoke`0(None:string,None:double,None:global::System.Action<bool>,None:global::System.AsyncCallback,None:object)
@@ -686,5 +682,3 @@ namespace GooglePlayGames
         // RVA: 0x17FDCF4  GooglePlayGames.OurUtils.PlayGamesHelperObject+<>c__DisplayClass10_0.<RunCoroutine>b__0`0()
         // RVA: 0x17FCF44  GooglePlayGames.OurUtils.PlayGamesHelperObject..ctor`0()
         // RVA: 0x17FDBFC  GooglePlayGames.OurUtils.PlayGamesHelperObject..cctor`0()
-    }
-}

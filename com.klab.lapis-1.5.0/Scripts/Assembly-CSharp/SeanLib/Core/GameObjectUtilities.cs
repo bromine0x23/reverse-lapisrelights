@@ -17,7 +17,7 @@ namespace SeanLib.Core
     public static class GameObjectUtilities
     {
         // RVA: 0x194EF54
-        public static Bounds GetBoundsWithChildren(GameObject obj)
+        public static Bounds GetBoundsWithChildren(this GameObject obj)
         {
             Renderer[] componentsInChildren = obj.GetComponentsInChildren<Renderer>();
             if (componentsInChildren.Length == 0)
@@ -40,13 +40,13 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x194F418
-        public static bool IsActive(GameObject obj)
+        public static bool IsActive(this GameObject obj)
         {
             return obj && obj.activeInHierarchy;
         }
 
         // RVA: 0x194F4A8
-        public static GameObject Parent(GameObject obj)
+        public static GameObject Parent(this GameObject obj)
         {
             if (obj == null)
             {
@@ -63,7 +63,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x194F5A0
-        public static void ClearChildrenImmediate(GameObject parent)
+        public static void ClearChildrenImmediate(this GameObject parent)
         {
             List<GameObject> list = new List<GameObject>();
 
@@ -79,7 +79,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x194F95C
-        public static void ClearChildren(GameObject parent)
+        public static void ClearChildren(this GameObject parent)
         {
             List<GameObject> list = new List<GameObject>();
 
@@ -95,7 +95,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x194FD18
-        public static GameObject AddEmptyGameObject(GameObject parent)
+        public static GameObject AddEmptyGameObject(this GameObject parent)
         {
             GameObject gameObject = new GameObject();
             gameObject.transform.SetParent(parent.transform);
@@ -106,7 +106,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x194FE7C
-        public static GameObject AddInstantiate(GameObject parent, GameObject src)
+        public static GameObject AddInstantiate(this GameObject parent, GameObject src)
         {
             return AddInstantiate(
                 parent,
@@ -118,7 +118,7 @@ namespace SeanLib.Core
 
         // RVA: 0x194FF88
         public static GameObject AddInstantiate(
-            GameObject parent,
+            this GameObject parent,
             GameObject src,
             Vector3 position,
             Vector3 scale,
@@ -140,7 +140,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x1950100
-        public static void SetLayerWidthChildren(GameObject parent, int layer)
+        public static void SetLayerWidthChildren(this GameObject parent, int layer)
         {
             foreach (Transform item in parent.GetComponentsInChildren<Transform>())
             {
@@ -149,7 +149,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x19501C8
-        public static List<GameObject> GetChildren(GameObject parent)
+        public static List<GameObject> GetChildren(this GameObject parent)
         {
             List<GameObject> list = new List<GameObject>();
 
@@ -162,7 +162,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x195046C
-        public static GameObject GetChildByName(GameObject parent, string name)
+        public static GameObject GetChildByName(this GameObject parent, string name)
         {
             foreach (Transform child in parent.transform)
             {
@@ -176,7 +176,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x1950760
-        public static GameObject GetParentByName(GameObject child, string name)
+        public static GameObject GetParentByName(this GameObject child, string name)
         {
             while (child.name != name)
             {
@@ -193,7 +193,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x1950870
-        public static bool IsChildBy(GameObject child, GameObject parent)
+        public static bool IsChildBy(this GameObject child, GameObject parent)
         {
             foreach (Transform item in parent.GetComponentsInChildren<Transform>())
             {
@@ -207,7 +207,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x1950978
-        public static Transform GetChildByNameRecursion(Transform parent, string name)
+        public static Transform GetChildByNameRecursion(this Transform parent, string name)
         {
             Transform transform = parent.transform.Find(name);
             if (transform != null)
@@ -228,7 +228,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x1950AC4
-        public static void ForEach(Transform root, Action<Transform> childAction)
+        public static void ForEach(this Transform root, Action<Transform> childAction)
         {
             foreach (Transform child in root)
             {
@@ -237,7 +237,7 @@ namespace SeanLib.Core
         }
 
         // RVA: 0x1950D2C
-        public static void SetLayerToCameraCullingMask(GameObject obj, Camera camera)
+        public static void SetLayerToCameraCullingMask(this GameObject obj, Camera camera)
         {
             int cullingMask = camera.cullingMask;
             if (cullingMask == 0)

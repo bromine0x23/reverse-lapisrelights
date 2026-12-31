@@ -29,32 +29,31 @@ public class AkCallbackSerializer : IDisposable
     // RVA: 0x1FCCDE0
     internal virtual void setCPtr(IntPtr cPtr)
     {
+        Dispose();
         swigCPtr = cPtr;
     }
 
     // RVA: 0x1FCCE14
     ~AkCallbackSerializer()
     {
-        Dispose(false);
+        Dispose();
     }
 
     // RVA: 0x1FCCE84
     public virtual void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected virtual void Dispose(bool disposing)
-    {
-        if (swigCPtr != IntPtr.Zero)
+        lock (this)
         {
-            if (swigCMemOwn)
+            if (swigCPtr != IntPtr.Zero)
             {
-                swigCMemOwn = false;
-                AkSoundEnginePINVOKE.CSharp_delete_AkCallbackSerializer(swigCPtr);
+                if (swigCMemOwn)
+                {
+                    swigCMemOwn = false;
+                    AkSoundEnginePINVOKE.CSharp_delete_AkCallbackSerializer(swigCPtr);
+                }
+                swigCPtr = IntPtr.Zero;
             }
-            swigCPtr = IntPtr.Zero;
+            GC.SuppressFinalize(this);
         }
     }
 

@@ -21,13 +21,13 @@ namespace Jackpot
         }
 
         private static readonly Func<T, T, bool> DefaultChangesPolicy;
+        public BindableRules Rule { get; private set; }
+        public bool OldValueEnabled { get; private set; }
         private List<T> items;
         private EventDispatcher<ListChangedEventArgs<T>> dispatcher;
         private Func<T, T, bool> changesPolicy;
         private EditType editType;
 
-        public BindableRules Rule { get; private set; }
-        public bool OldValueEnabled { get; private set; }
         public int Count { get { return items.Count; } }
         public T this[int index]
         {
@@ -333,7 +333,7 @@ namespace Jackpot
             }
         }
 
-        public void Add(T item, T[] moreItems)
+        public void Add(T item, params T[] moreItems)
         {
             ValidateNullAndNullsAreIllegal(item);
             ValidateCallStackChanging();
@@ -382,7 +382,7 @@ namespace Jackpot
             }
         }
 
-        public void AddUnique(T item, T[] moreItems)
+        public void AddUnique(T item, params T[] moreItems)
         {
             if (!items.Contains(item))
             {
@@ -451,7 +451,7 @@ namespace Jackpot
             }
         }
 
-        public void InsertUnique(int index, T item, T[] moreItems)
+        public void InsertUnique(int index, T item, params T[] moreItems)
         {
             if (!items.Contains(item))
             {

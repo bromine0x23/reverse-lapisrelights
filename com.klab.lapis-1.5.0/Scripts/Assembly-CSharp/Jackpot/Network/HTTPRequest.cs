@@ -49,10 +49,44 @@ namespace Jackpot.Network
         private IMemory attributes;
         private byte[] rawBody;
 
-        public float Timeout { get => timeout; set => timeout = value; }
-        public int RetryCount { get => retryCount; set => retryCount = value; }
-        public float ProgressInterval { get => progressInterval; set => progressInterval = value; }
-        public int BundleVersion { get => bundleVersion; set => bundleVersion = value; }
+        public float Timeout
+        {
+            get => timeout;
+            // RVA: 0x1E94498
+            set
+            {
+                if (value > Config.MaxTimeout) value = Config.MaxTimeout;
+                if (value < 0f) value = Config.Timeout;
+                timeout = value;
+            }
+        }
+        public int RetryCount
+        {
+            get => retryCount;
+            // RVA: 0x1E94624
+            set
+            {
+                if (value > Config.MaxRetryCount) value = Config.MaxRetryCount;
+                if (value < 0) value = Config.RetryCount;
+                retryCount = value;
+            }
+        }
+        public float ProgressInterval
+        {
+            get => progressInterval;
+            // RVA: 0x1E947A4 — 负值分支先写零，随后仍写入原值。
+            set
+            {
+                if (value < 0f) progressInterval = 0f;
+                progressInterval = value;
+            }
+        }
+        public int BundleVersion
+        {
+            get => bundleVersion;
+            // RVA: 0x1E947C0
+            set => bundleVersion = value < 0 ? Config.BundleVersion : value;
+        }
 
         // RVA: 0x1E90ED0
         public HTTPRequest(string url, HTTPMethod method = HTTPMethod.Get, HTTPRequestType type = 0)
@@ -145,7 +179,7 @@ namespace Jackpot.Network
         }
 
         // RVA: 0x1E94DA4
-        public void AddBody(string name, string value, string[] moreValues)
+        public void AddBody(string name, string value, params string[] moreValues)
         {
             AddBody(name, value);
             if (moreValues != null && moreValues.Length >= 1)

@@ -67,20 +67,20 @@ public partial class FingerGestures : MonoBehaviour
         private int index;                                    // 0x10
         private FingerPhase phase;                            // 0x14
         private FingerPhase prevPhase;                        // 0x18
-        private Vector2 pos;                                  // 0x1C
-        private Vector2 startPos;                             // 0x24
-        private Vector2 prevPos;                              // 0x2C
-        private Vector2 deltaPos;                             // 0x34
+        private Vector2 pos = Vector2.zero;                   // 0x1C
+        private Vector2 startPos = Vector2.zero;              // 0x24
+        private Vector2 prevPos = Vector2.zero;               // 0x2C
+        private Vector2 deltaPos = Vector2.zero;              // 0x34
         private float startTime;                              // 0x3C
         private float lastMoveTime;                           // 0x40
         private float distFromStart;                          // 0x44
         private bool moved;                                   // 0x48
-        private bool filteredOut;                             // 0x49
+        private bool filteredOut = true;                      // 0x49
         private Collider collider;                            // 0x50
         private Collider prevCollider;                        // 0x58
         private float elapsedTimeStationary;                  // 0x60
-        private List<GestureRecognizer> gestureRecognizers;   // 0x68
-        private Dictionary<string, object> extendedProperties; // 0x70
+        private List<GestureRecognizer> gestureRecognizers = new List<GestureRecognizer>(); // 0x68
+        private Dictionary<string, object> extendedProperties = new Dictionary<string, object>(); // 0x70
 
         // RVA: 0x1A31DA8
         public int Index => index;
@@ -126,13 +126,6 @@ public partial class FingerGestures : MonoBehaviour
         // RVA: 0x1A30BC8
         public Finger(int index)
         {
-            pos = Vector2.zero;
-            startPos = Vector2.zero;
-            prevPos = Vector2.zero;
-            deltaPos = Vector2.zero;
-            filteredOut = true;
-            gestureRecognizers = new List<GestureRecognizer>();
-            extendedProperties = new Dictionary<string, object>();
             this.index = index;
         }
 
@@ -150,9 +143,7 @@ public partial class FingerGestures : MonoBehaviour
             // phase==None 且按下时先走全局过滤（0x1A30D54）
             if (phase == FingerPhase.None && newDownState)
             {
-                FingerGestures owner = instance;
-                if (owner != null && owner.globalTouchFilterFunc != null
-                    && !owner.globalTouchFilterFunc(index, newPos))
+                if (!instance.ShouldProcessTouch(index, newPos))
                 {
                     filteredOut = true;
                     prevPhase = phase;
@@ -200,7 +191,7 @@ public partial class FingerGestures : MonoBehaviour
                 return;
             }
 
-            if (phase == FingerPhase.Moving && Time.time - lastMoveTime <= 0.05f)
+            if (phase == FingerPhase.Moving && !(Time.time - lastMoveTime > 0.05f))
             {
                 // 0x1A30FA0：静止判定窗口内保持 Moving
                 moved = true;
@@ -245,7 +236,7 @@ public partial class FingerGestures : MonoBehaviour
         // RVA: 0x1A31F00
         public IEnumerator<Finger> GetEnumerator() => list.GetEnumerator();
         // RVA: 0x1A31F8C
-        IEnumerator IEnumerable.GetEnumerator() => list.GetEnumerator();
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
         // RVA: 0x1A2C578
         public void Add(Finger touch) => list.Add(touch);
@@ -308,11 +299,15 @@ public partial class FingerGestures : MonoBehaviour
         // RVA: 0x1A32598
         public bool MovingInSameDirection(float tolerance)
         {
-            if (list.Count < 2) return true;
-            Vector2 dir = list[0].DeltaPosition.normalized;
-            for (int i = 1; i < list.Count; i++)
+            if (Count < 2) return true;
+            float minDot = Mathf.Max(0.1f, 1f - tolerance);
+            Vector2 dir = this[0].Position - this[0].StartPosition;
+            dir.Normalize();
+            for (int i = 1; i < Count; i++)
             {
-                if (Vector2.Dot(dir, list[i].DeltaPosition.normalized) < tolerance) return false;
+                Vector2 other = this[i].Position - this[i].StartPosition;
+                other.Normalize();
+                if (Vector2.Dot(dir, other) < minDot) return false;
             }
             return true;
         }
@@ -339,8 +334,8 @@ public partial class FingerGestures : MonoBehaviour
     }
 
     public static readonly RuntimePlatform[] TouchScreenPlatforms;   // 0x0
-    public bool makePersistent;                                       // 0x18
-    public bool detectUnityRemote;                                    // 0x19
+    public bool makePersistent = true;                                // 0x18
+    public bool detectUnityRemote = true;                             // 0x19
     public FGInputProvider mouseInputProviderPrefab;                  // 0x20
     public FGInputProvider touchInputProviderPrefab;                  // 0x28
     private FingerClusterManager fingerClusterManager;                // 0x30
@@ -503,16 +498,18 @@ public partial class FingerGestures : MonoBehaviour
     // RVA: 0x1A315A4
     public static SwipeDirection GetSwipeDirection(Vector2 dir, float tolerance)
     {
+        const float halfSectorSize = 22.5f;
+        tolerance = Mathf.Max(Mathf.Clamp01(tolerance) * halfSectorSize, 0.0001f);
         float angle = NormalizeAngle360(Mathf.Atan2(dir.y, dir.x) * 57.29578f);
-        float halfSectorSize = 360f / 8f * 0.5f;
-        tolerance = Mathf.Max(0f, Mathf.Clamp01(tolerance) * halfSectorSize);
+        if (angle >= 337.5f) angle -= 360f;
 
         for (int i = 0; i < 8; i++)
         {
             float sectorCenter = i * (halfSectorSize * 2f);
-            if (angle <= sectorCenter + halfSectorSize
-                && Mathf.Abs(Mathf.DeltaAngle(angle, sectorCenter)) <= tolerance)
+            if (angle <= sectorCenter + halfSectorSize)
             {
+                if (angle < sectorCenter - tolerance || angle > sectorCenter + tolerance)
+                    return SwipeDirection.None;
                 return AngleToDirectionMap[i];
             }
         }
@@ -531,7 +528,7 @@ public partial class FingerGestures : MonoBehaviour
         InitInputProvider();
 
         fingerClusterManager = GetComponent<FingerClusterManager>();
-        if (fingerClusterManager == null)
+        if (!fingerClusterManager)
             fingerClusterManager = gameObject.AddComponent<FingerClusterManager>();
     }
 
@@ -550,11 +547,11 @@ public partial class FingerGestures : MonoBehaviour
     // RVA: 0x1A2FEB0
     public void InstallInputProvider(FGInputProvider inputProviderPrefab)
     {
-        if (inputProviderPrefab != null)
+        if (inputProviderPrefab)
         {
             Debug.Log("FingerGestures: using " + inputProviderPrefab.name);
 
-            if (inputProvider != null) Destroy(inputProvider.gameObject);
+            if (inputProvider) Destroy(inputProvider.gameObject);
 
             inputProvider = Instantiate(inputProviderPrefab);
             inputProvider.name = inputProviderPrefab.name;
@@ -590,7 +587,7 @@ public partial class FingerGestures : MonoBehaviour
     private void Awake() { CheckInit(); }
 
     // RVA: 0x1A308C0
-    private void Start() { CheckInit(); }
+    private void Start() { }
 
     // RVA: 0x1A308C4
     private void OnEnable() { CheckInit(); }
@@ -598,30 +595,24 @@ public partial class FingerGestures : MonoBehaviour
     // RVA: 0x1A308C8
     private void Update()
     {
-        if (inputProvider == null) return;
+        if (!inputProvider) return;
 
-        bool blocked = false;
         if (EventSystem.current != null)
         {
             if (Input.GetMouseButton(0) && EventSystem.current.IsPointerOverGameObject())
-                blocked = true;
+                return;
 
-            if (!blocked)
+            if (Input.touchCount > 0)
             {
-                int touchCount = Input.touchCount;
-                for (int i = 0; i < touchCount; i++)
+                for (int i = 0; i < Input.touchCount; i++)
                 {
-                    Touch touch = Input.GetTouch(i);
-                    if (EventSystem.current.IsPointerOverGameObject(touch.fingerId))
-                    {
-                        blocked = true;
-                        break;
-                    }
+                    if (EventSystem.current.IsPointerOverGameObject(Input.GetTouch(i).fingerId))
+                        return;
                 }
             }
         }
 
-        if (!blocked) UpdateFingers();
+        UpdateFingers();
     }
 
     // RVA: 0x1A30148
@@ -644,8 +635,8 @@ public partial class FingerGestures : MonoBehaviour
         for (int i = 0; i < fingers.Length; i++)
         {
             Finger finger = fingers[i];
-            bool newDownState;
-            Vector2 newPos;
+            Vector2 newPos = Vector2.zero;
+            bool newDownState = false;
             inputProvider.GetInputState(finger.Index, out newDownState, out newPos);
             finger.Update(newDownState, newPos);
 
@@ -664,23 +655,20 @@ public partial class FingerGestures : MonoBehaviour
     // RVA: 0x1A313F0
     private void InitNodes()
     {
+        int count = fingers.Length;
         if (fingerNodes != null)
         {
-            for (int i = 0; i < fingerNodes.Length; i++)
-                Destroy(fingerNodes[i].gameObject);
+            foreach (Transform node in fingerNodes)
+                Destroy(node.gameObject);
         }
 
-        fingerNodes = new Transform[fingers.Length];
+        fingerNodes = new Transform[count];
         for (int i = 0; i < fingerNodes.Length; i++)
             fingerNodes[i] = CreateNode("Finger" + i, transform);
     }
 
     // RVA: 0x1A31C64
-    public FingerGestures() : base()
-    {
-        makePersistent = true;
-        detectUnityRemote = true;
-    }
+    public FingerGestures() : base() { }
 
     // RVA: 0x1A31C74
     static FingerGestures()
@@ -693,6 +681,8 @@ public partial class FingerGestures : MonoBehaviour
             RuntimePlatform.BlackBerryPlayer,
             RuntimePlatform.WP8Player,
         };
+
+        gestureRecognizers = new List<GestureRecognizer>();
 
         // 元数据 FieldRVA：0x5611DC（8 × int）
         AngleToDirectionMap = new SwipeDirection[]
@@ -707,7 +697,6 @@ public partial class FingerGestures : MonoBehaviour
             SwipeDirection.LowerRightDiagonal,
         };
 
-        gestureRecognizers = new List<GestureRecognizer>();
         screenDPI = 0f;
     }
 }

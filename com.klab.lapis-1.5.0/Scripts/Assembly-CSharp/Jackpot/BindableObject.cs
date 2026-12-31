@@ -12,6 +12,7 @@ namespace Jackpot
     public class BindableObject<T>
     {
         private static readonly Func<T, T, bool> DefaultChangesPolicy;
+        public BindableRules Rule { get; set; }
         private T value;
         private EventDispatcher<PropertyChangedEventArgs<T>> dispatcher;
         private Func<T, T, bool> changesPolicy;
@@ -37,7 +38,6 @@ namespace Jackpot
                 dispatcher.Dispatch(this, PropertyChangedEventArgs<T>.Update(oldValue, value));
             }
         }
-        public BindableRules Rule { get; set; }
 
         public BindableObject()
             : this(default(T))

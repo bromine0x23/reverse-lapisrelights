@@ -334,7 +334,7 @@ namespace Oz.ActorModule
                     bone.lowRotationLimit = param.lowRotationLimit;
                     bone.highRotationLimit = param.highRotationLimit;
                     bone.enableRotationLimit = param.enableRotationLimit;
-                    bone.BoneLevel = param.BoneLevel;
+                    bone.BoneLevel = param.boneLevel;
 
                     if (param.colliderIDs != null && param.colliderIDs.Length != 0)
                     {

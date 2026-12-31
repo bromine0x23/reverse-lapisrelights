@@ -23,6 +23,8 @@ namespace Jigbox.TextView.ParserV2
         public BeginTagToken(string tag)
             : base(tag)
         {
+            ChildrenCount = 0;
+            AttributeCount = 0;
         }
 
         // RVA: 0x167EC50

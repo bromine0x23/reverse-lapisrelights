@@ -850,7 +850,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x19178BC
-        protected virtual void RequireProcessByUpdateProperty(WorkflowProcess[] processes)
+        protected virtual void RequireProcessByUpdateProperty(params WorkflowProcess[] processes)
         {
             for (int i = 0; i < processes.Length; i++)
             {

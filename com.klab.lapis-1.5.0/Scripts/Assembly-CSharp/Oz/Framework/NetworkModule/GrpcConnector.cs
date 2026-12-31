@@ -65,6 +65,7 @@ namespace Oz.Framework.NetworkModule
         private CancellationTokenSource ctsRecieve;
         private string m_lang;
         private string m_version;
+        public string LuaVersion { get; set; }
         private string m_platform;
         private long m_playerId;
         private long cachedPlayerId;
@@ -88,7 +89,6 @@ namespace Oz.Framework.NetworkModule
                 return service_slug_value;
             }
         }
-        public string LuaVersion { get; set; }
         public bool IsLogin
         {
             // RVA: 0x2ED9458

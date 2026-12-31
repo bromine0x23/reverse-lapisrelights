@@ -20,7 +20,7 @@ namespace Jigbox.Components
         // RVA: 0x22B2F10
         protected override void StopTransition()
         {
-            if (scaleTween != null) scaleTween.Kill();
+            scaleTween.Complete();
         }
 
         // RVA: 0x22B2F34
@@ -51,8 +51,8 @@ namespace Jigbox.Components
         // RVA: 0x22B317C
         protected virtual void Awake()
         {
-            scaleTween = new TweenVector3();
-            scaleTween.OnUpdate(OnUpdateTween);
+            // RVA: 0x22B32E8
+            scaleTween.OnUpdate(tween => transform.localScale = tween.Value);
             scaleTween.Begin = transform.localScale;
             scaleTween.Final = transform.localScale;
         }
@@ -63,7 +63,5 @@ namespace Jigbox.Components
             scaleTween = new TweenVector3();
         }
 
-        // RVA: 0x22B32E8
-        private void OnUpdateTween(ITween<Vector3> tween) => transform.localScale = tween.Value;
     }
 }

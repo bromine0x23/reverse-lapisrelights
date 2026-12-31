@@ -10,19 +10,17 @@ namespace TwitterKit.Unity
 {
     public class AuthToken
     {
-        private string authTokenValue; // 0x10
-        private string authTokenSecret; // 0x18
 
         // RVA: 0x19C72A8 / 0x19C72B0
-        public string token { get => authTokenValue; private set => authTokenValue = value; }
+        public string token { get; private set; }
         // RVA: 0x19C72B8 / 0x19C72C0
-        public string secret { get => authTokenSecret; private set => authTokenSecret = value; }
+        public string secret { get; private set; }
 
         // RVA: 0x19C72C8
         internal AuthToken(string token, string secret)
         {
-            authTokenValue = token;
-            authTokenSecret = secret;
+            this.token = token;
+            this.secret = secret;
         }
 
         // RVA: 0x19C7300
@@ -30,8 +28,8 @@ namespace TwitterKit.Unity
         {
             return new Dictionary<string, object>
             {
-                ["token"] = authTokenValue,
-                ["secret"] = authTokenSecret,
+                { "token", token },
+                { "secret", secret },
             };
         }
     }

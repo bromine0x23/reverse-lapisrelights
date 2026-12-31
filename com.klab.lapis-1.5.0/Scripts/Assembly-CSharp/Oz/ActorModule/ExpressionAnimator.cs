@@ -85,7 +85,6 @@ namespace Oz.ActorModule
                 }
                 return m_LipSyncVoice;
             }
-            private set { m_LipSyncVoice = value; }
         }
 
         private MaterialPropertyBlock m_MaterialPropertyBlock;
@@ -99,7 +98,6 @@ namespace Oz.ActorModule
                 }
                 return m_MaterialPropertyBlock;
             }
-            private set { m_MaterialPropertyBlock = value; }
         }
 
         // RVA: 0x16B0F04
@@ -126,7 +124,7 @@ namespace Oz.ActorModule
 
             if (m_FaceSMR != null)
             {
-                LipSyncVoice = new LipSync(m_FaceSMR);
+                m_LipSyncVoice = new LipSync(m_FaceSMR);
             }
         }
 
@@ -153,7 +151,7 @@ namespace Oz.ActorModule
                 m_FaceSMR = face.GetComponent<SkinnedMeshRenderer>();
                 if (m_FaceSMR != null)
                 {
-                    LipSyncVoice = new LipSync(m_FaceSMR);
+                    m_LipSyncVoice = new LipSync(m_FaceSMR);
                 }
             }
         }

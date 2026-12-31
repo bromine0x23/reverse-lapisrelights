@@ -203,7 +203,7 @@ namespace Jigbox.TextView
             public void Initialize(
                 WorkflowProcessInfo higher,
                 WorkflowProcessInfo lower,
-                WorkflowProcess[] higherProcesses)
+                params WorkflowProcess[] higherProcesses)
             {
                 base.Initialize(higher, lower);
 
@@ -238,7 +238,7 @@ namespace Jigbox.TextView
             public void Initialize(
                 WorkflowProcessInfo higher,
                 WorkflowProcessInfo lower,
-                WorkflowProcess[] lowerProcesses)
+                params WorkflowProcess[] lowerProcesses)
             {
                 base.Initialize(higher, lower);
 

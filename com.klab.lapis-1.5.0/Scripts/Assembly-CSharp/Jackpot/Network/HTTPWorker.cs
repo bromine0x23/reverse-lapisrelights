@@ -23,13 +23,13 @@ namespace Jackpot.Network
         }
 
         private static readonly ILogger logger;
+        public HTTPRequest Request { get; protected set; }
         private int retryCount;
         private float lastProgressNotifiedTime;
         private bool isOrderdDisconnect;
         private HTTPWorker.ConnectionState connectionState;
         private Case<int, HTTPClient>.IMatcher routeResponseStatus;
 
-        public HTTPRequest Request { get; protected set; }
 
         public bool IsConnected
         {

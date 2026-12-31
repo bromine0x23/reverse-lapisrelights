@@ -22,6 +22,7 @@ namespace Jackpot.Billing
     public class BillingService : MonoBehaviour
     {
         private static BillingService instance;
+        public bool IsInitialized { get; private set; }
         private ILogger logger;
         private AbstractBilling billing;
         private ContextQueue<QueryContext> queryQueue;
@@ -40,7 +41,6 @@ namespace Jackpot.Billing
                 return instance;
             }
         }
-        public bool IsInitialized { get; private set; }
 
         // RVA: 0x1776C44
         private void Awake()

@@ -72,16 +72,16 @@ namespace Jackpot
         private void HandleRequestPermissionGranted()
         {
                         RequestPermissionService.Dispose();
-                        defaultGrantedPermission?.Invoke();
+                        defaultGrantedPermission();
         }
 
         // RVA: 0x1EA0AB0
         private void HandleRequestPermissionDenied()
         {
-                        defaultDeniedPermission?.Invoke(delegate
-                        {
-                            RequestPermissionService.LaunchGrantFlow(defaultGrantedPermission, defaultNeedExplainPermission, defaultDeniedPermission, permission);
-                        }, deneidFinishAction);
+            // RVA: 0x1EA0EA8
+            defaultDeniedPermission(() => defaultNeedExplainPermission(
+                PermissionExplainType.AppFinish, NeedExplainAppFinishOkAction, NeedExplainCancelAction),
+                deneidFinishAction);
         }
 
         // RVA: 0x1EA0B64
@@ -90,13 +90,13 @@ namespace Jackpot
                         switch (kind)
                         {
                             case 1:
-                                defaultNeedExplainPermission?.Invoke(PermissionExplainType.Normal, NeedExplainNormalOkAction, NeedExplainCancelAction);
+                                defaultNeedExplainPermission(PermissionExplainType.Normal, NeedExplainNormalOkAction, NeedExplainCancelAction);
                                 break;
                             case 2:
-                                defaultNeedExplainPermission?.Invoke(PermissionExplainType.AppFinish, NeedExplainAppFinishOkAction, NeedExplainCancelAction);
+                                defaultNeedExplainPermission(PermissionExplainType.AppFinish, NeedExplainAppFinishOkAction, NeedExplainCancelAction);
                                 break;
                             case 3:
-                                defaultNeedExplainPermission?.Invoke(PermissionExplainType.OpenSettings, NeedExplainOpenSettingsOkAction, NeedExplainCancelAction);
+                                defaultNeedExplainPermission(PermissionExplainType.OpenSettings, NeedExplainOpenSettingsOkAction, NeedExplainCancelAction);
                                 break;
                         }
         }
@@ -131,11 +131,5 @@ namespace Jackpot
                         RequestPermissionService.Dispose();
         }
 
-        // RVA: 0x1EA0EA8
-        // dump: <HandleRequestPermissionDenied>b__10_0
-        private void HandleRequestPermissionDenied_b__10_0()
-        {
-                        defaultNeedExplainPermission?.Invoke(PermissionExplainType.AppFinish, NeedExplainAppFinishOkAction, NeedExplainCancelAction);
-        }
     }
 }

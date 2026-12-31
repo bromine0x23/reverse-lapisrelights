@@ -192,7 +192,7 @@ namespace Jigbox.TextView
             }
         }
 
-        public virtual TextModifierScope RubyScope
+        public TextModifierScope RubyScope
         {
             // RVA: 0x1686F94
             get

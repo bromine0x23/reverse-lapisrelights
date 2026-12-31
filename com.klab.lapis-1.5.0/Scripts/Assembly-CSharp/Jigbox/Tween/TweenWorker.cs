@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Jigbox.Tween
@@ -7,7 +8,6 @@ namespace Jigbox.Tween
     public class TweenWorker : MonoBehaviour
     {
         private static TweenWorker instance;
-        private static Action<IMovement, Exception> tweenUpdateExceptionCallback;
         private static bool iteratingOnUpdate;
 
         private readonly HashSet<IMovement> movements = new HashSet<IMovement>();            // 0x18
@@ -29,31 +29,29 @@ namespace Jigbox.Tween
         }
 
         // RVA: 0x1ECC1FC
-        public IEnumerable<IMovement> Movements => movements;
+        public IEnumerable<IMovement> Movements => movements.Union(movementsToBeAdded).Except(movementsToBeRemoved);
 
         // RVA: 0x1ECC260
-        public int Count => movements.Count;
+        public int Count => Movements.Count();
 
         // RVA: 0x1ECC2B4 / 0x1ECC304
         public static Action<IMovement, Exception> TweenUpdateExceptionCallback
         {
-            protected get => tweenUpdateExceptionCallback;
-            set => tweenUpdateExceptionCallback = value;
+            protected get;
+            set;
         }
 
         // RVA: 0x1ECC358
         public static void Add(IMovement movement)
         {
-            var worker = Instance;
-            if (iteratingOnUpdate) worker.movementsToBeAdded.Add(movement);
-            else worker.movements.Add(movement);
+            if (iteratingOnUpdate) Instance.movementsToBeAdded.Add(movement);
+            else Instance.movements.Add(movement);
         }
 
         // RVA: 0x1ECC3DC
         public static void RewindAll()
         {
-            if (instance == null) return;
-            foreach (var movement in instance.movements)
+            foreach (var movement in Instance.Movements)
             {
                 if (movement is ITween tween) tween.Rewind();
             }
@@ -62,29 +60,25 @@ namespace Jigbox.Tween
         // RVA: 0x1ECC6B8
         public static void PauseAll()
         {
-            if (instance == null) return;
-            foreach (var movement in instance.movements) movement.Pause();
+            foreach (var movement in Instance.Movements) movement.Pause();
         }
 
         // RVA: 0x1ECC98C
         public static void ResumeAll()
         {
-            if (instance == null) return;
-            foreach (var movement in instance.movements) movement.Resume();
+            foreach (var movement in Instance.Movements) movement.Resume();
         }
 
         // RVA: 0x1ECCC60
         public static void KillAll()
         {
-            if (instance == null) return;
-            foreach (var movement in instance.movements) movement.Kill();
+            foreach (var movement in Instance.Movements) movement.Kill();
         }
 
         // RVA: 0x1ECCF34
         public static void CompleteAll()
         {
-            if (instance == null) return;
-            foreach (var movement in instance.movements) movement.Complete();
+            foreach (var movement in Instance.Movements) movement.Complete();
         }
 
         // RVA: 0x1ECD208
@@ -122,17 +116,19 @@ namespace Jigbox.Tween
                 }
                 catch (Exception exception)
                 {
-                    tweenUpdateExceptionCallback?.Invoke(movement, exception);
+                    var callback = TweenUpdateExceptionCallback;
+                    if (callback == null) throw exception;
+                    callback(movement, exception);
                 }
             }
 
+            iteratingOnUpdate = false;
             foreach (var movement in movements)
                 if (movement.State == TweenState.Done) movementsToBeRemoved.Add(movement);
             foreach (var movement in movementsToBeRemoved) movements.Remove(movement);
             movementsToBeRemoved.Clear();
             foreach (var movement in movementsToBeAdded) movements.Add(movement);
             movementsToBeAdded.Clear();
-            iteratingOnUpdate = false;
         }
 
         // RVA: 0x1ECDA84

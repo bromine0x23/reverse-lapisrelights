@@ -28,7 +28,12 @@ namespace Jigbox.Components
         private bool hasFontRebuilt;                                               // 0x20
         private bool isOwnUpdating;                                                // 0x21
         private bool hasUnexpectedRender;                                          // 0x22
-        private bool alreadyBatched;                                               // 0x23
+        // RVA: 0x191D608 / 0x191D610
+        public bool AlreadyBatched
+        {
+            get;
+            private set;
+        }
         private Coroutine frameEndObserver;                                        // 0x28
         private readonly WaitForEndOfFrame cachedWaitForEndOfFrame;                // 0x30
 
@@ -48,12 +53,6 @@ namespace Jigbox.Components
             }
         }
 
-        // RVA: 0x191D608 / 0x191D610
-        public bool AlreadyBatched
-        {
-            get { return alreadyBatched; }
-            private set { alreadyBatched = value; }
-        }
 
         // RVA: 0x1914280
         public static void Register(TextView textView)

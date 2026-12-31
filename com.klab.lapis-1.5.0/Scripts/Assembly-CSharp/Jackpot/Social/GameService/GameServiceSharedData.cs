@@ -21,11 +21,11 @@ namespace Jackpot.Social.GameService
 {
     public class GameServiceSharedData
     {
-        private AbstractGameService gameService;
         public BindableDictionary<string, object> Dictionary { get; private set; }
         internal ISavedGameMetadata MetaData { get; set; }
         public string Description { get; set; }
         public string Name { get; set; }
+        private AbstractGameService gameService;
 
         // RVA: 0x16B5120
         private GameServiceSharedData(AbstractGameService gameService, string name)

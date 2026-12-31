@@ -7,7 +7,6 @@ namespace Jigbox.Tween
 
     namespace Easing
     {
-        internal static class EasingMath { internal const float PI = (float)System.Math.PI; }
         public static class Quadratic
         {
             private static Func<float, float> cachedEaseIn;
@@ -162,11 +161,11 @@ namespace Jigbox.Tween
                 }
             }
             // RVA: 0x168D23C
-            public static float EaseIn(float t) => 1f - Mathf.Cos(t * EasingMath.PI * 0.5f);
+            public static float EaseIn(float t) => 1f - Mathf.Cos(t * (float)Math.PI * 0.5f);
             // RVA: 0x168D2BC
-            public static float EaseOut(float t) => Mathf.Sin(t * EasingMath.PI * 0.5f);
+            public static float EaseOut(float t) => Mathf.Sin(t * (float)Math.PI * 0.5f);
             // RVA: 0x168D330
-            public static float EaseInOut(float t) => -(Mathf.Cos(EasingMath.PI * t) - 1f) * 0.5f;
+            public static float EaseInOut(float t) => -(Mathf.Cos((float)Math.PI * t) - 1f) * 0.5f;
             // RVA: 0x168D3B8
             static Sine()
             {
@@ -283,9 +282,9 @@ namespace Jigbox.Tween
                     amplitude = 1f;
                     s = period * 0.25f;
                 }
-                else s = period / (2f * EasingMath.PI) * Mathf.Asin(1f / amplitude);
+                else s = period / (2f * (float)Math.PI) * Mathf.Asin(1f / amplitude);
                 return -(amplitude * Mathf.Pow(2f, 10f * (t - 1f))
-                         * Mathf.Sin((t - 1f - s) * (2f * EasingMath.PI) / period));
+                         * Mathf.Sin((t - 1f - s) * (2f * (float)Math.PI) / period));
             }
             // RVA: 0x168C2E8
             public static float EaseOut(float t) => EaseOut(t, 1f, 0.3f);
@@ -301,9 +300,9 @@ namespace Jigbox.Tween
                     amplitude = 1f;
                     s = period * 0.25f;
                 }
-                else s = period / (2f * EasingMath.PI) * Mathf.Asin(1f / amplitude);
+                else s = period / (2f * (float)Math.PI) * Mathf.Asin(1f / amplitude);
                 return amplitude * Mathf.Pow(2f, -10f * t)
-                       * Mathf.Sin((t - s) * (2f * EasingMath.PI) / period) + 1f;
+                       * Mathf.Sin((t - s) * (2f * (float)Math.PI) / period) + 1f;
             }
             // RVA: 0x168C498
             public static float EaseInOut(float t) => EaseInOut(t, 1f, 0.3f);
@@ -319,13 +318,13 @@ namespace Jigbox.Tween
                     amplitude = 1f;
                     s = period * 0.25f;
                 }
-                else s = period / (2f * EasingMath.PI) * Mathf.Asin(1f / amplitude);
+                else s = period / (2f * (float)Math.PI) * Mathf.Asin(1f / amplitude);
                 t = t * 2f - 1f;
                 return t < 0f
                     ? -0.5f * amplitude * Mathf.Pow(2f, 10f * t)
-                      * Mathf.Sin((t - s) * (2f * EasingMath.PI) / period)
+                      * Mathf.Sin((t - s) * (2f * (float)Math.PI) / period)
                     : 0.5f * amplitude * Mathf.Pow(2f, -10f * t)
-                      * Mathf.Sin((t - s) * (2f * EasingMath.PI) / period) + 1f;
+                      * Mathf.Sin((t - s) * (2f * (float)Math.PI) / period) + 1f;
             }
             // RVA: 0x168C6B0
             static Elastic()

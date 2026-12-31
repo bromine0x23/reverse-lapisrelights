@@ -101,7 +101,7 @@ internal partial class AkSoundEnginePINVOKE
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_new_AkImageSourceSettings__SWIG_1(Vector3 jarg1, float jarg2, float jarg3);
     [DllImport("AkSoundEngine")] public static extern void CSharp_delete_AkImageSourceSettings(IntPtr jarg1);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkImageSourceSettings_SetOneTexture(IntPtr jarg1, uint jarg2);
-    [DllImport("AkSoundEngine")] public static extern void CSharp_AkImageSourceSettings_SetName(IntPtr jarg1, string jarg2);
+    [DllImport("AkSoundEngine")] public static extern void CSharp_AkImageSourceSettings_SetName(IntPtr jarg1, [MarshalAs(UnmanagedType.LPStr)] string jarg2);
     [DllImport("AkSoundEngine")] public static extern void CSharp_AkImageSourceSettings_params__set(IntPtr jarg1, IntPtr jarg2);
     [DllImport("AkSoundEngine")] public static extern IntPtr CSharp_AkImageSourceSettings_params__get(IntPtr jarg1);
 }

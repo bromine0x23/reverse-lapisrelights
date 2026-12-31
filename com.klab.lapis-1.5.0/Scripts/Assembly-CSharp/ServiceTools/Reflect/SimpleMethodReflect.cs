@@ -13,6 +13,10 @@ namespace ServiceTools.Reflect
 {
     public class SimpleMethodReflect
     {
+        // RVA: 0x17D531C / 0x17D5324
+        public MethodInfo method { get; private set; }
+        // RVA: 0x17D532C / 0x17D5334
+        public object methodObject { get; private set; }
         public List<string> parameters; // 0x20
 
         // RVA: 0x17D4B6C
@@ -68,11 +72,7 @@ namespace ServiceTools.Reflect
             return Convert.ChangeType(value, destinationType);
         }
 
-        // RVA: 0x17D531C / 0x17D5324
-        public MethodInfo method { get; private set; }
 
-        // RVA: 0x17D532C / 0x17D5334
-        public object methodObject { get; private set; }
 
         // RVA: 0x17D533C
         public void SetParameter(string str, int parameterIndex)

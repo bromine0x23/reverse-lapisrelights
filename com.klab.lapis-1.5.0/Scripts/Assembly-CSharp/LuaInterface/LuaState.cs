@@ -25,6 +25,18 @@ namespace LuaInterface
     {
         public ObjectTranslator translator = new ObjectTranslator();
         public LuaReflection reflection = new LuaReflection();
+        public int ArrayMetatable { get; private set; }
+        public int DelegateMetatable { get; private set; }
+        public int TypeMetatable { get; private set; }
+        public int EnumMetatable { get; private set; }
+        public int IterMetatable { get; private set; }
+        public int EventMetatable { get; private set; }
+        public int PackBounds { get; private set; }
+        public int UnpackBounds { get; private set; }
+        public int PackRay { get; private set; }
+        public int UnpackRay { get; private set; }
+        public int PackRaycastHit { get; private set; }
+        public int PackTouch { get; private set; }
         public Action OnDestroy = () => { }; // 0x1908FFC
         private Dictionary<string, WeakReference> funcMap = new Dictionary<string, WeakReference>();
         private Dictionary<int, WeakReference> funcRefMap = new Dictionary<int, WeakReference>();
@@ -44,18 +56,6 @@ namespace LuaInterface
         private bool beLogGC;
         private bool bInjectionInited;
         private HashSet<Type> missSet = new HashSet<Type>();
-        public int ArrayMetatable { get; private set; }
-        public int DelegateMetatable { get; private set; }
-        public int TypeMetatable { get; private set; }
-        public int EnumMetatable { get; private set; }
-        public int IterMetatable { get; private set; }
-        public int EventMetatable { get; private set; }
-        public int PackBounds { get; private set; }
-        public int UnpackBounds { get; private set; }
-        public int PackRay { get; private set; }
-        public int UnpackRay { get; private set; }
-        public int PackRaycastHit { get; private set; }
-        public int PackTouch { get; private set; }
         public bool LogGC
         {
             // RVA: 0x18F8F2C
@@ -736,7 +736,10 @@ namespace LuaInterface
         // RVA: 0x18FF8D8
         public void AddSearchPath(string fullPath, bool beFront = false)
         {
-                        LuaFileUtils.Instance.AddSearchPath(fullPath, beFront);
+            if (!Path.IsPathRooted(fullPath))
+                throw new LuaException(fullPath + " is not a full path");
+            fullPath = ToPackagePath(fullPath);
+            LuaFileUtils.Instance.AddSearchPath(fullPath, beFront);
         }
 
         // RVA: 0x1902340

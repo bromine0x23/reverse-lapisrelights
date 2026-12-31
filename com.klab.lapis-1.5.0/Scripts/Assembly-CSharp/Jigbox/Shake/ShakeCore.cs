@@ -16,7 +16,7 @@ namespace Jigbox.Shake
 
         // RVA: 0x180F3DC
         public virtual float Calculate(float time)
-            => amplitude * Mathf.Sin(frequency * time);
+            => amplitude * Mathf.Sin(frequency * 6.2831855f * time);
 
         // RVA: 0x180F474
         public Wave() { }
@@ -37,8 +37,9 @@ namespace Jigbox.Shake
         // RVA: 0x180F2E4
         protected float EnvelopeAt(float time)
         {
-            if (envelopeFunc != null) return envelopeFunc(Progress != null ? Progress(time) : time);
+            if (Progress != null) time = Progress(time);
             if (envelopeCurve != null) return envelopeCurve.Evaluate(time);
+            if (envelopeFunc != null) return envelopeFunc(time);
             return 1f;
         }
 
@@ -62,53 +63,55 @@ namespace Jigbox.Shake
         IShake<TValue, EnvelopedWave, TDerived>
         where TDerived : SpringShake<TValue, TDerived>
     {
-        [UnityEngine.SerializeField] protected EnvelopedWave wave;
+        [UnityEngine.SerializeField] protected EnvelopedWave wave = new EnvelopedWave();
         [UnityEngine.SerializeField] protected TValue origin;
 
-        public override LoopMode LoopMode { get => base.LoopMode; set => base.LoopMode = value; }
+        // RVA: 0x2B2BCBC / 0x2B2BCE0 (float)
+        public override LoopMode LoopMode
+        {
+            get => base.LoopMode;
+            set
+            {
+                if (value == LoopMode.PingPong || value == LoopMode.Yoyo) throw new NotSupportedException();
+                base.LoopMode = value;
+            }
+        }
         public virtual EnvelopedWave Wave { get => wave; set => wave = value; }
         public virtual TValue Origin { get => origin; set => origin = value; }
 
-        private SpringShakeLoopBehaviour<TValue, TDerived> loopBehaviour;
+        // RVA: 0x2B2BDAC
         protected override IPeriodicMovementLoopBehaviour<TValue, TDerived> LoopBehaviour
-        {
-            get
-            {
-                if (loopBehaviour == null)
-                    loopBehaviour = new SpringShakeLoopBehaviour<TValue, TDerived>(derived);
-                return loopBehaviour;
-            }
-        }
+            => Behaviour as SpringShakeLoopBehaviour<TValue, TDerived>;
 
         protected SpringShake() : base() { InitializeProperties(); }
         protected SpringShake(Action<TDerived> onUpdate) : this() { OnUpdate(onUpdate); }
         protected SpringShake(TDerived other) : this()
         {
-            if (other == null) return;
-            Delay = other.Delay;
+            FollowTimeScale = other.FollowTimeScale;
             Duration = other.Duration;
+            Delay = other.Delay;
             Interval = other.Interval;
             LoopMode = other.LoopMode;
-            LoopCount = other.LoopCount;
-            origin = other.origin;
-            wave = other.wave;
+            Wave = other.Wave;
+            Origin = other.Origin;
         }
         protected SpringShake(TDerived other, Action<TDerived> onUpdate) : this(other) { OnUpdate(onUpdate); }
 
         protected virtual void InitializeProperties()
         {
-            wave = new EnvelopedWave();
-            wave.Progress = time => time;
+            // RVA: 0x2B2C31C
+            Wave.Progress = time => time / Duration;
         }
 
         protected float CalculateWave(float time)
-            => wave == null ? 0f : wave.Calculate(time);
+            => Wave.Calculate(time);
 
         protected override void CreateBehaviour()
         {
             behaviour = LoopMode == LoopMode.NoLoop
                 ? new SpringShakeBehaviour<TValue, TDerived>(derived)
-                : (IPeriodicMovementBehaviour<TValue, TDerived>)LoopBehaviour;
+                : (IPeriodicMovementBehaviour<TValue, TDerived>)new SpringShakeLoopBehaviour<TValue, TDerived>(derived);
+            behaviour.Init();
         }
     }
 
@@ -119,12 +122,8 @@ namespace Jigbox.Shake
 
         public SpringShakeBehaviour(TSpringShake periodicMovement) : base(periodicMovement) { }
 
-        public override float Progress(float progress)
-        {
-            float span = periodicMovement.Duration;
-            value = periodicMovement.ValueAt(progress * span);
-            return progress;
-        }
+        // RVA: 0x2B2B4E8
+        public override float Progress(float progress) => progress;
     }
 
     public class SpringShakeLoopBehaviour<TValue, TSpringShake> : PeriodicMovementLoopBehaviour<TValue, TSpringShake>
@@ -134,11 +133,8 @@ namespace Jigbox.Shake
 
         public SpringShakeLoopBehaviour(TSpringShake periodicMovement) : base(periodicMovement) { }
 
-        public override float Progress(float progress)
-        {
-            value = periodicMovement.ValueAt(progress * ProgressSpan);
-            return progress;
-        }
+        // RVA: 0x2B2B5CC
+        public override float Progress(float progress) => progress;
     }
 
     public class SpringShakeSingle : SpringShake<float, SpringShakeSingle>
@@ -204,36 +200,51 @@ namespace Jigbox.Shake
         public override void Start()
         {
             dimension = (xAxis ? 1 : 0) + (yAxis ? 1 : 0) + (zAxis ? 1 : 0);
+            Vector3 axis = Vector3.right;
+            if (dimension == 3)
+                directionAngle = new Vector3(UnityEngine.Random.Range(0f, 360f),
+                    UnityEngine.Random.Range(0f, 360f), UnityEngine.Random.Range(0f, 360f));
+            else if (dimension == 2)
+            {
+                directionAngle = new Vector3(xAxis ? 0f : UnityEngine.Random.Range(0f, 360f),
+                    yAxis ? 0f : UnityEngine.Random.Range(0f, 360f),
+                    zAxis ? 0f : UnityEngine.Random.Range(0f, 360f));
+                axis = !xAxis ? Vector3.up : !yAxis ? Vector3.forward : Vector3.right;
+            }
+            direction = Quaternion.Euler(directionAngle) * axis;
             base.Start();
         }
 
         // RVA: 0x180FBE0
         public override Vector3 ValueAt(float time)
         {
+            if (dimension == 1)
+            {
+                float single = CalculateWave(time);
+                return Origin + (xAxis ? new Vector3(single, 0f, 0f)
+                    : yAxis ? new Vector3(0f, single, 0f) : new Vector3(0f, 0f, single));
+            }
+            if (dimension != 2 && dimension != 3) return Origin;
             float waveValue = CalculateWave(time);
+            if (waveValue * previouseValue < 0f)
+            {
+                Vector3 axis = Vector3.right;
+                if (dimension == 3)
+                    directionAngle = new Vector3(
+                        directionAngle.x + UnityEngine.Random.Range(-angleRandomness, angleRandomness),
+                        directionAngle.y + UnityEngine.Random.Range(-angleRandomness, angleRandomness),
+                        directionAngle.z + UnityEngine.Random.Range(-angleRandomness, angleRandomness));
+                else
+                {
+                    // ARM64 0x180FE70: each inactive axis uses the previous X component.
+                    float angle = directionAngle.x + UnityEngine.Random.Range(-angleRandomness, angleRandomness);
+                    directionAngle = new Vector3(xAxis ? 0f : angle, yAxis ? 0f : angle, zAxis ? 0f : angle);
+                    axis = !xAxis ? Vector3.up : !yAxis ? Vector3.forward : Vector3.right;
+                }
+                direction = Quaternion.Euler(directionAngle) * axis;
+            }
             previouseValue = waveValue;
-
-            float x = xAxis ? waveValue : 0f;
-            float y = yAxis ? waveValue : 0f;
-            float z = zAxis ? waveValue : 0f;
-            Vector3 offset = new Vector3(x, y, z);
-
-            if (dimension == 3 && angleRandomness > 0f)
-            {
-                direction = new Vector3(
-                    UnityEngine.Random.Range(-angleRandomness, angleRandomness),
-                    UnityEngine.Random.Range(-angleRandomness, angleRandomness),
-                    UnityEngine.Random.Range(-angleRandomness, angleRandomness));
-                offset = Quaternion.Euler(direction) * offset;
-            }
-            else if (dimension == 2 && angleRandomness > 0f)
-            {
-                direction = new Vector3(0f, 0f,
-                    UnityEngine.Random.Range(-angleRandomness, angleRandomness));
-                offset = Quaternion.Euler(direction) * offset;
-            }
-
-            return Origin + offset;
+            return Origin + direction * waveValue;
         }
 
         // RVA: 0x1810084
@@ -343,7 +354,6 @@ namespace Jigbox.Shake
         // RVA: 0x18105D4
         public override float ValueAt(float time)
         {
-            if (wave == null) return 0f;
             return wave.Calculate(time);
         }
     }

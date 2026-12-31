@@ -23,7 +23,28 @@ namespace Jackpot
         private static SceneCache instance;
         private static bool isAlive;
         private IMemory memory;
-        public static IMemory Instance { get { return instance; } }
+        // RVA: 0x1EA105C
+        public static IMemory Instance
+        {
+            get
+            {
+                lock (lifecycleLock)
+                {
+                    if (!isAlive)
+                    {
+                        // RVA: 0x1EA17A0
+                        MainThreadDispatcher.SendAndWait(() =>
+                        {
+                            if (isAlive) return;
+                            instance = new GameObject("SceneCache").AddComponent<SceneCache>();
+                            instance.memory = new ConcurrentMemory();
+                            isAlive = true;
+                        });
+                    }
+                    return instance;
+                }
+            }
+        }
         public static bool IsAlive { get { return isAlive; } }
 
         // RVA: 0x1EA12C8

@@ -115,7 +115,7 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1E0E524
-        public bool AddEvent(InputEventType type, MonoBehaviour target, string methodName, object[] args)
+        public bool AddEvent(InputEventType type, MonoBehaviour target, string methodName, params object[] args)
         {
             DelegatableObject delegatable = new DelegatableObject();
             delegatable.SetEvent(target, methodName, args);

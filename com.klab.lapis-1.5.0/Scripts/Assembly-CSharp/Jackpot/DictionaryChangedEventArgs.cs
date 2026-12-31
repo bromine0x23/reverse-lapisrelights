@@ -89,7 +89,7 @@ namespace Jackpot
             this.oldValue = oldValue;
         }
 
-        public bool KindIsAnyOf(DictionaryChangedEventKind kind, DictionaryChangedEventKind[] more)
+        public bool KindIsAnyOf(DictionaryChangedEventKind kind, params DictionaryChangedEventKind[] more)
         {
             if (Kind == kind)
             {

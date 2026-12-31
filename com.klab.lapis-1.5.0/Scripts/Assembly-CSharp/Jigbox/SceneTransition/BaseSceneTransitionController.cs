@@ -21,18 +21,16 @@ namespace Jigbox.SceneTransition
         protected string nextSceneName;                 // 0x20
         protected Func<List<AsyncOperation>> loadAction; // 0x28
         protected float deltatime;                      // 0x30
-        private bool isLoadedScene;                     // 0x34
-        private bool isBackFromModal;                   // 0x35
+        // RVA: 0x1CB0924 / 0x1CB092C
+        public bool IsLoadedScene { get; protected set; }
+        // RVA: 0x1CB0938 / 0x1CB0940
+        public bool IsBackFromModal { get; set; }
         protected Action onFinishLoad;                  // 0x38
 
         // RVA: 0x1CB0914
         public bool IsLoadingScene => state == State.WaitSceneLoad;
 
-        // RVA: 0x1CB0924 / 0x1CB092C
-        public bool IsLoadedScene { get => isLoadedScene; protected set => isLoadedScene = value; }
 
-        // RVA: 0x1CB0938 / 0x1CB0940
-        public bool IsBackFromModal { get => isBackFromModal; set => isBackFromModal = value; }
 
         // RVA: 0x1CB094C / 0x1CB0954
         public Action OnFinishLoad { get => onFinishLoad; set => onFinishLoad = value; }

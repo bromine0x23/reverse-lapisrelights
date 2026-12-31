@@ -18,7 +18,7 @@ using UnityEngine.UI;
 
 namespace Oz.Framework.SceneModule
 {
-    public partial class SceneManager : MonoBehaviour
+    public class SceneManager : MonoBehaviour
     {
 
         // RVA: 0x2EE5BC4

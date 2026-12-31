@@ -593,7 +593,11 @@ namespace LuaInterface
         // RVA: 0x190B4E8
         public bool LuaDoFile(string fileName)
         {
-            return LuaDLL.luaL_dofile(L, fileName);
+            int top = LuaGetTop();
+            if (LuaDLL.luaL_dofile(L, fileName)) return true;
+            string error = LuaToString(-1);
+            LuaSetTop(top);
+            throw new LuaException(error, LuaException.GetLastError());
         }
 
         // RVA: 0x190B600

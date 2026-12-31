@@ -30,64 +30,66 @@ namespace Jackpot
         public float StackTime { get; private set; }
 
         // RVA: 0x19F312C
-
-        // RVA: 0x19F312C
         public IntervalScheduler(float seconds, Action action)
-            : this(DefaultName, TimeSpan.FromSeconds(seconds), delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
+            : this(DefaultName, seconds, action, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F3298
         public IntervalScheduler(float seconds, Action action, bool isFollowTimeScale)
-            : this(DefaultName, TimeSpan.FromSeconds(seconds), delegate(IScheduler _) { action(); }, isFollowTimeScale)
+            : this(DefaultName, seconds, action, isFollowTimeScale)
         {
         }
 
         // RVA: 0x19F3330
         public IntervalScheduler(float seconds, Action<IScheduler> action)
-            : this(DefaultName, TimeSpan.FromSeconds(seconds), action, DefaultIsFollowTimeScale)
+            : this(DefaultName, seconds, action, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F347C
         public IntervalScheduler(float seconds, Action<IScheduler> action, bool isFollowTimeScale)
-            : this(DefaultName, TimeSpan.FromSeconds(seconds), action, isFollowTimeScale)
+            : this(DefaultName, seconds, action, isFollowTimeScale)
         {
         }
 
         // RVA: 0x19F3514
         public IntervalScheduler(string name, float seconds, Action action)
-            : this(name, TimeSpan.FromSeconds(seconds), delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
+            : this(name, seconds, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F31C0
         public IntervalScheduler(string name, float seconds, Action action, bool isFollowTimeScale)
-            : this(name, TimeSpan.FromSeconds(seconds), delegate(IScheduler _) { action(); }, isFollowTimeScale)
+            : this(name, seconds, delegate(IScheduler _) { action(); }, isFollowTimeScale)
         {
         }
 
         // RVA: 0x19F3618
         public IntervalScheduler(string name, float seconds, Action<IScheduler> action)
-            : this(name, TimeSpan.FromSeconds(seconds), action, DefaultIsFollowTimeScale)
+            : this(name, seconds, action, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F33C4
         public IntervalScheduler(string name, float seconds, Action<IScheduler> action, bool isFollowTimeScale)
-            : this(name, TimeSpan.FromSeconds(seconds), action, isFollowTimeScale)
         {
+            State = SchedulerState.Working;
+            Name = name;
+            Seconds = seconds;
+            this.action = action;
+            IsFollowTimeScale = isFollowTimeScale;
         }
 
         // RVA: 0x19F36B0
         public IntervalScheduler(TimeSpan interval, Action action)
-            : this(DefaultName, interval, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
+            : this(DefaultName, interval, action, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x19F380C
         public IntervalScheduler(TimeSpan interval, Action action, bool isFollowTimeScale)
-            : this(DefaultName, interval, delegate(IScheduler _) { action(); }, isFollowTimeScale)
+            : this(DefaultName, interval, action, isFollowTimeScale)
         {
         }
 
@@ -140,23 +142,19 @@ namespace Jackpot
         // RVA: 0x19F3C10
         protected override void Work(float delta)
         {
-                        StackTime += delta;
-                        if (StackTime >= Interval.TotalSeconds)
-                        {
-                            try
-                            {
-                                action?.Invoke(this);
-                            }
-                            catch (Exception e)
-                            {
-                                if (ExceptionCallback != null)
-                                {
-                                    ExceptionCallback(e);
-                                }
-                            }
-
-                            StackTime -= (float)Interval.TotalSeconds;
-                        }
+            StackTime += delta;
+            if (StackTime >= Seconds)
+            {
+                try
+                {
+                    action(this);
+                }
+                catch (Exception e)
+                {
+                    ExceptionCallback?.Invoke(e);
+                }
+                StackTime -= Seconds;
+            }
         }
 
         // RVA: 0x19F3D6C

@@ -17,8 +17,6 @@ namespace Jigbox.Components
         [SerializeField]
         private int marginBack;  // 0x1C
         protected RectTransform rectTransform; // 0x20
-        [System.Runtime.CompilerServices.CompilerGenerated]
-        private Action onMarginChanged; // 0x28（<OnMarginChanged>k__BackingField）
 
         protected virtual RectTransform RectTrans
         {
@@ -37,9 +35,9 @@ namespace Jigbox.Components
         public Action OnMarginChanged
         {
             // RVA: 0x1C11558
-            get { return onMarginChanged; }
+            get;
             // RVA: 0x1C11560
-            set { onMarginChanged = value; }
+            set;
         }
 
         public int MarginFront
@@ -81,7 +79,7 @@ namespace Jigbox.Components
         // RVA: 0x1C116F0
         protected virtual void NotifyMarginChanged()
         {
-            onMarginChanged?.Invoke();
+            this.OnMarginChanged?.Invoke();
         }
 
         // RVA: 0x1C11704（仅调用 MonoBehaviour..ctor）

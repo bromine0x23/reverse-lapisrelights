@@ -140,13 +140,13 @@ public class Blueprint : Module
         {
             StartCoroutine(waitOneFrame());
         }
-    }
 
-    // RVA: 0x199A55C
-    private IEnumerator waitOneFrame()
-    {
-        yield return null;
-        Play(null);
+        // RVA: 0x199A55C；MoveNext 0x199AB74
+        IEnumerator waitOneFrame()
+        {
+            yield return null;
+            Play(null);
+        }
     }
 
     // RVA: 0x199A5CC

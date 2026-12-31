@@ -76,24 +76,26 @@ namespace Jackpot
                                 return;
                             }
 
+                            GameObject gameObject = null;
                             try
                             {
-                                GameObject gameObject = new GameObject("MainThreadDispatcher");
+                                gameObject = new GameObject("MainThreadDispatcher");
                                 UnityEngine.Object.DontDestroyOnLoad(gameObject);
                                 instance = gameObject.AddComponent<MainThreadDispatcher>();
                                 mainThreadId = Thread.CurrentThread.ManagedThreadId;
                                 initialized = true;
                             }
-                            catch
+                            catch (Exception)
                             {
-                                if (instance != null)
+                                if (gameObject != null)
                                 {
-                                    UnityEngine.Object.Destroy(instance);
+                                    UnityEngine.Object.Destroy(gameObject);
                                 }
 
                                 instance = null;
-                                Logger.Get<MainThreadDispatcher>().Error(new Exception("Require a MainThreadDispatcher component create on main thread."), Array.Empty<object>());
-                                throw;
+                                var error = new Exception("Require a MainThreadDispatcher component create on main thread.");
+                                Logger.Get<MainThreadDispatcher>().Error(error, Array.Empty<object>());
+                                throw error;
                             }
                         }
         }
@@ -152,7 +154,7 @@ namespace Jackpot
                             }
                             catch (Exception e)
                             {
-                                ExceptionCallback?.Invoke(e);
+                                ExceptionCallback(e);
                             }
 
                             return;
@@ -181,27 +183,24 @@ namespace Jackpot
         // RVA: 0x19F625C
         public static void SendAndWait(Action action)
         {
-                        if (quitting || action == null)
-                        {
-                            return;
-                        }
+            if (quitting || action == null) return;
+            if (IsMainThread)
+            {
+                try { action(); }
+                catch (Exception e) { ExceptionCallback(e); }
+                return;
+            }
 
-                        if (IsMainThread)
-                        {
-                            action();
-                            return;
-                        }
-
-                        Action capturedAction = action;
-                        using (ManualResetEvent manualResetEvent = new ManualResetEvent(false))
-                        {
-                            Post(delegate
-                            {
-                                capturedAction();
-                                manualResetEvent.Set();
-                            });
-                            manualResetEvent.WaitOne();
-                        }
+            using (var completed = new ManualResetEvent(false))
+            {
+                // RVA: 0x19F6A9C
+                Post(() =>
+                {
+                    try { action(); }
+                    finally { completed.Set(); }
+                });
+                completed.WaitOne();
+            }
         }
 
         // RVA: 0x19F6548

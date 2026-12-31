@@ -106,7 +106,7 @@ namespace Jackpot.Sqlite
         }
 
         // RVA: 0x16BAB3C
-        public SQLiteStatement Query(string query, object[] args)
+        public SQLiteStatement Query(string query, params object[] args)
         {
             SQLiteStatement sQLiteStatement = Prepare(query);
             try
@@ -165,7 +165,7 @@ namespace Jackpot.Sqlite
         }
 
         // RVA: 0x16BB468
-        public List<DataRow> QueryRows(string query, object[] args)
+        public List<DataRow> QueryRows(string query, params object[] args)
         {
             SQLiteStatement sQLiteStatement = Query(query, args);
             int count = sQLiteStatement.ColumnCount();
@@ -208,7 +208,7 @@ namespace Jackpot.Sqlite
         }
 
         // RVA: 0x16BBDA4
-        public DataRow QueryRow(string query, object[] args)
+        public DataRow QueryRow(string query, params object[] args)
         {
             List<DataRow> list = QueryRows(query, args);
             if (list.Count <= 0)

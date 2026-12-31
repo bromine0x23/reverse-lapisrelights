@@ -15,8 +15,8 @@ namespace Oz.Timeline
 {
     internal class EyeTargetPlayableAsset : PlayableAsset, ITimelineClipAsset
     {
-                public ExposedReference<Transform> lookAtTarget;
         public ExpressionSystem expressionSystem { get; set; }
+                public ExposedReference<Transform> lookAtTarget;
         // RVA: 0x13D8610
         public ClipCaps clipCaps => ClipCaps.None;
 

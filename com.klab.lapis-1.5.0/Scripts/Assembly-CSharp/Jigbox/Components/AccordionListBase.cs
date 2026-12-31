@@ -31,7 +31,8 @@ namespace Jigbox.Components
         [UnityEngine.SerializeField] private DelegatableList onCompleteExpandDelegates;               // 0x98
         [UnityEngine.SerializeField] private DelegatableList onStartCollapseDelegates;                // 0xA0
         [UnityEngine.SerializeField] private DelegatableList onCompleteCollapseDelegates;             // 0xA8
-        private bool isTransition;                                       // 0xB0
+        // RVA: 0x16CD8EC / 0x16CD8F4
+        public virtual bool IsTransition { get; protected set; }
         private readonly Dictionary<int, AccordionListCellPool> cellPools;       // 0xB8
         private readonly HashSet<AccordionListCellBase> visibleCellHashSet;      // 0xC0
         private readonly List<AccordionListCellBase> removeTargets;              // 0xC8
@@ -176,8 +177,6 @@ namespace Jigbox.Components
         // RVA: 0x16CD8E4
         public DelegatableList OnCompleteCollapseDelegates => onCompleteCollapseDelegates;
 
-        // RVA: 0x16CD8EC / 0x16CD8F4
-        public virtual bool IsTransition { get => isTransition; protected set => isTransition = value; }
         // RVA: 0x16CD900
         protected virtual Dictionary<int, AccordionListCellPool> CellPools => cellPools;
         // RVA: 0x16CD908

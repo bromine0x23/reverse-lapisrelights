@@ -6,11 +6,10 @@
 
 using UnityEngine;
 
-public class AreaTexture
+public partial class AreaTexture
 {
     public Texture2D alphaTex;    // 0x10
     public Texture2D luminTex;    // 0x18
-    private static readonly byte[] areaTexBytes = SMAATables.Area;
 
     // RVA: 0x288DF28
     public AreaTexture()
@@ -43,10 +42,9 @@ public class AreaTexture
     }
 }
 
-public class SearchTexture
+public partial class SearchTexture
 {
     public Texture2D alphaTex;          // 0x10
-    public static byte[] searchTexBytes = SMAATables.Search;
 
     // RVA: 0x17D2FA0
     public SearchTexture()

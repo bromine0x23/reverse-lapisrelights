@@ -19,12 +19,12 @@ namespace LuaInterface
 {
     public partial class ObjectTranslator
     {
+        public bool LogGC { get; set; }
         public readonly Dictionary<object, int> objectsBackMap;
         public readonly LuaObjectPool objects;
         private List<ObjectTranslator.DelayGC> gcList;
         private Action<object, int> removeInvalidObject;
         private static ObjectTranslator _translator;
-        public bool LogGC { get; set; }
 
 
         // RVA: 0x1F6DF44

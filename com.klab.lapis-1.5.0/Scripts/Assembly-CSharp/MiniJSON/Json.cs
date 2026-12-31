@@ -7,7 +7,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Text;
 
@@ -275,8 +274,10 @@ namespace MiniJSON
         {
             private StringBuilder builder = new StringBuilder();
 
+            // RVA: 0x16973CC
             private Serializer() { }
 
+            // RVA: 0x1697438
             public static string Serialize(object obj)
             {
                 Serializer serializer = new Serializer();
@@ -284,18 +285,20 @@ namespace MiniJSON
                 return serializer.builder.ToString();
             }
 
+            // RVA: 0x16974B4
             private void SerializeValue(object value)
             {
                 if (value == null) { builder.Append("null"); return; }
                 if (value is string str) { SerializeString(str); return; }
                 if (value is bool b) { builder.Append(b ? "true" : "false"); return; }
-                if (value is IDictionary dictionary) { SerializeDictionary(dictionary); return; }
                 if (value is IList list) { SerializeArray(list); return; }
+                if (value is IDictionary dictionary) { SerializeObject(dictionary); return; }
                 if (value is char c) { SerializeString(c.ToString()); return; }
 
                 SerializeOther(value);
             }
 
+            // RVA: 0x1697B6C
             private void SerializeObject(IDictionary obj)
             {
                 bool first = true;
@@ -311,22 +314,21 @@ namespace MiniJSON
                 builder.Append('}');
             }
 
+            // RVA: 0x16978B0
             private void SerializeArray(IList anArray)
             {
                 builder.Append('[');
-                for (int i = 0; i < anArray.Count; i++)
+                bool first = true;
+                foreach (object element in anArray)
                 {
-                    if (i > 0) builder.Append(',');
-                    SerializeValue(anArray[i]);
+                    if (!first) builder.Append(',');
+                    SerializeValue(element);
+                    first = false;
                 }
                 builder.Append(']');
             }
 
-            private void SerializeDictionary(IDictionary dictionary)
-            {
-                SerializeObject(dictionary);
-            }
-
+            // RVA: 0x1697650
             private void SerializeString(string str)
             {
                 builder.Append('"');
@@ -351,16 +353,16 @@ namespace MiniJSON
                 builder.Append('"');
             }
 
+            // RVA: 0x1697F54
             private void SerializeOther(object value)
             {
                 if (value is float f)
-                    builder.Append(f.ToString(CultureInfo.InvariantCulture));
-                else if (value is double d)
-                    builder.Append(d.ToString(CultureInfo.InvariantCulture));
+                    builder.Append(f.ToString("R"));
                 else if (value is int || value is uint || value is long || value is sbyte
-                         || value is byte || value is short || value is ushort
-                         || value is ulong || value is decimal)
-                    builder.Append(Convert.ToString(value, CultureInfo.InvariantCulture));
+                         || value is byte || value is short || value is ushort || value is ulong)
+                    builder.Append(value);
+                else if (value is double || value is decimal)
+                    builder.Append(Convert.ToDouble(value).ToString("R"));
                 else
                     SerializeString(value.ToString());
             }

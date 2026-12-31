@@ -25,8 +25,6 @@ namespace Jigbox.Components
         [SerializeField]
         protected MonoBehaviour valueChangeValidationTarget; // 0x28
 
-        [CompilerGenerated]
-        private Func<BasicToggle, bool, bool> valueChangeValidator; // 0x30（<ValueChangeValidator>k__BackingField）
 
         [AuthorizedAccess]
         public virtual bool IsOn
@@ -67,9 +65,9 @@ namespace Jigbox.Components
         public virtual Func<BasicToggle, bool, bool> ValueChangeValidator
         {
             // RVA: 0x22B4050
-            get { return valueChangeValidator; }
+            get;
             // RVA: 0x22B4058
-            set { valueChangeValidator = value; }
+            set;
         }
 
         // RVA: 0x22B4060

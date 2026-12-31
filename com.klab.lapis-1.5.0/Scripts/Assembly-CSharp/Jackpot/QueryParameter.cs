@@ -95,7 +95,7 @@ namespace Jackpot
         }
 
         // RVA: 0x1E914E8
-        public void AddParam(string name, string value, string[] moreValues)
+        public void AddParam(string name, string value, params string[] moreValues)
         {
             AddParam(name, value);
             if (moreValues != null && moreValues.Length >= 1)

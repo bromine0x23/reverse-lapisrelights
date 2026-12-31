@@ -13,6 +13,13 @@ public class MaterialAnimator : MonoBehaviour
     public MaterialStateController controller;
     [System.NonSerialized] private MaterialState _currentState;
     public bool Playing;
+    public float time
+    {
+        // RVA: 0x1F854D0
+        get;
+        // RVA: 0x1F854D8
+        private set;
+    }
     private Renderer renderer;
 
     public MaterialState Current
@@ -33,13 +40,6 @@ public class MaterialAnimator : MonoBehaviour
         }
     }
 
-    public float time
-    {
-        // RVA: 0x1F854D0
-        get;
-        // RVA: 0x1F854D8
-        private set;
-    }
 
     public Renderer Renderer
     {

@@ -9,11 +9,11 @@ namespace Oz.GameFramework.Runtime
     /// <summary>Kc 侧扩展的包信息接口（在 <see cref="IPackageInfo"/> 基础上增加版本与路径规则）。</summary>
     public interface IPackageInfoKc : IPackageInfo
     {
+        string Version { get; set; }
         new string Name { get; set; }
         int ID { get; set; }
         new ulong Size { get; set; }
 
-        string Version { get; set; }
         new string Hash { get; set; }
         string ShortHash { get; set; }
         new int Flags { get; set; }

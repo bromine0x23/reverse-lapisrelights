@@ -15,7 +15,6 @@ using UnityEngine;
 public class AkRoom : AkTriggerHandler
 {
     public static ulong INVALID_ROOM_ID;              // 0x0
-    private static int roomCount;                    // 0x8
 
     public int priority;                              // 0x2C
     public AK.Wwise.AuxBus reverbAuxBus;              // 0x30
@@ -29,9 +28,9 @@ public class AkRoom : AkTriggerHandler
     // RVA: 0x159CF98
     public static int RoomCount
     {
-        get { return roomCount; }
+        get;
         // RVA: 0x159D000
-        private set { roomCount = value; }
+        private set;
     }
 
     // RVA: 0x159CE68

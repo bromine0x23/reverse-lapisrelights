@@ -24,11 +24,11 @@ namespace Oz.Framework.LuaModule
 {
     public class LuaManager : MonoBehaviour
     {
+        public LuaState luaState { get; set; }
+        public string LuaDesKey { get; set; }
         protected LuaLooper loop;
         private LuaTable profiler;
         private static LuaManager Instance { get; set; }
-        public LuaState luaState { get; set; }
-        public string LuaDesKey { get; set; }
 
         // RVA: 0x1401334
         public void Awake()

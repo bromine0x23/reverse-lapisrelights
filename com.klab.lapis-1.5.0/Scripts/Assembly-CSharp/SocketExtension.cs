@@ -14,25 +14,20 @@ using System.Threading;
 public class AsyncResultWithTimeout : IAsyncResult
 {
     private ManualResetEvent m_waitHandle;   // 0x10
-    private object m_asyncState;             // 0x18
-    private bool m_isCompleted;              // 0x20
-    private AsyncCallback m_callback;        // 0x28
-    private int m_receivedCount;             // 0x30
-    private bool m_timedOut;                 // 0x34
 
     // RVA: 0x198C394
     public AsyncResultWithTimeout(AsyncCallback cb, object state)
     {
         m_waitHandle = new ManualResetEvent(false);
-        m_asyncState = state;
-        m_callback = cb;
+        this.AsyncState = state;
+        this.Callback = cb;
     }
 
     // RVA: 0x198C41C
     public object AsyncState
     {
-        get { return m_asyncState; }
-        private set { m_asyncState = value; }   // RVA: 0x198C424
+        get;
+        private set;   // RVA: 0x198C424
     }
 
     // RVA: 0x198C42C
@@ -50,29 +45,29 @@ public class AsyncResultWithTimeout : IAsyncResult
     // RVA: 0x198C43C
     public bool IsCompleted
     {
-        get { return m_isCompleted; }
-        private set { m_isCompleted = value; }   // RVA: 0x198C444
+        get;
+        private set;   // RVA: 0x198C444
     }
 
     // RVA: 0x198C450
     public AsyncCallback Callback
     {
-        get { return m_callback; }
-        private set { m_callback = value; }   // RVA: 0x198C458
+        get;
+        private set;   // RVA: 0x198C458
     }
 
     // RVA: 0x198C460
     public int ReceivedCount
     {
-        get { return m_receivedCount; }
-        private set { m_receivedCount = value; }   // RVA: 0x198C468
+        get;
+        private set;   // RVA: 0x198C468
     }
 
     // RVA: 0x198C470
     public bool TimedOut
     {
-        get { return m_timedOut; }
-        private set { m_timedOut = value; }   // RVA: 0x198C478
+        get;
+        private set;   // RVA: 0x198C478
     }
 
     // RVA: 0x198C484
@@ -82,9 +77,9 @@ public class AsyncResultWithTimeout : IAsyncResult
         ReceivedCount = count;
         m_waitHandle.Set();
 
-        if (m_callback != null)
+        if (this.Callback != null)
         {
-            m_callback(this);
+            this.Callback(this);
         }
     }
 
@@ -99,36 +94,33 @@ public class AsyncResultWithTimeout : IAsyncResult
 
 public class StateInfo
 {
-    private Socket m_socket;                            // 0x10
-    private AsyncResultWithTimeout m_asycResult;        // 0x18
-    private RegisteredWaitHandle m_registeredWaitHandle; // 0x20
 
     // RVA: 0x1D76E4C
     public StateInfo(AsyncResultWithTimeout result, Socket socket)
     {
-        m_asycResult = result;
-        m_socket = socket;
+        this.AsycResult = result;
+        this.Socket = socket;
     }
 
     // RVA: 0x1D76E84
     public Socket Socket
     {
-        get { return m_socket; }
-        private set { m_socket = value; }   // RVA: 0x1D76E8C
+        get;
+        private set;   // RVA: 0x1D76E8C
     }
 
     // RVA: 0x1D76E94
     public AsyncResultWithTimeout AsycResult
     {
-        get { return m_asycResult; }
-        private set { m_asycResult = value; }   // RVA: 0x1D76E9C
+        get;
+        private set;   // RVA: 0x1D76E9C
     }
 
     // RVA: 0x1D76EA4
     public RegisteredWaitHandle RegisteredWaitHandle
     {
-        get { return m_registeredWaitHandle; }
-        set { m_registeredWaitHandle = value; }   // RVA: 0x1D76EAC
+        get;
+        set;   // RVA: 0x1D76EAC
     }
 }
 
@@ -143,7 +135,7 @@ public static class SocketExtension
     }
 
     // RVA: 0x17D8DA4
-    public static AsyncResultWithTimeout BeginReceive2(Socket socket, int timeout, byte[] buffer,
+    public static AsyncResultWithTimeout BeginReceive2(this Socket socket, int timeout, byte[] buffer,
         int offset, int size, SocketFlags flags, AsyncCallback callback, object state)
     {
         AsyncResultWithTimeout result = new AsyncResultWithTimeout(callback, state);

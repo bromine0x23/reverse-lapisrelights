@@ -173,74 +173,68 @@ namespace Jigbox.TextView
         // ---------------------------------------------------------------------
         internal class InlineImagePlacement
         {
-            private float x;        // 0x10  <X>k__BackingField
-            private float y;        // 0x14  <Y>k__BackingField
-            private float width;    // 0x18  <Width>k__BackingField
-            private float height;   // 0x1C  <Height>k__BackingField
-            private string source;  // 0x20  <Source>k__BackingField
-            private string name;    // 0x28  <Name>k__BackingField
 
             public float X
             {
                 // RVA: 0x18187E0 / setter 0x18187E8
-                get { return x; }
-                private set { x = value; }
+                get;
+                private set;
             }
 
             public float Y
             {
                 // RVA: 0x18187F0 / setter 0x18187F8
-                get { return y; }
-                private set { y = value; }
+                get;
+                private set;
             }
 
             public float Width
             {
                 // RVA: 0x1818800 / setter 0x1818808
-                get { return width; }
-                private set { width = value; }
+                get;
+                private set;
             }
 
             public float Height
             {
                 // RVA: 0x1818810 / setter 0x1818818
-                get { return height; }
-                private set { height = value; }
+                get;
+                private set;
             }
 
             public string Source
             {
                 // RVA: 0x1818820 / setter 0x1818828
-                get { return source; }
-                private set { source = value; }
+                get;
+                private set;
             }
 
             public string Name
             {
                 // RVA: 0x1818830 / setter 0x1818838
-                get { return name; }
-                private set { name = value; }
+                get;
+                private set;
             }
 
             // RVA: 0x1817EC8
             internal InlineImagePlacement(float x, float y, float width, float height, string source, string name)
             {
-                this.x = x;             // 0x1817F04
-                this.y = y;             // 0x1817F04
-                this.width = width;     // 0x1817F08
-                this.height = height;   // 0x1817F08
-                this.source = source;   // 0x1817F0C
-                this.name = name;       // 0x1817F0C
+                this.X = x;             // 0x1817F04
+                this.Y = y;             // 0x1817F04
+                this.Width = width;     // 0x1817F08
+                this.Height = height;   // 0x1817F08
+                this.Source = source;   // 0x1817F0C
+                this.Name = name;       // 0x1817F0C
             }
 
             // RVA: 0x1818840：六个字段哈希异或（null 字符串按 string.Empty 处理）。
             // 注意：原实现直接对 float 取哈希，故与 Equals 的 1e-05f 容差并不严格一致。
             public override int GetHashCode()
             {
-                return x.GetHashCode() ^ y.GetHashCode()
-                    ^ width.GetHashCode() ^ height.GetHashCode()
-                    ^ (source ?? string.Empty).GetHashCode()
-                    ^ (name ?? string.Empty).GetHashCode();
+                return this.X.GetHashCode() ^ this.Y.GetHashCode()
+                    ^ this.Width.GetHashCode() ^ this.Height.GetHashCode()
+                    ^ (this.Source ?? string.Empty).GetHashCode()
+                    ^ (this.Name ?? string.Empty).GetHashCode();
             }
 
             // RVA: 0x1818968：浮点按 1e-05f 绝对误差比较，字符串按值比较
@@ -257,12 +251,12 @@ namespace Jigbox.TextView
                     return false;
                 }
 
-                return Mathf.Abs(x - placement.x) < 1e-05f        // 0x18189F4–0x1818A24
-                    && Mathf.Abs(y - placement.y) < 1e-05f        // 0x1818A28–0x1818A50
-                    && Mathf.Abs(width - placement.width) < 1e-05f    // 0x1818A54–0x1818A7C
-                    && Mathf.Abs(height - placement.height) < 1e-05f  // 0x1818A80–0x1818AA8
-                    && source == placement.source                 // 0x1818AAC–0x1818ABC
-                    && name == placement.name;                    // 0x1818AC0–0x1818AE0
+                return Mathf.Abs(this.X - placement.X) < 1e-05f        // 0x18189F4–0x1818A24
+                    && Mathf.Abs(this.Y - placement.Y) < 1e-05f        // 0x1818A28–0x1818A50
+                    && Mathf.Abs(this.Width - placement.Width) < 1e-05f    // 0x1818A54–0x1818A7C
+                    && Mathf.Abs(this.Height - placement.Height) < 1e-05f  // 0x1818A80–0x1818AA8
+                    && this.Source == placement.Source                 // 0x1818AAC–0x1818ABC
+                    && this.Name == placement.Name;                    // 0x1818AC0–0x1818AE0
             }
         }
     }

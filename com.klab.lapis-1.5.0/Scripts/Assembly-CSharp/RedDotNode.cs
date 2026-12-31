@@ -9,10 +9,6 @@ using System.Collections.Generic;
 
 public class RedDotNode
 {
-    private Dictionary<RangeString, RedDotNode> m_Children;     // 0x30
-    private Action<RedDotNode> m_ChangeCallback;                // 0x38
-    private Action m_ChangeViewStateCallback;                   // 0x40
-
     public string Name
     {
         // RVA: 0x1B6E3D4
@@ -20,7 +16,6 @@ public class RedDotNode
         // RVA: 0x1B6E3DC
         private set;
     }
-
     public int Value
     {
         // RVA: 0x1B6E3E4
@@ -28,7 +23,6 @@ public class RedDotNode
         // RVA: 0x1B6E3EC
         private set;
     }
-
     public RedDotNode Parent
     {
         // RVA: 0x1B6E3F4
@@ -36,7 +30,6 @@ public class RedDotNode
         // RVA: 0x1B6E3FC
         private set;
     }
-
     public bool IsLock
     {
         // RVA: 0x1B6E404
@@ -44,7 +37,6 @@ public class RedDotNode
         // RVA: 0x1B6E40C
         set;
     }
-
     public bool IsWaitRefresh
     {
         // RVA: 0x1B6E418
@@ -52,7 +44,6 @@ public class RedDotNode
         // RVA: 0x1B6E420
         set;
     }
-
     public bool IsViewed
     {
         // RVA: 0x1B6E42C
@@ -60,7 +51,6 @@ public class RedDotNode
         // RVA: 0x1B6E434
         set;
     }
-
     public bool IsEnable
     {
         // RVA: 0x1B6E440
@@ -68,6 +58,16 @@ public class RedDotNode
         // RVA: 0x1B6E448
         set;
     }
+    private Dictionary<RangeString, RedDotNode> m_Children;     // 0x30
+    private Action<RedDotNode> m_ChangeCallback;                // 0x38
+    private Action m_ChangeViewStateCallback;                   // 0x40
+
+
+
+
+
+
+
 
     public Dictionary<RangeString, RedDotNode>.ValueCollection Children
     {

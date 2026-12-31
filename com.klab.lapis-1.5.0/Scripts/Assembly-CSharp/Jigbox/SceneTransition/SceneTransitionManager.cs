@@ -8,9 +8,6 @@ namespace Jigbox.SceneTransition
     {
         private static SceneTransitionManager instance;                  // 0x0
         protected BaseSceneTransitionController transitionController;    // 0x10
-        private bool isReadyLoadScene;                                   // 0x18
-        private bool isReadyInTransition;                                // 0x19
-        private string defaultTransitionPrefabPath;                      // 0x20
 
         // RVA: 0x1CAFB84
         public static SceneTransitionManager Instance
@@ -23,9 +20,9 @@ namespace Jigbox.SceneTransition
         }
 
         // RVA: 0x1CB2D70 / 0x1CB2D78
-        public bool IsReadyLoadScene { get => isReadyLoadScene; set => isReadyLoadScene = value; }
+        public bool IsReadyLoadScene { get; set; }
         // RVA: 0x1CB2D84 / 0x1CB2D8C
-        public bool IsReadyInTransition { get => isReadyInTransition; set => isReadyInTransition = value; }
+        public bool IsReadyInTransition { get; set; }
 
         // RVA: 0x1CAFC04
         public bool IsTransition => transitionController != null;
@@ -39,8 +36,8 @@ namespace Jigbox.SceneTransition
         // RVA: 0x1CB2EC8 / 0x1CB2ED0
         public string DefaultTransitionPrefabPath
         {
-            get => defaultTransitionPrefabPath;
-            set => defaultTransitionPrefabPath = value;
+            get;
+            set;
         }
 
         // RVA: 0x1CB19AC

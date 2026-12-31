@@ -42,7 +42,7 @@ namespace Jackpot
         }
 
         // RVA: 0x1789A54
-        public CompositeDisposable(IDisposable[] disposables)
+        public CompositeDisposable(params IDisposable[] disposables)
             : this(disposables.Length)
         {
                         foreach (IDisposable disposable in disposables)

@@ -120,7 +120,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x1CAB368
-        public bool Add(Object target, string methodName, object[] args)
+        public bool Add(Object target, string methodName, params object[] args)
         {
             if (target == null || string.IsNullOrEmpty(methodName))
             {
@@ -187,7 +187,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x1CAB60C
-        public bool Remove(MonoBehaviour target, string methodName, object[] args)
+        public bool Remove(MonoBehaviour target, string methodName, params object[] args)
         {
             if (target == null || string.IsNullOrEmpty(methodName))
             {
@@ -237,7 +237,7 @@ namespace Jigbox.Delegatable
         }
 
         // RVA: 0x1CAA91C
-        public void Execute(object[] args)
+        public void Execute(params object[] args)
         {
             DelegatableObject.Executes(delegatableList, args);
         }

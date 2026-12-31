@@ -57,6 +57,9 @@ namespace Oz.Framework.NetworkModule
         private Mutex m_mutex;
         private string m_close_breif;
         private int m_id;
+        public string Token { get; set; }
+        public NetNodeType LocalType { get; set; }
+        public NetNodeType RemoteType { get; set; }
         private AsyncCallback m_asyncCbSend;
         private AsyncCallback m_asyncCbReceive;
 
@@ -122,11 +125,8 @@ namespace Oz.Framework.NetworkModule
             get { return m_id; }
         }
 
-        public string Token { get; set; }
 
-        public NetNodeType LocalType { get; set; }
 
-        public NetNodeType RemoteType { get; set; }
 
         // RVA: 0x1403074
         public Channel(Socket socket, Protocol protocol)

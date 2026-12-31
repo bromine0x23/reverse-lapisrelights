@@ -11,9 +11,10 @@ namespace Jackpot
 {
     public class ListChangedEventArgs<T> : EventArgs
     {
+        public ListChangedEventKind Kind { get; private set; }
+        public List<int> Indexes { get; private set; }
         private List<T> oldValue;
 
-        public ListChangedEventKind Kind { get; private set; }
         public int Index
         {
             get
@@ -26,7 +27,6 @@ namespace Jackpot
                 return Indexes[0];
             }
         }
-        public List<int> Indexes { get; private set; }
         public int Count
         {
             get
@@ -99,7 +99,7 @@ namespace Jackpot
             this.oldValue = oldValue;
         }
 
-        public bool KindIsAnyOf(ListChangedEventKind kind, ListChangedEventKind[] moreKinds)
+        public bool KindIsAnyOf(ListChangedEventKind kind, params ListChangedEventKind[] moreKinds)
         {
             if (Kind == kind)
             {

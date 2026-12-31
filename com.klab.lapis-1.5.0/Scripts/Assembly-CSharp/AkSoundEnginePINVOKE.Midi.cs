@@ -99,15 +99,15 @@ internal partial class AkSoundEnginePINVOKE
     [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_2(uint jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5);
     [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_0(uint jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5, uint jarg6, IntPtr jarg7, uint jarg8);
     [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_1(uint jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5, uint jarg6, IntPtr jarg7);
-    [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_4(string jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5, uint jarg6, IntPtr jarg7, uint jarg8);
-    [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_5(string jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5, uint jarg6, IntPtr jarg7);
-    [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_6(string jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5);
-    [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_7(string jarg1, ulong jarg2);
+    [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_4([MarshalAs(UnmanagedType.LPStr)] string jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5, uint jarg6, IntPtr jarg7, uint jarg8);
+    [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_5([MarshalAs(UnmanagedType.LPStr)] string jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5, uint jarg6, IntPtr jarg7);
+    [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_6([MarshalAs(UnmanagedType.LPStr)] string jarg1, ulong jarg2, uint jarg3, IntPtr jarg4, IntPtr jarg5);
+    [DllImport("AkSoundEngine")] public static extern uint CSharp_PostEvent__SWIG_7([MarshalAs(UnmanagedType.LPStr)] string jarg1, ulong jarg2);
     [DllImport("AkSoundEngine")] public static extern int CSharp_ExecuteActionOnEvent__SWIG_1(uint jarg1, int jarg2, ulong jarg3, int jarg4, int jarg5);
     // RVA: 0x2B40DF0
     [DllImport("AkSoundEngine")] public static extern int CSharp_ExecuteActionOnEvent__SWIG_4(uint jarg1, int jarg2);
     // RVA: 0x2B41190
-    [DllImport("AkSoundEngine")] public static extern int CSharp_ExecuteActionOnEvent__SWIG_9(string jarg1, int jarg2);
+    [DllImport("AkSoundEngine")] public static extern int CSharp_ExecuteActionOnEvent__SWIG_9([MarshalAs(UnmanagedType.LPStr)] string jarg1, int jarg2);
     [DllImport("AkSoundEngine")] public static extern int CSharp_PostMIDIOnEvent(uint jarg1, ulong jarg2, IntPtr jarg3, ushort jarg4);
     [DllImport("AkSoundEngine")] public static extern int CSharp_StopMIDIOnEvent__SWIG_0(uint jarg1, ulong jarg2);
     [DllImport("AkSoundEngine")] public static extern int CSharp_StopMIDIOnEvent__SWIG_1(uint jarg1);

@@ -14,6 +14,13 @@ namespace Physical.RuntimeOpt
         public SpringCollider sibling;
         public bool debug;
         [UnityEngine.SerializeField] private int siblingIndex;
+        public Transform TransformCache
+        {
+            // RVA: 0x152B498
+            get;
+            // RVA: 0x152B4A0
+            set;
+        }
         private Quaternion originRotaion;
 
         public int SiblingIndex
@@ -24,13 +31,6 @@ namespace Physical.RuntimeOpt
             set => siblingIndex = value;
         }
 
-        public Transform TransformCache
-        {
-            // RVA: 0x152B498
-            get;
-            // RVA: 0x152B4A0
-            set;
-        }
 
         // RVA: 0x152B4A8
         public void SetTransformCache()

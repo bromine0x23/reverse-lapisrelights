@@ -27,7 +27,12 @@ namespace Jackpot
         private Action<Exception> exceptionCallback; // 0x28
         private long timeTicks;
 
-        public Action<Exception> ExceptionCallback { protected get => exceptionCallback; set => exceptionCallback = value; }
+        public Action<Exception> ExceptionCallback
+        {
+            protected get => exceptionCallback;
+            // RVA: 0x1EA4880
+            set => exceptionCallback = value ?? DefaultExceptionCallback;
+        }
 
         // RVA: 0x1EA4900
         public SchedulerBase()
@@ -50,7 +55,7 @@ namespace Jackpot
 
                         if (State == SchedulerState.Working)
                         {
-                            Work(IsFollowTimeScale ? unscaled : delta);
+                            Work(IsFollowTimeScale ? delta : unscaled);
                         }
 
                         return State == SchedulerState.Done;

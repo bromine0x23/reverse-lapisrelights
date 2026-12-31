@@ -2,9 +2,7 @@
 //  Lapis Re:Lights 1.5.0 — Assembly-CSharp.dll
 //  UIScrollTest
 //  来源：dump_model.json + IDA ARM64（字段布局与 123 个方法签名）
-//  说明：滚动/拖拽/边界/归一化与滚动条逻辑按 ScrollRect 同名实现还原；
-//        循环列表虚拟化、自动吸附、滚动条展开等条目逻辑按字段与方法名还原，
-//        方法/属性均带 RVA 对照注释，布局、拖拽与吸附流程按 ARM64 还原。
+//  说明：按 ARM64 指令、字段偏移与 MethodInfo 核对虚拟列表、布局和吸附。
 // =============================================================================
 
 using System;
@@ -295,7 +293,8 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     // RVA: 0x1738930
     public RectOffset margin
     {
-        get { return m_Margin; }
+        // 原生 getter 每次创建零边距，GetLoopIndex 则直接读 m_Margin。
+        get { return new RectOffset(0, 0, 0, 0); }
         set { m_Margin = value; }   // RVA: 0x173899C
     }
 
@@ -524,20 +523,21 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     // RVA: 0x1739350
     private void UpdateCachedData()
     {
-        m_Rect = rectTransform;
+        if (m_ViewPort == null) return;
+        Transform root = transform;
         m_HorizontalScrollbarRect = m_HorizontalScrollbar != null
             ? m_HorizontalScrollbar.transform as RectTransform : null;
         m_VerticalScrollbarRect = m_VerticalScrollbar != null
             ? m_VerticalScrollbar.transform as RectTransform : null;
 
-        bool viewIsChild = viewport != null && viewport.parent == transform;
-        bool hScrollbarIsChild = m_HorizontalScrollbarRect != null && m_HorizontalScrollbarRect.parent == transform;
-        bool vScrollbarIsChild = m_VerticalScrollbarRect != null && m_VerticalScrollbarRect.parent == transform;
-
-        m_HSliderExpand = (m_HorizontalScrollbarVisibility == ScrollbarVisibility.AutoHideAndExpandViewport)
-            && !viewIsChild && hScrollbarIsChild;
-        m_VSliderExpand = (m_VerticalScrollbarVisibility == ScrollbarVisibility.AutoHideAndExpandViewport)
-            && !viewIsChild && vScrollbarIsChild;
+        bool viewIsChild = viewport.parent == root;
+        bool hScrollbarIsChild = !m_HorizontalScrollbarRect || m_HorizontalScrollbarRect.parent == root;
+        bool vScrollbarIsChild = !m_VerticalScrollbarRect || m_VerticalScrollbarRect.parent == root;
+        bool allChildren = viewIsChild && hScrollbarIsChild && vScrollbarIsChild;
+        m_HSliderExpand = allChildren && m_HorizontalScrollbarRect
+            && m_HorizontalScrollbarVisibility == ScrollbarVisibility.AutoHideAndExpandViewport;
+        m_VSliderExpand = allChildren && m_VerticalScrollbarRect
+            && m_VerticalScrollbarVisibility == ScrollbarVisibility.AutoHideAndExpandViewport;
         m_HSliderHeight = m_HorizontalScrollbarRect != null ? m_HorizontalScrollbarRect.rect.height : 0f;
         m_VSliderWidth = m_VerticalScrollbarRect != null ? m_VerticalScrollbarRect.rect.width : 0f;
     }
@@ -546,15 +546,20 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     protected override void OnEnable()
     {
         base.OnEnable();
-        SetDirtyCaching();
+        if (m_HorizontalScrollbar) m_HorizontalScrollbar.onValueChanged.AddListener(SetHorizontalNormalizedPosition);
+        if (m_VerticalScrollbar) m_VerticalScrollbar.onValueChanged.AddListener(SetVerticalNormalizedPosition);
+        if (m_ViewPort == null)
+        {
+            Transform view = transform.Find("Viewport");
+            m_ViewPort = view ? view as RectTransform : rectTransform;
+        }
+        CanvasUpdateRegistry.RegisterCanvasElementForLayoutRebuild(this);
     }
 
     // RVA: 0x173A0C8
     protected override void OnDisable()
     {
-        m_Tracker.Clear();
         CanvasUpdateRegistry.UnRegisterCanvasElementForRebuild(this);
-        base.OnDisable();
 
         if (m_HorizontalScrollbar != null)
         {
@@ -564,6 +569,11 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         {
             m_VerticalScrollbar.onValueChanged.RemoveListener(SetVerticalNormalizedPosition);
         }
+        m_HasRebuiltLayout = false;
+        m_Tracker.Clear();
+        m_Velocity = Vector2.zero;
+        LayoutRebuilder.MarkLayoutForRebuild(rectTransform);
+        base.OnDisable();
     }
 
     // RVA: 0x173A2DC
@@ -585,7 +595,6 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     public void StopMovement()
     {
         m_Velocity = Vector2.zero;
-        m_AutoScrollState.Enable = false;
     }
 
     // RVA: 0x173A460
@@ -599,63 +608,56 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         EnsureLayoutHasRebuilt();
         UpdateBounds();
 
-        Vector2 delta = data.scrollDelta * m_ScrollSensitivity;
+        Vector2 delta = data.scrollDelta;
+        delta.y = -delta.y;
         if (m_MotionType == MotionType.Vertical)
         {
-            delta = new Vector2(0f, delta.y);
+            if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y)) delta.y = delta.x;
+            delta.x = 0f;
         }
-        else
+        if (m_MotionType == MotionType.Horizontal)
         {
-            delta = new Vector2(delta.y, 0f);
+            if (Mathf.Abs(delta.y) > Mathf.Abs(delta.x)) delta.x = delta.y;
+            delta.y = 0f;
         }
 
-        SetContentAnchoredPosition(m_Content.anchoredPosition + delta);
+        Vector2 position = m_Content.anchoredPosition + delta * m_ScrollSensitivity;
+        if (m_MovementType == MovementType.Clamped)
+            position += CalculateOffset(position - m_Content.anchoredPosition);
+        SetContentAnchoredPosition(position);
         UpdateBounds();
-        UpdatePosition(false);
     }
 
     // RVA: 0x173A9C0
     public void OnInitializePotentialDrag(PointerEventData eventData)
     {
-        if (!IsActive())
-        {
-            return;
-        }
-
+        if (eventData.button != PointerEventData.InputButton.Left) return;
         m_Velocity = Vector2.zero;
     }
 
     // RVA: 0x173AA4C
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (!IsActive())
-        {
-            return;
-        }
-
-        if (!RectTransformUtility.RectangleContainsScreenPoint(viewport, eventData.position, eventData.pressEventCamera))
-        {
-            return;
-        }
-
+        if (eventData.button != PointerEventData.InputButton.Left || !IsActive()) return;
+        UpdateBounds();
         m_PointerStartLocalCursor = Vector2.zero;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, eventData.position,
             eventData.pressEventCamera, out m_PointerStartLocalCursor);
         m_ContentStartPosition = m_Content.anchoredPosition;
         m_Dragging = true;
-        m_AutoScrollState.Enable = false;
     }
 
     // RVA: 0x173AB74
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
         m_Dragging = false;
     }
 
     // RVA: 0x173AB98
     public void OnDrag(PointerEventData eventData)
     {
-        if (!m_Dragging || !IsActive())
+        if (eventData.button != PointerEventData.InputButton.Left || !IsActive())
         {
             return;
         }
@@ -667,20 +669,26 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
             return;
         }
 
-        Vector2 delta = localCursor - m_PointerStartLocalCursor;
-        SetContentAnchoredPosition(m_ContentStartPosition + delta);
         UpdateBounds();
-        UpdatePosition(false);
+        Vector2 position = m_ContentStartPosition + (localCursor - m_PointerStartLocalCursor);
+        Vector2 offset = CalculateOffset(position - m_Content.anchoredPosition);
+        position += offset;
+        if (m_MovementType == MovementType.Elastic)
+        {
+            if (offset.x != 0f) position.x -= RubberDelta(offset.x, m_ViewBounds.size.x);
+            if (offset.y != 0f) position.y -= RubberDelta(offset.y, m_ViewBounds.size.y);
+        }
+        SetContentAnchoredPosition(position);
     }
 
     // RVA: 0x173A898
     protected void SetContentAnchoredPosition(Vector2 position)
     {
-        if (m_MotionType == MotionType.Vertical)
+        if (m_MotionType != MotionType.Horizontal)
         {
             position.x = m_Content.anchoredPosition.x;
         }
-        else
+        if (m_MotionType != MotionType.Vertical)
         {
             position.y = m_Content.anchoredPosition.y;
         }
@@ -703,44 +711,92 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         EnsureLayoutHasRebuilt();
         UpdateBounds();
 
-        if (!m_Dragging)
+        float dt = Time.unscaledDeltaTime;
+        Vector2 offset = CalculateOffset(Vector2.zero);
+        if ((m_Dragging || offset != Vector2.zero || m_Velocity != Vector2.zero) && !isMoving)
         {
-            Vector2 offset = CalculateOffset(Vector2.zero);
-            if (m_MovementType == MovementType.Elastic && offset != Vector2.zero)
-            {
-                Vector2 position = m_Content.anchoredPosition;
-                position += offset;
-                m_Content.anchoredPosition = position;
-                UpdateBounds();
-            }
-            else if (m_Inertia && m_Velocity != Vector2.zero)
-            {
-                m_Velocity *= Mathf.Pow(m_DecelerationRate, Time.unscaledDeltaTime);
-                if (m_Velocity.sqrMagnitude < 1f)
-                {
-                    m_Velocity = Vector2.zero;
-                }
-                m_Content.anchoredPosition += m_Velocity * Time.unscaledDeltaTime;
-                UpdateBounds();
-            }
+            m_OnScrollChange.Invoke(true);
+            isMoving = true;
         }
 
         if (m_AutoScrollState.Enable)
         {
             float t = Mathf.Clamp01((Time.unscaledTime - m_AutoScrollState.StartTime)
-                / Mathf.Max(0.0001f, m_AutoScrollState.Duration));
-            m_Content.anchoredPosition = Vector2.Lerp(m_Content.anchoredPosition,
-                m_AutoScrollState.EndScrollPosition, t);
-            UpdateBounds();
-            if (t >= 1f)
+                / Mathf.Max(m_AutoScrollState.Duration, float.Epsilon));
+            float progress = EaseInOutCubic(0f, 1f, t);
+            SetContentAnchoredPosition(Vector2.Lerp(m_Content.anchoredPosition,
+                m_AutoScrollState.EndScrollPosition, progress));
+            if (Vector2.Distance(m_Content.anchoredPosition, m_AutoScrollState.EndScrollPosition) <= 0.1)
             {
+                SetContentAnchoredPosition(m_AutoScrollState.EndScrollPosition);
                 m_AutoScrollState.Enable = false;
+                onChanged?.Invoke(GetSelectIdx());
+                isMoving = false;
+                m_OnScrollChange.Invoke(false);
+            }
+        }
+        else if (!m_Dragging && (offset != Vector2.zero || m_Velocity != Vector2.zero))
+        {
+            Vector2 position = m_Content.anchoredPosition;
+            if (m_MovementType == MovementType.Elastic && offset != Vector2.zero)
+            {
+                if (m_AutoAttach)
+                    ScrollTo(int.MaxValue, m_AttachSnap.Duration);
+                else
+                {
+                    Vector2 speed = m_Velocity;
+                    position = Vector2.SmoothDamp(m_Content.anchoredPosition, m_Content.anchoredPosition + offset,
+                        ref speed, m_Elasticity, float.PositiveInfinity, dt);
+                    m_Velocity = speed;
+                }
+            }
+            else if (m_Inertia)
+            {
+                m_Velocity.x *= Mathf.Pow(m_DecelerationRate, dt);
+                m_Velocity.y *= Mathf.Pow(m_DecelerationRate, dt);
+                position += m_Velocity * dt;
+                if (m_AutoAttach && m_Velocity.magnitude <= m_AttachSnap.VelocityThreshold)
+                    ScrollTo(int.MaxValue, m_AttachSnap.Duration);
+            }
+            else m_Velocity = Vector2.zero;
+
+            if (m_Velocity != Vector2.zero)
+            {
+                if (m_MovementType == MovementType.Clamped)
+                {
+                    offset = CalculateOffset(position - m_Content.anchoredPosition);
+                    position += offset;
+                }
+                SetContentAnchoredPosition(position);
             }
         }
 
-        UpdateScrollbars(CalculateOffset(Vector2.zero));
-        UpdatePosition(false);
-        UpdatePrevData();
+        if (m_Dragging && m_Inertia)
+        {
+            Vector3 speed = (m_Content.anchoredPosition - m_PrevPosition) / dt;
+            m_Velocity = Vector3.Lerp(m_Velocity, speed, dt * 10f);
+            if (m_Velocity == Vector2.zero) m_Velocity = new Vector2(0.001f, 0.001f);
+        }
+
+        if (m_ViewBounds != m_PrevViewBounds || m_ContentBounds != m_PrevContentBounds
+            || m_Content.anchoredPosition != m_PrevPosition)
+        {
+            UpdateScrollbars(offset);
+            m_OnValueChanged.Invoke(normalizedPosition);
+            UpdatePrevData();
+            UpdatePosition();
+            if (!m_ScaleCurve) return;
+            float view = GetViewSize();
+            int count = m_VirtualItems.Count;
+            for (int i = 0; i < count; i++)
+            {
+                ItemInfo item = m_VirtualItems[i];
+                if (!item.active) continue;
+                Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(m_ViewPort, item.transform);
+                float center = m_MotionType == MotionType.Horizontal ? bounds.center.x : bounds.center.y;
+                item.set_scale(m_ScaleAnimation.Evaluate(Mathf.Abs(center) / view));
+            }
+        }
     }
 
     // RVA: 0x1739C6C
@@ -764,15 +820,15 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     {
         if (m_HorizontalScrollbar != null)
         {
-            m_HorizontalScrollbar.value = m_ContentBounds.size.x > 0f ? horizontalNormalizedPosition : 1f;
+            m_HorizontalScrollbar.size = m_ContentBounds.size.x > 0f
+                ? Mathf.Clamp01((m_ViewBounds.size.x - Mathf.Abs(offset.x)) / m_ContentBounds.size.x) : 1f;
+            m_HorizontalScrollbar.value = horizontalNormalizedPosition;
         }
         if (m_VerticalScrollbar != null)
         {
-            m_VerticalScrollbar.value = m_ContentBounds.size.y > 0f ? verticalNormalizedPosition : 1f;
-        }
-        if (m_OnValueChanged != null)
-        {
-            m_OnValueChanged.Invoke(normalizedPosition);
+            m_VerticalScrollbar.size = m_ContentBounds.size.y > 0f
+                ? Mathf.Clamp01((m_ViewBounds.size.y - Mathf.Abs(offset.y)) / m_ContentBounds.size.y) : 1f;
+            m_VerticalScrollbar.value = verticalNormalizedPosition;
         }
     }
 
@@ -793,9 +849,10 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     {
         get
         {
-            float hidden = m_ContentBounds.size.x - m_ViewBounds.size.x;
-            return hidden <= 0f ? 1f
-                : Mathf.Clamp01((m_ViewBounds.min.x - m_ContentBounds.min.x) / hidden);
+            UpdateBounds();
+            if (m_ContentBounds.size.x <= m_ViewBounds.size.x)
+                return m_ViewBounds.min.x > m_ContentBounds.min.x ? 1f : 0f;
+            return (m_ViewBounds.min.x - m_ContentBounds.min.x) / (m_ContentBounds.size.x - m_ViewBounds.size.x);
         }
         // RVA: 0x173C4C0
         set { SetNormalizedPosition(value, 0); }
@@ -806,9 +863,10 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     {
         get
         {
-            float hidden = m_ContentBounds.size.y - m_ViewBounds.size.y;
-            return hidden <= 0f ? 1f
-                : Mathf.Clamp01((m_ContentBounds.max.y - m_ViewBounds.max.y) / hidden);
+            UpdateBounds();
+            if (m_ContentBounds.size.y <= m_ViewBounds.size.y)
+                return m_ViewBounds.min.y > m_ContentBounds.min.y ? 1f : 0f;
+            return (m_ViewBounds.min.y - m_ContentBounds.min.y) / (m_ContentBounds.size.y - m_ViewBounds.size.y);
         }
         // RVA: 0x173C4C8
         set { SetNormalizedPosition(value, 1); }
@@ -829,21 +887,20 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     // RVA: 0x173C2A8
     private void SetNormalizedPosition(float value, int axis)
     {
-        if (m_Content == null)
-        {
-            return;
-        }
-
         EnsureLayoutHasRebuilt();
         UpdateBounds();
 
         float hidden = m_ContentBounds.size[axis] - m_ViewBounds.size[axis];
-        float min = m_ViewBounds.min[axis] - m_ContentBounds.min[axis] - hidden * value;
-        Vector3 pos = m_Content.anchoredPosition;
-        pos[axis] = min;
-        m_Content.anchoredPosition = pos;
-        UpdateBounds();
-        UpdatePosition(false);
+        float min = m_ViewBounds.min[axis] - hidden * value;
+        float next = min + m_Content.localPosition[axis] - m_ContentBounds.min[axis];
+        Vector3 pos = m_Content.localPosition;
+        if (Mathf.Abs(pos[axis] - next) > 0.01f)
+        {
+            pos[axis] = next;
+            m_Content.localPosition = pos;
+            m_Velocity[axis] = 0f;
+            UpdateBounds();
+        }
     }
 
     // RVA: 0x173AD9C
@@ -864,7 +921,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     {
         get
         {
-            return Application.isPlaying
+            return !Application.isPlaying
                 || m_ContentBounds.size.x > m_ViewBounds.size.x + 0.01f;
         }
     }
@@ -874,7 +931,7 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     {
         get
         {
-            return Application.isPlaying
+            return !Application.isPlaying
                 || m_ContentBounds.size.y > m_ViewBounds.size.y + 0.01f;
         }
     }
@@ -883,71 +940,122 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     public virtual void SetLayoutHorizontal()
     {
         m_Tracker.Clear();
-        UpdateScrollbarVisibility();
+        if (m_HSliderExpand || m_VSliderExpand)
+        {
+            m_Tracker.Add(this, m_ViewPort, DrivenTransformProperties.Anchors |
+                DrivenTransformProperties.SizeDelta | DrivenTransformProperties.AnchoredPosition);
+            m_ViewPort.anchorMin = Vector2.zero;
+            m_ViewPort.anchorMax = Vector2.one;
+            m_ViewPort.sizeDelta = Vector2.zero;
+            m_ViewPort.anchoredPosition = Vector2.zero;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(m_Content);
+            m_ViewBounds = new Bounds(m_ViewPort.rect.center, m_ViewPort.rect.size);
+            m_ContentBounds = GetBounds();
+            if (m_VSliderExpand && vScrollingNeeded)
+            {
+                m_ViewPort.sizeDelta = new Vector2(-(m_VSliderWidth + m_VerticalScrollbarSpacing), m_ViewPort.sizeDelta.y);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(m_Content);
+                m_ViewBounds = new Bounds(m_ViewPort.rect.center, m_ViewPort.rect.size);
+                m_ContentBounds = GetBounds();
+            }
+        }
+        if (m_HSliderExpand && hScrollingNeeded)
+        {
+            m_ViewPort.sizeDelta = new Vector2(m_ViewPort.sizeDelta.x, -(m_HSliderHeight + m_HorizontalScrollbarSpacing));
+            m_ViewBounds = new Bounds(m_ViewPort.rect.center, m_ViewPort.rect.size);
+            m_ContentBounds = GetBounds();
+        }
+        if (m_VSliderExpand && vScrollingNeeded && m_ViewPort.sizeDelta.x == 0f && m_ViewPort.sizeDelta.y < 0f)
+            m_ViewPort.sizeDelta = new Vector2(-(m_VSliderWidth + m_VerticalScrollbarSpacing), m_ViewPort.sizeDelta.y);
     }
 
     // RVA: 0x173CDBC
     public virtual void SetLayoutVertical()
     {
-        m_Tracker.Clear();
         UpdateScrollbarLayout();
-        UpdateBounds();
+        m_ViewBounds = new Bounds(m_ViewPort.rect.center, m_ViewPort.rect.size);
+        m_ContentBounds = GetBounds();
     }
 
     // RVA: 0x173D238
     private void UpdateScrollbarVisibility()
     {
-        if (m_HorizontalScrollbar != null)
-        {
-            bool need = m_HorizontalScrollbarVisibility == ScrollbarVisibility.Permanent || hScrollingNeeded;
-            if (m_HorizontalScrollbar.gameObject.activeSelf != need)
-            {
-                m_HorizontalScrollbar.gameObject.SetActive(need);
-            }
-        }
-
-        if (m_VerticalScrollbar != null)
-        {
-            bool need = m_VerticalScrollbarVisibility == ScrollbarVisibility.Permanent || vScrollingNeeded;
-            if (m_VerticalScrollbar.gameObject.activeSelf != need)
-            {
-                m_VerticalScrollbar.gameObject.SetActive(need);
-            }
-        }
+        if (m_VerticalScrollbar && m_VerticalScrollbarVisibility != ScrollbarVisibility.Permanent
+            && m_VerticalScrollbar.gameObject.activeSelf != vScrollingNeeded)
+            m_VerticalScrollbar.gameObject.SetActive(vScrollingNeeded);
+        if (m_HorizontalScrollbar && m_HorizontalScrollbarVisibility != ScrollbarVisibility.Permanent
+            && m_HorizontalScrollbar.gameObject.activeSelf != hScrollingNeeded)
+            m_HorizontalScrollbar.gameObject.SetActive(hScrollingNeeded);
     }
 
     // RVA: 0x173CF10
     private void UpdateScrollbarLayout()
     {
-        if (m_VSliderExpand && m_VerticalScrollbar != null)
+        if (m_VSliderExpand && m_HorizontalScrollbar)
         {
-            m_VerticalScrollbarRect.anchoredPosition = new Vector2(
-                -m_VSliderWidth - m_VerticalScrollbarSpacing, m_VerticalScrollbarRect.anchoredPosition.y);
+            var bar = m_HorizontalScrollbarRect;
+            m_Tracker.Add(this, bar, DrivenTransformProperties.AnchorMinX | DrivenTransformProperties.AnchorMaxX
+                | DrivenTransformProperties.AnchoredPositionX | DrivenTransformProperties.SizeDeltaX);
+            bar.anchorMin = new Vector2(0f, bar.anchorMin.y);
+            bar.anchorMax = new Vector2(1f, bar.anchorMax.y);
+            bar.anchoredPosition = new Vector2(0f, bar.anchoredPosition.y);
+            bar.sizeDelta = new Vector2(vScrollingNeeded ? -(m_VSliderWidth + m_VerticalScrollbarSpacing) : 0f,
+                bar.sizeDelta.y);
         }
 
-        if (m_HSliderExpand && m_HorizontalScrollbar != null)
+        if (m_HSliderExpand && m_VerticalScrollbar)
         {
-            m_HorizontalScrollbarRect.anchoredPosition = new Vector2(
-                m_HorizontalScrollbarRect.anchoredPosition.x, m_HSliderHeight + m_HorizontalScrollbarSpacing);
+            var bar = m_VerticalScrollbarRect;
+            m_Tracker.Add(this, bar, DrivenTransformProperties.AnchorMinY | DrivenTransformProperties.AnchorMaxY
+                | DrivenTransformProperties.AnchoredPositionY | DrivenTransformProperties.SizeDeltaY);
+            bar.anchorMin = new Vector2(bar.anchorMin.x, 0f);
+            bar.anchorMax = new Vector2(bar.anchorMax.x, 1f);
+            bar.anchoredPosition = new Vector2(bar.anchoredPosition.x, 0f);
+            bar.sizeDelta = new Vector2(bar.sizeDelta.x,
+                hScrollingNeeded ? -(m_HSliderHeight + m_HorizontalScrollbarSpacing) : 0f);
         }
     }
 
     // RVA: 0x1739748
     private void UpdateBounds()
     {
-        m_ViewBounds = GetBounds();
-        m_ContentBounds = m_Content != null ? new Bounds(m_Content.rect.center, m_Content.rect.size) : new Bounds();
+        if (m_ViewPort == null) return;
+        m_ViewBounds = new Bounds(m_ViewPort.rect.center, m_ViewPort.rect.size);
+        m_ContentBounds = GetBounds();
+        if (m_Content == null) return;
+        Vector3 size = m_ContentBounds.size;
+        Vector3 center = m_ContentBounds.center;
+        Vector3 extra = m_ViewBounds.size - size;
+        if (extra.x > 0f)
+        {
+            center.x -= extra.x * (m_Content.pivot.x - 0.5f);
+            size.x = m_ViewBounds.size.x;
+        }
+        if (extra.y > 0f)
+        {
+            center.y -= extra.y * (m_Content.pivot.y - 0.5f);
+            size.y = m_ViewBounds.size.y;
+        }
+        m_ContentBounds.size = size;
+        m_ContentBounds.center = center;
     }
 
     // RVA: 0x173CB14
     private Bounds GetBounds()
     {
-        Bounds bounds = new Bounds();
-        if (viewport != null)
+        if (m_Content == null) return new Bounds();
+        Vector3 min = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue);
+        Vector3 max = new Vector3(float.MinValue, float.MinValue, float.MinValue);
+        Matrix4x4 matrix = m_ViewPort.worldToLocalMatrix;
+        m_Content.GetWorldCorners(m_Corners);
+        for (int i = 0; i < 4; i++)
         {
-            viewport.GetWorldCorners(m_Corners);
-            bounds.SetMinMax(m_Corners[0], m_Corners[2]);
+            Vector3 p = matrix.MultiplyPoint3x4(m_Corners[i]);
+            min = Vector3.Min(p, min);
+            max = Vector3.Max(p, max);
         }
+        Bounds bounds = new Bounds(min, Vector3.zero);
+        bounds.Encapsulate(max);
         return bounds;
     }
 
@@ -967,33 +1075,15 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
         {
             min.x += delta.x;
             max.x += delta.x;
-            float maxOffset = m_ViewBounds.min.x - min.x;
-            if (maxOffset > 0f)
-            {
-                offset.x = m_MovementType == MovementType.Clamped
-                    ? maxOffset : RubberDelta(maxOffset, m_ViewBounds.size.x);
-            }
-            float minOffset = m_ViewBounds.max.x - max.x;
-            if (minOffset < 0f)
-            {
-                offset.x = -RubberDelta(-minOffset, m_ViewBounds.size.x);
-            }
+            if (min.x > m_ViewBounds.min.x) offset.x = m_ViewBounds.min.x - min.x;
+            else if (max.x < m_ViewBounds.max.x) offset.x = m_ViewBounds.max.x - max.x;
         }
-        else
+        if (m_MotionType == MotionType.Vertical)
         {
             min.y += delta.y;
             max.y += delta.y;
-            float maxOffset = m_ViewBounds.max.y - max.y;
-            if (maxOffset < 0f)
-            {
-                offset.y = -RubberDelta(-maxOffset, m_ViewBounds.size.y);
-            }
-            float minOffset = m_ViewBounds.min.y - min.y;
-            if (minOffset > 0f)
-            {
-                offset.y = m_MovementType == MovementType.Clamped
-                    ? minOffset : RubberDelta(minOffset, m_ViewBounds.size.y);
-            }
+            if (max.y < m_ViewBounds.max.y) offset.y = m_ViewBounds.max.y - max.y;
+            else if (min.y > m_ViewBounds.min.y) offset.y = m_ViewBounds.min.y - min.y;
         }
 
         return offset;
@@ -1007,19 +1097,6 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
             return;
         }
 
-        if (!CanvasUpdateRegistry.IsRebuildingLayout())
-        {
-            LayoutRebuilder.MarkLayoutForRebuild(rectTransform);
-        }
-        else
-        {
-            StartCoroutine(DelayedSetDirty(rectTransform));
-        }
-    }
-
-    private IEnumerator DelayedSetDirty(RectTransform rectTransform)
-    {
-        yield return null;
         LayoutRebuilder.MarkLayoutForRebuild(rectTransform);
     }
 
@@ -1033,273 +1110,245 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
 
         CanvasUpdateRegistry.RegisterCanvasElementForLayoutRebuild(this);
         LayoutRebuilder.MarkLayoutForRebuild(rectTransform);
-        m_HasRebuiltLayout = false;
     }
 
     // RVA: 0x173C090
     private float GetViewSize()
     {
-        return viewport != null ? viewport.rect.height : 0f;
+        return m_MotionType == MotionType.Vertical ? m_ViewPort.rect.height : m_ViewPort.rect.width;
     }
 
     // RVA: 0x173D3C0
     private float GetCellSize(int axis = -1)
     {
-        if (axis < 0)
-        {
-            axis = m_MotionType == MotionType.Vertical ? 1 : 0;
-        }
-
-        float size = axis == 0 ? m_ItemSize.x : m_ItemSize.y;
-        if (size <= 0f && m_Prefab != null)
-        {
-            size = axis == 0 ? m_Prefab.rect.width : m_Prefab.rect.height;
-        }
-        return size;
+        if (axis == -1) axis = m_MotionType == MotionType.Horizontal ? 0 : 1;
+        return m_ItemSize[axis] + m_Space[axis];
     }
 
     // RVA: 0x173BAF4
     private void UpdatePosition(bool forceRender = false)
     {
-        if (m_Content == null || m_NumItems == 0)
-        {
-            return;
-        }
-
-        int axis = m_MotionType == MotionType.Vertical ? 1 : 0;
-        float cell = GetCellSize(axis) + (axis == 0 ? m_Space.x : m_Space.y);
-        if (cell <= 0f)
-        {
-            return;
-        }
-
-        float offset = axis == 0 ? -m_Content.anchoredPosition.x : m_Content.anchoredPosition.y;
-        int first = Mathf.Max(0, Mathf.FloorToInt(offset / cell) - 1);
-        int viewCount = Mathf.CeilToInt(GetViewSize() / cell) + 3;
-        int last = Mathf.Min((int)m_NumItems - 1, first + viewCount);
-
-        m_StartIdx = first;
-        m_EndIdx = last;
-        m_CurLine = first;
+        int line = GetLoopIndex();
+        if (line == m_CurLine && !forceRender) return;
+        m_CurLine = line;
+        m_StartIdx = (int)m_FixedCount * line;
+        m_EndIdx = m_StartIdx + m_MaxInit;
+        if (!m_Loop && m_EndIdx >= m_NumItems) m_EndIdx = (int)m_NumItems;
 
         tmpContains.Clear();
-        for (int i = 0; i < m_VirtualItems.Count; i++)
+        tmpPool.Clear();
+        int count = m_VirtualItems.Count;
+        if (count == 0) return;
+        for (int i = 0; i < count; i++)
         {
-            tmpContains[m_VirtualItems[i].virtualIndex] = m_VirtualItems[i];
+            ItemInfo item = m_VirtualItems[i];
+            item.active = item.virtualIndex >= m_StartIdx && item.virtualIndex < m_EndIdx;
+            if (item.active) tmpContains.Add(item.virtualIndex, item);
+            else tmpPool.Enqueue(item);
+            item.renderable = false;
         }
 
-        for (int i = first; i <= last; i++)
+        for (int start = m_StartIdx; start < m_EndIdx; start += (int)m_FixedCount, line++)
         {
-            ItemInfo info;
-            if (!tmpContains.TryGetValue(i, out info))
+            for (int slot = 0; slot < m_FixedCount && start + slot < m_EndIdx; slot++)
             {
-                info = GetOrCreateItem(i);
-                m_VirtualItems.Add(info);
-            }
-
-            info.virtualIndex = i;
-            info.active = true;
-            info.UpdateActive();
-
-            Vector3 pos = axis == 0
-                ? new Vector3(i * cell, 0f, 0f)
-                : new Vector3(0f, -i * cell, 0f);
-            info.position = pos;
-
-            if (m_ScaleCurve && m_ScaleAnimation != null)
-            {
-                float t = Mathf.InverseLerp(0f, GetViewSize(), Mathf.Abs(offset - i * cell));
-                info.set_scale(m_ScaleAnimation.Evaluate(t));
-            }
-
-            if (m_OnItemRender != null)
-            {
-                m_OnItemRender.Invoke(i, info.transform);
-            }
-        }
-
-        for (int i = m_VirtualItems.Count - 1; i >= 0; i--)
-        {
-            ItemInfo info = m_VirtualItems[i];
-            if (info.virtualIndex < first || info.virtualIndex > last)
-            {
-                info.active = false;
-                info.UpdateActive();
-                tmpPool.Enqueue(info);
-                m_VirtualItems.RemoveAt(i);
+                int index = start + slot;
+                if (tmpContains.ContainsKey(index))
+                {
+                    tmpContains[index].renderable = forceRender;
+                    continue;
+                }
+                ItemInfo item = tmpPool.Dequeue();
+                if (m_MotionType == MotionType.Vertical)
+                {
+                    Vector2 pos = new Vector2((slot + 0.5f) * m_ItemSize.x + slot * m_Space.x,
+                        -(line + 0.5f) * m_ItemSize.y - line * m_Space.y);
+                    item.position = pos + new Vector2(margin.left, m_Loop ? 0 : -margin.top);
+                }
+                else
+                {
+                    Vector2 pos = new Vector2((line + 0.5f) * m_ItemSize.x + line * m_Space.x,
+                        -(slot + 0.5f) * m_ItemSize.y - slot * m_Space.y);
+                    item.position = pos + new Vector2(m_Loop ? 0 : margin.left, margin.top);
+                }
+                item.UpdateIndex(index, m_NumItems);
+                item.active = item.renderable = true;
             }
         }
 
-        if (m_OnScrollChange != null && (forceRender || m_StartIdx != first || m_EndIdx != last))
+        for (int i = 0; i < count; i++)
         {
-            m_OnScrollChange.Invoke(m_Dragging);
+            ItemInfo item = m_VirtualItems[i];
+            item.UpdateActive();
+            if (item.renderable) m_OnItemRender.Invoke(item.actualIndex, item.transform);
+            item.renderable = false;
         }
-
-        isMoving = m_Dragging || m_Velocity != Vector2.zero || m_AutoScrollState.Enable;
-    }
-
-    private ItemInfo GetOrCreateItem(int virtualIndex)
-    {
-        ItemInfo info = tmpPool.Count > 0 ? tmpPool.Dequeue() : null;
-        if (info == null)
-        {
-            RectTransform rt = CreateItem();
-            info = new ItemInfo(rt);
-            info.text = rt != null ? rt.GetComponentInChildren<Text>() : null;
-        }
-
-        info.virtualIndex = virtualIndex;
-        info.actualIndex = virtualIndex;
-        info.active = true;
-        return info;
     }
 
     // RVA: 0x173D6BC
     private Vector2 CalculateClosestPosition(int target)
     {
-        float cell = GetCellSize();
-        float view = GetViewSize();
-        float offset = target * cell;
-        float contentLength = m_NumItems * cell;
-        float hidden = contentLength - view;
-        if (hidden <= 0f)
-        {
-            return Vector2.zero;
-        }
-
-        float value = Mathf.Clamp01((offset - view * 0.5f) / hidden);
-        return m_MotionType == MotionType.Vertical
-            ? new Vector2(0f, -value * hidden)
-            : new Vector2(-value * hidden, 0f);
+        Vector2 result = Vector2.zero;
+        bool horizontal = m_MotionType == MotionType.Horizontal;
+        int index = target == int.MaxValue
+            ? GetLoopIndex(GetCellSize() * (horizontal ? -0.5f : 0.5f))
+            : GetClosestLoopIndex(target);
+        if (horizontal)
+            result.x = -((m_Loop ? 0 : margin.left) + m_ItemSize.x * index + m_Space.x * (index - 1));
+        else
+            result.y = (m_Loop ? 0 : margin.top) + m_ItemSize.y * index + m_Space.y * (index - 1);
+        return result;
     }
 
     // RVA: 0x173D970
     private int GetClosestLoopIndex(int index)
     {
-        if (!m_Loop || m_NumItems == 0)
-        {
-            return Mathf.Clamp(index, 0, (int)m_NumItems - 1);
-        }
-        return GetLoopPosition(index, (int)m_NumItems);
+        int length = (int)m_NumItems;
+        int delta = GetLoopPosition(index, length) - GetLoopPosition(m_CurLine, length);
+        if (Mathf.Abs(delta) > m_NumItems / 2)
+            delta = (int)Mathf.Sign(-delta) * (length - Mathf.Abs(delta));
+        return m_CurLine + delta;
     }
 
     // RVA: 0x173DB0C
     public void BackTop()
     {
-        ResetList();
-        m_Content.anchoredPosition = m_MotionType == MotionType.Vertical
-            ? new Vector2(m_Content.anchoredPosition.x, 0f)
-            : new Vector2(0f, m_Content.anchoredPosition.y);
-        UpdateBounds();
-        UpdatePosition(true);
+        ScrollTo(0, 0f);
     }
 
     // RVA: 0x173B9C8
     public void ScrollTo(int index, float duration)
     {
-        Vector2 target = CalculateClosestPosition(index);
-        if (duration <= 0f)
-        {
-            m_Content.anchoredPosition = target;
-            UpdateBounds();
-            UpdatePosition(true);
-            return;
-        }
-
+        m_Velocity = Vector2.zero;
         m_AutoScrollState.Enable = true;
         m_AutoScrollState.Duration = duration;
         m_AutoScrollState.StartTime = Time.unscaledTime;
-        m_AutoScrollState.EndScrollPosition = target;
+        m_AutoScrollState.EndScrollPosition = CalculateClosestPosition(index);
     }
 
     // RVA: 0x173DAD8
     private int GetLoopPosition(int index, int length)
     {
-        if (length <= 0)
-        {
-            return 0;
-        }
-
-        int value = index % length;
-        return value < 0 ? value + length : value;
+        if (index < 0) return length - 1 + (index + 1) % length;
+        return index > length - 1 ? index % length : index;
     }
 
     // RVA: 0x173824C
     private void SetPrefab(RectTransform rt)
     {
+        int count = m_VirtualItems.Count;
+        for (int i = 0; i < count; i++)
+        {
+            ItemInfo item = m_VirtualItems[0];
+            m_VirtualItems.RemoveAt(0);
+            item.Destroy();
+        }
+        m_ItemSize = Vector2.zero;
         m_Prefab = rt;
-        SetDirty();
+        if (rt == null) return;
+        rt.gameObject.SetActive(false);
+        Vector2 size = rt.sizeDelta;
+        if (m_ItemSize.x <= 0f) m_ItemSize.x = size.x;
+        if (m_ItemSize.y <= 0f) m_ItemSize.y = size.y;
     }
 
     // RVA: 0x17383C4
     private void SetNumItems(uint num)
     {
         m_NumItems = num;
-        m_HasInit = false;
-        SetDirty();
+        if (!Application.isPlaying || !m_HasInit || !m_Content || !m_Prefab || !m_ViewPort) return;
+        int capacity = m_Loop ? m_MaxInit : Mathf.Min((int)num, m_MaxInit);
+        for (int i = m_VirtualItems.Count; i < capacity; i++)
+            m_VirtualItems.Add(new ItemInfo(CreateItem()));
+
+        m_TotalLine = Mathf.CeilToInt((float)num / m_FixedCount);
+        float width, height;
+        if (m_MotionType == MotionType.Horizontal)
+        {
+            width = margin.left + margin.right + m_ItemSize.x * m_TotalLine
+                + m_Space.x * Mathf.Clamp(m_TotalLine, 0, m_TotalLine - 1);
+            height = margin.top + margin.bottom + m_ItemSize.y * m_FixedCount
+                + m_Space.y * Mathf.Clamp(m_FixedCount, 0f, m_FixedCount - 1);
+            if (m_ViewPort.rect.height > height) height = m_ViewPort.rect.height;
+        }
+        else
+        {
+            width = margin.left + margin.right + m_ItemSize.x * m_FixedCount
+                + m_Space.x * Mathf.Clamp(m_FixedCount, 0f, m_FixedCount - 1);
+            height = margin.top + margin.bottom + m_ItemSize.y * m_TotalLine
+                + m_Space.y * Mathf.Clamp(m_TotalLine, 0, m_TotalLine - 1);
+            if (m_ViewPort.rect.width > width) width = m_ViewPort.rect.width;
+        }
+        m_Content.sizeDelta = new Vector2(width, height);
+        UpdatePosition(true);
     }
 
     // RVA: 0x17389E4
     private void SetLoop(bool isLoop)
     {
+        if (isLoop)
+            for (int i = m_VirtualItems.Count; i < m_MaxInit; i++)
+                m_VirtualItems.Add(new ItemInfo(CreateItem()));
         m_Loop = isLoop;
-        m_HasInit = false;
-        SetDirty();
+        UpdatePosition(true);
     }
 
     // RVA: 0x1739E04
     private IEnumerator RebuildList()
     {
-        yield return null;
-        RefreshList();
+        // MoveNext: 0x1B1C7C0
+        if (!Application.isPlaying || !m_HasInit || !m_Content || !m_Prefab || !m_ViewPort)
+            yield return null;
+        yield return new WaitForEndOfFrame();
+        m_Content.anchorMin = new Vector2(0f, 1f);
+        m_Content.anchorMax = new Vector2(0f, 1f);
+        m_Content.pivot = new Vector2(0f, 1f);
+        SetPrefab(m_Prefab);
+        m_MaxInit = (Mathf.CeilToInt(GetViewSize() / GetCellSize()) + 1) * (int)m_FixedCount;
+        var fitter = m_Content.GetComponent<ContentSizeFitter>();
+        if (fitter != null) fitter.enabled = false;
+        var layout = m_Content.GetComponent<LayoutGroup>();
+        if (layout != null) layout.enabled = false;
+        m_HasInit = true;
+        SetNumItems(m_NumItems);
     }
 
     // RVA: 0x173DCA8
     public void ResetList()
     {
-        for (int i = 0; i < m_VirtualItems.Count; i++)
-        {
-            if (m_VirtualItems[i].transform != null)
-            {
-                Destroy(m_VirtualItems[i].transform.gameObject);
-            }
-        }
-        m_VirtualItems.Clear();
-        tmpContains.Clear();
-        tmpPool.Clear();
-        m_HasInit = false;
+        StartCoroutine(RebuildList());
     }
 
     // RVA: 0x173DCA0
     public void RefreshList()
     {
-        ResetList();
-        UpdateBounds();
         UpdatePosition(true);
     }
 
     // RVA: 0x173D424
     private int GetLoopIndex(float offset = 0f)
     {
-        float cell = GetCellSize();
-        if (cell <= 0f)
+        bool horizontal = m_MotionType == MotionType.Horizontal;
+        float position = Mathf.Round(horizontal ? m_Content.anchoredPosition.x : m_Content.anchoredPosition.y) + offset;
+        if (m_Loop) return Mathf.FloorToInt((horizontal ? -position : position) / GetCellSize());
+        if (horizontal)
         {
-            return 0;
+            if (position >= 0f) return 0;
+            return Mathf.FloorToInt(Mathf.Abs(position + m_Margin.left) / GetCellSize());
         }
-
-        int index = Mathf.FloorToInt((Mathf.Abs(offset) + GetViewSize() * 0.5f) / cell);
-        return GetClosestLoopIndex(index);
+        if (position < 0f) return 0;
+        return Mathf.FloorToInt(Mathf.Abs(position - m_Margin.top) / GetCellSize());
     }
 
     // RVA: 0x173DB18
     private RectTransform CreateItem()
     {
-        if (m_Prefab == null || m_Content == null)
-        {
-            return null;
-        }
-
-        return Instantiate(m_Prefab, m_Content);
+        if (!m_Prefab) return null;
+        GameObject item = Instantiate(m_Prefab.gameObject);
+        item.transform.SetParent(m_Content);
+        item.transform.localScale = Vector3.one;
+        item.transform.localPosition = Vector3.one;
+        return item.transform as RectTransform;
     }
 
     // RVA: 0x173B928
@@ -1318,20 +1367,19 @@ public class UIScrollTest : UIBehaviour, IInitializePotentialDragHandler, IBegin
     // RVA: 0x173B980
     public int GetSelectIdx()
     {
-        return GetLoopIndex(m_MotionType == MotionType.Vertical
-            ? m_Content.anchoredPosition.y : -m_Content.anchoredPosition.x);
+        int length = (int)m_NumItems;
+        int value = m_CurLine % length + 1;
+        if (m_CurLine < 0) return value < 1 ? value + length : value;
+        return value > length ? value - length : value;
     }
 
     // RVA: 0x173DCD4
     public void SetItemsState(bool gray)
     {
+        if (m_VirtualItems == null) return;
         for (int i = 0; i < m_VirtualItems.Count; i++)
         {
-            ItemInfo info = m_VirtualItems[i];
-            if (info.text != null)
-            {
-                info.text.color = gray ? Color.gray : Color.white;
-            }
+            m_VirtualItems[i].text.color = gray ? Color.gray : Color.black;
         }
     }
 

@@ -59,7 +59,7 @@ namespace Jigbox.Gesture
         }
 
         // RVA: 0x2B29408 / 0x2B29DC0
-        public bool AddEvent(T type, MonoBehaviour target, string methodName, object[] args)
+        public bool AddEvent(T type, MonoBehaviour target, string methodName, params object[] args)
         {
             var delegatable = new DelegatableObject();
             delegatable.SetEvent(target, methodName, args);

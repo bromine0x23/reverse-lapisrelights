@@ -3,7 +3,7 @@
 //  Oz.GameKit.Version.StateUpdateResourcesKc
 //  来源：libil2cpp.so (ARM64) Hex-Rays 伪代码 + Il2CppDumper 元数据
 //        Download：空列表直接回调 onUpdateSuccess；UseSecrityAsset 时经 gRPC
-//        取签名地址（回调 OnAssetUrlsResponse），否则直接入队 DownloadManager.Request。
+//        读取签名地址列表（支持压缩响应），否则直接入队 DownloadManager.Request。
 // =============================================================================
 
 using System.Collections.Generic;
@@ -57,66 +57,55 @@ namespace Oz.GameKit.Version
 
             if (KcAppSetting.UseSecrityAsset)
             {
-                string[] hashes = updateList.Select(t => ((IPackageInfoKc)t).ShortHash).ToArray();
-                Dispatcher.Instance.AddCSharpObserver(
-                    Dispatcher.EventType.GetAssetUrl,
-                    new Dispatcher.CshapreMessage(OnAssetUrlsResponse));
+                // RVA: 0x188AE00
+                string[] hashes = updateList.Select(t => (t as IPackageInfoKc).ShortHash).ToArray();
+                // RVA: 0x188AFF0
+                Dispatcher.Instance.AddCSharpObserver(Dispatcher.EventType.GetAssetUrl, (success, obj) =>
+                {
+                    Dispatcher.Instance.RemoveCSharpObserver(Dispatcher.EventType.GetAssetUrl);
+                    if (!success)
+                    {
+                        OnDownloadError(new DownloadFailureArg { Error = "Can not Getted Download url" });
+                        return;
+                    }
+
+                    // RVA: 0x188AED0 / 0x188AFA0
+                    var packages = updateList.ToDictionary(t => (t as IPackageInfoKc).ShortHash, t => t as IPackageInfoKc);
+                    var response = obj as Game.AssetUrlsResponse;
+                    Google.Protobuf.Collections.RepeatedField<Game.SignedURL> urls;
+                    if (KcAppSetting.UseUrlCompress)
+                    {
+                        urls = Game.SignedURLPayload.Parser.ParseFrom(DeflateDeCompress(response.UrlsPayload.ToByteArray())).Urls;
+                        Debug.Log("compress download urls " + urls.Count);
+                    }
+                    else
+                    {
+                        urls = response.Urls;
+                        Debug.Log("uncompress download urls " + urls.Count);
+                    }
+
+                    for (int i = 0; i < urls.Count; i++)
+                    {
+                        if (!packages.ContainsKey(urls[i].PackHash)) continue;
+                        var info = packages[urls[i].PackHash];
+                        string uri = Path.Combine(response.HostName, info.GetDownloadPath(info.Version)).Replace("\\", "/")
+                            + "?" + urls[i].SignedSeg;
+                        string savePath = Path.Combine(PathUtility.GetPersistentDataPath(), info.GetFilePath());
+                        m_TotalDownloadBytes += info.Size;
+                        if (m_FinishedPackageName.Contains(info.Name))
+                            m_ReceivedBytes += info.Size;
+                        else
+                            m_TaskHandles.Add(DownloadManager.Request(uri, savePath, info.Size, 5f, info.Hash, info));
+                    }
+                });
                 NetworkManager.GrpcGate.SendPackUrlRequest(hashes, VersionControl.ResVersion);
                 return;
             }
 
-            foreach (IPackageInfo item in updateList)
+            for (int i = 0; i < updateList.Count; i++)
             {
-                IPackageInfoKc info = item as IPackageInfoKc;
+                IPackageInfoKc info = updateList[i] as IPackageInfoKc;
                 string uri = Path.Combine(m_CdnUri, info.GetDownloadPath(info.Version)).Replace("\\", "/");
-                string savePath = Path.Combine(PathUtility.GetPersistentDataPath(), item.GetFilePath());
-
-                m_TotalDownloadBytes += info.Size;
-                if (m_FinishedPackageName.Contains(info.Name))
-                {
-                    m_ReceivedBytes += info.Size;
-                }
-                else
-                {
-                    m_TaskHandles.Add(DownloadManager.Request(
-                        uri, savePath, info.Size, 5f, info.Hash, item));
-                }
-            }
-        }
-
-        // RVA: 0x188AFF0
-        internal void OnAssetUrlsResponse(bool success, object obj)
-        {
-            Dispatcher.Instance.RemoveCSharpObserver(Dispatcher.EventType.GetAssetUrl);
-
-            if (!success)
-            {
-                OnDownloadError(new DownloadFailureArg { Error = "Can not Getted Download url" });
-                return;
-            }
-
-            List<IPackageInfo> updateList = m_VersionControl.UpdateList;
-            Dictionary<string, IPackageInfoKc> packages = updateList
-                .ToDictionary(info => info.Name, info => (IPackageInfoKc)info);
-
-            if (!(obj is Game.AssetUrlsResponse response))
-            {
-                return;
-            }
-
-            string hostName = response.HostName;
-            Google.Protobuf.Collections.RepeatedField<Game.SignedURL> urls = response.Urls;
-
-            for (int i = 0; i < urls.Count; i++)
-            {
-                Game.SignedURL signed = urls[i];
-                if (!packages.ContainsKey(signed.PackHash))
-                {
-                    continue;
-                }
-
-                IPackageInfoKc info = packages[signed.PackHash];
-                string uri = Path.Combine(hostName, info.GetDownloadPath(info.Version)).Replace("\\", "/");
                 string savePath = Path.Combine(PathUtility.GetPersistentDataPath(), info.GetFilePath());
 
                 m_TotalDownloadBytes += info.Size;
@@ -131,5 +120,6 @@ namespace Oz.GameKit.Version
                 }
             }
         }
+
     }
 }

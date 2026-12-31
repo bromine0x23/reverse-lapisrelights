@@ -13,19 +13,14 @@ namespace Jigbox.Components
         // RVA: 0x19131F8
         protected void Awake()
         {
-            shake = new SpringShakeVector3();
-            shake.OnUpdate(OnUpdateShake);
-            shake.OnComplete(OnUpdateShake);
+            // RVA: 0x1913330
+            shake.OnUpdate(_ => transform.localPosition = shake.Value);
+            shake.OnComplete(OnCompleteTween);
         }
 
         // RVA: 0x19132E0
         public SpringShakePosition() { }
 
-        // RVA: 0x1913330
-        private void OnUpdateShake(SpringShakeVector3 _)
-        {
-            transform.localPosition = _.Value;
-        }
     }
 
     public class WaveShakePosition : MonoBehaviour
@@ -57,25 +52,28 @@ namespace Jigbox.Components
         // RVA: 0x1CA9A28
         private void Start()
         {
-            xShake = new WaveShake();
-            xShake.OnUpdate(OnUpdateX);
-            yShake = new WaveShake();
-            yShake.OnUpdate(OnUpdateY);
-            zShake = new WaveShake();
-            zShake.OnUpdate(OnUpdateZ);
+            // RVA: 0x1CA9CF4
+            xShake.OnUpdate(_ => transform.localPosition = new Vector3(
+                origin.x + xShake.Value, transform.localPosition.y, transform.localPosition.z));
+            // RVA: 0x1CA9DC4
+            yShake.OnUpdate(_ => transform.localPosition = new Vector3(
+                transform.localPosition.x, origin.y + yShake.Value, transform.localPosition.z));
+            // RVA: 0x1CA9E90
+            zShake.OnUpdate(_ => transform.localPosition = new Vector3(
+                transform.localPosition.x, transform.localPosition.y, origin.z + zShake.Value));
 
             if (!playOnStart) return;
-            if (xAxisEnabled && xShake != null) xShake.Start();
-            if (yAxisEnabled && yShake != null) yShake.Start();
-            if (zAxisEnabled && zShake != null) zShake.Start();
+            if (xAxisEnabled) xShake.Start();
+            if (yAxisEnabled) yShake.Start();
+            if (zAxisEnabled) zShake.Start();
         }
 
         // RVA: 0x1CA9BC0
         private void OnDestroy()
         {
-            if (xShake != null) xShake.Kill();
-            if (yShake != null) yShake.Kill();
-            if (zShake != null) zShake.Kill();
+            xShake.Complete();
+            yShake.Complete();
+            zShake.Complete();
         }
 
         // RVA: 0x1CA9C24
@@ -87,28 +85,5 @@ namespace Jigbox.Components
             origin = Vector3.zero;
         }
 
-        // RVA: 0x1CA9CF4
-        private void OnUpdateX(WaveShake _)
-        {
-            Vector3 position = transform.localPosition;
-            position.x = origin.x + _.Value;
-            transform.localPosition = position;
-        }
-
-        // RVA: 0x1CA9DC4
-        private void OnUpdateY(WaveShake _)
-        {
-            Vector3 position = transform.localPosition;
-            position.y = origin.y + _.Value;
-            transform.localPosition = position;
-        }
-
-        // RVA: 0x1CA9E90
-        private void OnUpdateZ(WaveShake _)
-        {
-            Vector3 position = transform.localPosition;
-            position.z = origin.z + _.Value;
-            transform.localPosition = position;
-        }
     }
 }

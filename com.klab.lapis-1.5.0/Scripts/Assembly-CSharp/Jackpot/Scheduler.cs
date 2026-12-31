@@ -47,13 +47,13 @@ namespace Jackpot
         // RVA: 0x1EA242C
         public static void Clear()
         {
-                        if (Instance != null)
-                        {
-                            Instance.workers.Clear();
-                            Instance.addWorkers.Clear();
-                            UnityEngine.Object.Destroy(Instance.gameObject);
-                            instance = null;
-                        }
+            if (instance != null)
+            {
+                instance.workers.Clear();
+                instance.addWorkers.Clear();
+                UnityEngine.Object.Destroy(instance.gameObject);
+                instance = null;
+            }
         }
 
         // RVA: 0x1EA259C
@@ -61,7 +61,7 @@ namespace Jackpot
         {
                         float deltaTime = Time.deltaTime;
                         float unscaledDeltaTime = Time.unscaledDeltaTime;
-                        workers.RemoveAll((IScheduler worker) => ((SchedulerBase)worker).Update(deltaTime, unscaledDeltaTime));
+                        workers.RemoveAll(worker => (worker as SchedulerBase).Update(deltaTime, unscaledDeltaTime));
         }
 
         // RVA: 0x1EA2678

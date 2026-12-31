@@ -146,29 +146,26 @@ public class PinchGesture : ContinuousGesture
 
 public class TwistGesture : ContinuousGesture
 {
-    private float deltaRotation;                       // 0xB4
-    private float totalRotation;                       // 0xB8
-    private FingerGestures.Finger pivot;               // 0xC0
 
     // RVA: 0x1456CD0 / 0x1456CD8
     public float DeltaRotation
     {
-        get { return deltaRotation; }
-        internal set { deltaRotation = value; }
+        get;
+        internal set;
     }
 
     // RVA: 0x1456CE0 / 0x1456CE8
     public float TotalRotation
     {
-        get { return totalRotation; }
-        internal set { totalRotation = value; }
+        get;
+        internal set;
     }
 
     // RVA: 0x1456CF0 / 0x1456CF8
     public FingerGestures.Finger Pivot
     {
-        get { return pivot; }
-        internal set { pivot = value; }
+        get;
+        internal set;
     }
 
     // RVA: 0x1456D00
@@ -178,7 +175,7 @@ public class TwistGesture : ContinuousGesture
 public static class FingerGesturesExtensions
 {
     // RVA: 0x1A32A4C
-    public static string Abreviation(DistanceUnit unit)
+    public static string Abreviation(this DistanceUnit unit)
     {
         switch (unit)
         {
@@ -190,50 +187,50 @@ public static class FingerGesturesExtensions
     }
 
     // RVA: 0x1A32B18
-    public static float Convert(float value, DistanceUnit fromUnit, DistanceUnit toUnit)
+    public static float Convert(this float value, DistanceUnit fromUnit, DistanceUnit toUnit)
     {
         return FingerGestures.Convert(value, fromUnit, toUnit);
     }
 
     // RVA: 0x1A32B9C
-    public static float In(float valueInPixels, DistanceUnit toUnit)
+    public static float In(this float valueInPixels, DistanceUnit toUnit)
     {
-        return FingerGestures.Convert(valueInPixels, DistanceUnit.Pixels, toUnit);
+        return Convert(valueInPixels, DistanceUnit.Pixels, toUnit);
     }
 
     // RVA: 0x1A32BA8
-    public static float Centimeters(float valueInPixels)
+    public static float Centimeters(this float valueInPixels)
     {
-        return In(valueInPixels, DistanceUnit.Centimeters);
+        return Convert(valueInPixels, DistanceUnit.Pixels, DistanceUnit.Centimeters);
     }
 
     // RVA: 0x1A32BB4
-    public static float Inches(float valueInPixels)
+    public static float Inches(this float valueInPixels)
     {
-        return In(valueInPixels, DistanceUnit.Inches);
+        return Convert(valueInPixels, DistanceUnit.Pixels, DistanceUnit.Inches);
     }
 
     // RVA: 0x1A32BC0
-    public static Vector2 Convert(Vector2 v, DistanceUnit fromUnit, DistanceUnit toUnit)
+    public static Vector2 Convert(this Vector2 v, DistanceUnit fromUnit, DistanceUnit toUnit)
     {
         return FingerGestures.Convert(v, fromUnit, toUnit);
     }
 
     // RVA: 0x1A32C4C
-    public static Vector2 In(Vector2 vecInPixels, DistanceUnit toUnit)
+    public static Vector2 In(this Vector2 vecInPixels, DistanceUnit toUnit)
     {
-        return FingerGestures.Convert(vecInPixels, DistanceUnit.Pixels, toUnit);
+        return Convert(vecInPixels, DistanceUnit.Pixels, toUnit);
     }
 
     // RVA: 0x1A32C58
-    public static Vector2 Centimeters(Vector2 vecInPixels)
+    public static Vector2 Centimeters(this Vector2 vecInPixels)
     {
-        return In(vecInPixels, DistanceUnit.Centimeters);
+        return Convert(vecInPixels, DistanceUnit.Pixels, DistanceUnit.Centimeters);
     }
 
     // RVA: 0x1A32C64
-    public static Vector2 Inches(Vector2 vecInPixels)
+    public static Vector2 Inches(this Vector2 vecInPixels)
     {
-        return In(vecInPixels, DistanceUnit.Inches);
+        return Convert(vecInPixels, DistanceUnit.Pixels, DistanceUnit.Inches);
     }
 }

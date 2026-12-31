@@ -18,7 +18,7 @@ public class ScenarioClipLua : TimeLine.Clip
     // RVA: 0x1B7A620
     public override ClipCaps clipCaps
     {
-        get { return ClipCaps.ClipIn; }
+        get { return ClipCaps.SpeedMultiplier; }
     }
 
     // RVA: 0x1B7A628

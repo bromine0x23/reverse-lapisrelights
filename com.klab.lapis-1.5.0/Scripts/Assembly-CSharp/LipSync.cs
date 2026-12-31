@@ -17,6 +17,7 @@ public class LipSync
 {
     private static readonly string LipsyncCsvPath = "Story/ScenarioResources/Lipsync/{0}";
 
+    public bool LipSyncEnabled { get; private set; }
     private LipStateMachine _lipSyncMachine;
     private string _vowel;
     private float _volume;
@@ -25,16 +26,16 @@ public class LipSync
     private MouthBlend[] _mouthBlendList;
     private BlendWeight[] _mouthList;
     private SkinnedMeshRenderer _meshFace;
-    public static readonly double PositionToSecond = 1.0 / 48000.0;
+    // RVA: 0x1339720，CSV 位置换算常量的原始位模式为 0x3EF5D867CED91687。
+    public static readonly double PositionToSecond = 2.083333395421505E-05;
+    public float LipFullSize { get; internal set; }
+    public float LipHalfSize { get; internal set; }
     private List<LipSync.LipsyncData> _lipsyncDataList;
     private int _indexData;
     private double _time;
     private bool _voiceDownload;
     private string _voiceName;
 
-    public bool LipSyncEnabled { get; private set; }
-    public float LipFullSize { get; internal set; }
-    public float LipHalfSize { get; internal set; }
 
     // RVA: 0x13389D8
     public LipSync(SkinnedMeshRenderer mesh)
@@ -95,7 +96,8 @@ public class LipSync
         {
             int position;
             ScenarioKit.Instance.Sounds.GetPosition(_voiceName, out position);
-            _time = position * PositionToSecond;
+            // Wwise 播放位置单位是毫秒，先按单精度相除再扩展为 double。
+            _time = position / 1000f;
         }
         else
         {
@@ -104,9 +106,8 @@ public class LipSync
 
         while (_indexData < _lipsyncDataList.Count && _time >= _lipsyncDataList[_indexData].time)
         {
-            LipsyncData data = _lipsyncDataList[_indexData];
-            _indexData++;
-            OnLipMarker(data.vowel.ToString(), data.volume);
+            int current = _indexData++;
+            OnLipMarker(_lipsyncDataList[current].vowel.ToString(), _lipsyncDataList[current].volume);
         }
 
         if (_indexData == _lipsyncDataList.Count)
@@ -115,7 +116,7 @@ public class LipSync
             return;
         }
 
-        for (int i = 0; i < _mouthBlendList.Length; i++)
+        for (int i = 0; _mouthBlendList != null && i < _mouthBlendList.Length; i++)
         {
             if (_mouthBlendList[i].ShapeIndex >= 0)
             {
@@ -170,12 +171,10 @@ public class LipSync
             _lipSyncMachine.Exit();
             return;
         }
-        if (_volume < _volumeThreshold)
+        if (_volume >= _volumeThreshold)
         {
-            return;
+            _lipSyncMachine.MoveNext(_volume >= _volumeMaxThreshold ? LipCommand.ToFull : LipCommand.ToHalf);
         }
-
-        _lipSyncMachine.MoveNext(_volume < _volumeMaxThreshold ? LipCommand.ToHalf : LipCommand.ToFull);
     }
 
     // RVA: 0x13390CC
@@ -210,8 +209,9 @@ public class LipSync
             string[] parts = rows[i];
             LipsyncData data = new LipsyncData();
             data.time = float.Parse(parts[0]) * (float)PositionToSecond;
-            data.vowel = parts[1].Split('_')[0].ToCharArray()[0];
-            data.volume = byte.Parse(parts[1].Split('_')[1]);
+            string[] marker = parts[1].Split('_');
+            data.vowel = marker[0].ToCharArray()[0];
+            data.volume = byte.Parse(marker[1]);
             _lipsyncDataList.Add(data);
         }
 
@@ -223,7 +223,7 @@ public class LipSync
     // RVA: 0x13395C4
     public void SetData(string voiceName)
     {
-        if (ScenarioKit.Instance != null)
+        if (ScenarioKit.Instance)
         {
             _indexData = 0;
             _time = 0.0;

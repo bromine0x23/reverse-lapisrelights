@@ -41,6 +41,10 @@ namespace Oz.GameKit.Version
         // RVA: 0x1887F9C
         public override void Enter(eProcedure previousState)
         {
+            m_bNotWifiDownload = false;
+            m_TotalDownloadBytes = m_ReceivedBytes = 0;
+            m_RetryCount++;
+            m_CdnUri = KcAppSetting.CDNURL;
             m_VersionControl.OnBeginUpdate();
 
             DownloadManager.onDownloadProgress += OnDownloadProgress;
@@ -141,66 +145,43 @@ namespace Oz.GameKit.Version
 
             if (KcAppSetting.UseSecrityAsset)
             {
-                string[] hashes = updateList.Select(t => ((IPackageInfoKc)t).ShortHash).ToArray();
-                Dispatcher.Instance.AddCSharpObserver(
-                    Dispatcher.EventType.GetAssetUrl,
-                    new Dispatcher.CshapreMessage(OnAssetUrlsResponse));
+                // RVA: 0x1889A1C
+                string[] hashes = updateList.Select(t => (t as IPackageInfoKc).ShortHash).ToArray();
+                // RVA: 0x1889C0C
+                Dispatcher.Instance.AddCSharpObserver(Dispatcher.EventType.GetAssetUrl, (success, obj) =>
+                {
+                    Dispatcher.Instance.RemoveCSharpObserver(Dispatcher.EventType.GetAssetUrl);
+                    if (!success)
+                    {
+                        OnDownloadError(new DownloadFailureArg { Error = "Can not Getted Download url" });
+                        return;
+                    }
+
+                    // RVA: 0x1889AEC / 0x1889BBC
+                    var packages = updateList.ToDictionary(t => (t as IPackageInfoKc).ShortHash, t => t as IPackageInfoKc);
+                    var response = obj as Game.AssetUrlsResponse;
+                    for (int i = 0; i < response.Urls.Count; i++)
+                    {
+                        if (!packages.ContainsKey(response.Urls[i].PackHash)) continue;
+                        var info = packages[response.Urls[i].PackHash];
+                        string uri = Path.Combine(response.HostName, info.GetDownloadPath(info.Version)).Replace("\\", "/")
+                            + "?" + response.Urls[i].SignedSeg;
+                        string savePath = Path.Combine(PathUtility.GetPersistentDataPath(), info.GetFilePath());
+                        m_TotalDownloadBytes += info.Size;
+                        if (m_FinishedPackageName.Contains(info.Name))
+                            m_ReceivedBytes += info.Size;
+                        else
+                            m_TaskHandles.Add(DownloadManager.Request(uri, savePath, info.Size, 5f, info.Hash, info));
+                    }
+                });
                 NetworkManager.GrpcGate.SendPackUrlRequest(hashes, VersionControl.ResVersion);
                 return;
             }
 
-            foreach (IPackageInfo item in updateList)
+            for (int i = 0; i < updateList.Count; i++)
             {
-                IPackageInfoKc info = item as IPackageInfoKc;
+                IPackageInfoKc info = updateList[i] as IPackageInfoKc;
                 string uri = Path.Combine(m_CdnUri, info.GetDownloadPath(info.Version)).Replace("\\", "/");
-                string savePath = Path.Combine(PathUtility.GetPersistentDataPath(), item.GetFilePath());
-
-                m_TotalDownloadBytes += info.Size;
-                if (m_FinishedPackageName.Contains(info.Name))
-                {
-                    m_ReceivedBytes += info.Size;
-                }
-                else
-                {
-                    m_TaskHandles.Add(DownloadManager.Request(
-                        uri, savePath, info.Size, 5f, info.Hash, item));
-                }
-            }
-        }
-
-        // RVA: 0x1889C0C
-        internal void OnAssetUrlsResponse(bool success, object obj)
-        {
-            Dispatcher.Instance.RemoveCSharpObserver(Dispatcher.EventType.GetAssetUrl);
-
-            if (!success)
-            {
-                OnDownloadError(new DownloadFailureArg { Error = "Can not Getted Download url" });
-                return;
-            }
-
-            List<IPackageInfo> updateList = m_VersionControl.UpdateList;
-            Dictionary<string, IPackageInfoKc> packages = updateList
-                .ToDictionary(info => info.Name, info => (IPackageInfoKc)info);
-
-            if (!(obj is Game.AssetUrlsResponse response))
-            {
-                return;
-            }
-
-            string hostName = response.HostName;
-            Google.Protobuf.Collections.RepeatedField<Game.SignedURL> urls = response.Urls;
-
-            for (int i = 0; i < urls.Count; i++)
-            {
-                Game.SignedURL signed = urls[i];
-                if (!packages.ContainsKey(signed.PackHash))
-                {
-                    continue;
-                }
-
-                IPackageInfoKc info = packages[signed.PackHash];
-                string uri = Path.Combine(hostName, info.GetDownloadPath(info.Version)).Replace("\\", "/");
                 string savePath = Path.Combine(PathUtility.GetPersistentDataPath(), info.GetFilePath());
 
                 m_TotalDownloadBytes += info.Size;

@@ -9,16 +9,15 @@ using System.Runtime.InteropServices;
 
 public abstract class AkBaseArray<T> : IDisposable
 {
-    private int capacity;    // 0x10（<Capacity>k__BackingField）
-    private IntPtr m_Buffer; // 0x18
-
     // RVA: 0x28CC2AC
     public int Capacity
     {
-        get { return capacity; }
+        get;
         // RVA: 0x28CC2B4
-        private set { capacity = value; }
+        private set;
     }
+    private IntPtr m_Buffer; // 0x18
+
 
     protected abstract int StructureSize { get; }
 

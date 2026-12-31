@@ -75,7 +75,7 @@ namespace Jigbox.TextView
             mainContainer = new Enumerable();
         }
 
-        public sealed class Enumerable : IEnumerable<MainGlyphPlacementSpec>
+        public class Enumerable : IEnumerable<MainGlyphPlacementSpec>
         {
             private Enumerator enumerator; // 0x10
 
@@ -107,7 +107,7 @@ namespace Jigbox.TextView
                 enumerator = new Enumerator();
             }
 
-            public sealed class Enumerator : IEnumerator<MainGlyphPlacementSpec>
+            public class Enumerator : IEnumerator<MainGlyphPlacementSpec>
             {
                 private static MainGlyphPlacementSpec[] container; // 0x0
                 private MainGlyphPlacementSpec current;            // 0x10
@@ -167,7 +167,7 @@ namespace Jigbox.TextView
             }
         }
 
-        public sealed class RubyEnumerable : IEnumerable<FontGlyphSpec>
+        public class RubyEnumerable : IEnumerable<FontGlyphSpec>
         {
             private Enumerator enumerator;
 
@@ -191,7 +191,7 @@ namespace Jigbox.TextView
                 enumerator = new Enumerator();
             }
 
-            public sealed class Enumerator : IEnumerator<FontGlyphSpec>
+            public class Enumerator : IEnumerator<FontGlyphSpec>
             {
                 public FontGlyphSpec Current
                 {

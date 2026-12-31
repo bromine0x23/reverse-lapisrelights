@@ -23,6 +23,7 @@ namespace Jackpot.Network
         private Dictionary<string, string> responseHeaders;
         public Dictionary<string, string> Headers
         {
+            // RVA: 0x1E91E1C
             get
             {
                 if (responseHeaders == null)
@@ -32,9 +33,11 @@ namespace Jackpot.Network
 
                 return responseHeaders;
             }
+            // RVA: 0x1E94204
             set
             {
-                responseHeaders = value;
+                if (value != null)
+                    responseHeaders = new Dictionary<string, string>(value, StringComparer.OrdinalIgnoreCase);
             }
         }
         public HTTPStatus Status { get; private set; }
@@ -45,22 +48,6 @@ namespace Jackpot.Network
         public string ErrorText { get; set; }
         public bool HasErrorText { get { return !string.IsNullOrEmpty(ErrorText); } }
         public Exception Exception { get; set; }
-        // RVA: 0x1E96688
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         // RVA: 0x1E96688
         public HTTPResponse()
             : this(HTTPStatus.OK)
@@ -125,7 +112,7 @@ namespace Jackpot.Network
                 Headers = new Dictionary<string, string>();
             }
 
-            Status = (Headers.ContainsKey("STATUS") && !string.IsNullOrEmpty(Headers["STATUS"]))
+            Status = (Headers.ContainsKey(StatusKey) && Headers[StatusKey] != null)
                 ? ((HTTPStatus)int.Parse(Headers["STATUS"]))
                 : HTTPStatus.OK;
         }
@@ -153,10 +140,7 @@ namespace Jackpot.Network
             if (!string.IsNullOrEmpty(headersJson))
             {
                 JsonCollectionSerializer<string, string> jsonCollectionSerializer = JsonUtility.FromJson<JsonCollectionSerializer<string, string>>(headersJson);
-                if (jsonCollectionSerializer != null)
-                {
-                    Headers = jsonCollectionSerializer.ToDictionary();
-                }
+                Headers = jsonCollectionSerializer.ToDictionary();
             }
 
             return Headers;

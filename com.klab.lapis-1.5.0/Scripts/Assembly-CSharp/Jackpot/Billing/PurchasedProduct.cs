@@ -20,6 +20,14 @@ namespace Jackpot.Billing
     public partial class PurchasedProduct
     {
         public PurchasedProduct.Isset __isset;
+        // RVA: 0x1781680 / 0x1781688
+        public string OriginalTransactionId { get; private set; }
+        // RVA: 0x1781690 / 0x1781698
+        public string TransactionId { get; private set; }
+        // RVA: 0x17816A0 / 0x17816A8
+        public DateTime TransactionDate { get; private set; }
+        // RVA: 0x17817A8 / 0x17817B0
+        public int RetryRefreshReceiptCount { get; set; }
         private string id;
         private string type;
         private string receipt;
@@ -41,12 +49,6 @@ namespace Jackpot.Billing
             // RVA: 0x1781670
             set { __isset.Id = true; id = value; }
         }
-        // RVA: 0x1781680 / 0x1781688
-        public string OriginalTransactionId { get; private set; }
-        // RVA: 0x1781690 / 0x1781698
-        public string TransactionId { get; private set; }
-        // RVA: 0x17816A0 / 0x17816A8
-        public DateTime TransactionDate { get; private set; }
         public string Receipt
         {
             // RVA: 0x17816B0
@@ -117,8 +119,6 @@ namespace Jackpot.Billing
             // RVA: 0x1781794
             set { __isset.Acknowledged = true; acknowledged = value; }
         }
-        // RVA: 0x17817A8 / 0x17817B0
-        public int RetryRefreshReceiptCount { get; set; }
 
         // RVA: 0x17817B8
         public PurchasedProduct(string id, string transactionId, string receipt, long transactionDate, string originalTransactionId)

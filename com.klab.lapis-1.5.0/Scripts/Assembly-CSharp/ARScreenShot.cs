@@ -63,7 +63,7 @@ public class ARScreenShot : MonoBehaviour
     }
 
     // RVA: 0x162F06C
-    public static Texture2D CaptureCamera(Rect rect, Camera[] cameras)
+    public static Texture2D CaptureCamera(Rect rect, params Camera[] cameras)
     {
         RenderTexture renderTexture = new RenderTexture(Screen.width, Screen.height, 24);
 

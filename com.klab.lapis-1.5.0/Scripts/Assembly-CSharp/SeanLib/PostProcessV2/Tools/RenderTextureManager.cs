@@ -17,8 +17,6 @@ public class RenderTextureManager : IDisposable
 		public int ShaderID;
 		public string belongTo;
 		public RenderTargetIdentifier id;
-		public bool Buffer;
-		public RenderTexture texture;
 		public string name
 		{
 // RVA: 0x17C7270
@@ -26,6 +24,8 @@ public class RenderTextureManager : IDisposable
 // RVA: 0x17C7268
 			private set;
 		}
+		public bool Buffer;
+		public RenderTexture texture;
 // RVA: 0x17C3558
 		internal RenderTextureReference(string name, string belong = "")
 		{

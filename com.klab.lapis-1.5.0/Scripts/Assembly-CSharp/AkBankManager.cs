@@ -145,14 +145,13 @@ public static class AkBankManager
     {
         public readonly string bankName;   // 0x10
         protected uint m_BankID;           // 0x18
-        private int _refCount;             // 0x1C
 
         public int RefCount
         {
             // RVA: 0x1FC8180
-            get { return _refCount; }
+            get;
             // RVA: 0x1FC8188
-            private set { _refCount = value; }
+            private set;
         }
 
         // RVA: 0x1FC7178

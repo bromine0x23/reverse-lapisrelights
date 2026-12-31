@@ -14,7 +14,7 @@ namespace Jigbox.Delegatable
         Object Target { get; }
         MethodInfo Method { get; }
 
-        bool Invoke(object[] args);
+        bool Invoke(params object[] args);
         bool Equals(IEventDelegate other);
     }
 }

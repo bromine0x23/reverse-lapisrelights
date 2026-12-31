@@ -7,15 +7,6 @@
 using System;
 using System.Globalization;
 using System.Reflection;
-using System.Collections;
-using System.Collections.Generic;
-using LuaInterface;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
-using UnityEngine.UI;
 
 namespace LuaInterface
 {
@@ -28,33 +19,30 @@ namespace LuaInterface
         [NoToLua]
         public LuaField(FieldInfo info, Type t)
         {
-                        field = info;
-                        kclass = t;            
+            field = info;
+            kclass = t;
         }
 
         // RVA: 0x2293D48
         public int Get(IntPtr L)
         {
-            #if !MULTI_STATE
-                        return 0;
-            #else
-
-                        if (LuaState.mainState != null && LuaState.mainState.L == ptr)
-                        {
-                            return LuaState.mainState;
-                        }            
-
-                        LuaState state = null;
-
-                        if (stateMap.TryGetValue(ptr, out state))
-                        {
-                            return state;
-                        }
-                        else
-                        {
-                            return Get(LuaDLL.tolua_getmainstate(ptr));
-                        }
-            #endif
+            try
+            {
+                ToLua.CheckArgsCount(L, 2);
+                object target = ToLua.CheckObject(L, 2, kclass);
+                object value = field.GetValue(target);
+                if (value != null)
+                    ToLua.Push(L, value);
+                else if (typeof(MulticastDelegate).IsAssignableFrom(field.FieldType))
+                    ToLua.Push(L, DelegateFactory.CreateDelegate(field.FieldType, null));
+                else
+                    LuaDLL.lua_pushnil(L);
+                return 1;
+            }
+            catch (Exception e)
+            {
+                return LuaDLL.toluaL_exception(L, e);
+            }
         }
 
         // RVA: 0x2294070

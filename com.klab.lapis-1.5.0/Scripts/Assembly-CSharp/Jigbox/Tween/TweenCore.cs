@@ -414,14 +414,15 @@ namespace Jigbox.Tween
         where TPeriodicMovement : IPeriodicMovement<TValue, TPeriodicMovement>
     {
         protected TPeriodicMovement periodicMovement;
+        public float DeltaTime { get; protected set; }
         protected float progressTime;
         protected TValue value;
+        public bool IsCached { get; protected set; }
 
         protected abstract TValue InitValue { get; }
         public abstract float Progress(float progress);
 
         public virtual float ProgressSpan => periodicMovement.Duration + periodicMovement.Delay;
-        public float DeltaTime { get; protected set; }
         public virtual TValue Value
         {
             get
@@ -434,7 +435,6 @@ namespace Jigbox.Tween
                 return value;
             }
         }
-        public bool IsCached { get; protected set; }
 
         public PeriodicMovementBehaviour(TPeriodicMovement periodicMovement)
         {
@@ -930,11 +930,11 @@ namespace Jigbox.Tween
             return behaviour.Progress(t);
         }
 
-        public ITween<T> OnRewind(Action<ITween<T>> callback) { if (callback != null) onRewind += callback; return this; }
-        public ITween<T> RemoveOnRewind(Action<ITween<T>> callback) { if (callback != null) onRewind -= callback; return this; }
-        public ITween<T> RemoveAllOnRewind() { onRewind = null; return this; }
+        public virtual ITween<T> OnRewind(Action<ITween<T>> callback) { if (callback != null) onRewind += callback; return this; }
+        public virtual ITween<T> RemoveOnRewind(Action<ITween<T>> callback) { if (callback != null) onRewind -= callback; return this; }
+        public virtual ITween<T> RemoveAllOnRewind() { onRewind = null; return this; }
 
-        public void Rewind(float force = 0f)
+        public virtual void Rewind(float force = 0f)
         {
             Behaviour.UpdateDeltaTime(force);
             onRewind?.Invoke(this);
@@ -968,7 +968,7 @@ namespace Jigbox.Tween
             return this;
         }
 
-        public virtual ITween<T> FromTo(T begin, T final, float duration)
+        public ITween<T> FromTo(T begin, T final, float duration)
         {
             Begin = begin;
             Final = final;

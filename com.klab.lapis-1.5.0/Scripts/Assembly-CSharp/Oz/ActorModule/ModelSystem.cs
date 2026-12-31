@@ -56,7 +56,6 @@ namespace Oz.ActorModule
                 }
                 return m_MaterialPropertyBlock;
             }
-            private set { m_MaterialPropertyBlock = value; }
         }
 
         // RVA: 0x13F238C

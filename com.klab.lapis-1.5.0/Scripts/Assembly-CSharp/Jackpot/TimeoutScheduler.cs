@@ -26,13 +26,13 @@ namespace Jackpot
 
         // RVA: 0x16BC67C
         public TimeoutScheduler(float seconds, Action action)
-            : this(DefaultName, seconds, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
+            : this(DefaultName, seconds, action, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x16BC7E8
         public TimeoutScheduler(float seconds, Action action, bool isFollowTimeScale)
-            : this(DefaultName, seconds, delegate(IScheduler _) { action(); }, isFollowTimeScale)
+            : this(DefaultName, seconds, action, isFollowTimeScale)
         {
         }
 
@@ -78,13 +78,13 @@ namespace Jackpot
 
         // RVA: 0x16BCBF4
         public TimeoutScheduler(int milliSeconds, Action action)
-            : this(DefaultName, milliSeconds / 1000f, delegate(IScheduler _) { action(); }, DefaultIsFollowTimeScale)
+            : this(DefaultName, milliSeconds, action, DefaultIsFollowTimeScale)
         {
         }
 
         // RVA: 0x16BCD5C
         public TimeoutScheduler(int milliSeconds, Action action, bool isFollowTimeScale)
-            : this(DefaultName, milliSeconds / 1000f, delegate(IScheduler _) { action(); }, isFollowTimeScale)
+            : this(DefaultName, milliSeconds, action, isFollowTimeScale)
         {
         }
 
@@ -138,7 +138,7 @@ namespace Jackpot
                         {
                             try
                             {
-                                action?.Invoke(this);
+                                action(this);
                             }
                             catch (Exception e)
                             {

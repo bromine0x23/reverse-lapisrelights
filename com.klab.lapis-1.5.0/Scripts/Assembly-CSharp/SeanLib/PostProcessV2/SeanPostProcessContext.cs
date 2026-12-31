@@ -23,10 +23,6 @@ public sealed class SeanPostProcessContext
 	public FinalCompose FinnalCompose;
 	public Pipline pipline;
 	public CommandBuffer command;
-	public int width;
-	public int height;
-	public int widthUnScale;
-	public int heightUnScale;
 	public bool interrupted
 	{
 // RVA: 0x17C32B8
@@ -34,6 +30,10 @@ public sealed class SeanPostProcessContext
 // RVA: 0x17C32C0
 		private set;
 	}
+	public int width;
+	public int height;
+	public int widthUnScale;
+	public int heightUnScale;
 	public bool isGBufferAvailable
 	{
 // RVA: 0x17C3398

@@ -23,7 +23,28 @@ namespace Jigbox.Components
         [UnityEngine.SerializeField] protected float selectedCellHeadSpacing;                      // 0x50
         [UnityEngine.SerializeField] protected float selectedCellTailSpacing;                      // 0x54
         [UnityEngine.SerializeField] protected float selectedCellPositionRate;                     // 0x58
+        // RVA: 0x1C1BC38
+        public int SelectedCellIndex
+        {
+            get;
+            // RVA: 0x1C1BC40
+            protected set;
+        }
         protected ScrollSelectRectTransform cachedScrollSelectCell;   // 0x60
+        // RVA: 0x1C1BD94
+        public int MoveToCellIndex
+        {
+            get;
+            // RVA: 0x1C1BD9C
+            protected set;
+        }
+        // RVA: 0x1C1BE74
+        public virtual Vector2 ScrollPosition
+        {
+            get;
+            // RVA: 0x1C1BE7C
+            protected set;
+        }
         protected Vector2 selectedCellPositionDelta;                  // 0x74
 
         // RVA: 0x1C1BA10
@@ -79,13 +100,6 @@ namespace Jigbox.Components
         // RVA: 0x1C1BC28 / 0x1C1BC30
         public float SelectedCellPositionRate { get => selectedCellPositionRate; set => selectedCellPositionRate = value; }
 
-        // RVA: 0x1C1BC38
-        public int SelectedCellIndex
-        {
-            get;
-            // RVA: 0x1C1BC40
-            protected set;
-        }
 
         // RVA: 0x1C1BC48
         public ScrollSelectRectTransform SelectedCell
@@ -104,24 +118,10 @@ namespace Jigbox.Components
             }
         }
 
-        // RVA: 0x1C1BD94
-        public int MoveToCellIndex
-        {
-            get;
-            // RVA: 0x1C1BD9C
-            protected set;
-        }
 
         // RVA: 0x1C1BDA4
         public Vector2 ScrollOriginPoint => LoopTypeLogic.ScrollOriginPoint;
 
-        // RVA: 0x1C1BE74
-        public virtual Vector2 ScrollPosition
-        {
-            get;
-            // RVA: 0x1C1BE7C
-            protected set;
-        }
 
         // RVA: 0x1C1BE84
         public float CellInterval => CellSize + spacing;

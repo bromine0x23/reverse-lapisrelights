@@ -86,14 +86,14 @@ namespace LuaInterface
         }
 
         // RVA: 0x229B594
-        public static object CallSingleMethod(string name, object obj, object[] args)
+        public static object CallSingleMethod(string name, object obj, params object[] args)
         {
                         MethodInfo md = GetMethod(obj.GetType(), name, null);
                         return md.Invoke(obj, args);
         }
 
         // RVA: 0x229B640
-        public static object CallMethod(string name, object obj, object[] args)
+        public static object CallMethod(string name, object obj, params object[] args)
         {
                         Type[] ts = new Type[args.Length];
 

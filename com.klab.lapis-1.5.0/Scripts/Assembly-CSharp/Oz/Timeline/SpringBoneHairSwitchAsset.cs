@@ -11,7 +11,7 @@ using UnityEngine.Playables;
 
 namespace Oz.Timeline
 {
-    public class SpringBoneHairSwitchAsset : SpringBoneBaseAsset
+    public class SpringBoneHairSwitchAsset : SpringBoneBaseAsset, UnityEngine.Timeline.ITimelineClipAsset
     {
         public bool swtichOn;
 

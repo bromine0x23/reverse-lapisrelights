@@ -23,7 +23,7 @@ namespace Jackpot.Notification
         // RVA: 0x1E9C200
         public static bool IsEnabledByUser()
         {
-            return true;
+            return false;
         }
 
         // RVA: 0x1E9C208

@@ -19,7 +19,6 @@ namespace Jackpot.Billing
 {
     public class AppleStoreKitProduct
     {
-        private ILogger logger;
         public string LocalizedDescription { get; private set; }
         public string LocalizedTitle { get; private set; }
         public Decimal Price { get; private set; }
@@ -28,6 +27,7 @@ namespace Jackpot.Billing
         public string CurrencySymbol { get; private set; }
         public string CountryCode { get; private set; }
         public string ProductIdentifier { get; private set; }
+        private ILogger logger;
 
         // RVA: 0x176FD98
         public AppleStoreKitProduct(Dictionary<string, object> dict)

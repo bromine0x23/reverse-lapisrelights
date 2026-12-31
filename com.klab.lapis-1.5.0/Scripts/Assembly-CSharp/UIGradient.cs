@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class UIGradient : UIBehaviour
+public class UIGradient : UIBehaviour, IMeshModifier
 {
     public Gradient Gradient;   // 0x18
 

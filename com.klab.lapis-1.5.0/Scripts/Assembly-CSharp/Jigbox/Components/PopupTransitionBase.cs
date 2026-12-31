@@ -8,7 +8,7 @@ namespace Jigbox.Components
         protected List<IPopupTransitionHandler> handlers; // 0x18
 
         // RVA: 0x1C165E8
-        public void SetHandler(IPopupTransitionHandler[] handlers)
+        public void SetHandler(params IPopupTransitionHandler[] handlers)
         {
             this.handlers.Clear();
             this.handlers.AddRange(handlers);

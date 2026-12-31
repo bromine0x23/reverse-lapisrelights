@@ -11,10 +11,7 @@ public class AkBasePathGetter
 {
     public static readonly string DefaultBasePath;   // 0x0
     private static bool LogWarnings_Internal;        // 0x8
-    private static string soundBankBasePath;         // 0x10
-    private static string persistentDataPath;        // 0x18
     private const string DecodedBankFolder = "DecodedBanks";
-    private static string decodedBankFullPath;       // 0x20
 
     // RVA: 0x1FC8630
     public static bool LogWarnings
@@ -27,22 +24,22 @@ public class AkBasePathGetter
     // RVA: 0x1FC8C3C
     public static string SoundBankBasePath
     {
-        get { return soundBankBasePath; }
-        private set { soundBankBasePath = value; }   // 0x1FC8CA4
+        get;
+        private set;   // 0x1FC8CA4
     }
 
     // RVA: 0x1FC8D10
     public static string PersistentDataPath
     {
-        get { return persistentDataPath; }
-        private set { persistentDataPath = value; }  // 0x1FC8D78
+        get;
+        private set;  // 0x1FC8D78
     }
 
     // RVA: 0x1FC8DE4
     public static string DecodedBankFullPath
     {
-        get { return decodedBankFullPath; }
-        private set { decodedBankFullPath = value; } // 0x1FC8E4C
+        get;
+        private set; // 0x1FC8E4C
     }
 
     // RVA: 0x1FC85C0
