@@ -365,5 +365,4 @@ open("TargetApk.zip", "wb").write(plain)
 ## 待探究
 
 - [ ] `assets/google-services-desktop.json` 中 OAuth `certificate_hash`（`375f96ba68c9d952a5584ab6d20136903837fa91`）与发行包签名证书 SHA-1（`23534C83…`）不一致，推测为测试/上传密钥或桌面测试配置残留。
-- [ ] `com.klab.jackpot.CertificateValidator` 在 Java 与 C# 静态分析中均无调用方，需确认是否仅为 Jackpot SDK 未启用的随包组件。
 - [ ] 全文结论基于静态分析，未在真机动态观测反调试/反 Magisk 触发路径及 `ProxyApplication` 运行时替换行为。

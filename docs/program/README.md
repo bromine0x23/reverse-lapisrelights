@@ -108,4 +108,7 @@ public byte[] decrypt(byte[] cipher) {
 ## Unity 内置启动数据
 [Unity-BuiltIn-Data.md](Unity-BuiltIn-Data.md)：`assets/bin/Data/` 的 `boot.config`、`globalgamemanagers`、预加载插件、`RuntimeInitializeOnLoadManager`、`ResourceManager` 与 `level0`–`15` 内置场景分析。
 
+## Java 层自有代码与 C# ↔ Java 桥接
+[Java-Bridge.md](Java-Bridge.md)：`TargetApk.zip` 中 `com.klab.jackpot.*`、`com.gbase.gdevice.*`、`com.mason.photo` 等自有 Java 实现，以及 `AndroidJavaClass` / `AndroidJavaProxy` / `UnitySendMessage` 跨层契约。
+
 [guanchao/apk_auto_enforce: jiagu.py]: https://github.com/guanchao/apk_auto_enforce/blob/master/jiagu.py
