@@ -105,4 +105,7 @@ public byte[] decrypt(byte[] cipher) {
 ## global-metadata.dat
 [global-metadata.dat.md](global-metadata.dat.md)
 
+## Unity 内置启动数据
+[Unity-BuiltIn-Data.md](Unity-BuiltIn-Data.md)：`assets/bin/Data/` 的 `boot.config`、`globalgamemanagers`、预加载插件、`RuntimeInitializeOnLoadManager`、`ResourceManager` 与 `level0`–`15` 内置场景分析。
+
 [guanchao/apk_auto_enforce: jiagu.py]: https://github.com/guanchao/apk_auto_enforce/blob/master/jiagu.py
