@@ -17,3 +17,15 @@
 
 ## 音频系统
 见 [audio-system.md](audio-system.md)
+
+## 战斗逻辑内核
+见 [battle-logic.md](battle-logic.md)
+
+## 战斗演出与表现层
+见 [battle-perform.md](battle-perform.md)
+
+## 角色属性与战力计算
+见 [character-attributes.md](character-attributes.md)
+
+## 资源热更、加载与场景流转
+见 [scene-and-resources.md](scene-and-resources.md)
