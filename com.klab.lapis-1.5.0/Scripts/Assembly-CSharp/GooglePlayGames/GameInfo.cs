@@ -34,10 +34,10 @@ namespace GooglePlayGames
     {
         private const string UnescapedApplicationId = "APP_ID";
         private const string UnescapedIosClientId = "IOS_CLIENTID";
-        public const string IosClientId = "__IOS_CLIENTID__";
         private const string UnescapedWebClientId = "WEB_CLIENTID";
         private const string UnescapedNearbyServiceId = "NEARBY_SERVICE_ID";
         public const string ApplicationId = "186724667514"; // Filled in automatically
+        public const string IosClientId = "__IOS_CLIENTID__";
         public const string WebClientId = ""; // Filled in automatically
         public const string NearbyConnectionServiceId = "";
         // RVA: 0x193A360

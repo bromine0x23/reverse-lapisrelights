@@ -20,41 +20,41 @@ namespace Jigbox.Components
 
         // RVA: 0x22AEDF0
         public virtual Vector2 ContentPosition
-            => ReferenceEquals(balloonContent, null) ? Vector2.zero : (Vector2)balloonContent.position;
+            => balloonContent.position;
 
         // RVA: 0x22AEE90
         public virtual Vector2 ContentSize
-            => ReferenceEquals(balloonContent, null) ? Vector2.zero : balloonContent.rect.size;
+            => balloonContent.rect.size;
 
         // RVA: 0x22AEED4
         public virtual Vector2 ContentPivot
-            => ReferenceEquals(balloonContent, null) ? Vector2.zero : balloonContent.pivot;
+            => balloonContent.pivot;
 
         // RVA: 0x22AEEF0
         public virtual Vector2 ContentLossyScale
-            => ReferenceEquals(balloonContent, null) ? Vector2.zero : (Vector2)balloonContent.lossyScale;
+            => balloonContent.lossyScale;
 
         // RVA: 0x22AEF90 / 0x22AEF98
         public virtual RectTransform AutoLayoutArea { get => autoLayoutArea; set => autoLayoutArea = value; }
 
         // RVA: 0x22AEFA0
-        public virtual bool IsAutoLayout => !ReferenceEquals(autoLayoutArea, null);
+        public virtual bool IsAutoLayout => autoLayoutArea != null;
 
         // RVA: 0x22AF010
         public virtual Vector2 AutoLayoutAreaPosition
-            => ReferenceEquals(autoLayoutArea, null) ? Vector2.zero : (Vector2)autoLayoutArea.position;
+            => autoLayoutArea.position;
 
         // RVA: 0x22AF0B0
         public virtual Vector2 AutoLayoutAreaSize
-            => ReferenceEquals(autoLayoutArea, null) ? Vector2.zero : autoLayoutArea.rect.size;
+            => autoLayoutArea.rect.size;
 
         // RVA: 0x22AF0F4
         public virtual Vector2 AutoLayoutAreaPivot
-            => ReferenceEquals(autoLayoutArea, null) ? Vector2.zero : autoLayoutArea.pivot;
+            => autoLayoutArea.pivot;
 
         // RVA: 0x22AF110
         public virtual Vector2 AutoLayoutAreaLossyScale
-            => ReferenceEquals(autoLayoutArea, null) ? Vector2.zero : (Vector2)autoLayoutArea.lossyScale;
+            => autoLayoutArea.lossyScale;
 
         // RVA: 0x22AF1C0 / 0x22AF1C8
         public virtual float BalloonLayoutPositionRate
@@ -77,7 +77,7 @@ namespace Jigbox.Components
             set
             {
                 basePositionRectTransform = value;
-                basePosition = BalloonBasePositionUtil.GetBasePositionByLayout(value, balloonLayout);
+                BasePosition = BalloonBasePositionUtil.GetBasePositionByLayout(value, BalloonLayout);
             }
         }
 
@@ -86,10 +86,8 @@ namespace Jigbox.Components
         {
             get
             {
-                var value = calculator;
-                if (value == null) return null;
-                if (!value.IsSetProperty) value.SetProperty(this);
-                return value;
+                if (!calculator.IsSetProperty) calculator.SetProperty(this);
+                return calculator;
             }
             // RVA: 0x22AF23C
             set => calculator = value;
@@ -98,12 +96,8 @@ namespace Jigbox.Components
         // RVA: 0x22AF244
         public virtual void UpdateContentPosition()
         {
-            var calc = calculator;
-            if (ReferenceEquals(calc, null)) return;
-            var result = calc.CalculateLayout();
-            if (result == null || !result.IsSuccess) return;
-            if (ReferenceEquals(balloonContent, null)) return;
-            balloonContent.position = result.ResultPosition;
+            var result = Calculator.CalculateLayout();
+            if (result.IsSuccess) BalloonContent.position = result.ResultPosition;
         }
 
         // RVA: 0x22AC058

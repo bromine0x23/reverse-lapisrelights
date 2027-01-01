@@ -105,13 +105,13 @@ public class ToggleListener : MonoBehaviour
         triggers.Add(new CToggleTriggerEvent(callback));
     }
 
-    // RVA: 0x14538B0
+    // RVA: 0x14538B0（谓词 0x1453BD8）
     public void UnregisterTrigger(UnityAction<bool> callback)
     {
         triggers.RemoveAll(e =>
         {
             CToggleTriggerEvent c = e as CToggleTriggerEvent;
-            return c != null && c.callback == callback;
+            return c != null && c.callback.Equals(callback);
         });
     }
 
@@ -121,13 +121,13 @@ public class ToggleListener : MonoBehaviour
         triggers.Add(new LuaToggleTriggerEvent(luaFunc, luaObject));
     }
 
-    // RVA: 0x1453ACC
+    // RVA: 0x1453ACC（谓词 0x1453C90）
     public void UnregisterTriggerLua(LuaTable luaObject, LuaFunction luaFunc)
     {
         triggers.RemoveAll(e =>
         {
             LuaToggleTriggerEvent l = e as LuaToggleTriggerEvent;
-            if (l == null || l.luaFunc != luaFunc || l.luaObject != luaObject)
+            if (l == null || !l.luaFunc.Equals(luaFunc) || !l.luaObject.Equals(luaObject))
             {
                 return false;
             }

@@ -83,14 +83,15 @@ namespace Jigbox.Components
         public virtual void Clear(Action<BasicToggle> callback = null)
         {
             var removed = new List<BasicToggle>(toggles);
-            foreach (var toggle in toggles) UnsetToggleUnderControl(toggle);
+            for (int i = 0; i < toggles.Count; i++)
+                UnsetToggleUnderControl(toggles[i]);
             toggles.Clear();
             activeToggle = null;
 
-            foreach (var toggle in removed)
+            for (int i = 0; i < removed.Count; i++)
             {
-                if (callback != null) callback(toggle);
-                else toggleDisposer.Dispose(toggle);
+                if (callback != null) callback(removed[i]);
+                else toggleDisposer.Dispose(removed[i]);
             }
         }
 
@@ -99,7 +100,7 @@ namespace Jigbox.Components
         {
             if (index < 0) return;
             if (index >= toggles.Count) return;
-            if (toggles[index] == activeToggle) return;
+            if (activeToggle == toggles[index]) return;
 
             activeToggle = toggles[index];
             for (int i = 0; i < toggles.Count; i++)
@@ -114,7 +115,7 @@ namespace Jigbox.Components
         {
             for (int i = 0; i < toggles.Count; i++)
             {
-                if (toggles[i] == toggle)
+                if (toggle == toggles[i])
                 {
                     SetActive(i);
                     return;
@@ -150,13 +151,10 @@ namespace Jigbox.Components
             if (activeToggle != null)
             {
                 for (int i = 0; i < toggles.Count; i++)
-                    toggles[i].IsOn = toggles[i] == activeToggle;
+                    toggles[i].IsOn = activeToggle == toggles[i];
             }
-            else
-            {
-                for (int i = 0; i < toggles.Count; i++)
-                    SetToggleUnderControl(toggles[i]);
-            }
+            for (int i = 0; i < toggles.Count; i++)
+                SetToggleUnderControl(toggles[i]);
         }
 
         // RVA: 0x1925848

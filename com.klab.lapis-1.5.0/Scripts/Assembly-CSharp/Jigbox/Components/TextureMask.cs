@@ -22,9 +22,11 @@ namespace Jigbox.Components
             }
             set
             {
-                if (texture == value) return;
-                texture = value;
-                UpdateMaskMaterial();
+                if (texture != value)
+                {
+                    texture = value;
+                    UpdateMaskMaterial();
+                }
             }
         }
 

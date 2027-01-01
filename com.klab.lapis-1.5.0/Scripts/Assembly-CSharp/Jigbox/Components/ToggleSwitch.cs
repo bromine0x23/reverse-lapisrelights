@@ -63,8 +63,8 @@ namespace Jigbox.Components
             isDragged = false;
             if (Time.realtimeSinceStartup - beginDragTime > FlickPermissionTime) return;
 
-            Vector3 direction = ((Vector3)eventData.position - beginDragPoint).normalized;
-            Vector3 axis = (transition.PositionOn - transition.PositionOff).normalized;
+            Vector3 direction = Vector3.Normalize((Vector3)eventData.position - beginDragPoint);
+            Vector3 axis = Vector3.Normalize(transition.PositionOn - transition.PositionOff);
             IsOn = Vector3.Dot(direction, axis) >= 0f;
         }
 
@@ -72,8 +72,8 @@ namespace Jigbox.Components
         protected virtual bool InputPointToToggleStatus(PointerEventData eventData)
         {
             Vector3 point = PointerEventDataUtils.GetWorldPoint(eventData);
-            float on = (point - transition.PositionOnWorld).sqrMagnitude;
-            float off = (point - transition.PositionOffWorld).sqrMagnitude;
+            float on = Vector3.SqrMagnitude(point - transition.PositionOnWorld);
+            float off = Vector3.SqrMagnitude(point - transition.PositionOffWorld);
             return on <= off;
         }
 

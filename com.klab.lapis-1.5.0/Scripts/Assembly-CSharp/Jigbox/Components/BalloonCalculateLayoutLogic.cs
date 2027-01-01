@@ -29,25 +29,21 @@ namespace Jigbox.Components
         // RVA: 0x22AC644
         public static Vector2 CalculateAutoLayoutOffset(Vector2 currentPosition, IBalloonLayoutProperty property)
         {
-            Vector2 contentSize = property.ContentSize;
-            Vector2 contentScale = property.ContentLossyScale;
-            Vector2 contentPivot = property.ContentPivot;
-            Vector2 contentLeftTop = CalculateLeftTopPositionWithPivot(currentPosition, contentSize, contentScale, contentPivot);
-            Vector2 contentRightBottom = CalculateRightBottomPositionWithPivot(currentPosition, contentSize, contentScale, contentPivot);
-
-            Vector2 areaPosition = property.AutoLayoutAreaPosition;
-            Vector2 areaSize = property.AutoLayoutAreaSize;
-            Vector2 areaScale = property.AutoLayoutAreaLossyScale;
-            Vector2 areaPivot = property.AutoLayoutAreaPivot;
-            Vector2 areaLeftTop = CalculateLeftTopPositionWithPivot(areaPosition, areaSize, areaScale, areaPivot);
-            Vector2 areaRightBottom = CalculateRightBottomPositionWithPivot(areaPosition, areaSize, areaScale, areaPivot);
+            Vector2 contentLeftTop = CalculateLeftTopPositionWithPivot(currentPosition,
+                property.ContentSize, property.ContentLossyScale, property.ContentPivot);
+            Vector2 contentRightBottom = CalculateRightBottomPositionWithPivot(currentPosition,
+                property.ContentSize, property.ContentLossyScale, property.ContentPivot);
+            Vector2 areaLeftTop = CalculateLeftTopPositionWithPivot(property.AutoLayoutAreaPosition,
+                property.AutoLayoutAreaSize, property.AutoLayoutAreaLossyScale, property.AutoLayoutAreaPivot);
+            Vector2 areaRightBottom = CalculateRightBottomPositionWithPivot(property.AutoLayoutAreaPosition,
+                property.AutoLayoutAreaSize, property.AutoLayoutAreaLossyScale, property.AutoLayoutAreaPivot);
 
             float x = 0f;
             float y = 0f;
             if (contentLeftTop.x < areaLeftTop.x) x = areaLeftTop.x - contentLeftTop.x;
-            else if (contentRightBottom.x > areaRightBottom.x) x = areaRightBottom.x - contentRightBottom.x;
+            if (contentRightBottom.x > areaRightBottom.x) x = areaRightBottom.x - contentRightBottom.x;
             if (contentLeftTop.y > areaLeftTop.y) y = areaLeftTop.y - contentLeftTop.y;
-            else if (contentRightBottom.y < areaRightBottom.y) y = areaRightBottom.y - contentRightBottom.y;
+            if (contentRightBottom.y < areaRightBottom.y) y = areaRightBottom.y - contentRightBottom.y;
             return new Vector2(x, y);
         }
 
@@ -76,19 +72,15 @@ namespace Jigbox.Components
                     result = Vector2.zero;
                     break;
             }
-            return result + property.BasePosition;
+            return property.BasePosition + result;
         }
 
         // RVA: 0x22ACF88
         public static Vector2 CalculateLayoutTop(IBalloonLayoutProperty property)
         {
             Vector2 size = Vector2.Scale(property.ContentSize, property.ContentLossyScale);
-            float rate = property.BalloonLayoutPositionRate;
-            float pivotX = property.ContentPivot.x;
-            float pivotY = property.ContentPivot.y;
-            float x = size.x * (rate + pivotX - 0.5f);
-            float spacing = property.Spacing;
-            float y = size.y * pivotY + spacing * property.ContentLossyScale.y;
+            float x = size.x * (property.ContentPivot.x - 0.5f + property.BalloonLayoutPositionRate);
+            float y = size.y * property.ContentPivot.y + property.Spacing * property.ContentLossyScale.y;
             return new Vector2(x, y);
         }
 
@@ -96,12 +88,8 @@ namespace Jigbox.Components
         public static Vector2 CalculateLayoutBottom(IBalloonLayoutProperty property)
         {
             Vector2 size = Vector2.Scale(property.ContentSize, property.ContentLossyScale);
-            float rate = property.BalloonLayoutPositionRate;
-            float pivotX = property.ContentPivot.x;
-            float pivotY = property.ContentPivot.y;
-            float x = size.x * (rate + pivotX - 0.5f);
-            float spacing = property.Spacing;
-            float y = -(size.y * (1f - pivotY) + spacing * property.ContentLossyScale.y);
+            float x = size.x * (property.ContentPivot.x - 0.5f + property.BalloonLayoutPositionRate);
+            float y = -(size.y * (1f - property.ContentPivot.y) + property.Spacing * property.ContentLossyScale.y);
             return new Vector2(x, y);
         }
 
@@ -109,12 +97,8 @@ namespace Jigbox.Components
         public static Vector2 CalculateLayoutRight(IBalloonLayoutProperty property)
         {
             Vector2 size = Vector2.Scale(property.ContentSize, property.ContentLossyScale);
-            float rate = property.BalloonLayoutPositionRate;
-            float pivotX = property.ContentPivot.x;
-            float pivotY = property.ContentPivot.y;
-            float spacing = property.Spacing;
-            float x = size.x * pivotX + spacing * property.ContentLossyScale.x;
-            float y = size.y * (pivotY - 0.5f + rate);
+            float x = size.x * property.ContentPivot.x + property.Spacing * property.ContentLossyScale.x;
+            float y = size.y * (property.ContentPivot.y - 0.5f + property.BalloonLayoutPositionRate);
             return new Vector2(x, y);
         }
 
@@ -122,12 +106,8 @@ namespace Jigbox.Components
         public static Vector2 CalculateLayoutLeft(IBalloonLayoutProperty property)
         {
             Vector2 size = Vector2.Scale(property.ContentSize, property.ContentLossyScale);
-            float rate = property.BalloonLayoutPositionRate;
-            float pivotX = property.ContentPivot.x;
-            float pivotY = property.ContentPivot.y;
-            float spacing = property.Spacing;
-            float x = -(size.x * (1f - pivotX) + spacing * property.ContentLossyScale.x);
-            float y = size.y * (pivotY - 0.5f + rate);
+            float x = -(size.x * (1f - property.ContentPivot.x) + property.Spacing * property.ContentLossyScale.x);
+            float y = size.y * (property.ContentPivot.y - 0.5f + property.BalloonLayoutPositionRate);
             return new Vector2(x, y);
         }
 

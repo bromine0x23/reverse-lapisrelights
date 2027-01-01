@@ -12,11 +12,8 @@ namespace Jigbox.Components
         // RVA: 0x22AE9D4
         protected virtual bool IsValidAutoLayoutAreaSize()
         {
-            if (property == null) return false;
             if (!property.IsAutoLayout) return true;
-            Vector2 content = property.ContentSize;
-            Vector2 area = property.AutoLayoutAreaSize;
-            return content.x <= area.x && content.y <= area.y;
+            return BalloonCalculateLayoutLogic.IsValidAutoLayoutAreaSize(property.ContentSize, property.AutoLayoutAreaSize);
         }
 
         // RVA: 0x22AEB9C
@@ -25,7 +22,7 @@ namespace Jigbox.Components
         // RVA: 0x22AEBA4
         protected virtual Vector2 RePositionAutoLayout(Vector2 currentPosition)
         {
-            if (property != null && property.IsAutoLayout)
+            if (property.IsAutoLayout)
                 return BalloonCalculateLayoutLogic.CalculateAutoLayoutOffset(currentPosition, property);
             return Vector2.zero;
         }
@@ -39,8 +36,8 @@ namespace Jigbox.Components
             var result = new BalloonLayoutCalculateResult();
             if (IsValidAutoLayoutAreaSize())
             {
-                Vector2 position = Calculate();
-                result.ResultPosition = position + RePositionAutoLayout(position);
+                result.ResultPosition = Calculate();
+                result.ResultPosition += RePositionAutoLayout(result.ResultPosition);
                 result.IsSuccess = true;
             }
             else

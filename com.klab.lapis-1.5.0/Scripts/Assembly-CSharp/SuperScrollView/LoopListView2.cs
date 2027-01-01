@@ -5,7 +5,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -234,7 +233,7 @@ public class LoopListView2 : MonoBehaviour, IBeginDragHandler, IEventSystemHandl
 		if (index >= 0) RefreshAllShownItemWithFirstIndexAndPos(index, pos);
 	}
 // RVA: 0x1AC4380
-	public void InitListView(int itemTotalCount, Func<LoopListView2, int, LoopListViewItem2> onGetItemByIndex, [Optional] LoopListViewInitParam initParam)
+	public void InitListView(int itemTotalCount, Func<LoopListView2, int, LoopListViewItem2> onGetItemByIndex, LoopListViewInitParam initParam = null)
 	{
 		if (initParam != null)
 		{

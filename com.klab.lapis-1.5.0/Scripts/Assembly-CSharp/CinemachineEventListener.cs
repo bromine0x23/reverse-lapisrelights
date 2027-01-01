@@ -91,7 +91,7 @@ public class CinemachineEventListener : VirtualCameraHook
         triggers.Add(entry);
     }
 
-    // RVA: 0x20F1A9C
+    // RVA: 0x20F1A9C（谓词 0x20F1D64）
     public void UnregisterTriggerLua(eCinemachineEventType evenID, LuaTable luaObject, LuaFunction luaFunc)
     {
         triggers.RemoveAll(e =>
@@ -101,7 +101,7 @@ public class CinemachineEventListener : VirtualCameraHook
             {
                 return false;
             }
-            if (l.luaFunc != luaFunc || l.luaObject != luaObject)
+            if (!l.luaFunc.Equals(luaFunc) || !l.luaObject.Equals(luaObject))
             {
                 return false;
             }

@@ -13,8 +13,7 @@ namespace Jigbox.Components
             get => onStateGameObject;
             set
             {
-                if (onStateGameObject == value) return;
-                onStateGameObject = value;
+                if (onStateGameObject != value) onStateGameObject = value;
             }
         }
 
@@ -24,8 +23,7 @@ namespace Jigbox.Components
             get => offStateGameObject;
             set
             {
-                if (offStateGameObject == value) return;
-                offStateGameObject = value;
+                if (offStateGameObject != value) offStateGameObject = value;
             }
         }
 
@@ -35,8 +33,8 @@ namespace Jigbox.Components
         // RVA: 0x1E17494
         public override void UpdateDisplay()
         {
-            if (onStateGameObject) onStateGameObject.SetActive(isOn);
-            if (offStateGameObject) offStateGameObject.SetActive(!isOn);
+            if (OnStateGameObject) OnStateGameObject.SetActive(isOn);
+            if (OffStateGameObject) OffStateGameObject.SetActive(!isOn);
         }
 
         // RVA: 0x1E175CC

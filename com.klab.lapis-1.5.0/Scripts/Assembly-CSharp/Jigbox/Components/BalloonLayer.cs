@@ -18,18 +18,17 @@ namespace Jigbox.Components
         // RVA: 0x22AE07C
         protected virtual void SetActiveInputBlocker()
         {
-            if (balloonLayerProperty == null) return;
-            if (!balloonLayerProperty.UseInputBlocker) return;
-            if (ReferenceEquals(inputBlocker, null)) return;
-            inputBlocker.SetActive(true);
+            if (balloonLayerProperty.UseInputBlocker && InputBlocker != null)
+                InputBlocker.SetActive(true);
+            else if (InputBlocker != null)
+                InputBlocker.SetActive(false);
         }
 
         // RVA: 0x22AE214
         protected virtual void SetSibling()
         {
-            if (balloonLayerProperty == null) return;
-            transform.SetParent(balloonLayerProperty.BalloonRectTransform, false);
-            transform.SetAsLastSibling();
+            BalloonLayerProperty.BalloonRectTransform.SetParent(transform, true);
+            BalloonLayerProperty.BalloonRectTransform.SetAsLastSibling();
         }
 
         // RVA: 0x22AE388
@@ -48,23 +47,26 @@ namespace Jigbox.Components
         public virtual void CloseLayer()
         {
             gameObject.SetActive(false);
-            if (balloonLayerProperty != null && !ReferenceEquals(balloonLayerProperty.BalloonRectTransform, null))
-                Destroy(balloonLayerProperty.BalloonRectTransform.gameObject);
+            if (DestroyOnClose)
+            {
+                Destroy(gameObject);
+                return;
+            }
             balloonLayerProperty = null;
-            if (!ReferenceEquals(inputBlocker, null)) inputBlocker.SetActive(false);
+            InputBlocker.SetActive(false);
         }
 
         // RVA: 0x22AE4C0
         protected virtual void OnClickBlocker()
         {
-            if (balloonLayerProperty == null) return;
-            balloonLayerProperty.NoticeOnClose();
+            if (balloonLayerProperty.CloseOnClickInputBlocker)
+                balloonLayerProperty.NoticeOnClose();
         }
 
         // RVA: 0x22AE5FC
         protected virtual void Awake()
         {
-            if (!ReferenceEquals(inputBlocker, null)) inputBlocker.SetActive(false);
+            if (InputBlocker != null) InputBlocker.SetActive(false);
         }
 
         // RVA: 0x22AE6B4

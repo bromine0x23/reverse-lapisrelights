@@ -39,8 +39,7 @@ namespace Jigbox.Components
                     return;
                 }
 
-                Func<BasicToggle, bool, bool> validator = ValueChangeValidator;
-                if (validator != null && !validator(this, value))
+                if (ValueChangeValidator != null && !ValueChangeValidator(this, value))
                 {
                     return;
                 }
@@ -48,10 +47,9 @@ namespace Jigbox.Components
                 isOn = value;
                 OnUpdateIsOn();
 
-                DelegatableList delegates = OnValueChangedDelegates;
-                if (delegates != null && delegates.Count >= 1)
+                if (OnValueChangedDelegates.Count >= 1)
                 {
-                    delegates.Execute(isOn);
+                    OnValueChangedDelegates.Execute(isOn);
                 }
             }
         }
@@ -96,8 +94,7 @@ namespace Jigbox.Components
         // RVA: 0x22B4184
         protected virtual void Awake()
         {
-            IToggleValueChangeValidator validator = valueChangeValidationTarget as IToggleValueChangeValidator;
-            if (validator != null)
+            if (valueChangeValidationTarget != null && valueChangeValidationTarget is IToggleValueChangeValidator validator)
             {
                 ValueChangeValidator = validator.CanChangeValue;
             }

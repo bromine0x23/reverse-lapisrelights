@@ -15,7 +15,7 @@ namespace Oz.Framework
 {
     /// <summary>
     /// 监听 PlayableDirector 的播放/暂停/停止事件，并按 <see cref="ePlayableDirectorEvent"/>
-    /// 分发给 C# 或 Lua 回调。停止事件会延迟一帧（等待 Timeline 收尾）再分发。
+    /// 分发给 C# 或 Lua 回调。激活时停止事件在帧末分发，未激活时立即分发。
     /// </summary>
     [RequireComponent(typeof(PlayableDirector))]
     public class TimelineListener : MonoBehaviour
@@ -47,10 +47,7 @@ namespace Oz.Framework
             // RVA: 0x2EE873C
             private void Callback(PlayableDirector playableDirector)
             {
-                if (callback != null)
-                {
-                    callback(playableDirector);
-                }
+                callback(playableDirector);
             }
         }
 
@@ -150,7 +147,6 @@ namespace Oz.Framework
         // RVA: 0x2EE7C7C
         private void OnStopped(PlayableDirector playableDirector)
         {
-            // 组件处于激活状态时延迟一帧分发，避免与 Timeline 自身的收尾逻辑竞争
             if (isActiveAndEnabled)
             {
                 StartCoroutine(_OnStopped(playableDirector));

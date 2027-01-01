@@ -19,9 +19,11 @@ namespace Jigbox.Components
             get => softness;
             set
             {
-                if (softness == value) return;
-                softness = value;
-                if (isEnable) UpdateMaskMaterial();
+                if (softness != value)
+                {
+                    softness = value;
+                    if (isEnable) UpdateMaskMaterial();
+                }
             }
         }
 

@@ -29,8 +29,8 @@ namespace Jigbox.Components
                 if (balloonTransition == null)
                 {
                     balloonTransition = GetComponent<BalloonTransitionBase>();
-                    if (balloonTransition != null) balloonTransition.SetHandler(this);
                 }
+                if (balloonTransition != null) balloonTransition.SetHandler(this);
                 return balloonTransition;
             }
         }
@@ -43,8 +43,8 @@ namespace Jigbox.Components
                 if (balloonLayerExtension == null)
                 {
                     balloonLayerExtension = GetComponent<BalloonLayerExtension>();
-                    if (balloonLayerExtension != null) balloonLayerExtension.SetHandler(this);
                 }
+                if (balloonLayerExtension != null) balloonLayerExtension.SetHandler(this);
                 return balloonLayerExtension;
             }
         }
@@ -52,71 +52,71 @@ namespace Jigbox.Components
         // RVA: 0x22AB140 / 0x22AB170
         public virtual BalloonLayoutCalculator BalloonLayoutCalculator
         {
-            get => balloonModel.Calculator;
-            set => balloonModel.Calculator = value;
+            get => BalloonModel.Calculator;
+            set => BalloonModel.Calculator = value;
         }
 
         // RVA: 0x22AB1B4 / 0x22AB1E0
         public virtual BalloonLayer BalloonLayer
         {
-            get => balloonLayerExtension.BalloonLayer;
-            set => balloonLayerExtension.BalloonLayer = value;
+            get => BalloonLayerExtension.BalloonLayer;
+            set => BalloonLayerExtension.BalloonLayer = value;
         }
 
         // RVA: 0x22AB220 / 0x22AB24C
         public virtual bool UseInputBlocker
         {
-            get => balloonLayerExtension.UseInputBlocker;
-            set => balloonLayerExtension.UseInputBlocker = value;
+            get => BalloonLayerExtension.UseInputBlocker;
+            set => BalloonLayerExtension.UseInputBlocker = value;
         }
 
         // RVA: 0x22AB28C / 0x22AB2BC
         public virtual bool CloseOnClickInputBlocker
         {
-            get => balloonLayerExtension.CloseOnClickInputBlocker;
-            set => balloonLayerExtension.CloseOnClickInputBlocker = value;
+            get => BalloonLayerExtension.CloseOnClickInputBlocker;
+            set => BalloonLayerExtension.CloseOnClickInputBlocker = value;
         }
 
         // RVA: 0x22AB300 / 0x22AB330
         public virtual RectTransform AutoLayoutArea
         {
-            get => balloonModel.AutoLayoutArea;
-            set => balloonModel.AutoLayoutArea = value;
+            get => BalloonModel.AutoLayoutArea;
+            set => BalloonModel.AutoLayoutArea = value;
         }
 
         // RVA: 0x22AB374 / 0x22AB3A4
         public virtual BalloonLayout BalloonLayout
         {
-            get => balloonModel.BalloonLayout;
-            set => balloonModel.BalloonLayout = value;
+            get => BalloonModel.BalloonLayout;
+            set => BalloonModel.BalloonLayout = value;
         }
 
         // RVA: 0x22AB3E8 / 0x22AB418
         public virtual float BalloonLayoutPositionRate
         {
-            get => balloonModel.BalloonLayoutPositionRate;
-            set => balloonModel.BalloonLayoutPositionRate = value;
+            get => BalloonModel.BalloonLayoutPositionRate;
+            set => BalloonModel.BalloonLayoutPositionRate = value;
         }
 
         // RVA: 0x22AB458 / 0x22AB488
         public virtual float Spacing
         {
-            get => balloonModel.Spacing;
-            set => balloonModel.Spacing = value;
+            get => BalloonModel.Spacing;
+            set => BalloonModel.Spacing = value;
         }
 
         // RVA: 0x22AB4C8 / 0x22AB4F8
         public virtual Vector2 BasePosition
         {
-            get => balloonModel.BasePosition;
-            set => balloonModel.BasePosition = value;
+            get => BalloonModel.BasePosition;
+            set => BalloonModel.BasePosition = value;
         }
 
         // RVA: 0x22AB540 / 0x22AB568
         public virtual RectTransform BasePositionRectTransform
         {
-            get => balloonModel.BasePositionRectTransform;
-            set => balloonModel.BasePositionRectTransform = value;
+            get => BalloonModel.BasePositionRectTransform;
+            set => BalloonModel.BasePositionRectTransform = value;
         }
 
         // RVA: 0x22AB5F0 / 0x22AB5F8
@@ -134,36 +134,46 @@ namespace Jigbox.Components
         // RVA: 0x22AB624
         protected virtual void OpenTransition()
         {
-            if (balloonTransition != null) balloonTransition.OpenTransition();
+            if (BalloonTransition != null) BalloonTransition.OpenTransition();
+            else
+            {
+                OnBeginOpen();
+                OnCompleteOpen();
+            }
         }
 
         // RVA: 0x22AB6F4
         protected virtual void CloseTransition()
         {
-            if (balloonTransition != null) balloonTransition.CloseTransition();
+            if (BalloonTransition != null) BalloonTransition.CloseTransition();
+            else
+            {
+                OnBeginClose();
+                OnCompleteClose();
+            }
         }
 
         // RVA: 0x22AB7C4
         protected virtual void OpenLayer()
         {
-            if (balloonLayerExtension != null) balloonLayerExtension.OpenBalloonLayer();
+            if (BalloonLayerExtension != null) BalloonLayerExtension.OpenBalloonLayer();
         }
 
         // RVA: 0x22AB880
         protected virtual void CloseLayer()
         {
-            if (balloonLayerExtension != null) balloonLayerExtension.CloseBalloonLayer();
+            if (BalloonLayerExtension != null) BalloonLayerExtension.CloseBalloonLayer();
         }
 
         // RVA: 0x22AB93C
         public virtual void SetBalloonContent(RectTransform balloonContent, bool isRelayout = true)
         {
-            balloonModel.BalloonContent = balloonContent;
+            BalloonModel.BalloonContent = balloonContent;
             if (isRelayout) UpdateLayout();
         }
 
         // RVA: 0x22AB9B8
-        public virtual void UpdateLayout() => balloonModel.UpdateContentPosition();
+        public virtual void UpdateLayout() => BalloonModel.UpdateContentPosition();
 
         // RVA: 0x22AB9E8
         public virtual void Open()
@@ -212,9 +222,10 @@ namespace Jigbox.Components
         public virtual void OnCompleteClose()
         {
             if (!IsWorkingClose) return;
+            CloseLayer();
             IsWorkingClose = false;
             if (onCompleteClose.Count >= 1) onCompleteClose.Execute(this);
-            if (destroyOnClose) Destroy(gameObject);
+            if (DestroyOnClose) Destroy(gameObject);
         }
 
         // RVA: 0x22ABD04

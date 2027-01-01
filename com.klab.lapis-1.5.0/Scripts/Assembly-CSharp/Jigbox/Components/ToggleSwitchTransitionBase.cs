@@ -41,7 +41,7 @@ namespace Jigbox.Components
             StartTransition();
         }
 
-        // RVA: 0x1C9F138（抽象方法无方法体）
+        // 抽象方法，无 RVA
         protected abstract void StartTransition();
 
         // RVA: 0x1C9F194
@@ -56,9 +56,8 @@ namespace Jigbox.Components
             Vector3 localPosition = target.localPosition;
             target.localPosition = Vector3.zero;
             Vector3 onWorld = target.TransformPoint(positionOn);
-            Vector3 offWorld = target.TransformPoint(positionOff);
-            // 反汇编先写 x/y 再把 z 置 0（2D UI 用法）。
             positionOnWorld = new Vector3(onWorld.x, onWorld.y, 0f);
+            Vector3 offWorld = target.TransformPoint(positionOff);
             positionOffWorld = new Vector3(offWorld.x, offWorld.y, 0f);
             target.localPosition = localPosition;
         }

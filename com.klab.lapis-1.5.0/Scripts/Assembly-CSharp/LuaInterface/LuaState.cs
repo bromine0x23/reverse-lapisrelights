@@ -401,7 +401,7 @@ namespace LuaInterface
         }
 
         // RVA: 0x1900C70
-        public int BeginClass(Type t, Type baseType, [System.Runtime.InteropServices.Optional] string name)
+        public int BeginClass(Type t, Type baseType, string name = null)
         {
                         if (beginCount == 0)
                         {

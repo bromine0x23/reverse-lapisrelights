@@ -14,38 +14,30 @@ namespace Jigbox.Components
         // RVA: 0x19106B0
         public override void OnInitializePotentialDrag(PointerEventData eventData)
         {
+            if (IsValidPointerId) return;
             base.OnInitializePotentialDrag(eventData);
             pressPosition = GetWorldPoint(eventData);
+            movedOutOfTolerance = false;
         }
 
         // RVA: 0x19108E4
         public override void OnDrag(PointerEventData eventData)
         {
             base.OnDrag(eventData);
-            if (eventData == null) return;
             if (eventData.pointerId != PressedPointerId) return;
             if (movedOutOfTolerance) return;
 
-            movedOutOfTolerance = !IsValidPosition(eventData.pressPosition, eventData.position);
+            if (!IsValidPosition(eventData.position, eventData.pressPosition)) movedOutOfTolerance = true;
         }
 
         // RVA: 0x1910B10
         public override void OnEndDrag(PointerEventData eventData)
         {
-            if (eventData == null) return;
-
-            if (eventData.pointerId == PressedPointerId)
+            if (eventData.pointerId != PressedPointerId) return;
+            base.OnEndDrag(eventData);
+            if (movedOutOfTolerance)
             {
-                base.OnEndDrag(eventData);
-                if (movedOutOfTolerance)
-                {
-                    ScrollSelectView.AdjustPositionIfNeeded();
-                }
-                else
-                {
-                    pressPosition = GetWorldPoint(eventData);
-                    ScrollSelectView.ChangeSelectCellOrAdjust(pressPosition);
-                }
+                ScrollSelectView.AdjustPositionIfNeeded();
                 return;
             }
 
@@ -56,9 +48,7 @@ namespace Jigbox.Components
         // RVA: 0x19107F0
         protected Vector3 GetWorldPoint(PointerEventData eventData)
         {
-            if (eventData.pointerPress == null) return Vector3.zero;
-
-            var rect = eventData.pointerPress.transform as RectTransform;
+            var rect = eventData.pointerDrag.transform as RectTransform;
             RectTransformUtility.ScreenPointToWorldPointInRectangle(
                 rect, eventData.position, eventData.pressEventCamera, out var world);
             return world;
@@ -66,7 +56,7 @@ namespace Jigbox.Components
 
         // RVA: 0x1910A2C
         protected bool IsValidPosition(Vector3 p1, Vector3 p2)
-            => (p1 - p2).sqrMagnitude < tolerance * tolerance;
+            => (p1 - p2).sqrMagnitude <= tolerance * tolerance;
 
         // RVA: 0x1910C78
         protected override void OnPressReleased()

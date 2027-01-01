@@ -45,10 +45,7 @@ namespace Oz.Framework
             // RVA: 0x13F80F0
             private void Callback()
             {
-                if (callback != null)
-                {
-                    callback();
-                }
+                callback();
             }
         }
 

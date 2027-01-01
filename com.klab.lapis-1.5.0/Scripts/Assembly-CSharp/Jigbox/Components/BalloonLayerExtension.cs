@@ -32,16 +32,17 @@ namespace Jigbox.Components
         // RVA: 0x22AE770
         public virtual void OpenBalloonLayer()
         {
-            if (ReferenceEquals(balloonLayer, null)) return;
-            balloonLayer.SetProperty(this);
-            balloonLayer.OpenLayer();
+            if (BalloonLayer != null)
+            {
+                BalloonLayer.SetProperty(this);
+                BalloonLayer.OpenLayer();
+            }
         }
 
         // RVA: 0x22AE84C
         public virtual void CloseBalloonLayer()
         {
-            if (ReferenceEquals(balloonLayer, null)) return;
-            balloonLayer.CloseLayer();
+            if (BalloonLayer != null) BalloonLayer.CloseLayer();
         }
 
         // RVA: 0x22AE904

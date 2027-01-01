@@ -7,7 +7,6 @@ namespace Jigbox.Components
         // RVA: 0x19110E4
         public override void OnEndDrag(PointerEventData eventData)
         {
-            if (eventData == null) return;
             if (eventData.pointerId != PressedPointerId) return;
 
             base.OnEndDrag(eventData);

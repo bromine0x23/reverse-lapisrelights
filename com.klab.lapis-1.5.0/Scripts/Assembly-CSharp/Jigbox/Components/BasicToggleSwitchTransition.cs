@@ -11,8 +11,9 @@ namespace Jigbox.Components
         protected override void StartTransition()
         {
             tween.Kill();
+            bool turnOn = status;
             tween.Begin = knob.transform.localPosition;
-            tween.Final = status ? PositionOn : PositionOff;
+            tween.Final = turnOn ? PositionOn : PositionOff;
             tween.Start();
         }
 

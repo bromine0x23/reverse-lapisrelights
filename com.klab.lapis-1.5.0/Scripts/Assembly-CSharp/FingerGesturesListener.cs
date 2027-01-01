@@ -36,13 +36,13 @@ public class FingerGesturesListener : MonoBehaviour
         triggers.Add(entry);
     }
 
-    // RVA: 0x1A32EA0
+    // RVA: 0x1A32EA0（谓词 0x1A3391C）
     public void UnregisterTrigger(eFingerGesturesType evenID, UnityAction<Gesture> callback)
     {
         triggers.RemoveAll(e =>
         {
             CTriggerEvent c = e.callback as CTriggerEvent;
-            return c != null && e.eventID == evenID && c.callback == callback;
+            return c != null && e.eventID == evenID && c.callback.Equals(callback);
         });
     }
 
@@ -55,27 +55,29 @@ public class FingerGesturesListener : MonoBehaviour
         triggers.Add(entry);
     }
 
-    // RVA: 0x1A330E4
+    // RVA: 0x1A330E4（谓词 0x1A33800）
     public void UnregisterTriggerLua(eFingerGesturesType evenID, LuaTable luaObject, LuaFunction luaFunc)
     {
         triggers.RemoveAll(e =>
         {
             LuaTriggerEvent l = e.callback as LuaTriggerEvent;
             if (l == null || e.eventID != evenID) return false;
-            if (l.luaFunc != luaFunc || l.luaObject != luaObject) return false;
+            if (!l.luaFunc.Equals(luaFunc) || !l.luaObject.Equals(luaObject)) return false;
 
-            if (l.luaFunc != null) l.luaFunc.Dispose();
-            if (l.luaObject != null) l.luaObject.Dispose();
+            l.luaFunc.DelayDispose();
+            l.luaObject.Dispose();
             return true;
         });
+        luaFunc.DelayDispose();
+        luaObject.Dispose();
     }
 
     private void Dispatch(eFingerGesturesType eventID, Gesture gesture)
     {
-        List<Entry> list = triggers;
-        for (int i = 0; i < list.Count; i++)
+        int count = triggers.Count;
+        for (int i = 0; i < count; i++)
         {
-            Entry entry = list[i];
+            Entry entry = triggers[i];
             if (entry.eventID == eventID && entry.callback != null)
                 entry.callback.Invoke(gesture);
         }

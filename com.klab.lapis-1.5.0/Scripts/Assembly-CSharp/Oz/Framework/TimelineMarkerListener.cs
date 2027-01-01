@@ -49,10 +49,7 @@ namespace Oz.Framework
             // RVA: 0x2EE91D0
             private void Callback(Playable playable, EventData data)
             {
-                if (callback != null)
-                {
-                    callback(playable, data);
-                }
+                callback(playable, data);
             }
         }
 
@@ -117,21 +114,17 @@ namespace Oz.Framework
         public void OnNotify(Playable origin, INotification notification, object context)
         {
             EventMarker marker = notification as EventMarker;
-            if (marker == null)
+            if (marker != null && marker.EventName != null)
             {
-                return;
-            }
-
-            PlayableGraph graph = origin.GetGraph();
-            marker.EventData.ResolveEventArgs(graph.GetResolver());
-
-            int count = eventMarkerTriggers.Count;
-            for (int i = 0; i < count; i++)
-            {
-                EventMarkerEntry entry = eventMarkerTriggers[i];
-                if (entry.eventID == marker.EventName)
+                marker.EventData.ResolveEventArgs(origin.GetGraph().GetResolver());
+                int count = eventMarkerTriggers.Count;
+                for (int i = 0; i < count; i++)
                 {
-                    entry.callback.Invoke(origin, marker.EventData);
+                    EventMarkerEntry entry = eventMarkerTriggers[i];
+                    if (entry.eventID == marker.EventName)
+                    {
+                        entry.callback.Invoke(origin, marker.EventData);
+                    }
                 }
             }
         }

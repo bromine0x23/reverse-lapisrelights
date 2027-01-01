@@ -37,9 +37,11 @@ namespace Jigbox.Components
             get => maskMaterial != null ? maskMaterial : DefaultMaskMaterial;
             set
             {
-                if (maskMaterial == value) return;
-                maskMaterial = value;
-                if (isEnable) UpdateMaskMaterial();
+                if (maskMaterial != value)
+                {
+                    maskMaterial = value;
+                    if (isEnable) UpdateMaskMaterial();
+                }
             }
         }
 
@@ -49,9 +51,11 @@ namespace Jigbox.Components
             get => maskedTargetRoot != null ? maskedTargetRoot : rectTransform;
             set
             {
-                if (maskedTargetRoot == value) return;
-                maskedTargetRoot = value;
-                lastUpdateChildCount = -1;
+                if (maskedTargetRoot != value)
+                {
+                    maskedTargetRoot = value;
+                    lastUpdateChildCount = -1;
+                }
             }
         }
 
@@ -137,17 +141,21 @@ namespace Jigbox.Components
                 {
                     if (graphic == this) continue;
 
-                    MaskedGraphic found = null;
+                    int found = -1;
                     for (int i = 0; i < targets.Count; i++)
                     {
                         if (targets[i].Graphic == graphic)
                         {
-                            found = targets[i];
-                            targets.RemoveAt(i);
+                            found = i;
                             break;
                         }
                     }
-                    newTargets.Add(found ?? new MaskedGraphic(graphic));
+                    if (found >= 0)
+                    {
+                        newTargets.Add(targets[found]);
+                        targets.RemoveAt(found);
+                    }
+                    else newTargets.Add(new MaskedGraphic(graphic));
                 }
                 RemoveAll();
                 targets = newTargets;
@@ -186,12 +194,10 @@ namespace Jigbox.Components
             var ratio = new Vector2(
                 transform.lossyScale.x / canvas.transform.lossyScale.x,
                 transform.lossyScale.y / canvas.transform.lossyScale.y);
-            clipRange = new Vector4(clipRange.x * ratio.x, clipRange.y * ratio.y, clipRange.z, clipRange.w);
-
-            Vector2 pivot = rectTransform.pivot;
-            Rect rect = rectTransform.rect;
-            clipRange.x += (pivot.x - 0.5f) * rect.width * ratio.x;
-            clipRange.y += (pivot.y - 0.5f) * rect.height * ratio.y;
+            clipRange.x += clipRange.x * (ratio.x - 1f);
+            clipRange.y += clipRange.y * (ratio.y - 1f);
+            clipRange.x += (rectTransform.pivot.x - 0.5f) * rectTransform.rect.width * ratio.x;
+            clipRange.y += (rectTransform.pivot.y - 0.5f) * rectTransform.rect.height * ratio.y;
 
             Vector2 renderSize = GetRenderSize();
             clipRange.z = renderSize.x != 0f ? 1f / (renderSize.x * 0.5f) : 0f;

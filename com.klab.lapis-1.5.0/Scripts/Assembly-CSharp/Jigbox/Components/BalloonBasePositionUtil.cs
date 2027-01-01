@@ -8,8 +8,9 @@ namespace Jigbox.Components
         public static Vector2 GetBasePositionByLayout(RectTransform baseRectTransform, BalloonLayout balloonLayout)
         {
             Vector2 position = baseRectTransform.position;
+            Vector3 scale = baseRectTransform.lossyScale;
             Vector2 pivot = baseRectTransform.pivot;
-            Vector2 lossyScaleSize = Vector2.Scale(baseRectTransform.rect.size, baseRectTransform.lossyScale);
+            Vector2 lossyScaleSize = Vector2.Scale(baseRectTransform.rect.size, scale);
             Vector2 offset;
             switch (balloonLayout)
             {

@@ -15,7 +15,7 @@ namespace Jigbox.Components
         public bool IsDragging { get; protected set; }          // 0x28
 
         // RVA: 0x19106F8
-        protected bool IsValidPointerId => PressedPointerId == InvalidPointerId;
+        protected bool IsValidPointerId => PressedPointerId != InvalidPointerId;
 
         // RVA: 0x1910EE4
         public virtual void Init(ScrollSelectViewBase scrollSelectView)
@@ -35,16 +35,15 @@ namespace Jigbox.Components
         // RVA: 0x1910EEC
         public virtual void OnBeginDrag(PointerEventData eventData)
         {
-            if (eventData == null) return;
             if (eventData.pointerId != PressedPointerId) return;
-            SetNewPointerId(eventData.pointerId);
+            IsDragging = true;
         }
 
         // RVA: 0x19109E4
         public virtual void OnDrag(PointerEventData eventData)
         {
             if (IsDragging) return;
-            if (eventData == null || eventData.pointerId != PrevPressedPointerId) return;
+            if (eventData.pointerId != PrevPressedPointerId) return;
             IsDragging = true;
             SetNewPointerId(eventData.pointerId);
         }
@@ -52,15 +51,19 @@ namespace Jigbox.Components
         // RVA: 0x1910BAC
         public virtual void OnEndDrag(PointerEventData eventData)
         {
-            if (eventData == null) return;
             if (eventData.pointerId != PressedPointerId) return;
 
             ScrollSelectView.SlideContent();
+            IsDragging = false;
             SetNewPointerId(InvalidPointerId);
         }
 
         // RVA: 0x1910F18
-        public virtual void Refresh() => SetNewPointerId(InvalidPointerId);
+        public virtual void Refresh()
+        {
+            IsDragging = false;
+            SetNewPointerId(InvalidPointerId);
+        }
 
         // RVA: 0x1910F98
         protected virtual void SetNewPointerId(int newId)
@@ -70,19 +73,20 @@ namespace Jigbox.Components
         }
 
         // RVA: 0x1910CB8
-        protected virtual void OnPressReleased() => ScrollSelectView.AdjustPositionIfNeeded();
+        protected virtual void OnPressReleased() => SetNewPointerId(InvalidPointerId);
 
         // RVA: 0x1910FA4
         protected virtual void LateUpdate()
         {
-            if (IsValidPointerId) return;
+            if (!IsValidPointerId) return;
 
             var touches = Input.touches;
+            bool held = false;
             for (int i = 0; i < touches.Length; i++)
             {
-                if (touches[i].fingerId == PressedPointerId) return;
+                held |= touches[i].fingerId == PressedPointerId;
             }
-            OnPressReleased();
+            if (!held) OnPressReleased();
         }
 
         // RVA: 0x1910DF8
